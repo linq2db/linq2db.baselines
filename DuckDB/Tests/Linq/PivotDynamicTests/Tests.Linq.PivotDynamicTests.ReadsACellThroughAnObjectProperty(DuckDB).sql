@@ -13,6 +13,18 @@ GROUP BY
 -- DuckDB
 SELECT
 	r.Category,
+	CAST(Floor(SUM(CASE
+		WHEN r."Year" = 2010 THEN r.Amount
+		ELSE NULL
+	END)) AS INTEGER)
+FROM
+	Sales r
+GROUP BY
+	r.Category
+
+-- DuckDB
+SELECT
+	r.Category,
 	SUM(CASE
 		WHEN r."Year" = 2010 THEN r.Amount
 		ELSE NULL
