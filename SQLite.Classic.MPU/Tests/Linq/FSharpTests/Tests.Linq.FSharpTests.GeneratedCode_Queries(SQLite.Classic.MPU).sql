@@ -136,7 +136,7 @@ SELECT
 FROM
 	[Person] [p]
 WHERE
-	[p].[PersonID] = 6
+	[p].[PersonID] = 7
 LIMIT 2
 
 RollbackTransaction
