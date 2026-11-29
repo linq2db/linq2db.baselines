@@ -1,0 +1,29 @@
+﻿-- SqlServer.2019
+DELETE [t1]
+FROM
+	(
+		SELECT
+			(
+				SELECT TOP (1)
+					[d].[Id]
+				FROM
+					[UpdateRowDupSearch] [d]
+				WHERE
+					[d].[Code] = [t].[Code]
+			) as [x]
+		FROM
+			[UpdateRowDupTarget] [t]
+	) [t1]
+WHERE
+	[t1].[x] IS NOT NULL AND [t1].[x] > 9
+
+-- SqlServer.2019
+SELECT
+	[t1].[Id],
+	[t1].[Code],
+	[t1].[Fatal],
+	[t1].[Skip],
+	[t1].[Message]
+FROM
+	[UpdateRowDupTarget] [t1]
+
