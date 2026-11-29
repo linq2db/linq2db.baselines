@@ -20,3 +20,13 @@ FROM
 	"MixedStampRow" r
 LIMIT 2
 
+-- PostgreSQL.11 PostgreSQL
+SELECT
+	Floor(Extract(hour From CASE
+		WHEN NOT r."Flag" THEN r."StampN"
+		ELSE NULL
+	END))::Int
+FROM
+	"MixedStampRow" r
+LIMIT 2
+
