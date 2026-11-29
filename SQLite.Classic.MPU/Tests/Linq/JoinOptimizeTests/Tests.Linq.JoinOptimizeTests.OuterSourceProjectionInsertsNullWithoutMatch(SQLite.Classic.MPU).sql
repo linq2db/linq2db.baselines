@@ -1,8 +1,8 @@
 ﻿-- SQLite.Classic.MPU SQLite.Classic SQLite
 INSERT INTO [OuterValueTarget]
 (
-	[Id],
-	[Value]
+	[ParentID],
+	[Value1]
 )
 SELECT
 	[c_1].[ChildID],
@@ -27,10 +27,10 @@ WHERE
 
 -- SQLite.Classic.MPU SQLite.Classic SQLite
 SELECT
-	[r].[Id],
-	[r].[Value]
+	[r].[ParentID],
+	[r].[Value1]
 FROM
 	[OuterValueTarget] [r]
 ORDER BY
-	[r].[Id]
+	[r].[ParentID]
 
