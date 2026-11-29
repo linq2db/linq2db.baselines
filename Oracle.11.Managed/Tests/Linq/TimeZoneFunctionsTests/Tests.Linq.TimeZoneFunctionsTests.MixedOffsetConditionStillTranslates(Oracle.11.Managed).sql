@@ -22,3 +22,14 @@ FROM
 WHERE
 	ROWNUM <= 2
 
+-- Oracle.11.Managed Oracle11
+SELECT
+	EXTRACT(HOUR FROM CASE
+		WHEN r."Flag" = 0 THEN r."StampN"
+		ELSE NULL
+	END)
+FROM
+	"MixedStampRow" r
+WHERE
+	ROWNUM <= 2
+
