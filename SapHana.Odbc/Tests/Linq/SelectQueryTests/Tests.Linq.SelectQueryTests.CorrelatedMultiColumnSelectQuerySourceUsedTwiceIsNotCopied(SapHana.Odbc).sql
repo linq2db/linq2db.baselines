@@ -1,0 +1,36 @@
+﻿-- SapHana.Odbc SapHanaOdbc
+SELECT
+	"t1"."ParentID",
+	CASE
+		WHEN "t1"."Max_1" IS NOT NULL THEN 'a'
+		ELSE 'b'
+	END,
+	CASE
+		WHEN "t1"."Max_1" IS NOT NULL THEN 'c'
+		ELSE 'd'
+	END,
+	"t1"."Min_1"
+FROM
+	(
+		SELECT
+			"p"."ParentID",
+			(
+				SELECT
+					MAX("c_1"."ChildID")
+				FROM
+					"Child" "c_1"
+				WHERE
+					"c_1"."ParentID" = "p"."ParentID"
+			) as "Max_1",
+			(
+				SELECT
+					MIN("c_2"."ChildID")
+				FROM
+					"Child" "c_2"
+				WHERE
+					"c_2"."ParentID" = "p"."ParentID"
+			) as "Min_1"
+		FROM
+			"Parent" "p"
+	) "t1"
+
