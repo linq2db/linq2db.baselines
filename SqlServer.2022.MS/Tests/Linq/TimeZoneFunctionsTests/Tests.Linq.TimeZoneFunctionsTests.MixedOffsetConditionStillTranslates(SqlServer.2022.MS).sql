@@ -15,3 +15,9 @@ SELECT TOP (2)
 FROM
 	[MixedStampRow] [r]
 
+-- SqlServer.2022.MS SqlServer.2022
+SELECT TOP (2)
+	DatePart(hour, IIF([r].[Flag] = 0, [r].[StampN], NULL))
+FROM
+	[MixedStampRow] [r]
+
