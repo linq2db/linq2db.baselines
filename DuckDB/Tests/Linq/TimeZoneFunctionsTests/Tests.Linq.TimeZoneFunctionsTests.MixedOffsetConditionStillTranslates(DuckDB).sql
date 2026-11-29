@@ -20,3 +20,13 @@ FROM
 	MixedStampRow r
 LIMIT 2
 
+-- DuckDB
+SELECT
+	EXTRACT(hour FROM CASE
+		WHEN NOT r.Flag THEN r.StampN
+		ELSE NULL
+	END)
+FROM
+	MixedStampRow r
+LIMIT 2
+
