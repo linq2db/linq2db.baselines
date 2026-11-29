@@ -10,3 +10,11 @@ FROM
 WHERE
 	LEN([a_Doctor].[Taxonomy] + '.') >= 1 OR [a_Doctor].[Taxonomy] IS NULL
 
+-- SqlCe
+SELECT
+	[t1].[FirstName]
+FROM
+	[Person] [t1]
+ORDER BY
+	[t1].[PersonID]
+
