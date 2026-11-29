@@ -20,3 +20,13 @@ FROM
 	"MixedStampRow" r
 FETCH NEXT 2 ROWS ONLY
 
+-- Oracle.21.Managed Oracle.Managed Oracle12
+SELECT
+	EXTRACT(HOUR FROM CASE
+		WHEN r."Flag" = 0 THEN r."StampN"
+		ELSE NULL
+	END) as "c1"
+FROM
+	"MixedStampRow" r
+FETCH NEXT 2 ROWS ONLY
+
