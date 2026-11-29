@@ -10,3 +10,11 @@ FROM
 WHERE
 	Length("a_Doctor"."Taxonomy") >= 0 OR "a_Doctor"."Taxonomy" IS NULL
 
+-- PostgreSQL.9.3 PostgreSQL
+SELECT
+	t1."FirstName"
+FROM
+	"Person" t1
+ORDER BY
+	t1."PersonID"
+
