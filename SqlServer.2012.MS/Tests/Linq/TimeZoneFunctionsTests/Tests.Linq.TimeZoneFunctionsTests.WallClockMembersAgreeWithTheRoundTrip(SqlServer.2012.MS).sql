@@ -6,13 +6,13 @@ FROM
 
 -- SqlServer.2012.MS SqlServer.2012
 SELECT TOP (2)
-	[r].[Dto]
+	CAST([r].[Dto] AS DateTime2)
 FROM
 	[ZonedRow] [r]
 
 -- SqlServer.2012.MS SqlServer.2012
 SELECT TOP (2)
-	[r].[Dto]
+	CAST(SwitchOffset([r].[Dto], N'+00:00') AS DateTime2)
 FROM
 	[ZonedRow] [r]
 

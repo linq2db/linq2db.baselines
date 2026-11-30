@@ -6,7 +6,7 @@ FROM
 
 -- SqlServer.2012.MS SqlServer.2012
 SELECT TOP (2)
-	[r].[Dto]
+	ToDateTimeOffset(CAST([r].[Dto] AS DateTime2), N'+02:00')
 FROM
 	[ZonedRow] [r]
 
