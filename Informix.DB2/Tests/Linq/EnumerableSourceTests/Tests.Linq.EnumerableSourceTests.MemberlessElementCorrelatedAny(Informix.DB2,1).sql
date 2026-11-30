@@ -1,0 +1,26 @@
+﻿-- Informix.DB2 Informix
+SELECT
+	p.PersonID
+FROM
+	Person p
+WHERE
+	EXISTS(
+		SELECT
+			*
+		FROM
+			(
+				SELECT 1 AS Unused FROM table(set{1})) r
+		WHERE
+			p.PersonID > 0
+	)
+
+-- Informix.DB2 Informix
+SELECT
+	t1.FirstName,
+	t1.PersonID,
+	t1.LastName,
+	t1.MiddleName,
+	t1.Gender
+FROM
+	Person t1
+
