@@ -1,0 +1,6 @@
+﻿-- PostgreSQL.16 PostgreSQL.15 PostgreSQL12
+DROP DATABASE IF EXISTS l2d_latin1_pk
+
+-- PostgreSQL.16 PostgreSQL.15 PostgreSQL12
+CREATE DATABASE l2d_latin1_pk ENCODING 'LATIN1' LC_COLLATE 'C' LC_CTYPE 'C' TEMPLATE template0
+

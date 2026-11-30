@@ -1,5 +1,9 @@
 ﻿-- PostgreSQL.13 PostgreSQL12
 SELECT
+	1
+
+-- PostgreSQL.13 PostgreSQL12
+SELECT
 	aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa."ParentID"
 FROM
 	"Parent" aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
