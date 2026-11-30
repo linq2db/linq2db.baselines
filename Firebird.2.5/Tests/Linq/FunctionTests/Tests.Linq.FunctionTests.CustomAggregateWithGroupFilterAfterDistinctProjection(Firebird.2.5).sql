@@ -13,12 +13,5 @@ FROM
 			"g_1"."FirstName"
 	) "g_2"
 WHERE
-	Coalesce((
-		SELECT
-			SUM("p"."PersonID")
-		FROM
-			"Person" "p"
-		WHERE
-			"g_2"."Key_1" = "p"."FirstName"
-	), 0) NOT BETWEEN 2 AND 3
+	"g_2"."Key_1" <> 'John'
 
