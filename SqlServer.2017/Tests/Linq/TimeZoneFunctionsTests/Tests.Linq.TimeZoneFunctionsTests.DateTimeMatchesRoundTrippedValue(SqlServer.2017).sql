@@ -10,3 +10,15 @@ SELECT TOP (2)
 FROM
 	[ZonedRow] [r]
 
+-- SqlServer.2017
+SELECT TOP (2)
+	[r].[Dt]
+FROM
+	[DateRow] [r]
+
+-- SqlServer.2017
+SELECT TOP (2)
+	[r].[Dt]
+FROM
+	[DateRow] [r]
+
