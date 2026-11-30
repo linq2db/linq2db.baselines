@@ -12,14 +12,6 @@ FROM
 		GROUP BY
 			[g_1].[FirstName]
 	) [g_2]
-		OUTER APPLY (
-			SELECT
-				SUM([p].[PersonID]) as [Sum_1]
-			FROM
-				[Person] [p]
-			WHERE
-				[g_2].[Key_1] = [p].[FirstName]
-		) [t1]
 WHERE
-	Coalesce([t1].[Sum_1], 0) NOT BETWEEN 2 AND 3
+	[g_2].[Key_1] <> 'John'
 
