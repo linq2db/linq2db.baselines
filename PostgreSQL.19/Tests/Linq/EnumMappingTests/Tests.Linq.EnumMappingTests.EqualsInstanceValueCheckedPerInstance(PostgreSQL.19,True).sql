@@ -1,0 +1,18 @@
+﻿-- PostgreSQL.19 PostgreSQL12
+DECLARE @Value Varchar(6) -- String
+SET     @Value = 'Female'
+
+SELECT
+	r."Id"
+FROM
+	"ConvertedGenderRow" r
+WHERE
+	r."Gender" = :Value
+
+-- PostgreSQL.19 PostgreSQL12
+SELECT
+	t1."Id",
+	t1."Gender"
+FROM
+	"ConvertedGenderRow" t1
+
