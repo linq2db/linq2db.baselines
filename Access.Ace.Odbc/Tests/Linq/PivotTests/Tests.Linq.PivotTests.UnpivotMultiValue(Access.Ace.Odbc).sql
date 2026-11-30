@@ -15,6 +15,9 @@ FROM
 			[row_1].[Mar] as [M3]
 		FROM
 			[MonthlySales] [row_1]
+		WHERE
+			[row_1].[Jan] IS NOT NULL OR [row_1].[Feb] IS NOT NULL OR
+			[row_1].[Mar] IS NOT NULL
 		UNION ALL
 		SELECT
 			CStr('Q2') as [Quarter],
@@ -24,6 +27,9 @@ FROM
 			[row_2].[Jun] as [M3]
 		FROM
 			[MonthlySales] [row_2]
+		WHERE
+			[row_2].[Apr] IS NOT NULL OR [row_2].[May] IS NOT NULL OR
+			[row_2].[Jun] IS NOT NULL
 	) [t1]
 ORDER BY
 	[t1].[Quarter]
