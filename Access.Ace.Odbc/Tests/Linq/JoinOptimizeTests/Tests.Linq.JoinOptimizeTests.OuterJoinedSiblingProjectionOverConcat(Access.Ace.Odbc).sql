@@ -29,6 +29,20 @@ WHERE
 
 -- Access.Ace.Odbc AccessODBC
 SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
+
+-- Access.Ace.Odbc AccessODBC
+SELECT
+	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
+
+-- Access.Ace.Odbc AccessODBC
+SELECT
 	[c_1].[ChildID],
 	IIF([v].[ParentID] IS NULL, NULL, IIF([v].[Value1] IS NULL, [c_1].[ChildID], NULL))
 FROM
@@ -55,4 +69,18 @@ WHERE
 	[c_1].[ParentID] = 2 OR
 	[c_1].[ParentID] = 3 OR
 	[c_1].[ParentID] = 6
+
+-- Access.Ace.Odbc AccessODBC
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
+
+-- Access.Ace.Odbc AccessODBC
+SELECT
+	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
 
