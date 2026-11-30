@@ -136,7 +136,7 @@ SELECT
 FROM
 	[Person] [p]
 WHERE
-	[p].[PersonID] = 7
+	[p].[FirstName] = 'Empty' AND [p].[LastName] = 'Template'
 LIMIT 2
 
 RollbackTransaction
