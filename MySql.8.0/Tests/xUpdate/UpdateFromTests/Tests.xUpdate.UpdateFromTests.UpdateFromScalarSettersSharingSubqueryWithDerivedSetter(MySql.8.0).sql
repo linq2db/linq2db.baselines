@@ -1,0 +1,41 @@
+﻿-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+UPDATE
+	`UpdateRowFlagTarget` `t`
+		INNER JOIN LATERAL (
+			SELECT
+				CASE
+					WHEN `s`.`Id` > 10 THEN 1
+					ELSE 0
+				END as `Fatal`,
+				CASE
+					WHEN `s`.`Id` < 11 THEN 1
+					ELSE 0
+				END as `Skip`,
+				CASE
+					WHEN `s`.`Id` > 10 THEN 'large'
+					ELSE 'small'
+				END as `Size_1`
+			FROM
+				(
+					SELECT
+						`t`.`Code`
+				) `t1`
+					LEFT JOIN `UpdateRowFlagSource` `s` ON `s`.`Code` = `t1`.`Code` AND `s`.`Id` <> 11
+		) `t2` ON 1=1
+SET
+	`t`.`Fatal` = `t2`.`Fatal`,
+	`t`.`Skip` = `t2`.`Skip`,
+	`t`.`Message` = CONCAT(`t2`.`Size_1`, '!')
+WHERE
+	`t`.`Code` <> 2
+
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+SELECT
+	`t1`.`Id`,
+	`t1`.`Code`,
+	`t1`.`Fatal`,
+	`t1`.`Skip`,
+	`t1`.`Message`
+FROM
+	`UpdateRowFlagTarget` `t1`
+
