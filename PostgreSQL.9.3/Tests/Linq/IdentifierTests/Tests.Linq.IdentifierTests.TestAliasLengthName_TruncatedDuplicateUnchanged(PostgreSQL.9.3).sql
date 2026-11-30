@@ -1,5 +1,9 @@
 ﻿-- PostgreSQL.9.3 PostgreSQL
 SELECT
+	1
+
+-- PostgreSQL.9.3 PostgreSQL
+SELECT
 	aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa."ParentID"
 FROM
 	"Parent" aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -15,6 +19,10 @@ SELECT
 	t1."Value1"
 FROM
 	"Parent" t1
+
+-- PostgreSQL.9.3 PostgreSQL
+SELECT
+	1
 
 -- PostgreSQL.9.3 PostgreSQL
 SELECT

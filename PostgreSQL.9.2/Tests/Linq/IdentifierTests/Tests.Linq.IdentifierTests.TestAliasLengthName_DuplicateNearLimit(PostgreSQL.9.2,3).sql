@@ -1,5 +1,9 @@
 ﻿-- PostgreSQL.9.2 PostgreSQL
 SELECT
+	1
+
+-- PostgreSQL.9.2 PostgreSQL
+SELECT
 	aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa."ParentID"
 FROM
 	"Parent" aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
