@@ -12,3 +12,17 @@ FROM
 WHERE
 	c_1."ChildID" = 11 OR c_1."ChildID" = 21 OR c_1."ChildID" = 22
 
+-- PostgreSQL.9.5 PostgreSQL
+SELECT
+	t1."ParentID",
+	t1."ChildID"
+FROM
+	"Child" t1
+
+-- PostgreSQL.9.5 PostgreSQL
+SELECT
+	t1."A",
+	t1."B"
+FROM
+	"NullableOnlyRow" t1
+
