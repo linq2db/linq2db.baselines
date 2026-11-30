@@ -19,3 +19,17 @@ FROM
 WHERE
 	"c_1"."ChildID" = 11 OR "c_1"."ChildID" = 21 OR "c_1"."ChildID" = 22
 
+-- DB2 DB2.LUW DB2LUW
+SELECT
+	"t1"."ParentID",
+	"t1"."ChildID"
+FROM
+	"Child" "t1"
+
+-- DB2 DB2.LUW DB2LUW
+SELECT
+	"t1".A,
+	"t1".B
+FROM
+	"NullableOnlyRow" "t1"
+

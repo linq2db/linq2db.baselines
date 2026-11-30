@@ -33,6 +33,20 @@ WHERE
 
 -- DB2 DB2.LUW DB2LUW
 SELECT
+	"t1"."ParentID",
+	"t1"."ChildID"
+FROM
+	"Child" "t1"
+
+-- DB2 DB2.LUW DB2LUW
+SELECT
+	"t1"."ParentID",
+	"t1"."Value1"
+FROM
+	"Parent" "t1"
+
+-- DB2 DB2.LUW DB2LUW
+SELECT
 	"c_1"."ChildID",
 	CASE
 		WHEN "v"."ParentID" IS NULL THEN NULL
@@ -63,4 +77,18 @@ WHERE
 	"c_1"."ParentID" = 2 OR
 	"c_1"."ParentID" = 3 OR
 	"c_1"."ParentID" = 6
+
+-- DB2 DB2.LUW DB2LUW
+SELECT
+	"t1"."ParentID",
+	"t1"."ChildID"
+FROM
+	"Child" "t1"
+
+-- DB2 DB2.LUW DB2LUW
+SELECT
+	"t1"."ParentID",
+	"t1"."Value1"
+FROM
+	"Parent" "t1"
 
