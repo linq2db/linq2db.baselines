@@ -10,3 +10,11 @@ FROM
 WHERE
 	CHAR_LENGTH(`a_Doctor`.`Taxonomy`) >= 0 OR `a_Doctor`.`Taxonomy` IS NULL
 
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+SELECT
+	`t1`.`FirstName`
+FROM
+	`Person` `t1`
+ORDER BY
+	`t1`.`PersonID`
+
