@@ -12,3 +12,17 @@ FROM
 WHERE
 	"c_1"."ChildID" = 11 OR "c_1"."ChildID" = 21 OR "c_1"."ChildID" = 22
 
+-- Firebird.4 Firebird4
+SELECT
+	"t1"."ParentID",
+	"t1"."ChildID"
+FROM
+	"Child" "t1"
+
+-- Firebird.4 Firebird4
+SELECT
+	"t1".A,
+	"t1".B
+FROM
+	"NullableOnlyRow" "t1"
+
