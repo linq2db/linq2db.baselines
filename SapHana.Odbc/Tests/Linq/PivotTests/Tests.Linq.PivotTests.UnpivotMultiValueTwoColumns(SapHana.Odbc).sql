@@ -13,6 +13,8 @@ FROM
 			"row_1"."Feb" as "B"
 		FROM
 			"MonthlySales" "row_1"
+		WHERE
+			"row_1"."Jan" IS NOT NULL OR "row_1"."Feb" IS NOT NULL
 		UNION ALL
 		SELECT
 			CAST('H2' AS NVarChar(255)) as "Half",
@@ -21,6 +23,8 @@ FROM
 			"row_2"."Apr" as "B"
 		FROM
 			"MonthlySales" "row_2"
+		WHERE
+			"row_2"."Mar" IS NOT NULL OR "row_2"."Apr" IS NOT NULL
 		UNION ALL
 		SELECT
 			CAST('H3' AS NVarChar(255)) as "Half",
@@ -29,6 +33,8 @@ FROM
 			"row_3"."Jun" as "B"
 		FROM
 			"MonthlySales" "row_3"
+		WHERE
+			"row_3"."May" IS NOT NULL OR "row_3"."Jun" IS NOT NULL
 	) "t1"
 ORDER BY
 	"t1"."Half"
