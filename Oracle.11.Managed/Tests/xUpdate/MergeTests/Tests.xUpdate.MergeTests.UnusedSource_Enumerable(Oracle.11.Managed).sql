@@ -1,7 +1,7 @@
 ﻿-- Oracle.11.Managed Oracle11
 MERGE INTO "UnusedSourceTable" Target
 USING (
-	SELECT 1 FROM sys.dual) "Source"
+	SELECT 1 AS "Unused" FROM sys.dual) "Source"
 ON (Target."Value" = 5)
 
 WHEN NOT MATCHED THEN
