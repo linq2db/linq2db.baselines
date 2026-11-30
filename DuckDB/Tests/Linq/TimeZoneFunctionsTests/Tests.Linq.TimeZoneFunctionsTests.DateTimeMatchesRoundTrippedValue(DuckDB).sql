@@ -12,3 +12,17 @@ FROM
 	ZonedRow r
 LIMIT 2
 
+-- DuckDB
+SELECT
+	r.Dt
+FROM
+	DateRow r
+LIMIT 2
+
+-- DuckDB
+SELECT
+	r.Dt
+FROM
+	DateRow r
+LIMIT 2
+
