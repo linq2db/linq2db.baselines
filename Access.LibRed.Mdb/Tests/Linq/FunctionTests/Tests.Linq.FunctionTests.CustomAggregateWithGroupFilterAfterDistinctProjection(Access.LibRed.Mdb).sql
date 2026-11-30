@@ -12,17 +12,6 @@ FROM
 		GROUP BY
 			[g_1].[FirstName]
 	) [g_2]
-		OUTER APPLY (
-			SELECT
-				SUM([p].[PersonID]) as [Sum_1]
-			FROM
-				[Person] [p]
-			WHERE
-				[g_2].[Key_1] = [p].[FirstName]
-		) [t1]
 WHERE
-	CASE
-		WHEN [t1].[Sum_1] IS NULL THEN 0
-		ELSE [t1].[Sum_1]
-	END NOT BETWEEN 2 AND 3
+	[g_2].[Key_1] <> 'John'
 
