@@ -16,6 +16,15 @@ WHERE
 LIMIT 2
 
 -- PostgreSQL.9.3 PostgreSQL
+SELECT DISTINCT
+	Floor(x."Amount")::Int
+FROM
+	"CategorySales" x
+WHERE
+	x."Year" = 2010 AND x."Category" = 'B'
+LIMIT 2
+
+-- PostgreSQL.9.3 PostgreSQL
 DECLARE @castOfA Integer -- Int32
 SET     @castOfA = 20
 
@@ -55,14 +64,11 @@ GROUP BY
 
 -- PostgreSQL.9.3 PostgreSQL
 SELECT
-	SUM(CASE
-		WHEN r."Year" = 2000 THEN r."Amount"
-		ELSE NULL
-	END),
-	SUM(CASE
+	r."Category",
+	Floor(SUM(CASE
 		WHEN r."Year" = 2010 THEN r."Amount"
 		ELSE NULL
-	END)
+	END))::Int
 FROM
 	"CategorySales" r
 GROUP BY

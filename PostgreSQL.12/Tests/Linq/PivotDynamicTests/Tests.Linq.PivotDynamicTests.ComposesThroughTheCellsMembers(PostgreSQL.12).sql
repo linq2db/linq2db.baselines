@@ -11,14 +11,12 @@ HAVING
 -- PostgreSQL.12 PostgreSQL12
 SELECT
 	r."Key_1",
-	r."Y2000",
-	r."Y2010"
+	r."Y2000"
 FROM
 	(
 		SELECT
 			SUM(g_1."Amount") FILTER (WHERE g_1."Year" = 2000) as "Y2000",
-			g_1."Category" as "Key_1",
-			SUM(g_1."Amount") FILTER (WHERE g_1."Year" = 2010) as "Y2010"
+			g_1."Category" as "Key_1"
 		FROM
 			"CategorySales" g_1
 		GROUP BY
