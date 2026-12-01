@@ -20,10 +20,6 @@ GROUP BY
 -- SQLite.MS SQLite
 SELECT
 	SUM(CASE
-		WHEN [r].[Year] = 2000 THEN [r].[Amount]
-		ELSE NULL
-	END),
-	SUM(CASE
 		WHEN [r].[Year] = 2010 THEN [r].[Amount]
 		ELSE NULL
 	END)
@@ -53,10 +49,6 @@ GROUP BY
 
 -- SQLite.MS SQLite
 SELECT
-	SUM(CASE
-		WHEN [r].[Year] = 2000 THEN [r].[Amount]
-		ELSE NULL
-	END),
 	SUM(CASE
 		WHEN [r].[Year] = 2010 THEN [r].[Amount]
 		ELSE NULL

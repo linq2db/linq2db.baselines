@@ -16,6 +16,15 @@ WHERE
 LIMIT 2
 
 -- SQLite.Classic SQLite
+SELECT DISTINCT
+	CAST([x].[Amount] AS INTEGER)
+FROM
+	[CategorySales] [x]
+WHERE
+	[x].[Year] = 2010 AND [x].[Category] = 'B'
+LIMIT 2
+
+-- SQLite.Classic SQLite
 DECLARE @castOfA Integer -- Int32
 SET     @castOfA = 20
 
@@ -55,14 +64,11 @@ GROUP BY
 
 -- SQLite.Classic SQLite
 SELECT
-	SUM(CASE
-		WHEN [r].[Year] = 2000 THEN [r].[Amount]
-		ELSE NULL
-	END),
-	SUM(CASE
+	[r].[Category],
+	CAST(SUM(CASE
 		WHEN [r].[Year] = 2010 THEN [r].[Amount]
 		ELSE NULL
-	END)
+	END) AS INTEGER)
 FROM
 	[CategorySales] [r]
 GROUP BY
