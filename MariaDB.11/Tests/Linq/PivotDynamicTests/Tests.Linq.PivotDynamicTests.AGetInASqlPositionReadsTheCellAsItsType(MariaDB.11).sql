@@ -16,6 +16,15 @@ WHERE
 LIMIT 2
 
 -- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+SELECT DISTINCT
+	CAST(Floor(`x`.`Amount`) AS SIGNED)
+FROM
+	`CategorySales` `x`
+WHERE
+	`x`.`Year` = 2010 AND `x`.`Category` = 'B'
+LIMIT 2
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
 DECLARE @castOfA Int32
 SET     @castOfA = 20
 
@@ -55,14 +64,11 @@ GROUP BY
 
 -- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
 SELECT
-	SUM(CASE
-		WHEN `r`.`Year` = 2000 THEN `r`.`Amount`
-		ELSE NULL
-	END),
-	SUM(CASE
+	`r`.`Category`,
+	CAST(Floor(SUM(CASE
 		WHEN `r`.`Year` = 2010 THEN `r`.`Amount`
 		ELSE NULL
-	END)
+	END)) AS SIGNED)
 FROM
 	`CategorySales` `r`
 GROUP BY
