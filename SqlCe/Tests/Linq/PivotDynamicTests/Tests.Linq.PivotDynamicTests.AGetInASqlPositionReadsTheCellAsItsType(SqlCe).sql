@@ -15,6 +15,14 @@ WHERE
 	[x].[Year] = 2010 AND [x].[Category] = 'A'
 
 -- SqlCe
+SELECT DISTINCT TOP (2)
+	CAST([x].[Amount] AS Int)
+FROM
+	[CategorySales] [x]
+WHERE
+	[x].[Year] = 2010 AND [x].[Category] = 'B'
+
+-- SqlCe
 DECLARE @castOfA Int -- Int32
 SET     @castOfA = 20
 
@@ -54,14 +62,11 @@ GROUP BY
 
 -- SqlCe
 SELECT
-	SUM(CASE
-		WHEN [r].[Year] = 2000 THEN [r].[Amount]
-		ELSE NULL
-	END),
-	SUM(CASE
+	[r].[Category],
+	CAST(SUM(CASE
 		WHEN [r].[Year] = 2010 THEN [r].[Amount]
 		ELSE NULL
-	END)
+	END) AS Int)
 FROM
 	[CategorySales] [r]
 GROUP BY
