@@ -20,6 +20,19 @@ FROM
 	) [t1]
 
 -- SqlServer.2008.MS SqlServer.2008
+SELECT TOP (2)
+	[t1].[c1]
+FROM
+	(
+		SELECT DISTINCT
+			CAST(Floor([x].[Amount]) AS Int) as [c1]
+		FROM
+			[CategorySales] [x]
+		WHERE
+			[x].[Year] = 2010 AND [x].[Category] = N'B'
+	) [t1]
+
+-- SqlServer.2008.MS SqlServer.2008
 DECLARE @castOfA Int -- Int32
 SET     @castOfA = 20
 
@@ -59,14 +72,11 @@ GROUP BY
 
 -- SqlServer.2008.MS SqlServer.2008
 SELECT
-	SUM(CASE
-		WHEN [r].[Year] = 2000 THEN [r].[Amount]
-		ELSE NULL
-	END),
-	SUM(CASE
+	[r].[Category],
+	CAST(Floor(SUM(CASE
 		WHEN [r].[Year] = 2010 THEN [r].[Amount]
 		ELSE NULL
-	END)
+	END)) AS Int)
 FROM
 	[CategorySales] [r]
 GROUP BY
