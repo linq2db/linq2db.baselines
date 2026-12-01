@@ -16,6 +16,15 @@ WHERE
 FETCH NEXT 2 ROWS ONLY
 
 -- DB2 DB2.LUW DB2LUW
+SELECT DISTINCT
+	CAST(Floor("x"."Amount") AS Int)
+FROM
+	"CategorySales" "x"
+WHERE
+	"x"."Year" = 2010 AND "x"."Category" = 'B'
+FETCH NEXT 2 ROWS ONLY
+
+-- DB2 DB2.LUW DB2LUW
 DECLARE @castOfA Integer(4) -- Int32
 SET     @castOfA = 20
 
@@ -55,14 +64,11 @@ GROUP BY
 
 -- DB2 DB2.LUW DB2LUW
 SELECT
-	SUM(CASE
-		WHEN "r"."Year" = 2000 THEN "r"."Amount"
-		ELSE NULL
-	END),
-	SUM(CASE
+	"r"."Category",
+	CAST(Floor(SUM(CASE
 		WHEN "r"."Year" = 2010 THEN "r"."Amount"
 		ELSE NULL
-	END)
+	END)) AS Int)
 FROM
 	"CategorySales" "r"
 GROUP BY

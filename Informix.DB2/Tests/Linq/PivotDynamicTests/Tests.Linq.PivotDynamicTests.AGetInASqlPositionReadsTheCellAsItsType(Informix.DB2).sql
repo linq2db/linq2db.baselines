@@ -15,6 +15,14 @@ WHERE
 	x."Year" = 2010 AND x.Category = 'A'
 
 -- Informix.DB2 Informix
+SELECT FIRST 2 DISTINCT
+	x.Amount::Int
+FROM
+	CategorySales x
+WHERE
+	x."Year" = 2010 AND x.Category = 'B'
+
+-- Informix.DB2 Informix
 DECLARE @castOfA Integer(4) -- Int32
 SET     @castOfA = 20
 
@@ -54,14 +62,11 @@ GROUP BY
 
 -- Informix.DB2 Informix
 SELECT
-	SUM(CASE
-		WHEN r."Year" = 2000 THEN r.Amount
-		ELSE NULL
-	END),
+	r.Category,
 	SUM(CASE
 		WHEN r."Year" = 2010 THEN r.Amount
 		ELSE NULL
-	END)
+	END)::Int
 FROM
 	CategorySales r
 GROUP BY
