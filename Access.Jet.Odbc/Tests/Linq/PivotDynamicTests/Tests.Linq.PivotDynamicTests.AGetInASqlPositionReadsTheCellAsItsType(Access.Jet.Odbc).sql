@@ -15,6 +15,14 @@ WHERE
 	[x].[Year] = 2010 AND [x].[Category] = 'A'
 
 -- Access.Jet.Odbc AccessODBC
+SELECT DISTINCT TOP 2
+	[x].[Amount]
+FROM
+	[CategorySales] [x]
+WHERE
+	[x].[Year] = 2010 AND [x].[Category] = 'B'
+
+-- Access.Jet.Odbc AccessODBC
 DECLARE @castOfA Int -- Int32
 SET     @castOfA = 20
 
@@ -48,7 +56,7 @@ GROUP BY
 
 -- Access.Jet.Odbc AccessODBC
 SELECT
-	SUM(IIF([r].[Year] = 2000, [r].[Amount], NULL)),
+	[r].[Category],
 	SUM(IIF([r].[Year] = 2010, [r].[Amount], NULL))
 FROM
 	[CategorySales] [r]
