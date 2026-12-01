@@ -20,7 +20,7 @@ AS MATERIALIZED
 	ORDER BY
 		[d].[Id]
 ),
-[CTE_2] ([field], [Item1])
+[CTE_2] ([field], [Id])
 AS
 (
 	SELECT
@@ -98,7 +98,7 @@ FROM
 			CAST(2 AS INTEGER) as [Item1],
 			[t4].[field] as [Item3],
 			CAST(0 AS INTEGER) as [Item2],
-			[t4].[Item1] as [Item4],
+			[t4].[Id] as [Item4],
 			NULL as [Item5],
 			NULL as [Item6],
 			NULL as [Item7]
