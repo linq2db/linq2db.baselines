@@ -1,5 +1,9 @@
 ﻿-- SQLite.Classic.MPU SQLite.Classic SQLite
 SELECT
+	1
+
+-- SQLite.Classic.MPU SQLite.Classic SQLite
+SELECT
 	[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa12_].[ParentID]
 FROM
 	[Parent] [aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa12_]

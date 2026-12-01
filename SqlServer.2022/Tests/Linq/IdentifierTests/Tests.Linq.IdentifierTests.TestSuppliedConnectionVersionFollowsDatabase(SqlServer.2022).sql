@@ -1,0 +1,12 @@
+﻿-- SqlServer.2022
+IF DB_ID('l2d_compat_110') IS NULL CREATE DATABASE [l2d_compat_110]
+
+-- SqlServer.2022
+ALTER DATABASE [l2d_compat_110] SET COMPATIBILITY_LEVEL = 110
+
+-- SqlServer.2022
+IF DB_ID('l2d_compat_160') IS NULL CREATE DATABASE [l2d_compat_160]
+
+-- SqlServer.2022
+ALTER DATABASE [l2d_compat_160] SET COMPATIBILITY_LEVEL = 160
+

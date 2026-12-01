@@ -1,5 +1,9 @@
 ﻿-- SQLite.Classic.MPM SQLite.Classic SQLite
 SELECT
+	1
+
+-- SQLite.Classic.MPM SQLite.Classic SQLite
+SELECT
 	[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa٣٣_].[ParentID]
 FROM
 	[Parent] [aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa٣٣_]
