@@ -22,6 +22,21 @@ WHERE
 	ROWNUM <= 2
 
 -- Oracle.11.Managed Oracle11
+SELECT
+	t1."c1"
+FROM
+	(
+		SELECT DISTINCT
+			CAST(Floor(x."Amount") AS Int) as "c1"
+		FROM
+			"CategorySales" x
+		WHERE
+			x."Year" = 2010 AND x."Category" = 'B'
+	) t1
+WHERE
+	ROWNUM <= 2
+
+-- Oracle.11.Managed Oracle11
 DECLARE @castOfA Int32
 SET     @castOfA = 20
 
@@ -61,14 +76,11 @@ GROUP BY
 
 -- Oracle.11.Managed Oracle11
 SELECT
-	SUM(CASE
-		WHEN r."Year" = 2000 THEN r."Amount"
-		ELSE NULL
-	END),
-	SUM(CASE
+	r."Category",
+	CAST(Floor(SUM(CASE
 		WHEN r."Year" = 2010 THEN r."Amount"
 		ELSE NULL
-	END)
+	END)) AS Int)
 FROM
 	"CategorySales" r
 GROUP BY
