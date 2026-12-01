@@ -16,6 +16,15 @@ WHERE
 LIMIT 2
 
 -- ClickHouse.Driver ClickHouse
+SELECT DISTINCT
+	toInt32(x.Amount)
+FROM
+	CategorySales x
+WHERE
+	x.Year = 2010 AND x.Category = 'B'
+LIMIT 2
+
+-- ClickHouse.Driver ClickHouse
 SELECT
 	x.Category
 FROM
@@ -49,14 +58,11 @@ GROUP BY
 
 -- ClickHouse.Driver ClickHouse
 SELECT
-	sumOrNull(CASE
-		WHEN r.Year = 2000 THEN r.Amount
-		ELSE NULL
-	END),
-	sumOrNull(CASE
+	r.Category,
+	toInt32(sumOrNull(CASE
 		WHEN r.Year = 2010 THEN r.Amount
 		ELSE NULL
-	END)
+	END))
 FROM
 	CategorySales r
 GROUP BY
