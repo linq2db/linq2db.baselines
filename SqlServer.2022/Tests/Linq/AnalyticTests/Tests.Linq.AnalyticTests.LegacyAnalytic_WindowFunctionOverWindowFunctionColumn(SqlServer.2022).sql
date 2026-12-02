@@ -2,7 +2,7 @@
 SELECT
 	[p_1].[Ordered],
 	[p_1].[Partitioned],
-	ROW_NUMBER() OVER (PARTITION BY [p_1].[c1] ORDER BY [p_1].[ParentID]),
+	ROW_NUMBER() OVER (PARTITION BY [p_1].[Unordered] ORDER BY [p_1].[ParentID]),
 	ROW_NUMBER() OVER (PARTITION BY [p_1].[Ordered] ORDER BY [p_1].[ParentID]),
 	ROW_NUMBER() OVER (PARTITION BY [p_1].[Partitioned] ORDER BY [p_1].[ParentID])
 FROM
@@ -16,7 +16,7 @@ FROM
 			ROW_NUMBER() OVER (ORDER BY (
 				SELECT
 					1
-			)) as [c1],
+			)) as [Unordered],
 			[p].[ParentID]
 		FROM
 			[Parent] [p]
