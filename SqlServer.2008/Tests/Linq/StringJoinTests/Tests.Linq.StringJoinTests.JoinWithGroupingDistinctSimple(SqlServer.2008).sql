@@ -34,7 +34,8 @@ FROM
 	) [m_1]
 		CROSS APPLY (
 			SELECT DISTINCT
-				Coalesce([d].[NullableValue], N'') as [c1]
+				Coalesce([d].[NullableValue], N'') as [c1],
+				Coalesce([d].[NullableValue], N'') as [c2]
 			FROM
 				[SampleClass] [d]
 			WHERE
