@@ -16,6 +16,9 @@ LIMIT 2
 SET session_timezone = 'Asia/Tokyo'
 
 -- ClickHouse.Octonica ClickHouse
+SELECT timezone()
+
+-- ClickHouse.Octonica ClickHouse
 SELECT
 	toHour(toDateTime64(toString(toTimeZone(r.Dto, 'Europe/Prague')), 7, 'UTC')),
 	toDate32(toDateTime64(toString(toTimeZone(r.Dto, 'Europe/Prague')), 7, 'UTC')),
