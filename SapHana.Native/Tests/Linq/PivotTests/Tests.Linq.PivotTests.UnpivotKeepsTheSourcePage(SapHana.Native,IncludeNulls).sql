@@ -1,0 +1,40 @@
+﻿-- SapHana.Native SapHana
+DECLARE @take Integer -- Int32
+SET     @take = 1
+DECLARE @take_1 Integer -- Int32
+SET     @take_1 = 1
+
+SELECT
+	"t1"."Id",
+	"t1"."Quarter",
+	"t1"."Amount"
+FROM
+	(
+		SELECT
+			"row_1"."Id",
+			CAST('Q1' AS NVarChar(255)) as "Quarter",
+			"row_1"."Q1" as "Amount"
+		FROM
+			"QuarterlySales" "row_1"
+		ORDER BY
+			"row_1"."Id" DESC
+		LIMIT :"take"
+	) "t1"
+UNION ALL
+SELECT
+	"t2"."Id",
+	"t2"."Quarter",
+	"t2"."Q3"
+FROM
+	(
+		SELECT
+			"row_2"."Id",
+			CAST('Q3' AS NVarChar(255)) as "Quarter",
+			"row_2"."Q3"
+		FROM
+			"QuarterlySales" "row_2"
+		ORDER BY
+			"row_2"."Id" DESC
+		LIMIT :"take_1"
+	) "t2"
+
