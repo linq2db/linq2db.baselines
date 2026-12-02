@@ -1,18 +1,19 @@
 ﻿-- SqlServer.2016.MS SqlServer.2016
 SELECT
 	[x_1].[MiddleName],
-	[x_1].[LastName]
+	[x_1].[LastName_1]
 FROM
 	(
 		SELECT DISTINCT
 			[x].[MiddleName],
-			NULLIF([x].[LastName], N'Pupkin') as [LastName]
+			NULLIF([x].[LastName], N'Pupkin') as [LastName],
+			NULLIF([x].[LastName], N'Pupkin') as [LastName_1]
 		FROM
 			[Person] [x]
 	) [x_1]
 ORDER BY
 	Coalesce([x_1].[MiddleName], N'-2') DESC,
-	Coalesce([x_1].[LastName], N'-1')
+	Coalesce([x_1].[LastName_1], N'-1')
 
 -- SqlServer.2016.MS SqlServer.2016
 SELECT
