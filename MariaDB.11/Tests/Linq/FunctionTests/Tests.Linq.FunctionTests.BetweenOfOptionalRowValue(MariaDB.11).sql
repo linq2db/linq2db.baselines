@@ -6,6 +6,11 @@ SELECT
 	CASE
 		WHEN `c_1`.`ChildID` BETWEEN 0 AND 100 THEN 1
 		ELSE 0
+	END,
+	0 BETWEEN Coalesce(`c_1`.`ChildID`, 0) AND Coalesce(`c_1`.`ChildID`, 0),
+	CASE
+		WHEN 0 BETWEEN `c_1`.`ChildID` AND `c_1`.`ChildID` THEN 1
+		ELSE 0
 	END
 FROM
 	`Parent` `p`
