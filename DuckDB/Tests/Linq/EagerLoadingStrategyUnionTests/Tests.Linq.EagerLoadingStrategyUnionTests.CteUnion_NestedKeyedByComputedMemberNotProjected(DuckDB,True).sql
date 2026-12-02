@@ -1,0 +1,91 @@
+﻿-- DuckDB
+WITH CTE_1 (ParentID, field)
+AS MATERIALIZED
+(
+	SELECT
+		p.ParentID,
+		ROW_NUMBER() OVER (ORDER BY p.ParentID)
+	FROM
+		Parent p
+),
+CTE_2
+(
+	Detail_ChildID,
+	Key_1,
+	K_1,
+	field
+)
+AS MATERIALIZED
+(
+	SELECT
+		d.ChildID,
+		kd.v0ParentID,
+		d.ChildID % 10,
+		0
+	FROM
+		(
+			SELECT DISTINCT
+				t1.ParentID as v0ParentID
+			FROM
+				CTE_1 t1
+		) kd
+			INNER JOIN Child d ON d.ParentID = kd.v0ParentID
+	WHERE
+		d.ChildID % 10 <= 2
+),
+CTE_3 (Detail, field, Key_1)
+AS
+(
+	SELECT
+		nd.GrandChildID,
+		0,
+		pd.v1K
+	FROM
+		(
+			SELECT DISTINCT
+				t2.K_1 as v1K
+			FROM
+				CTE_2 t2
+		) pd
+			INNER JOIN GrandChild nd ON nd.ParentID = pd.v1K
+)
+SELECT
+	t6.Item1,
+	t6.Item2,
+	t6.Item3,
+	t6.Item4,
+	t6.Item5
+FROM
+	(
+		SELECT
+			CAST(0 AS INTEGER) as Item1,
+			t3.field as Item3,
+			t3.Key_1 as Item2,
+			t3.Detail_ChildID as Item4,
+			t3.K_1 as Item5
+		FROM
+			CTE_2 t3
+		UNION ALL
+		SELECT
+			CAST(1 AS INTEGER) as Item1,
+			t4.field as Item3,
+			t4.Key_1 as Item2,
+			t4.Detail as Item4,
+			CAST(NULL AS INTEGER) as Item5
+		FROM
+			CTE_3 t4
+		UNION ALL
+		SELECT
+			CAST(2 AS INTEGER) as Item1,
+			t5.field as Item3,
+			t5.ParentID as Item2,
+			t5.ParentID as Item4,
+			CAST(NULL AS INTEGER) as Item5
+		FROM
+			CTE_1 t5
+	) t6
+ORDER BY
+	t6.Item1,
+	t6.Item3,
+	t6.Item2
+
