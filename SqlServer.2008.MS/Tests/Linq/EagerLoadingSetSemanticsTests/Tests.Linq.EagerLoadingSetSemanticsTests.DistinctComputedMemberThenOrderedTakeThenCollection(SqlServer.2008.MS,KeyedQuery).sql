@@ -3,13 +3,11 @@ DECLARE @take Int -- Int32
 SET     @take = 3
 
 SELECT TOP (@take)
-	[t1].[c1],
-	[t1].[c2]
+	[t1].[c1]
 FROM
 	(
 		SELECT DISTINCT
-			[c_1].[Id] / 10 as [c1],
-			[c_1].[Id] / 10 as [c2]
+			[c_1].[Id] / 10 as [c1]
 		FROM
 			[SetChild] [c_1]
 	) [t1]
