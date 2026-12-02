@@ -26,7 +26,11 @@ FROM
 			CASE
 				WHEN [id].[Value1] IS NULL THEN [id].[ParentID]
 				ELSE [id].[ParentID] + 1
-			END as [c1]
+			END as [c1],
+			CASE
+				WHEN [id].[Value1] IS NULL THEN [id].[ParentID]
+				ELSE [id].[ParentID] + 1
+			END as [c2]
 		FROM
 			[Parent] [id]
 		WHERE
