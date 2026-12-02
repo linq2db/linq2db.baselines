@@ -1,18 +1,19 @@
 ﻿-- PostgreSQL.9.3 PostgreSQL
 SELECT
 	x_1."MiddleName",
-	x_1."LastName"
+	x_1."LastName_1"
 FROM
 	(
 		SELECT DISTINCT
 			x."MiddleName",
-			NULLIF(x."LastName", 'Pupkin') as "LastName"
+			NULLIF(x."LastName", 'Pupkin') as "LastName",
+			NULLIF(x."LastName", 'Pupkin') as "LastName_1"
 		FROM
 			"Person" x
 	) x_1
 ORDER BY
 	Coalesce(x_1."MiddleName", '-2') DESC,
-	Coalesce(x_1."LastName", '-1')
+	Coalesce(x_1."LastName_1", '-1')
 
 -- PostgreSQL.9.3 PostgreSQL
 SELECT

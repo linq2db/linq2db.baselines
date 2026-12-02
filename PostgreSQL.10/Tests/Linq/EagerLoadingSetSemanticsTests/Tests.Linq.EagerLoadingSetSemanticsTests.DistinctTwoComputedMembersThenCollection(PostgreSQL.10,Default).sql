@@ -1,0 +1,24 @@
+﻿-- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
+SELECT
+	m_1."K_1",
+	m_1."Odd",
+	d."Id"
+FROM
+	(
+		SELECT DISTINCT
+			c_1."Id" / 10 as "K_1",
+			Floor(c_1."Id"::decimal % 2)::Int as "Odd"
+		FROM
+			"SetChild" c_1
+	) m_1
+		INNER JOIN "SetChild" d ON d."ParentId" = m_1."K_1" AND Floor(d."Id"::decimal % 2)::Int = m_1."Odd"
+
+-- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
+SELECT DISTINCT
+	x."Id" / 10,
+	Floor(x."Id"::decimal % 2)::Int,
+	x."Id" / 10,
+	Floor(x."Id"::decimal % 2)::Int
+FROM
+	"SetChild" x
+
