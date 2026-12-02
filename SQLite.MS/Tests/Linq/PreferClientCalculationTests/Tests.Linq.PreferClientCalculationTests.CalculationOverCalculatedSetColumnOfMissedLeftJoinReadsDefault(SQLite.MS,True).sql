@@ -1,10 +1,17 @@
 ﻿-- SQLite.MS SQLite
-SELECT DISTINCT
-	[y].[Id],
-	[j].[Value1] + 1
+SELECT
+	[y_1].[Id],
+	[y_1].[P]
 FROM
-	[MissedJoinEntity] [y]
-		LEFT JOIN [MissedJoinEntity] [j] ON [j].[Id] = [y].[Id] + 1000
+	(
+		SELECT DISTINCT
+			[y].[Id],
+			[j].[Value1] + 1 as [P],
+			[j].[Value1] + 1 as [P_1]
+		FROM
+			[MissedJoinEntity] [y]
+				LEFT JOIN [MissedJoinEntity] [j] ON [j].[Id] = [y].[Id] + 1000
+	) [y_1]
 
 -- SQLite.MS SQLite
 SELECT

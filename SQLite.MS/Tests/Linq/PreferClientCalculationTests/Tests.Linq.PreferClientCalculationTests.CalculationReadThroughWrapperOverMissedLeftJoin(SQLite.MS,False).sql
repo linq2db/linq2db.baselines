@@ -46,12 +46,13 @@ ORDER BY
 
 -- SQLite.MS SQLite
 SELECT
-	[y_1].[X]
+	[y_1].[X_1]
 FROM
 	(
 		SELECT DISTINCT
 			[y].[Id],
-			[j].[Value1] + 1 as [X]
+			[j].[Value1] + 1 as [X],
+			[j].[Value1] + 1 as [X_1]
 		FROM
 			[PartialJoinEntity] [y]
 				LEFT JOIN [PartialJoinEntity] [j] ON [j].[Id] = [y].[Id] + 1
@@ -61,12 +62,13 @@ ORDER BY
 
 -- SQLite.MS SQLite
 SELECT
-	Coalesce([y_1].[X], 0) + 1
+	Coalesce([y_1].[X_1], 0) + 1
 FROM
 	(
 		SELECT DISTINCT
 			[y].[Id],
-			[j].[Value1] + 1 as [X]
+			[j].[Value1] + 1 as [X],
+			[j].[Value1] + 1 as [X_1]
 		FROM
 			[PartialJoinEntity] [y]
 				LEFT JOIN [PartialJoinEntity] [j] ON [j].[Id] = [y].[Id] + 1
