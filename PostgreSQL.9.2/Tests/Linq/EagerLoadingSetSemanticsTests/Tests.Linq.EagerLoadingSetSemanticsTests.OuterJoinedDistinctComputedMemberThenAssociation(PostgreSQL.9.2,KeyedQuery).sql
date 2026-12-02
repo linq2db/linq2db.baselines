@@ -1,16 +1,15 @@
 ﻿-- PostgreSQL.9.2 PostgreSQL
 SELECT
 	p."Id",
-	x_1."Kids"
+	x_1."K_1"
 FROM
 	"SetParent" p
 		LEFT JOIN (
 			SELECT DISTINCT
-				x."Id" / 10 as "K_1",
-				x."Id" / 10 as "Kids"
+				x."Id" / 10 as "K_1"
 			FROM
 				"SetChild" x
-		) x_1 ON x_1."Kids" = p."Id"
+		) x_1 ON x_1."K_1" = p."Id"
 
 -- PostgreSQL.9.2 PostgreSQL
 SELECT
