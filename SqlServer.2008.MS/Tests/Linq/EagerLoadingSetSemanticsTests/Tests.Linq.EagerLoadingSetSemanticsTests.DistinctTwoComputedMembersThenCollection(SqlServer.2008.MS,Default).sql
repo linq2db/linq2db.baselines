@@ -16,8 +16,6 @@ FROM
 -- SqlServer.2008.MS SqlServer.2008
 SELECT DISTINCT
 	[x].[Id] / 10,
-	[x].[Id] % 2,
-	[x].[Id] / 10,
 	[x].[Id] % 2
 FROM
 	[SetChild] [x]
