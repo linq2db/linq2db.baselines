@@ -1,0 +1,21 @@
+﻿-- Oracle.11.Managed Oracle11
+SELECT
+	p."Id"
+FROM
+	"PkParent" p
+
+-- Oracle.11.Managed Oracle11
+SELECT
+	k_1."item",
+	d."Id"
+FROM
+	(
+		SELECT 1 AS "item" FROM sys.dual
+		UNION ALL
+		SELECT 2 FROM sys.dual
+		UNION ALL
+		SELECT 3 FROM sys.dual
+		UNION ALL
+		SELECT 4 FROM sys.dual) k_1
+		INNER JOIN "PkChild" d ON d."ParentId" = k_1."item" AND (d."Id" < 30 OR d."Id" = k_1."item")
+
