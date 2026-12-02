@@ -15,6 +15,14 @@ WHERE
 	[x].[Year] = 2010 AND [x].[Category] = N'A'
 
 -- SqlServer.2012
+SELECT DISTINCT TOP (2)
+	CAST(Floor([x].[Amount]) AS Int)
+FROM
+	[CategorySales] [x]
+WHERE
+	[x].[Year] = 2010 AND [x].[Category] = N'B'
+
+-- SqlServer.2012
 DECLARE @castOfA Int -- Int32
 SET     @castOfA = 20
 
@@ -48,8 +56,8 @@ GROUP BY
 
 -- SqlServer.2012
 SELECT
-	SUM(IIF([r].[Year] = 2000, [r].[Amount], NULL)),
-	SUM(IIF([r].[Year] = 2010, [r].[Amount], NULL))
+	[r].[Category],
+	CAST(Floor(SUM(IIF([r].[Year] = 2010, [r].[Amount], NULL))) AS Int)
 FROM
 	[CategorySales] [r]
 GROUP BY
