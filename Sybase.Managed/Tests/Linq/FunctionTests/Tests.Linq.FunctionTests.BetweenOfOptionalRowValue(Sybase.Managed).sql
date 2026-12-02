@@ -12,6 +12,15 @@ SELECT TOP 2
 	CASE
 		WHEN [c_1].[ChildID] BETWEEN 0 AND 100 THEN 1
 		ELSE 0
+	END,
+	CASE
+		WHEN 0 BETWEEN Coalesce([c_1].[ChildID], 0) AND Coalesce([c_1].[ChildID], 0)
+			THEN 1
+		ELSE 0
+	END,
+	CASE
+		WHEN 0 BETWEEN [c_1].[ChildID] AND [c_1].[ChildID] THEN 1
+		ELSE 0
 	END
 FROM
 	[Parent] [p]
