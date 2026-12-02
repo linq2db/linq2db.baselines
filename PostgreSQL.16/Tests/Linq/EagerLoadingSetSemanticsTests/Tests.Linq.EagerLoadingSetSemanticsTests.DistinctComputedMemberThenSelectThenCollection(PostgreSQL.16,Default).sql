@@ -14,12 +14,11 @@ FROM
 -- PostgreSQL.16 PostgreSQL.15 PostgreSQL12
 SELECT
 	y."K_1",
-	y."K_2" + 1
+	y."K_1" + 1
 FROM
 	(
 		SELECT DISTINCT
-			x."Id" / 10 as "K_1",
-			x."Id" / 10 as "K_2"
+			x."Id" / 10 as "K_1"
 		FROM
 			"SetChild" x
 	) y

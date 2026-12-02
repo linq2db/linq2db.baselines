@@ -29,8 +29,6 @@ FROM
 -- PostgreSQL.14 PostgreSQL.13 PostgreSQL12
 SELECT DISTINCT
 	x."Id" / 10,
-	Floor(x."Id"::decimal % 2)::Int,
-	x."Id" / 10,
 	Floor(x."Id"::decimal % 2)::Int
 FROM
 	"SetChild" x
