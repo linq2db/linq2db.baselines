@@ -1,5 +1,5 @@
 ﻿-- SqlServer.2017.MS SqlServer.2017
-SET IDENTITY_INSERT [IdentityInsertLeak] ON
+SET IDENTITY_INSERT [IdentityInsertLeak] ON;
 MERGE INTO [IdentityInsertLeak] [Target]
 USING (VALUES
 	(N'a',7), (N'b',7)
@@ -38,7 +38,7 @@ VALUES
 )
 
 -- SqlServer.2017.MS SqlServer.2017
-SET IDENTITY_INSERT [IdentityInsertLeakOther] ON
+SET IDENTITY_INSERT [IdentityInsertLeakOther] ON;
 MERGE INTO [IdentityInsertLeakOther] [Target]
 USING (VALUES
 	(100,N'100')
