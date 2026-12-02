@@ -1,16 +1,9 @@
 ﻿-- PostgreSQL.13 PostgreSQL12
-SELECT
-	e_1."Key_1",
-	e_1."M_1"
+SELECT DISTINCT
+	e."ParentId",
+	Floor(e."Id"::decimal % 2)::Int
 FROM
-	(
-		SELECT DISTINCT
-			e."ParentId" as "Key_1",
-			Floor(e."Id"::decimal % 2)::Int as "M_1",
-			Floor(e."Id"::decimal % 2)::Int as "M_2"
-		FROM
-			"SetChild" e
-	) e_1
+	"SetChild" e
 
 -- PostgreSQL.13 PostgreSQL12
 SELECT
