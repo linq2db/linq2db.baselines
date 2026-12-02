@@ -1,16 +1,15 @@
 ﻿-- SqlServer.2025
-WITH [CTE_1] ([K2], [field], [K3])
+WITH [CTE_1] ([K_1], [field], [K3])
 AS
 (
 	SELECT
 		[y].[K_1],
 		ROW_NUMBER() OVER (ORDER BY [y].[K_1]),
-		[y].[K_2] + 1
+		[y].[K_1] + 1
 	FROM
 		(
 			SELECT DISTINCT
-				[x].[Id] / 10 as [K_1],
-				[x].[Id] / 10 as [K_2]
+				[x].[Id] / 10 as [K_1]
 			FROM
 				[SetChild] [x]
 		) [y]
@@ -21,15 +20,15 @@ AS
 	SELECT
 		[d].[Id],
 		CAST(0 AS BigInt),
-		[kd].[v0K2]
+		[kd].[v0K]
 	FROM
 		(
 			SELECT DISTINCT
-				[t1].[K2] as [v0K2]
+				[t1].[K_1] as [v0K]
 			FROM
 				[CTE_1] [t1]
 		) [kd]
-			INNER JOIN [SetChild] [d] ON [d].[ParentId] = [kd].[v0K2]
+			INNER JOIN [SetChild] [d] ON [d].[ParentId] = [kd].[v0K]
 )
 SELECT
 	[t4].[Item1],
@@ -51,8 +50,8 @@ FROM
 		SELECT
 			CAST(1 AS Int) as [Item1],
 			[t3].[field] as [Item3],
-			[t3].[K2] as [Item2],
-			[t3].[K2] as [Item4],
+			[t3].[K_1] as [Item2],
+			[t3].[K_1] as [Item4],
 			[t3].[K3] as [Item5]
 		FROM
 			[CTE_1] [t3]

@@ -23,8 +23,7 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			IIF([id].[Value1] IS NULL, [id].[ParentID], [id].[ParentID] + 1) as [c1],
-			IIF([id].[Value1] IS NULL, [id].[ParentID], [id].[ParentID] + 1) as [c2]
+			IIF([id].[Value1] IS NULL, [id].[ParentID], [id].[ParentID] + 1) as [c1]
 		FROM
 			[Parent] [id]
 		WHERE

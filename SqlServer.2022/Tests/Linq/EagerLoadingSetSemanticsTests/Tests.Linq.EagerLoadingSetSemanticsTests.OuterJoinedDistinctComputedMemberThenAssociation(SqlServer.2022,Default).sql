@@ -1,34 +1,34 @@
 ﻿-- SqlServer.2022
 SELECT
-	[m_1].[Kids],
+	[m_1].[K_1],
 	[d].[Id]
 FROM
 	(
 		SELECT DISTINCT
-			[x_1].[Kids]
+			(
+				SELECT DISTINCT
+					[x].[Id] / 10
+				FROM
+					[SetChild] [x]
+				WHERE
+					[x].[Id] / 10 = [t1].[Id]
+			) as [K_1]
 		FROM
 			[SetParent] [t1]
-				LEFT JOIN (
-					SELECT DISTINCT
-						[x].[Id] / 10 as [K_1],
-						[x].[Id] / 10 as [Kids]
-					FROM
-						[SetChild] [x]
-				) [x_1] ON [x_1].[Kids] = [t1].[Id]
 	) [m_1]
-		INNER JOIN [SetChild] [d] ON [m_1].[Kids] = [d].[ParentId]
+		INNER JOIN [SetChild] [d] ON [m_1].[K_1] = [d].[ParentId]
 
 -- SqlServer.2022
 SELECT
 	[p].[Id],
-	[x_1].[Kids]
+	(
+		SELECT DISTINCT
+			[x].[Id] / 10
+		FROM
+			[SetChild] [x]
+		WHERE
+			[x].[Id] / 10 = [p].[Id]
+	)
 FROM
 	[SetParent] [p]
-		LEFT JOIN (
-			SELECT DISTINCT
-				[x].[Id] / 10 as [K_1],
-				[x].[Id] / 10 as [Kids]
-			FROM
-				[SetChild] [x]
-		) [x_1] ON [x_1].[Kids] = [p].[Id]
 
