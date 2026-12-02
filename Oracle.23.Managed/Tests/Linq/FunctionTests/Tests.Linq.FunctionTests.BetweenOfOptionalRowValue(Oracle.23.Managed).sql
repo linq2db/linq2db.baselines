@@ -12,7 +12,16 @@ SELECT
 	CASE
 		WHEN c_1."ChildID" BETWEEN 0 AND 100 THEN 1
 		ELSE 0
-	END as "NullableInRange"
+	END as "NullableInRange",
+	CASE
+		WHEN 0 BETWEEN Coalesce(c_1."ChildID", 0) AND Coalesce(c_1."ChildID", 0)
+			THEN 1
+		ELSE 0
+	END as "BoundsInRange",
+	CASE
+		WHEN 0 BETWEEN c_1."ChildID" AND c_1."ChildID" THEN 1
+		ELSE 0
+	END as "NullableBounds"
 FROM
 	"Parent" p
 		LEFT JOIN "Child" c_1 ON p."ParentID" = c_1."ParentID"
