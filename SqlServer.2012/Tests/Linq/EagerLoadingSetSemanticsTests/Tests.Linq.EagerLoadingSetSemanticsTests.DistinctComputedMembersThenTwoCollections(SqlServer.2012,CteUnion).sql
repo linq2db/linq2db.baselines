@@ -1,19 +1,15 @@
 ﻿-- SqlServer.2012
 SELECT
-	[x_1].[K_2],
-	[x_1].[P_1],
-	ROW_NUMBER() OVER (ORDER BY [x_1].[K_2], [x_1].[P_1]),
 	[x_1].[K_1],
 	[x_1].[P],
-	[x_1].[K_2],
-	[x_1].[P_1]
+	ROW_NUMBER() OVER (ORDER BY [x_1].[K_1], [x_1].[P]),
+	[x_1].[K_1],
+	[x_1].[P]
 FROM
 	(
 		SELECT DISTINCT
 			[x].[Id] / 10 as [K_1],
-			[x].[Id] % 2 as [P],
-			[x].[Id] / 10 as [K_2],
-			[x].[Id] % 2 as [P_1]
+			[x].[Id] % 2 as [P]
 		FROM
 			[SetChild] [x]
 	) [x_1]
