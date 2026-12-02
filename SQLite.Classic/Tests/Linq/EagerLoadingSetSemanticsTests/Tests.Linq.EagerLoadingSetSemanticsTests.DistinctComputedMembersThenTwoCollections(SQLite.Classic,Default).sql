@@ -29,8 +29,6 @@ FROM
 -- SQLite.Classic SQLite
 SELECT DISTINCT
 	[x].[Id] / 10,
-	[x].[Id] % 2,
-	[x].[Id] / 10,
 	[x].[Id] % 2
 FROM
 	[SetChild] [x]

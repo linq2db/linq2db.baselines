@@ -6,8 +6,7 @@ FROM
 	(
 		SELECT DISTINCT
 			[y].[Id],
-			[j].[Value1] + 1 as [P],
-			[j].[Value1] + 1 as [P_1]
+			[j].[Value1] + 1 as [P]
 		FROM
 			[MissedJoinEntity] [y]
 				LEFT JOIN [MissedJoinEntity] [j] ON [j].[Id] = [y].[Id] + 1000
@@ -21,8 +20,7 @@ FROM
 	(
 		SELECT DISTINCT
 			[y].[Id],
-			[y].[V] + 1 as [P],
-			[y].[V]
+			[y].[V] + 1 as [P]
 		FROM
 			(
 				SELECT

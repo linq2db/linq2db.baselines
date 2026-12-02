@@ -1,16 +1,9 @@
 ﻿-- SQLite.Classic.MPM SQLite.Classic SQLite
-SELECT
-	[e_1].[Key_1],
-	[e_1].[M_1]
+SELECT DISTINCT
+	[e].[ParentId],
+	[e].[Id] % 2
 FROM
-	(
-		SELECT DISTINCT
-			[e].[ParentId] as [Key_1],
-			[e].[Id] % 2 as [M_1],
-			[e].[Id] % 2 as [M_2]
-		FROM
-			[SetChild] [e]
-	) [e_1]
+	[SetChild] [e]
 
 -- SQLite.Classic.MPM SQLite.Classic SQLite
 SELECT
