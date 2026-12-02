@@ -27,7 +27,9 @@ FROM
 	(
 		SELECT DISTINCT
 			Replace([t].[Left], 'b', @replacement) as [L],
-			Replace([t].[Right], 'c', @replacement) as [R]
+			Replace([t].[Right], 'c', @replacement) as [R],
+			Replace([t].[Left], 'b', @replacement) as [L_1],
+			Replace([t].[Right], 'c', @replacement) as [R_1]
 		FROM
 			[SplitReplaceRow] [t]
 	) [t1]

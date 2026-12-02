@@ -1,0 +1,24 @@
+﻿-- SqlServer.2017.MS SqlServer.2017
+SELECT
+	[m_1].[K_1],
+	[m_1].[Odd],
+	[d].[Id]
+FROM
+	(
+		SELECT DISTINCT
+			[c_1].[Id] / 10 as [K_1],
+			[c_1].[Id] % 2 as [Odd]
+		FROM
+			[SetChild] [c_1]
+	) [m_1]
+		INNER JOIN [SetChild] [d] ON [d].[ParentId] = [m_1].[K_1] AND [d].[Id] % 2 = [m_1].[Odd]
+
+-- SqlServer.2017.MS SqlServer.2017
+SELECT DISTINCT
+	[x].[Id] / 10,
+	[x].[Id] % 2,
+	[x].[Id] / 10,
+	[x].[Id] % 2
+FROM
+	[SetChild] [x]
+
