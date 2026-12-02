@@ -19,10 +19,6 @@ SELECT DISTINCT
 	CASE
 		WHEN [x].[Id] > 25 THEN 3
 		ELSE [x].[ParentId]
-	END,
-	CASE
-		WHEN [x].[Id] > 25 THEN 3
-		ELSE [x].[ParentId]
 	END
 FROM
 	[SetChild] [x]
