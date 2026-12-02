@@ -3,7 +3,6 @@ DECLARE @take Int -- Int32
 SET     @take = 3
 
 SELECT DISTINCT TOP (@take)
-	[x].[Id] / 10,
 	[x].[Id] / 10
 FROM
 	[SetChild] [x]
