@@ -1,19 +1,15 @@
 ﻿-- PostgreSQL.12 PostgreSQL12
 SELECT
-	x_1."K_2",
-	x_1."P_1",
-	ROW_NUMBER() OVER (ORDER BY x_1."K_2", x_1."P_1"),
 	x_1."K_1",
 	x_1."P",
-	x_1."K_2",
-	x_1."P_1"
+	ROW_NUMBER() OVER (ORDER BY x_1."K_1", x_1."P"),
+	x_1."K_1",
+	x_1."P"
 FROM
 	(
 		SELECT DISTINCT
 			x."Id" / 10 as "K_1",
-			Floor(x."Id"::decimal % 2)::Int as "P",
-			x."Id" / 10 as "K_2",
-			Floor(x."Id"::decimal % 2)::Int as "P_1"
+			Floor(x."Id"::decimal % 2)::Int as "P"
 		FROM
 			"SetChild" x
 	) x_1
