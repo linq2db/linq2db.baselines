@@ -1,5 +1,5 @@
 ﻿-- SqlServer.2025
-SET IDENTITY_INSERT [IdentityInsertLeak] ON
+SET IDENTITY_INSERT [IdentityInsertLeak] ON;
 MERGE INTO [IdentityInsertLeak] [Target]
 USING (VALUES
 	(1,N'not a number')
@@ -38,7 +38,7 @@ VALUES
 )
 
 -- SqlServer.2025
-SET IDENTITY_INSERT [IdentityInsertLeakOther] ON
+SET IDENTITY_INSERT [IdentityInsertLeakOther] ON;
 MERGE INTO [IdentityInsertLeakOther] [Target]
 USING (VALUES
 	(100,N'100')
