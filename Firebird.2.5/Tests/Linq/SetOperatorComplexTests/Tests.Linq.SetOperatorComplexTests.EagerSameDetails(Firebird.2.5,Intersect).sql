@@ -1,11 +1,16 @@
 ﻿-- Firebird.2.5 Firebird
 SELECT
 	"m_1"."BookId",
+	"m_1"."c1",
 	"a_Author"."AuthorId",
 	"a_Author"."AuthorName"
 FROM
 	(
 		SELECT DISTINCT
+			CASE
+				WHEN "a_Book"."BookId" IS NOT NULL THEN '1'
+				ELSE '0'
+			END as "c1",
 			"a_Book"."BookId"
 		FROM
 			"Author" "t1"
@@ -24,13 +29,17 @@ FROM
 					("a_Book"."BookName" = "a_Book_1"."BookName" OR "a_Book"."BookName" IS NULL AND "a_Book_1"."BookName" IS NULL)
 			)
 	) "m_1"
-		INNER JOIN "BookAuthor" "d" ON "d"."FkBookId" = "m_1"."BookId"
+		INNER JOIN "BookAuthor" "d" ON "d"."FkBookId" = "m_1"."BookId" AND "m_1"."c1" = '1'
 		LEFT JOIN "Author" "a_Author" ON "d"."FkAuthorId" = "a_Author"."AuthorId"
 
 -- Firebird.2.5 Firebird
 SELECT DISTINCT
 	"a_Book"."BookId",
-	"a_Book"."BookName"
+	"a_Book"."BookName",
+	CASE
+		WHEN "a_Book"."BookId" IS NOT NULL THEN '1'
+		ELSE '0'
+	END
 FROM
 	"Author" "t1"
 		INNER JOIN "BookAuthor" "b" ON "b"."FkAuthorId" = "t1"."AuthorId"
