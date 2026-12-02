@@ -1,5 +1,5 @@
 ﻿-- SqlServer.2022.MS SqlServer.2022
-SET IDENTITY_INSERT [TableWithIdentity] ON
+SET IDENTITY_INSERT [TableWithIdentity] ON;
 MERGE INTO [TableWithIdentity] [Target]
 USING (VALUES
 	(1,2)
