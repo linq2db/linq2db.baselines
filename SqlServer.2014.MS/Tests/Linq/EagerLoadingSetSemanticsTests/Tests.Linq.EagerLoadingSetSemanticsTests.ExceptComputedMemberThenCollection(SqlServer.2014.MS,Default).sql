@@ -1,0 +1,38 @@
+﻿-- SqlServer.2014.MS SqlServer.2014
+SELECT
+	[m_1].[K_1],
+	[d].[Id]
+FROM
+	(
+		SELECT DISTINCT
+			[t1].[K_1]
+		FROM
+			(
+				SELECT
+					[c_1].[Id] / 10 as [K_1]
+				FROM
+					[SetChild] [c_1]
+				EXCEPT
+				SELECT
+					[c_2].[ParentId] as [K_1]
+				FROM
+					[SetChild] [c_2]
+				WHERE
+					[c_2].[ParentId] = 1
+			) [t1]
+	) [m_1]
+		INNER JOIN [SetChild] [d] ON [d].[ParentId] = [m_1].[K_1]
+
+-- SqlServer.2014.MS SqlServer.2014
+SELECT
+	[x].[Id] / 10
+FROM
+	[SetChild] [x]
+EXCEPT
+SELECT
+	[c_1].[ParentId]
+FROM
+	[SetChild] [c_1]
+WHERE
+	[c_1].[ParentId] = 1
+
