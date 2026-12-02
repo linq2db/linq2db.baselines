@@ -6,6 +6,11 @@ SELECT
 	CASE
 		WHEN c_1.ChildID BETWEEN 0 AND 100 THEN True
 		ELSE False
+	END,
+	0 BETWEEN Coalesce(c_1.ChildID, 0) AND Coalesce(c_1.ChildID, 0),
+	CASE
+		WHEN 0 BETWEEN c_1.ChildID AND c_1.ChildID THEN True
+		ELSE False
 	END
 FROM
 	Parent p
