@@ -1,0 +1,20 @@
+﻿-- PostgreSQL.16 PostgreSQL.15 PostgreSQL12
+SELECT
+	m_1."Kids",
+	d."Id"
+FROM
+	(
+		SELECT DISTINCT
+			c_1."Id" / 10 as "Kids"
+		FROM
+			"SetChild" c_1
+	) m_1
+		INNER JOIN "SetChild" d ON m_1."Kids" = d."ParentId"
+
+-- PostgreSQL.16 PostgreSQL.15 PostgreSQL12
+SELECT DISTINCT
+	x."Id" / 10,
+	x."Id" / 10
+FROM
+	"SetChild" x
+
