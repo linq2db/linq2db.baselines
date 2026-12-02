@@ -1,5 +1,5 @@
 ﻿-- SqlServer.2012.MS SqlServer.2012
-SET IDENTITY_INSERT [TableWithIdentity] ON
+SET IDENTITY_INSERT [TableWithIdentity] ON;
 MERGE INTO [TableWithIdentity] [Target]
 USING (VALUES
 	(1,2)
