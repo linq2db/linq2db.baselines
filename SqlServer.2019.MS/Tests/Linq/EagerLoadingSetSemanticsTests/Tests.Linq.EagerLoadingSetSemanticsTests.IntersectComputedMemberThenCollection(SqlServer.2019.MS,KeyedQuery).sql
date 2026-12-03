@@ -1,6 +1,6 @@
 ﻿-- SqlServer.2019.MS SqlServer.2019
 SELECT
-	[x].[Id] / 10
+	([x].[Id] - [x].[Id] % 10) / 10
 FROM
 	[SetChild] [x]
 INTERSECT

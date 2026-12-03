@@ -9,7 +9,7 @@ FROM
 		FROM
 			(
 				SELECT
-					[c_1].[Id] / 10 as [K_1]
+					([c_1].[Id] - [c_1].[Id] % 10) / 10 as [K_1]
 				FROM
 					[SetChild] [c_1]
 				EXCEPT
@@ -25,7 +25,7 @@ FROM
 
 -- SqlServer.2017.MS SqlServer.2017
 SELECT
-	[x].[Id] / 10
+	([x].[Id] - [x].[Id] % 10) / 10
 FROM
 	[SetChild] [x]
 EXCEPT

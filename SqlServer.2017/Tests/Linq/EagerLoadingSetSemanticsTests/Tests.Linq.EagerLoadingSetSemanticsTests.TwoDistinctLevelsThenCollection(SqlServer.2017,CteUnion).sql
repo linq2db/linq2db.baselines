@@ -8,11 +8,11 @@ AS
 	FROM
 		(
 			SELECT DISTINCT
-				[x_1].[K_1] / 2 as [K2]
+				([x_1].[K_1] - [x_1].[K_1] % 2) / 2 as [K2]
 			FROM
 				(
 					SELECT DISTINCT
-						[x].[Id] / 10 as [K_1],
+						([x].[Id] - [x].[Id] % 10) / 10 as [K_1],
 						[x].[Id] % 2 as [M_1]
 					FROM
 						[SetChild] [x]
@@ -33,7 +33,7 @@ AS
 			FROM
 				[CTE_1] [t1]
 		) [kd]
-			INNER JOIN [SetChild] [d] ON [d].[ParentId] / 2 = [kd].[v0K2]
+			INNER JOIN [SetChild] [d] ON ([d].[ParentId] - [d].[ParentId] % 2) / 2 = [kd].[v0K2]
 )
 SELECT
 	[t4].[Item1],
