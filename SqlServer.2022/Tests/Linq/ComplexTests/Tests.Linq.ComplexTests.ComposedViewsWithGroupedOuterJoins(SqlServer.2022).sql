@@ -9,9 +9,9 @@ SELECT TOP (@take)
 	[r].[MaxCapacity],
 	[r].[Quantity],
 	[r].[MaxCapacity] - [r].[Quantity],
-	IIF([v2].[Id] IS NULL, NULL, COALESCE([vpcc].[PeriodOrderLimit],0)),
+	COALESCE([vpcc].[PeriodOrderLimit],0),
 	[vsopc].[Quantity],
-	IIF([v2].[Id] IS NULL, NULL, COALESCE([vpcc].[PeriodOrderLimit],0) - Coalesce([vsopc].[Quantity], 0))
+	COALESCE([vpcc].[PeriodOrderLimit],0) - Coalesce([vsopc].[Quantity], 0)
 FROM
 	(
 		SELECT
@@ -19,7 +19,7 @@ FROM
 			[vpc].[CategoryId],
 			[pop].[ProductId],
 			COALESCE([pcc].[PeriodOrderLimit],0) as [MaxCapacity],
-			COALESCE(IIF([vsp].[Id] IS NULL, NULL, COALESCE([vsp].[Quantity],0)),0) as [Quantity]
+			COALESCE(COALESCE([vsp].[Quantity],0),0) as [Quantity]
 		FROM
 			[CapacityOrderPeriod] [op]
 				INNER JOIN [CapacityPeriodProduct] [pop] ON [op].[Id] = [pop].[OrderPeriodId]
