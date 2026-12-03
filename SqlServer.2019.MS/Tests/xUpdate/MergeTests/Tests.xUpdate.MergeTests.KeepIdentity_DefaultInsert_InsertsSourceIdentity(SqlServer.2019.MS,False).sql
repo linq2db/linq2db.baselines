@@ -16,7 +16,7 @@ FROM
 	[KeepIdentityTarget] [t1]
 
 -- SqlServer.2019.MS SqlServer.2019
-SET IDENTITY_INSERT [KeepIdentityTarget] ON;
+EXEC sp_executesql N'SET IDENTITY_INSERT [KeepIdentityTarget] ON;
 MERGE INTO [KeepIdentityTarget] [Target]
 USING (VALUES
 	(1,20), (101,100), (201,200)
@@ -44,7 +44,7 @@ VALUES
 	[Source].[Value_1]
 )
 ;
-SET IDENTITY_INSERT [KeepIdentityTarget] OFF
+SET IDENTITY_INSERT [KeepIdentityTarget] OFF'
 
 -- SqlServer.2019.MS SqlServer.2019
 SELECT
