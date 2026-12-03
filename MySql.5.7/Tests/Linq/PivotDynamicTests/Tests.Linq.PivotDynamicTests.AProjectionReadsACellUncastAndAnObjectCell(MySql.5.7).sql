@@ -12,6 +12,22 @@ GROUP BY
 
 -- MySql.5.7 MySql.5.7.MySql.Data MySql57
 SELECT
+	SUM(CASE
+		WHEN `r`.`Year` = 2000 THEN `r`.`Amount`
+		ELSE NULL
+	END),
+	COUNT(CASE
+		WHEN `r`.`Year` = 2000 THEN 1
+		ELSE NULL
+	END),
+	`r`.`Category`
+FROM
+	`Sales` `r`
+GROUP BY
+	`r`.`Category`
+
+-- MySql.5.7 MySql.5.7.MySql.Data MySql57
+SELECT
 	`s`.`Note`,
 	`p`.`Y2000`
 FROM
@@ -28,20 +44,4 @@ FROM
 			GROUP BY
 				`g_1`.`Category`
 		) `p` ON (`p`.`Key_1` = `s`.`Category` OR `p`.`Key_1` IS NULL AND `s`.`Category` IS NULL) AND `p`.`Key_1` = 'A'
-
--- MySql.5.7 MySql.5.7.MySql.Data MySql57
-SELECT
-	SUM(CASE
-		WHEN `r`.`Year` = 2000 THEN `r`.`Amount`
-		ELSE NULL
-	END),
-	COUNT(CASE
-		WHEN `r`.`Year` = 2000 THEN 1
-		ELSE NULL
-	END),
-	`r`.`Category`
-FROM
-	`Sales` `r`
-GROUP BY
-	`r`.`Category`
 

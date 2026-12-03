@@ -12,6 +12,22 @@ GROUP BY
 
 -- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
 SELECT
+	SUM(CASE
+		WHEN `r`.`Year` = 2000 THEN `r`.`Amount`
+		ELSE NULL
+	END),
+	COUNT(CASE
+		WHEN `r`.`Year` = 2000 THEN 1
+		ELSE NULL
+	END),
+	`r`.`Category`
+FROM
+	`Sales` `r`
+GROUP BY
+	`r`.`Category`
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+SELECT
 	`s`.`Note`,
 	`p`.`Y2000`
 FROM
@@ -28,20 +44,4 @@ FROM
 			GROUP BY
 				`g_1`.`Category`
 		) `p` ON (`p`.`Key_1` = `s`.`Category` OR `p`.`Key_1` IS NULL AND `s`.`Category` IS NULL) AND `p`.`Key_1` = 'A'
-
--- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
-SELECT
-	SUM(CASE
-		WHEN `r`.`Year` = 2000 THEN `r`.`Amount`
-		ELSE NULL
-	END),
-	COUNT(CASE
-		WHEN `r`.`Year` = 2000 THEN 1
-		ELSE NULL
-	END),
-	`r`.`Category`
-FROM
-	`Sales` `r`
-GROUP BY
-	`r`.`Category`
 

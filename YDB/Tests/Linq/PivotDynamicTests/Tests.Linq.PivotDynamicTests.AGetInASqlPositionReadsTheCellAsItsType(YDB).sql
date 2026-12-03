@@ -28,6 +28,21 @@ WHERE
 LIMIT 2
 
 -- YDB Ydb
+SELECT DISTINCT
+	CAST(CASE
+		WHEN x.Amount > Decimal('0', 35, 1) AND CAST(CAST(CAST(x.Amount AS Decimal(35,1)) AS Decimal(35,0)) AS Decimal(35,1)) > x.Amount
+			THEN CAST(CAST(x.Amount AS Decimal(35,1)) AS Decimal(35,0)) - Decimal('1', 35, 0)
+		WHEN x.Amount < Decimal('0', 35, 1) AND CAST(CAST(CAST(x.Amount AS Decimal(35,1)) AS Decimal(35,0)) AS Decimal(35,1)) < x.Amount
+			THEN CAST(CAST(x.Amount AS Decimal(35,1)) AS Decimal(35,0)) + Decimal('1', 35, 0)
+		ELSE CAST(CAST(x.Amount AS Decimal(35,1)) AS Decimal(35,0))
+	END AS Int32) as c1
+FROM
+	CategorySales x
+WHERE
+	x.`Year` = 2010 AND x.Category = 'B'u
+LIMIT 2
+
+-- YDB Ydb
 DECLARE castOfA Int32
 SET     castOfA = 20
 
@@ -133,14 +148,41 @@ GROUP BY
 
 -- YDB Ydb
 SELECT
-	SUM(CASE
-		WHEN r.`Year` = 2000 THEN r.Amount
-		ELSE NULL
-	END) as Y2000,
-	SUM(CASE
-		WHEN r.`Year` = 2010 THEN r.Amount
-		ELSE NULL
-	END) as Y2010
+	r.Category as Category,
+	CAST(CASE
+		WHEN SUM(CASE
+			WHEN r.`Year` = 2010 THEN r.Amount
+			ELSE NULL
+		END) > Decimal('0', 35, 1) AND CAST(CAST(CAST(SUM(CASE
+			WHEN r.`Year` = 2010 THEN r.Amount
+			ELSE NULL
+		END) AS Decimal(35,1)) AS Decimal(35,0)) AS Decimal(35,1)) > SUM(CASE
+			WHEN r.`Year` = 2010 THEN r.Amount
+			ELSE NULL
+		END)
+			THEN CAST(CAST(SUM(CASE
+			WHEN r.`Year` = 2010 THEN r.Amount
+			ELSE NULL
+		END) AS Decimal(35,1)) AS Decimal(35,0)) - Decimal('1', 35, 0)
+		WHEN SUM(CASE
+			WHEN r.`Year` = 2010 THEN r.Amount
+			ELSE NULL
+		END) < Decimal('0', 35, 1) AND CAST(CAST(CAST(SUM(CASE
+			WHEN r.`Year` = 2010 THEN r.Amount
+			ELSE NULL
+		END) AS Decimal(35,1)) AS Decimal(35,0)) AS Decimal(35,1)) < SUM(CASE
+			WHEN r.`Year` = 2010 THEN r.Amount
+			ELSE NULL
+		END)
+			THEN CAST(CAST(SUM(CASE
+			WHEN r.`Year` = 2010 THEN r.Amount
+			ELSE NULL
+		END) AS Decimal(35,1)) AS Decimal(35,0)) + Decimal('1', 35, 0)
+		ELSE CAST(CAST(SUM(CASE
+			WHEN r.`Year` = 2010 THEN r.Amount
+			ELSE NULL
+		END) AS Decimal(35,1)) AS Decimal(35,0))
+	END AS Int32) as Value_1
 FROM
 	CategorySales r
 GROUP BY

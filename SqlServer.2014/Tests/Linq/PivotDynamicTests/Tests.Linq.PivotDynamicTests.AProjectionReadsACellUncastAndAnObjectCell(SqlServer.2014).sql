@@ -9,6 +9,16 @@ GROUP BY
 
 -- SqlServer.2014
 SELECT
+	SUM(IIF([r].[Year] = 2000, [r].[Amount], NULL)),
+	COUNT(IIF([r].[Year] = 2000, 1, NULL)),
+	[r].[Category]
+FROM
+	[Sales] [r]
+GROUP BY
+	[r].[Category]
+
+-- SqlServer.2014
+SELECT
 	[s].[Note],
 	[p].[Y2000]
 FROM
@@ -22,14 +32,4 @@ FROM
 			GROUP BY
 				[g_1].[Category]
 		) [p] ON ([p].[Key_1] = [s].[Category] OR [p].[Key_1] IS NULL AND [s].[Category] IS NULL) AND [p].[Key_1] = N'A'
-
--- SqlServer.2014
-SELECT
-	SUM(IIF([r].[Year] = 2000, [r].[Amount], NULL)),
-	COUNT(IIF([r].[Year] = 2000, 1, NULL)),
-	[r].[Category]
-FROM
-	[Sales] [r]
-GROUP BY
-	[r].[Category]
 
