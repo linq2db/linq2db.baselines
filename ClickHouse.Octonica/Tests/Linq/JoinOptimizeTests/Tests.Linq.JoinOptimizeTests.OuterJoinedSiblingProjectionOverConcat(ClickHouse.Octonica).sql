@@ -1,0 +1,94 @@
+﻿-- ClickHouse.Octonica ClickHouse
+SELECT
+	c_1.ChildID,
+	CASE
+		WHEN v.ParentID IS NULL THEN NULL
+		WHEN v.Value1 IS NULL THEN c_1.ChildID
+		ELSE NULL
+	END
+FROM
+	Child c_1
+		LEFT JOIN (
+			SELECT
+				q.ParentID as ParentID,
+				q.Value1 as Value1
+			FROM
+				Parent q
+			WHERE
+				q.ParentID < 3
+			UNION ALL
+			SELECT
+				p.ParentID as ParentID,
+				p.Value1 as Value1
+			FROM
+				Parent p
+			WHERE
+				p.ParentID > 5
+		) v ON v.ParentID = c_1.ParentID
+WHERE
+	c_1.ParentID = 1 OR
+	c_1.ParentID = 2 OR
+	c_1.ParentID = 3 OR
+	c_1.ParentID = 6
+
+-- ClickHouse.Octonica ClickHouse
+SELECT
+	t1.ParentID,
+	t1.ChildID
+FROM
+	Child t1
+
+-- ClickHouse.Octonica ClickHouse
+SELECT
+	t1.ParentID,
+	t1.Value1
+FROM
+	Parent t1
+
+-- ClickHouse.Octonica ClickHouse
+SELECT
+	c_1.ChildID,
+	CASE
+		WHEN v.ParentID IS NULL THEN NULL
+		WHEN v.Value1 IS NULL THEN c_1.ChildID
+		ELSE NULL
+	END
+FROM
+	Child c_1
+		LEFT JOIN (
+			SELECT
+				q.ParentID as ParentID,
+				q.Value1 as Value1
+			FROM
+				Parent q
+			WHERE
+				q.ParentID < 3
+			UNION ALL
+			SELECT
+				p.ParentID as ParentID,
+				p.Value1 as Value1
+			FROM
+				Parent p
+			WHERE
+				p.ParentID > 5
+		) v ON v.ParentID >= c_1.ParentID AND v.ParentID <= c_1.ParentID
+WHERE
+	c_1.ParentID = 1 OR
+	c_1.ParentID = 2 OR
+	c_1.ParentID = 3 OR
+	c_1.ParentID = 6
+
+-- ClickHouse.Octonica ClickHouse
+SELECT
+	t1.ParentID,
+	t1.ChildID
+FROM
+	Child t1
+
+-- ClickHouse.Octonica ClickHouse
+SELECT
+	t1.ParentID,
+	t1.Value1
+FROM
+	Parent t1
+
