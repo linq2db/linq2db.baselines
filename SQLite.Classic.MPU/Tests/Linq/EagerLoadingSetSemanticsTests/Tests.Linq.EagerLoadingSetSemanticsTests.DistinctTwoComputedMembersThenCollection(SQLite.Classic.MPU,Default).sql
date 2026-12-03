@@ -6,7 +6,7 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			[c_1].[Id] / 10 as [K_1],
+			([c_1].[Id] - [c_1].[Id] % 10) / 10 as [K_1],
 			[c_1].[Id] % 2 as [Odd]
 		FROM
 			[SetChild] [c_1]
@@ -15,7 +15,7 @@ FROM
 
 -- SQLite.Classic.MPU SQLite.Classic SQLite
 SELECT DISTINCT
-	[x].[Id] / 10,
+	([x].[Id] - [x].[Id] % 10) / 10,
 	[x].[Id] % 2
 FROM
 	[SetChild] [x]

@@ -1,6 +1,6 @@
 ﻿-- SQLite.Classic SQLite
 SELECT
-	[x].[Id] / 10
+	([x].[Id] - [x].[Id] % 10) / 10
 FROM
 	[SetChild] [x]
 INTERSECT
