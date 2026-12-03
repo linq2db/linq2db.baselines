@@ -33,13 +33,6 @@ FROM
 LIMIT 2
 
 -- PostgreSQL.9.3 PostgreSQL
-SELECT
-	x."Big"::Float * 0.5
-FROM
-	"NumberWideningTable" x
-LIMIT 2
-
--- PostgreSQL.9.3 PostgreSQL
 DECLARE @half Double
 SET     @half = 0.5
 
