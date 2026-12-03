@@ -9,7 +9,7 @@ FROM
 		FROM
 			(
 				SELECT
-					c_1."Id" / 10 as "K_1"
+					(c_1."Id" - Floor(c_1."Id"::decimal % 10)::Int) / 10 as "K_1"
 				FROM
 					"SetChild" c_1
 				INTERSECT
@@ -25,7 +25,7 @@ FROM
 
 -- PostgreSQL.9.2 PostgreSQL
 SELECT
-	x."Id" / 10
+	(x."Id" - Floor(x."Id"::decimal % 10)::Int) / 10
 FROM
 	"SetChild" x
 INTERSECT

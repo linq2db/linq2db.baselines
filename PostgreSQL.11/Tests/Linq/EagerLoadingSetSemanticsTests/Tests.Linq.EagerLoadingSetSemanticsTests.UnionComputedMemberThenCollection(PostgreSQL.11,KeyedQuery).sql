@@ -1,6 +1,6 @@
 ﻿-- PostgreSQL.11 PostgreSQL
 SELECT
-	x."Id" / 10
+	(x."Id" - Floor(x."Id"::decimal % 10)::Int) / 10
 FROM
 	"SetChild" x
 UNION

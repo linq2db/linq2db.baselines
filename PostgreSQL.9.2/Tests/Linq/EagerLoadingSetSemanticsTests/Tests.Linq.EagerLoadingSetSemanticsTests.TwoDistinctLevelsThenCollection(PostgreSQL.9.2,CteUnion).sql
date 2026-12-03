@@ -8,11 +8,11 @@ AS
 	FROM
 		(
 			SELECT DISTINCT
-				x_1."K_1" / 2 as "K2"
+				(x_1."K_1" - Floor(x_1."K_1"::decimal % 2)::Int) / 2 as "K2"
 			FROM
 				(
 					SELECT DISTINCT
-						x."Id" / 10 as "K_1",
+						(x."Id" - Floor(x."Id"::decimal % 10)::Int) / 10 as "K_1",
 						Floor(x."Id"::decimal % 2)::Int as "M_1"
 					FROM
 						"SetChild" x
@@ -33,7 +33,7 @@ AS
 			FROM
 				"CTE_1" t1
 		) kd
-			INNER JOIN "SetChild" d ON d."ParentId" / 2 = kd."v0K2"
+			INNER JOIN "SetChild" d ON (d."ParentId" - Floor(d."ParentId"::decimal % 2)::Int) / 2 = kd."v0K2"
 )
 SELECT
 	t4."Item1",
