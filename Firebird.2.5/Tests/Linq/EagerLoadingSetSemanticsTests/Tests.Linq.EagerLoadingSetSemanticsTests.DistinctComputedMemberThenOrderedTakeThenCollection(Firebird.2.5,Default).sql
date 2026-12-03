@@ -8,17 +8,21 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			"t1".K_2 as K_1
+			"t2".K_1
 		FROM
 			(
-				SELECT FIRST @take DISTINCT
-					"x"."Id" / 10 as K_1,
-					"x"."Id" / 10 as K_2
+				SELECT FIRST @take
+					"t1".K_1
 				FROM
-					"SetChild" "x"
+					(
+						SELECT DISTINCT
+							("x"."Id" - Mod("x"."Id", 10)) / 10 as K_1
+						FROM
+							"SetChild" "x"
+					) "t1"
 				ORDER BY
-					"x"."Id" / 10
-			) "t1"
+					"t1".K_1
+			) "t2"
 	) "m_1"
 		INNER JOIN "SetChild" "d" ON "d"."ParentId" = "m_1".K_1
 
@@ -26,11 +30,15 @@ FROM
 DECLARE @take Integer -- Int32
 SET     @take = 3
 
-SELECT FIRST @take DISTINCT
-	"x"."Id" / 10,
-	"x"."Id" / 10
+SELECT FIRST @take
+	"x_1".K_1
 FROM
-	"SetChild" "x"
+	(
+		SELECT DISTINCT
+			("x"."Id" - Mod("x"."Id", 10)) / 10 as K_1
+		FROM
+			"SetChild" "x"
+	) "x_1"
 ORDER BY
-	"x"."Id" / 10
+	"x_1".K_1
 

@@ -6,7 +6,7 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			"c_1"."Id" / 10 as K_1,
+			("c_1"."Id" - Mod("c_1"."Id", 10)) / 10 as K_1,
 			Mod("c_1"."Id", 2) as "Odd"
 		FROM
 			"SetChild" "c_1"
@@ -15,9 +15,7 @@ FROM
 
 -- Firebird.3 Firebird3
 SELECT DISTINCT
-	"x"."Id" / 10,
-	Mod("x"."Id", 2),
-	"x"."Id" / 10,
+	("x"."Id" - Mod("x"."Id", 10)) / 10,
 	Mod("x"."Id", 2)
 FROM
 	"SetChild" "x"

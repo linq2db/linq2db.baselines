@@ -1,7 +1,6 @@
 ﻿-- Firebird.3 Firebird3
 SELECT DISTINCT
-	"x"."Id" / 10,
-	"x"."Id" / 10
+	("x"."Id" - Mod("x"."Id", 10)) / 10
 FROM
 	"SetChild" "x"
 WHERE
@@ -11,7 +10,7 @@ WHERE
 		FROM
 			"SetChild" "c_1"
 		WHERE
-			"c_1"."ParentId" <> 1 AND "x"."Id" / 10 = "c_1"."ParentId"
+			"c_1"."ParentId" <> 1 AND ("x"."Id" - Mod("x"."Id", 10)) / 10 = "c_1"."ParentId"
 	)
 
 -- Firebird.3 Firebird3

@@ -1,6 +1,6 @@
 ﻿-- Firebird.2.5 Firebird
 SELECT DISTINCT
-	"g_1"."Id" / 10
+	("g_1"."Id" - Mod("g_1"."Id", 10)) / 10
 FROM
 	"SetChild" "g_1"
 
