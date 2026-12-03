@@ -5,7 +5,7 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			x."Id" / 10 as "K_1"
+			(x."Id" - Floor(x."Id"::decimal % 10)::Int) / 10 as "K_1"
 		FROM
 			"SetChild" x
 	) y

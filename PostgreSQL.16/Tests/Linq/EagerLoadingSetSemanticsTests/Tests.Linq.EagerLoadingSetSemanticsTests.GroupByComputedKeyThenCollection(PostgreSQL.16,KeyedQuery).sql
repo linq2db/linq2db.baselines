@@ -1,6 +1,6 @@
 ﻿-- PostgreSQL.16 PostgreSQL.15 PostgreSQL12
 SELECT DISTINCT
-	g_1."Id" / 10
+	(g_1."Id" - Floor(g_1."Id"::decimal % 10)::Int) / 10
 FROM
 	"SetChild" g_1
 

@@ -1,7 +1,7 @@
 ﻿-- PostgreSQL.18 PostgreSQL12
 SELECT DISTINCT
-	x."Id" / 10,
-	x."Id" / 10
+	(x."Id" - Floor(x."Id"::decimal % 10)::Int) / 10,
+	(x."Id" - Floor(x."Id"::decimal % 10)::Int) / 10
 FROM
 	"SetChild" x
 

@@ -4,7 +4,7 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			x."Id" / 10 as "K_1"
+			(x."Id" - Floor(x."Id"::decimal % 10)::Int) / 10 as "K_1"
 		FROM
 			"SetChild" x
 	) x_1
@@ -14,7 +14,7 @@ SELECT DISTINCT
 	x."ParentId",
 	CASE
 		WHEN x."Id" = 10 THEN NULL
-		ELSE x."Id" / 10
+		ELSE (x."Id" - Floor(x."Id"::decimal % 10)::Int) / 10
 	END
 FROM
 	"SetChild" x
@@ -27,7 +27,7 @@ FROM
 WHERE
 	p."Id" IN (
 		SELECT DISTINCT
-			c_1."Id" / 20
+			(c_1."Id" - Floor(c_1."Id"::decimal % 20)::Int) / 20
 		FROM
 			"SetChild" c_1
 	)

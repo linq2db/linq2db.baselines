@@ -12,7 +12,7 @@ FROM
 			"SetParent" p
 				INNER JOIN LATERAL (
 					SELECT DISTINCT
-						d."Id" / 10 as "K_1"
+						(d."Id" - Floor(d."Id"::decimal % 10)::Int) / 10 as "K_1"
 					FROM
 						"SetChild" d
 					WHERE
@@ -29,7 +29,7 @@ FROM
 	"SetParent" m_1
 		INNER JOIN LATERAL (
 			SELECT DISTINCT
-				d."Id" / 10 as "K_1"
+				(d."Id" - Floor(d."Id"::decimal % 10)::Int) / 10 as "K_1"
 			FROM
 				"SetChild" d
 			WHERE

@@ -3,12 +3,12 @@ DECLARE @K Integer -- Int32
 SET     @K = 10
 
 SELECT DISTINCT
-	x."Id" / x."K_1",
+	(x."Id" - Floor(x."Id"::decimal % x."K_1")::Int) / x."K_1",
 	x."Kids"
 FROM
 	(
 		SELECT
-			c_1."Id" / :K as "Kids",
+			(c_1."Id" - Floor(c_1."Id"::decimal % :K)::Int) / :K as "Kids",
 			c_1."Id",
 			:K as "K_1"
 		FROM
@@ -29,12 +29,12 @@ DECLARE @K Integer -- Int32
 SET     @K = 20
 
 SELECT DISTINCT
-	x."Id" / x."K_1",
+	(x."Id" - Floor(x."Id"::decimal % x."K_1")::Int) / x."K_1",
 	x."Kids"
 FROM
 	(
 		SELECT
-			c_1."Id" / :K as "Kids",
+			(c_1."Id" - Floor(c_1."Id"::decimal % :K)::Int) / :K as "Kids",
 			c_1."Id",
 			:K as "K_1"
 		FROM
