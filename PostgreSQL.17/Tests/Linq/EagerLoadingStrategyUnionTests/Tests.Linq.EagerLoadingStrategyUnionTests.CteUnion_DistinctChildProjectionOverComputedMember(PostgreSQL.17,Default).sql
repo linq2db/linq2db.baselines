@@ -13,7 +13,7 @@ FROM
 	) m_1
 		INNER JOIN LATERAL (
 			SELECT DISTINCT
-				d."ChildID" / 10 as "K_1"
+				(d."ChildID" - Floor(d."ChildID"::decimal % 10)::Int) / 10 as "K_1"
 			FROM
 				"Child" d
 			WHERE
