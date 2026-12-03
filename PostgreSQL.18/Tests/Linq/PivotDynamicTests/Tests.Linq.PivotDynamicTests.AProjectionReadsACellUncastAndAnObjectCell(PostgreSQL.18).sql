@@ -9,6 +9,16 @@ GROUP BY
 
 -- PostgreSQL.18 PostgreSQL12
 SELECT
+	SUM(r."Amount") FILTER (WHERE r."Year" = 2000),
+	COUNT(*) FILTER (WHERE r."Year" = 2000),
+	r."Category"
+FROM
+	"Sales" r
+GROUP BY
+	r."Category"
+
+-- PostgreSQL.18 PostgreSQL12
+SELECT
 	s."Note",
 	p."Y2000"
 FROM
@@ -22,14 +32,4 @@ FROM
 			GROUP BY
 				g_1."Category"
 		) p ON (p."Key_1" = s."Category" OR p."Key_1" IS NULL AND s."Category" IS NULL) AND p."Key_1" = 'A'
-
--- PostgreSQL.18 PostgreSQL12
-SELECT
-	SUM(r."Amount") FILTER (WHERE r."Year" = 2000),
-	COUNT(*) FILTER (WHERE r."Year" = 2000),
-	r."Category"
-FROM
-	"Sales" r
-GROUP BY
-	r."Category"
 
