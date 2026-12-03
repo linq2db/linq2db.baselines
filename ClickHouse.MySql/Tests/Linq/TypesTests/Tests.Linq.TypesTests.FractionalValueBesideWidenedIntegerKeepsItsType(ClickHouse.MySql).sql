@@ -28,13 +28,6 @@ LIMIT 2
 
 -- ClickHouse.MySql ClickHouse
 SELECT
-	toFloat64(x.Big) * toFloat64(0.5)
-FROM
-	NumberWideningTable x
-LIMIT 2
-
--- ClickHouse.MySql ClickHouse
-SELECT
 	toFloat64(x.Value) - toFloat64(0.5)
 FROM
 	NumberWideningTable x
