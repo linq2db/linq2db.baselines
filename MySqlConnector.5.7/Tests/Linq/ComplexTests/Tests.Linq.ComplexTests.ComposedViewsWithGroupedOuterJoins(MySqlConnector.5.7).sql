@@ -17,9 +17,9 @@ FROM
 		SELECT
 			`op`.`Id` as `OrderPeriodId`,
 			`vpc`.`CategoryId`,
-			`pop`.`ProductId`,
 			COALESCE(`pcc`.`PeriodOrderLimit`,0) as `MaxCapacity`,
-			COALESCE(COALESCE(`vsp`.`Quantity`,0),0) as `Quantity`
+			COALESCE(COALESCE(`vsp`.`Quantity`,0),0) as `Quantity`,
+			`pop`.`ProductId`
 		FROM
 			`CapacityOrderPeriod` `op`
 				INNER JOIN `CapacityPeriodProduct` `pop` ON `op`.`Id` = `pop`.`OrderPeriodId`

@@ -15,6 +15,14 @@ WHERE
 	[x].[Year] = 2010 AND [x].[Category] = 'A'
 
 -- Access.LibRed.Accdb Access.LibRed AccessLibRed
+SELECT DISTINCT TOP 2
+	[x].[Amount]
+FROM
+	[CategorySales] [x]
+WHERE
+	[x].[Year] = 2010 AND [x].[Category] = 'B'
+
+-- Access.LibRed.Accdb Access.LibRed AccessLibRed
 DECLARE @castOfA  -- Int32
 SET     @castOfA = 20
 
@@ -54,10 +62,7 @@ GROUP BY
 
 -- Access.LibRed.Accdb Access.LibRed AccessLibRed
 SELECT
-	SUM(CASE
-		WHEN [r].[Year] = 2000 THEN [r].[Amount]
-		ELSE NULL
-	END),
+	[r].[Category],
 	SUM(CASE
 		WHEN [r].[Year] = 2010 THEN [r].[Amount]
 		ELSE NULL
