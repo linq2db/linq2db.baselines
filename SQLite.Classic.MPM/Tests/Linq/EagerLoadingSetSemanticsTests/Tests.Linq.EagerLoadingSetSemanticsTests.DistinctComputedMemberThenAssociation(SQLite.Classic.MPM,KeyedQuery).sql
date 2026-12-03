@@ -1,7 +1,7 @@
 ﻿-- SQLite.Classic.MPM SQLite.Classic SQLite
 SELECT DISTINCT
-	[x].[Id] / 10,
-	[x].[Id] / 10
+	([x].[Id] - [x].[Id] % 10) / 10,
+	([x].[Id] - [x].[Id] % 10) / 10
 FROM
 	[SetChild] [x]
 
