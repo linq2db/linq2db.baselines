@@ -9,17 +9,11 @@ SELECT TOP @take
 	[r].[MaxCapacity],
 	[r].[Quantity],
 	[r].[MaxCapacity] - [r].[Quantity] as [FreeCapacity],
-	CASE
-		WHEN [t1].[Id] IS NULL THEN NULL
-		ELSE COALESCE([t1].[PeriodOrderLimit],0)
-	END as [MaxCapacity_1],
+	COALESCE([t1].[PeriodOrderLimit],0) as [MaxCapacity_1],
 	[t1].[Quantity] as [Quantity_1],
-	CASE
-		WHEN [t1].[Id] IS NULL THEN NULL
-		ELSE COALESCE([t1].[PeriodOrderLimit],0) - CASE
-			WHEN [t1].[Quantity] IS NULL THEN 0
-			ELSE [t1].[Quantity]
-		END
+	COALESCE([t1].[PeriodOrderLimit],0) - CASE
+		WHEN [t1].[Quantity] IS NULL THEN 0
+		ELSE [t1].[Quantity]
 	END as [FreeCapacity_1]
 FROM
 	(
@@ -28,10 +22,7 @@ FROM
 			[vpc].[CategoryId],
 			[pop].[ProductId],
 			COALESCE([pcc].[PeriodOrderLimit],0) as [MaxCapacity],
-			COALESCE(CASE
-				WHEN [vsp].[Id] IS NULL THEN NULL
-				ELSE COALESCE([vsp].[Quantity],0)
-			END,0) as [Quantity]
+			COALESCE(COALESCE([vsp].[Quantity],0),0) as [Quantity]
 		FROM
 			((([CapacityOrderPeriod] [op]
 				INNER JOIN [CapacityPeriodProduct] [pop] ON ([op].[Id] = [pop].[OrderPeriodId]))
