@@ -3,7 +3,7 @@ SET TIME ZONE '+00:00'
 
 -- Firebird.5 Firebird4
 SELECT
-	Extract(year from Coalesce("j"."Moment", TIMESTAMP '0001-01-01 00:00:00.0000'))
+	Extract(year from (Coalesce("j"."Moment", TIMESTAMP '0001-01-01 00:00:00.0000') AT TIME ZONE 'UTC'))
 FROM
 	"MissedMomentEntity" "e"
 		LEFT JOIN "MissedMomentEntity" "j" ON "j"."Id" = "e"."Id" + 1000
