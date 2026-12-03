@@ -17,6 +17,13 @@ WHERE
 
 -- Sybase.Managed Sybase
 SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
+
+-- Sybase.Managed Sybase
+SELECT
 	[c_1].[ChildID],
 	CASE
 		WHEN [n_1].[c1] IS NULL THEN NULL
@@ -38,4 +45,11 @@ FROM
 		) [n_1] ON [n_1].[A] >= [c_1].[ChildID] AND [n_1].[A] <= [c_1].[ChildID]
 WHERE
 	[c_1].[ChildID] = 11 OR [c_1].[ChildID] = 21 OR [c_1].[ChildID] = 22
+
+-- Sybase.Managed Sybase
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
 
