@@ -1,6 +1,6 @@
 ﻿-- SqlServer.2022.MS SqlServer.2022
 SELECT
-	[x].[Id] / 10
+	([x].[Id] - [x].[Id] % 10) / 10
 FROM
 	[SetChild] [x]
 INTERSECT

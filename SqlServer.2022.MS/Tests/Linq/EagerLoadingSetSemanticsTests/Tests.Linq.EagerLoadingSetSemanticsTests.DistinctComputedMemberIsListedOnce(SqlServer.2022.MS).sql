@@ -4,7 +4,7 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			[x].[Id] / 10 as [K_1]
+			([x].[Id] - [x].[Id] % 10) / 10 as [K_1]
 		FROM
 			[SetChild] [x]
 	) [x_1]
@@ -12,7 +12,7 @@ FROM
 -- SqlServer.2022.MS SqlServer.2022
 SELECT DISTINCT
 	[x].[ParentId],
-	IIF([x].[Id] = 10, NULL, [x].[Id] / 10)
+	IIF([x].[Id] = 10, NULL, ([x].[Id] - [x].[Id] % 10) / 10)
 FROM
 	[SetChild] [x]
 
@@ -24,7 +24,7 @@ FROM
 WHERE
 	[p].[Id] IN (
 		SELECT DISTINCT
-			[c_1].[Id] / 20
+			([c_1].[Id] - [c_1].[Id] % 20) / 20
 		FROM
 			[SetChild] [c_1]
 	)

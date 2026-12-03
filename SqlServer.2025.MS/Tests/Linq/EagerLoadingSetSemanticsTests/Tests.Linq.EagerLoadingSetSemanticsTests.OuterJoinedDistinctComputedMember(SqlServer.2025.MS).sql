@@ -3,11 +3,11 @@ SELECT
 	[p].[Id],
 	(
 		SELECT DISTINCT
-			[x].[Id] / 10
+			([x].[Id] - [x].[Id] % 10) / 10
 		FROM
 			[SetChild] [x]
 		WHERE
-			[x].[Id] / 10 = [p].[Id]
+			([x].[Id] - [x].[Id] % 10) / 10 = [p].[Id]
 	)
 FROM
 	[SetParent] [p]
