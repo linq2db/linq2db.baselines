@@ -14,7 +14,7 @@ AS
 AS
 (
 	SELECT
-		d."ChildID" / 10,
+		(d."ChildID" - Floor(d."ChildID"::decimal % 10)::Int) / 10,
 		0::BigInt,
 		kd."v0ParentID"
 	FROM
