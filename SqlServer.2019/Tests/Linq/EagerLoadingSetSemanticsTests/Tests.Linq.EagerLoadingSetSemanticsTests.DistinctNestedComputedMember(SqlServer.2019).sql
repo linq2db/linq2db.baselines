@@ -1,6 +1,6 @@
 ﻿-- SqlServer.2019
 SELECT DISTINCT
-	[x].[Id] / 10
+	([x].[Id] - [x].[Id] % 10) / 10
 FROM
 	[SetChild] [x]
 

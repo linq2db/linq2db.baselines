@@ -2,12 +2,17 @@
 DECLARE @take Int -- Int32
 SET     @take = 3
 
-SELECT DISTINCT TOP (@take)
-	[x].[Id] / 10
+SELECT TOP (@take)
+	[x_1].[K_1]
 FROM
-	[SetChild] [x]
+	(
+		SELECT DISTINCT
+			([x].[Id] - [x].[Id] % 10) / 10 as [K_1]
+		FROM
+			[SetChild] [x]
+	) [x_1]
 ORDER BY
-	[x].[Id] / 10
+	[x_1].[K_1]
 
 -- SqlServer.2019.MS SqlServer.2019
 SELECT
