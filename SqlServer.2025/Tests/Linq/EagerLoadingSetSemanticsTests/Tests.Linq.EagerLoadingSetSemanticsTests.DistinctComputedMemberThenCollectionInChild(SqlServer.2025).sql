@@ -12,7 +12,7 @@ FROM
 			[SetParent] [p]
 				CROSS APPLY (
 					SELECT DISTINCT
-						[d].[Id] / 10 as [K_1]
+						([d].[Id] - [d].[Id] % 10) / 10 as [K_1]
 					FROM
 						[SetChild] [d]
 					WHERE
@@ -29,7 +29,7 @@ FROM
 	[SetParent] [m_1]
 		CROSS APPLY (
 			SELECT DISTINCT
-				[d].[Id] / 10 as [K_1]
+				([d].[Id] - [d].[Id] % 10) / 10 as [K_1]
 			FROM
 				[SetChild] [d]
 			WHERE

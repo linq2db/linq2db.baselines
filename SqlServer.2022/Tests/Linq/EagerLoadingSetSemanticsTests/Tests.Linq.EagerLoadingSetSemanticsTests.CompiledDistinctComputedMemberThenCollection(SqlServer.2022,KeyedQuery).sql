@@ -3,12 +3,12 @@ DECLARE @K Int -- Int32
 SET     @K = 10
 
 SELECT DISTINCT
-	[x].[Id] / [x].[K_1],
+	([x].[Id] - [x].[Id] % [x].[K_1]) / [x].[K_1],
 	[x].[Kids]
 FROM
 	(
 		SELECT
-			[c_1].[Id] / @K as [Kids],
+			([c_1].[Id] - [c_1].[Id] % @K) / @K as [Kids],
 			[c_1].[Id],
 			@K as [K_1]
 		FROM
@@ -29,12 +29,12 @@ DECLARE @K Int -- Int32
 SET     @K = 20
 
 SELECT DISTINCT
-	[x].[Id] / [x].[K_1],
+	([x].[Id] - [x].[Id] % [x].[K_1]) / [x].[K_1],
 	[x].[Kids]
 FROM
 	(
 		SELECT
-			[c_1].[Id] / @K as [Kids],
+			([c_1].[Id] - [c_1].[Id] % @K) / @K as [Kids],
 			[c_1].[Id],
 			@K as [K_1]
 		FROM
