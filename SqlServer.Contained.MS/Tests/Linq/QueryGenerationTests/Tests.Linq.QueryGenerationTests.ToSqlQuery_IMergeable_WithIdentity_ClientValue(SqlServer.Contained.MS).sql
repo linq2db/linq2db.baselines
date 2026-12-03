@@ -1,5 +1,5 @@
 ﻿-- SqlServer.Contained.MS SqlServer.2025
-SET IDENTITY_INSERT [TableWithIdentity] ON;
+EXEC sp_executesql N'SET IDENTITY_INSERT [TableWithIdentity] ON;
 MERGE INTO [TableWithIdentity] [Target]
 USING (VALUES
 	(1,2)
@@ -27,5 +27,5 @@ VALUES
 	321
 )
 ;
-SET IDENTITY_INSERT [TableWithIdentity] OFF
+SET IDENTITY_INSERT [TableWithIdentity] OFF'
 
