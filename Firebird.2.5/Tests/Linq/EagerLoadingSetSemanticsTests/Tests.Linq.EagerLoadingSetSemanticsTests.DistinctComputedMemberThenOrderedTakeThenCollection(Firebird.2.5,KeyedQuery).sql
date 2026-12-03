@@ -2,13 +2,17 @@
 DECLARE @take Integer -- Int32
 SET     @take = 3
 
-SELECT FIRST @take DISTINCT
-	"x"."Id" / 10,
-	"x"."Id" / 10
+SELECT FIRST @take
+	"x_1".K_1
 FROM
-	"SetChild" "x"
+	(
+		SELECT DISTINCT
+			("x"."Id" - Mod("x"."Id", 10)) / 10 as K_1
+		FROM
+			"SetChild" "x"
+	) "x_1"
 ORDER BY
-	"x"."Id" / 10
+	"x_1".K_1
 
 -- Firebird.2.5 Firebird
 SELECT

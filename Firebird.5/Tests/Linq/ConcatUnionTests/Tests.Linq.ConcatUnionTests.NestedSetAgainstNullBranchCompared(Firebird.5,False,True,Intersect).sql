@@ -1,7 +1,7 @@
 ﻿-- Firebird.5 Firebird4
 SELECT DISTINCT
 	"t2"."ParentID",
-	"t2"."Child",
+	"t2"."Child" IS NOT NULL,
 	"t2"."ParentID_1",
 	"t2"."ChildID"
 FROM

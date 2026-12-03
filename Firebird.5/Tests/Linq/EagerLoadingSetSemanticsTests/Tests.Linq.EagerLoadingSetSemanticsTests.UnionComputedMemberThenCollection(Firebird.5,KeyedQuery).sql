@@ -1,6 +1,6 @@
 ﻿-- Firebird.5 Firebird4
 SELECT
-	"x"."Id" / 10
+	("x"."Id" - Mod("x"."Id", 10)) / 10
 FROM
 	"SetChild" "x"
 UNION

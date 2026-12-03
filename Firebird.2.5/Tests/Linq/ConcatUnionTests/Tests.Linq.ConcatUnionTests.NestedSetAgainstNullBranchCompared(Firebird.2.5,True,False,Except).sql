@@ -1,7 +1,10 @@
 ﻿-- Firebird.2.5 Firebird
 SELECT DISTINCT
 	"t2"."ParentID",
-	"t2"."ParentID_1",
+	CASE
+		WHEN "t2"."ParentID_1" IS NOT NULL THEN '1'
+		ELSE '0'
+	END,
 	"t2"."ParentID_2",
 	"t2"."ChildID"
 FROM

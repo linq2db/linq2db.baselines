@@ -9,7 +9,7 @@ FROM
 		FROM
 			(
 				SELECT
-					"c_1"."Id" / 10 as K_1
+					("c_1"."Id" - Mod("c_1"."Id", 10)) / 10 as K_1
 				FROM
 					"SetChild" "c_1"
 				UNION
@@ -23,7 +23,7 @@ FROM
 
 -- Firebird.4 Firebird4
 SELECT
-	"x"."Id" / 10
+	("x"."Id" - Mod("x"."Id", 10)) / 10
 FROM
 	"SetChild" "x"
 UNION
