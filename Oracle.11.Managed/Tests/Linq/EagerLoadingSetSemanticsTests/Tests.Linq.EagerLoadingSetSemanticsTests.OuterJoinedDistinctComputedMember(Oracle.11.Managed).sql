@@ -1,0 +1,13 @@
+﻿-- Oracle.11.Managed Oracle11
+SELECT
+	p."Id",
+	x_1.K_1
+FROM
+	"SetParent" p
+		LEFT JOIN (
+			SELECT DISTINCT
+				(x."Id" - MOD(x."Id", 10)) / 10 as K_1
+			FROM
+				"SetChild" x
+		) x_1 ON x_1.K_1 = p."Id"
+
