@@ -5,7 +5,7 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			[c_1].[Id] / 10 as [Kids]
+			([c_1].[Id] - [c_1].[Id] % 10) / 10 as [Kids]
 		FROM
 			[SetChild] [c_1]
 	) [m_1]
@@ -13,8 +13,8 @@ FROM
 
 -- SqlServer.Contained SqlServer.2025
 SELECT DISTINCT
-	[x].[Id] / 10,
-	[x].[Id] / 10
+	([x].[Id] - [x].[Id] % 10) / 10,
+	([x].[Id] - [x].[Id] % 10) / 10
 FROM
 	[SetChild] [x]
 

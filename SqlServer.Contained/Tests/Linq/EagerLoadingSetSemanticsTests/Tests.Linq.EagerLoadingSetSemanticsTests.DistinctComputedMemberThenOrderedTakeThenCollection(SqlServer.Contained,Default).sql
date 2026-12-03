@@ -8,16 +8,21 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			[t1].[K_1]
+			[t2].[K_1]
 		FROM
 			(
-				SELECT DISTINCT TOP (@take)
-					[c_1].[Id] / 10 as [K_1]
+				SELECT TOP (@take)
+					[t1].[K_1]
 				FROM
-					[SetChild] [c_1]
+					(
+						SELECT DISTINCT
+							([x].[Id] - [x].[Id] % 10) / 10 as [K_1]
+						FROM
+							[SetChild] [x]
+					) [t1]
 				ORDER BY
-					[c_1].[Id] / 10
-			) [t1]
+					[t1].[K_1]
+			) [t2]
 	) [m_1]
 		INNER JOIN [SetChild] [d] ON [d].[ParentId] = [m_1].[K_1]
 
@@ -25,10 +30,15 @@ FROM
 DECLARE @take Int -- Int32
 SET     @take = 3
 
-SELECT DISTINCT TOP (@take)
-	[x].[Id] / 10
+SELECT TOP (@take)
+	[x_1].[K_1]
 FROM
-	[SetChild] [x]
+	(
+		SELECT DISTINCT
+			([x].[Id] - [x].[Id] % 10) / 10 as [K_1]
+		FROM
+			[SetChild] [x]
+	) [x_1]
 ORDER BY
-	[x].[Id] / 10
+	[x_1].[K_1]
 
