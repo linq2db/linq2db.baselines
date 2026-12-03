@@ -1,0 +1,30 @@
+﻿-- YDB Ydb
+SELECT
+	y.K_1 as K2,
+	y.K_1 + 1 as K3
+FROM
+	(
+		SELECT DISTINCT
+			(x.Id - x.Id % 10) / 10 as K_1
+		FROM
+			SetChild x
+	) y
+
+-- YDB Ydb
+DECLARE Ids0_1 Int32
+SET     Ids0_1 = 1
+DECLARE Ids0_2 Int32
+SET     Ids0_2 = 2
+DECLARE Ids0_3 Int32
+SET     Ids0_3 = 3
+DECLARE Ids0_4 Int32
+SET     Ids0_4 = 4
+
+SELECT
+	c_1.ParentId as ParentId,
+	c_1.Id as Id
+FROM
+	SetChild c_1
+WHERE
+	c_1.ParentId IN ($Ids0_1, $Ids0_2, $Ids0_3, $Ids0_4)
+
