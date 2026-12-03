@@ -1,6 +1,7 @@
 ﻿-- Access.Jet.Odbc AccessODBC
 SELECT DISTINCT
 	[t1].[ParentID],
+	[t1].[Child] IS NULL,
 	[t1].[Child],
 	[t1].[ChildID]
 FROM
