@@ -1,6 +1,10 @@
 ﻿-- SqlCe
 SELECT DISTINCT
 	[t1].[ParentID],
+	CASE
+		WHEN [t1].[Child] IS NULL THEN 1
+		ELSE 0
+	END,
 	[t1].[Child],
 	[t1].[ChildID]
 FROM
