@@ -1,7 +1,7 @@
 ﻿-- Firebird.3 Firebird3
 SELECT
 	"m_1"."ParentID",
-	"d"."ChildID" / 10
+	("d"."ChildID" - Mod("d"."ChildID", 10)) / 10
 FROM
 	(
 		SELECT DISTINCT
