@@ -1,0 +1,29 @@
+﻿-- ClickHouse.Driver ClickHouse
+SELECT DISTINCT
+	(x.Id - x.Id % 10) / 10,
+	x.Id % 2
+FROM
+	SetChild x
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	k_1.Item1,
+	k_1.Item2,
+	d.Id
+FROM
+	(
+		SELECT 1 AS Item1, 0 AS Item2
+		UNION ALL
+		SELECT 2, 0
+		UNION ALL
+		SELECT 2, 1
+		UNION ALL
+		SELECT 3, 0
+		UNION ALL
+		SELECT 3, 1
+		UNION ALL
+		SELECT 4, 0
+		UNION ALL
+		SELECT 4, 1) k_1
+		INNER JOIN SetChild d ON d.ParentId = k_1.Item1 AND d.Id % 2 = k_1.Item2
+
