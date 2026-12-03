@@ -2,12 +2,17 @@
 DECLARE @take Integer -- Int32
 SET     @take = 3
 
-SELECT DISTINCT
-	x."Id" / 10
+SELECT
+	x_1."K_1"
 FROM
-	"SetChild" x
+	(
+		SELECT DISTINCT
+			(x."Id" - Floor(x."Id"::decimal % 10)::Int) / 10 as "K_1"
+		FROM
+			"SetChild" x
+	) x_1
 ORDER BY
-	x."Id" / 10
+	x_1."K_1"
 LIMIT :take
 
 -- PostgreSQL.11 PostgreSQL

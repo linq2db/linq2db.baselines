@@ -8,7 +8,7 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			x."Id" / 10 as "K_1",
+			(x."Id" - Floor(x."Id"::decimal % 10)::Int) / 10 as "K_1",
 			Floor(x."Id"::decimal % 2)::Int as "P"
 		FROM
 			"SetChild" x

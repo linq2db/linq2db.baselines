@@ -12,12 +12,12 @@ AS
 	FROM
 		(
 			SELECT DISTINCT
-				x."Id" / x."K_2" as "K_1",
+				(x."Id" - Floor(x."Id"::decimal % x."K_2")::Int) / x."K_2" as "K_1",
 				x."K_1" as "K_2"
 			FROM
 				(
 					SELECT
-						c_1."Id" / :K as "K_1",
+						(c_1."Id" - Floor(c_1."Id"::decimal % :K)::Int) / :K as "K_1",
 						c_1."Id",
 						:K as "K_2"
 					FROM
@@ -83,12 +83,12 @@ AS
 	FROM
 		(
 			SELECT DISTINCT
-				x."Id" / x."K_2" as "K_1",
+				(x."Id" - Floor(x."Id"::decimal % x."K_2")::Int) / x."K_2" as "K_1",
 				x."K_1" as "K_2"
 			FROM
 				(
 					SELECT
-						c_1."Id" / :K as "K_1",
+						(c_1."Id" - Floor(c_1."Id"::decimal % :K)::Int) / :K as "K_1",
 						c_1."Id",
 						:K as "K_2"
 					FROM
