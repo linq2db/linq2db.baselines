@@ -29,12 +29,6 @@ FROM
 	[NumberWideningTable] [x]
 
 -- SqlCe
-SELECT TOP (2)
-	CAST([x].[Big] AS Float) * 0.5
-FROM
-	[NumberWideningTable] [x]
-
--- SqlCe
 DECLARE @half Float -- Double
 SET     @half = 0.5
 
