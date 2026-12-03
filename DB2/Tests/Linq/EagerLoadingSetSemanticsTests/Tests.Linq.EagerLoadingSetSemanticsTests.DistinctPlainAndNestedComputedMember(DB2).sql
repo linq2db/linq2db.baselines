@@ -1,0 +1,35 @@
+﻿-- DB2 DB2.LUW DB2LUW
+SELECT DISTINCT
+	"e"."ParentId",
+	Mod("e"."Id", 2)
+FROM
+	"SetChild" "e"
+
+-- DB2 DB2.LUW DB2LUW
+SELECT
+	"e_1"."Key_1",
+	"e_1"."Value_1"
+FROM
+	(
+		SELECT DISTINCT
+			"e"."ParentId" as "Key_1",
+			Mod("e"."Id", 2) as "Value_1",
+			Mod("e"."Id", 2) as "Value_2"
+		FROM
+			"SetChild" "e"
+	) "e_1"
+
+-- DB2 DB2.LUW DB2LUW
+SELECT
+	"e_1"."Key_1",
+	"e_1".M_1
+FROM
+	(
+		SELECT DISTINCT
+			"e"."ParentId" as "Key_1",
+			Mod("e"."Id", 2) as M_1,
+			Mod("e"."Id", 2) as M_2
+		FROM
+			"SetChild" "e"
+	) "e_1"
+
