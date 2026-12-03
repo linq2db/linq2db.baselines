@@ -29,12 +29,6 @@ FROM
 	"NumberWideningTable" "x"
 
 -- Firebird.2.5 Firebird
-SELECT FIRST 2
-	CAST("x"."Big" AS DOUBLE PRECISION) * 0.5
-FROM
-	"NumberWideningTable" "x"
-
--- Firebird.2.5 Firebird
 DECLARE @half Double
 SET     @half = 0.5
 

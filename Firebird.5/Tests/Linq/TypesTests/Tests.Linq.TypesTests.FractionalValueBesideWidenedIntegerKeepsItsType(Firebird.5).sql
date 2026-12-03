@@ -33,13 +33,6 @@ FROM
 FETCH NEXT 2 ROWS ONLY
 
 -- Firebird.5 Firebird4
-SELECT
-	CAST("x"."Big" AS DOUBLE PRECISION) * 0.5
-FROM
-	"NumberWideningTable" "x"
-FETCH NEXT 2 ROWS ONLY
-
--- Firebird.5 Firebird4
 DECLARE @half Double
 SET     @half = 0.5
 
