@@ -1,7 +1,7 @@
 ﻿-- SQLite.MS SQLite
 SELECT
 	[m_1].[ParentID],
-	[d].[ChildID] / 10
+	([d].[ChildID] - [d].[ChildID] % 10) / 10
 FROM
 	(
 		SELECT DISTINCT
