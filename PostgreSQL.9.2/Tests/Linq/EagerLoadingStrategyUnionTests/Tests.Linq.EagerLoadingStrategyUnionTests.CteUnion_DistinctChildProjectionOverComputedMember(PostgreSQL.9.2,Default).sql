@@ -1,7 +1,7 @@
 ﻿-- PostgreSQL.9.2 PostgreSQL
 SELECT
 	m_1."ParentID",
-	d."ChildID" / 10
+	(d."ChildID" - Floor(d."ChildID"::decimal % 10)::Int) / 10
 FROM
 	(
 		SELECT DISTINCT
