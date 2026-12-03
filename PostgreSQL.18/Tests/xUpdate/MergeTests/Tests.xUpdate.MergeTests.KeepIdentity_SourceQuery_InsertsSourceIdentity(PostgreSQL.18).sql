@@ -67,9 +67,10 @@ LIMIT 2
 
 -- PostgreSQL.18 PostgreSQL12
 SELECT
-	t."Id"
+	t1."Id",
+	t1."Value"
 FROM
-	"KeepIdentityTarget" t
+	"KeepIdentityTarget" t1
 ORDER BY
-	t."Id"
+	t1."Id"
 
