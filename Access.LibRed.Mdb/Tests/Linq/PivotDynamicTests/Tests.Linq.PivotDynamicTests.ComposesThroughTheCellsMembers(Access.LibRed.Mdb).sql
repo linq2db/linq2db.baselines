@@ -14,8 +14,7 @@ HAVING
 -- Access.LibRed.Mdb Access.LibRed AccessLibRed
 SELECT
 	[r].[Key_1],
-	[r].[Y2000],
-	[r].[Y2010]
+	[r].[Y2000]
 FROM
 	(
 		SELECT
@@ -23,11 +22,7 @@ FROM
 				WHEN [g_1].[Year] = 2000 THEN [g_1].[Amount]
 				ELSE NULL
 			END) as [Y2000],
-			[g_1].[Category] as [Key_1],
-			SUM(CASE
-				WHEN [g_1].[Year] = 2010 THEN [g_1].[Amount]
-				ELSE NULL
-			END) as [Y2010]
+			[g_1].[Category] as [Key_1]
 		FROM
 			[CategorySales] [g_1]
 		GROUP BY
