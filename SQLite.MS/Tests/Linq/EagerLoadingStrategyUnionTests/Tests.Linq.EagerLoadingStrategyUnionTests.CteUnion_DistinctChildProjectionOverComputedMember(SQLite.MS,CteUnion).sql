@@ -14,7 +14,7 @@ AS MATERIALIZED
 AS
 (
 	SELECT
-		[d].[ChildID] / 10,
+		([d].[ChildID] - [d].[ChildID] % 10) / 10,
 		0,
 		[kd].[v0ParentID]
 	FROM
