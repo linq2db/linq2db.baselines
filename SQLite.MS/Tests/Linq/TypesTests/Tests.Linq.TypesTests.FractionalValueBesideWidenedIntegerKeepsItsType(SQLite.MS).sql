@@ -33,13 +33,6 @@ FROM
 LIMIT 2
 
 -- SQLite.MS SQLite
-SELECT
-	CAST([x].[Big] AS Float) * 0.5
-FROM
-	[NumberWideningTable] [x]
-LIMIT 2
-
--- SQLite.MS SQLite
 DECLARE @half Real -- Double
 SET     @half = 0.5
 
