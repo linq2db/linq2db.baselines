@@ -14,7 +14,7 @@ CTE_2 ("Detail_K", "field", "Key_1")
 AS
 (
 	SELECT
-		"d"."ChildID" / 10,
+		("d"."ChildID" - Mod("d"."ChildID", 10)) / 10,
 		0,
 		"kd"."v0ParentID"
 	FROM

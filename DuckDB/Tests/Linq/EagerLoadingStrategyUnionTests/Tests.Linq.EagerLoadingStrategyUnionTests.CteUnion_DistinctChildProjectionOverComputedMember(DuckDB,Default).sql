@@ -13,7 +13,7 @@ FROM
 	) m_1
 		INNER JOIN LATERAL (
 			SELECT DISTINCT
-				d.ChildID // 10 as K_1
+				(d.ChildID - d.ChildID % 10) // 10 as K_1
 			FROM
 				Child d
 			WHERE

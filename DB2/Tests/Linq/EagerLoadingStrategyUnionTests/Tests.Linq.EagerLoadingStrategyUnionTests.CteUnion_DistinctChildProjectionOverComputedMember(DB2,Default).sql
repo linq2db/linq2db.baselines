@@ -1,7 +1,7 @@
 ﻿-- DB2 DB2.LUW DB2LUW
 SELECT
 	"m_1"."ParentID",
-	"d"."ChildID" / 10
+	("d"."ChildID" - Mod("d"."ChildID", 10)) / 10
 FROM
 	(
 		SELECT DISTINCT
