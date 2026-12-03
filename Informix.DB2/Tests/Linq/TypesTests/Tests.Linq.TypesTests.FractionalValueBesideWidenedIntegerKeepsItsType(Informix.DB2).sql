@@ -29,12 +29,6 @@ FROM
 	NumberWideningTable x
 
 -- Informix.DB2 Informix
-SELECT FIRST 2
-	x.Big::Float * 0.5
-FROM
-	NumberWideningTable x
-
--- Informix.DB2 Informix
 DECLARE @half Double(8)
 SET     @half = 0.5
 
