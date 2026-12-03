@@ -66,9 +66,10 @@ LIMIT 2
 
 -- DuckDB
 SELECT
-	t.Id
+	t1.Id,
+	t1."Value"
 FROM
-	KeepIdentityTarget t
+	KeepIdentityTarget t1
 ORDER BY
-	t.Id
+	t1.Id
 
