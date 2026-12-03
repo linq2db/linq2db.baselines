@@ -33,13 +33,6 @@ FROM
 LIMIT 2
 
 -- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
-SELECT
-	CAST(`x`.`Big` AS DOUBLE) * 0.5
-FROM
-	`NumberWideningTable` `x`
-LIMIT 2
-
--- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
 DECLARE @half Double
 SET     @half = 0.5
 

@@ -33,13 +33,6 @@ FROM
 LIMIT 2
 
 -- MySql.5.7 MySql.5.7.MySql.Data MySql57
-SELECT
-	CAST(`x`.`Big` AS DECIMAL(29, 10)) * 0.5
-FROM
-	`NumberWideningTable` `x`
-LIMIT 2
-
--- MySql.5.7 MySql.5.7.MySql.Data MySql57
 DECLARE @half Double
 SET     @half = 0.5
 
