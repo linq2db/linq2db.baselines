@@ -5,7 +5,7 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			c_1."Id" / 10 as "Kids"
+			(c_1."Id" - Floor(c_1."Id"::decimal % 10)::Int) / 10 as "Kids"
 		FROM
 			"SetChild" c_1
 	) m_1
@@ -13,8 +13,8 @@ FROM
 
 -- PostgreSQL.17 PostgreSQL.15 PostgreSQL12
 SELECT DISTINCT
-	x."Id" / 10,
-	x."Id" / 10
+	(x."Id" - Floor(x."Id"::decimal % 10)::Int) / 10,
+	(x."Id" - Floor(x."Id"::decimal % 10)::Int) / 10
 FROM
 	"SetChild" x
 
