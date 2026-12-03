@@ -20,7 +20,6 @@ FROM
 		SELECT
 			op.Id as OrderPeriodId,
 			vpc.CategoryId as CategoryId,
-			pop.ProductId as ProductId,
 			COALESCE(pcc.PeriodOrderLimit,0) as MaxCapacity,
 			COALESCE(CASE
 				WHEN vsp.Id IS NULL THEN NULL
