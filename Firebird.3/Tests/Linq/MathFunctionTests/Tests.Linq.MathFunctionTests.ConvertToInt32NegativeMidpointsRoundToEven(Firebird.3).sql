@@ -14,11 +14,3 @@ FROM
 ORDER BY
 	"r"."Id"
 
--- Firebird.3 Firebird3
-SELECT
-	"t1"."Id",
-	"t1".D,
-	"t1".F
-FROM
-	"MidpointValues" "t1"
-
