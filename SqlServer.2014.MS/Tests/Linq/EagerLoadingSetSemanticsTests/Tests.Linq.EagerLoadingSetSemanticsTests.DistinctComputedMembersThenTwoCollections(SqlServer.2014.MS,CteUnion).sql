@@ -8,7 +8,7 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			[x].[Id] / 10 as [K_1],
+			([x].[Id] - [x].[Id] % 10) / 10 as [K_1],
 			[x].[Id] % 2 as [P]
 		FROM
 			[SetChild] [x]
