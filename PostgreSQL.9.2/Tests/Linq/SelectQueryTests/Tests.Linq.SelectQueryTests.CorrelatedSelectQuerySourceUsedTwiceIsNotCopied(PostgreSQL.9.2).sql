@@ -1,0 +1,28 @@
+﻿-- PostgreSQL.9.2 PostgreSQL
+SELECT
+	t1."ParentID",
+	CASE
+		WHEN t1."ChildID" IS NOT NULL THEN 'a'
+		ELSE 'b'
+	END,
+	CASE
+		WHEN t1."ChildID" IS NOT NULL THEN 'c'
+		ELSE 'd'
+	END
+FROM
+	(
+		SELECT
+			p."ParentID",
+			(
+				SELECT
+					c_1."ChildID"
+				FROM
+					"Child" c_1
+				WHERE
+					c_1."ParentID" = p."ParentID"
+				LIMIT 1
+			) as "ChildID"
+		FROM
+			"Parent" p
+	) t1
+
