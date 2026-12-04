@@ -1,0 +1,24 @@
+﻿-- Access.Jet.Odbc AccessODBC
+SELECT DISTINCT
+	([x].[Id] - [x].[Id] MOD 10) / 10
+FROM
+	[SetChild] [x]
+WHERE
+	EXISTS(
+		SELECT
+			*
+		FROM
+			[SetChild] [c_1]
+		WHERE
+			[c_1].[ParentId] <> 1 AND ([x].[Id] - [x].[Id] MOD 10) / 10 = [c_1].[ParentId]
+	)
+
+-- Access.Jet.Odbc AccessODBC
+SELECT
+	[c_1].[ParentId],
+	[c_1].[Id]
+FROM
+	[SetChild] [c_1]
+WHERE
+	[c_1].[ParentId] IN (2, 3, 4)
+
