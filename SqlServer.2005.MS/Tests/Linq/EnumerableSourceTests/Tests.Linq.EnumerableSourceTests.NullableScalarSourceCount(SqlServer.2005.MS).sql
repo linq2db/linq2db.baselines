@@ -1,0 +1,24 @@
+﻿-- SqlServer.2005.MS SqlServer.2005
+SELECT
+	COUNT(*)
+FROM
+	(
+		SELECT CAST(NULL AS Int) AS [item]
+		UNION ALL
+		SELECT 1
+		UNION ALL
+		SELECT NULL) [t1]
+
+-- SqlServer.2005.MS SqlServer.2005
+SELECT
+	COUNT(*)
+FROM
+	(
+		SELECT CAST(NULL AS Int) AS [item]
+		UNION ALL
+		SELECT 1
+		UNION ALL
+		SELECT NULL) [t1]
+WHERE
+	[t1].[item] IS NULL
+
