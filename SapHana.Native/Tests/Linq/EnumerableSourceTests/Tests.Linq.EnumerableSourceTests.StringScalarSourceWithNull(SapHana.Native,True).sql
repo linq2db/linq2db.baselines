@@ -1,0 +1,13 @@
+﻿-- SapHana.Native SapHana
+SELECT
+	"n"."item",
+	"p"."PersonID"
+FROM
+	(
+		SELECT NULL AS "item" FROM DUMMY
+		UNION ALL
+		SELECT 'John' FROM DUMMY
+		UNION ALL
+		SELECT 'Jane' FROM DUMMY) "n"
+		INNER JOIN "Person" "p" ON "p"."FirstName" = "n"."item" OR "n"."item" IS NULL
+
