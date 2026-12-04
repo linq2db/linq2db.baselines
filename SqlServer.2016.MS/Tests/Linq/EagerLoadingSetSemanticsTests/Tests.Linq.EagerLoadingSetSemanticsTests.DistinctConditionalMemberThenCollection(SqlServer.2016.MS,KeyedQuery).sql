@@ -1,6 +1,5 @@
 ﻿-- SqlServer.2016.MS SqlServer.2016
 SELECT DISTINCT
-	IIF([x].[Id] > 25, 3, [x].[ParentId]),
 	IIF([x].[Id] > 25, 3, [x].[ParentId])
 FROM
 	[SetChild] [x]
