@@ -14,11 +14,3 @@ FROM
 ORDER BY
 	[r].[Id]
 
--- SQLite.Classic.MPM SQLite.Classic SQLite
-SELECT
-	[t1].[Id],
-	[t1].[D],
-	[t1].[F]
-FROM
-	[MidpointValues] [t1]
-
