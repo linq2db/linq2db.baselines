@@ -9,10 +9,3 @@ FROM
 ORDER BY
 	[r].[Id]
 
--- SqlServer.2019
-SELECT
-	[t1].[Id],
-	[t1].[D]
-FROM
-	[HeadroomValues] [t1]
-
