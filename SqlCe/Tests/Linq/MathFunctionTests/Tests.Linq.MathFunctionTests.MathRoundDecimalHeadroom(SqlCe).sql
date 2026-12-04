@@ -15,10 +15,3 @@ FROM
 ORDER BY
 	[r].[Id]
 
--- SqlCe
-SELECT
-	[t1].[Id],
-	[t1].[D]
-FROM
-	[HeadroomValues] [t1]
-
