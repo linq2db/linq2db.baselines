@@ -30,7 +30,7 @@ SELECT
 	Abs(Coalesce(j.Value1, 0)) + 1 as AbsPlus,
 	'x'u || Unwrap(CAST(Coalesce(j.Value1, 0) AS Text)) as c1,
 	ABS(Coalesce(j.Value1, 0)) + 1 as Function_1,
-	Unwrap(CAST(Coalesce(j.Value1, 0) AS Double)) + 1 as Cast_1,
+	Unwrap(CAST(Coalesce(j.Value1, 0) AS Double)) + Double('1') as Cast_1,
 	CASE
 		WHEN e.Id > 0 THEN Coalesce(j.Value1, 0)
 		ELSE 5

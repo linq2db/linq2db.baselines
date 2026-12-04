@@ -1,0 +1,44 @@
+﻿-- PostgreSQL.9.3 PostgreSQL
+DECLARE @half Double
+SET     @half = 0.5
+
+SELECT
+	x."Value"::Float * :half
+FROM
+	"NumberWideningTable" x
+LIMIT 2
+
+-- PostgreSQL.9.3 PostgreSQL
+SELECT
+	x."Value"::Float * 0.5
+FROM
+	"NumberWideningTable" x
+LIMIT 2
+
+-- PostgreSQL.9.3 PostgreSQL
+DECLARE @half Double
+SET     @half = 0.5
+
+SELECT
+	x."Nullable"::Float * :half
+FROM
+	"NumberWideningTable" x
+LIMIT 2
+
+-- PostgreSQL.9.3 PostgreSQL
+SELECT
+	x."Small"::Float * 1.5
+FROM
+	"NumberWideningTable" x
+LIMIT 2
+
+-- PostgreSQL.9.3 PostgreSQL
+DECLARE @half Double
+SET     @half = 0.5
+
+SELECT
+	x."Value"::Float - :half
+FROM
+	"NumberWideningTable" x
+LIMIT 2
+
