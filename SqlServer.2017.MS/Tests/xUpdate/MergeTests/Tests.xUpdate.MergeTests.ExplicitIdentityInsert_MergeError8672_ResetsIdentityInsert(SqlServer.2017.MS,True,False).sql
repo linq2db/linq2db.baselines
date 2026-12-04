@@ -1,0 +1,91 @@
+﻿-- SqlServer.2017.MS SqlServer.2017
+INSERT INTO [IdentityInsertLeak]
+(
+	[Value]
+)
+VALUES
+(
+	N'1'
+)
+
+-- SqlServer.2017.MS SqlServer.2017
+EXEC sp_executesql N'SET IDENTITY_INSERT [IdentityInsertLeak] ON;
+MERGE INTO [IdentityInsertLeak] [Target]
+USING (VALUES
+	(1,N''a''), (1,N''b''), (5,N''c'')
+) [Source]
+(
+	[Id],
+	[Value_1]
+)
+ON ([Target].[Id] = [Source].[Id])
+
+WHEN MATCHED THEN
+UPDATE
+SET
+	[Value] = Coalesce([Source].[Value_1], N'''') + N''!''
+
+WHEN NOT MATCHED THEN
+INSERT
+(
+	[Id],
+	[Value]
+)
+VALUES
+(
+	[Source].[Id],
+	Coalesce([Source].[Value_1], N'''') + N''!''
+)
+;
+SET IDENTITY_INSERT [IdentityInsertLeak] OFF'
+
+-- SqlServer.2017.MS SqlServer.2017
+INSERT INTO [IdentityInsertLeak]
+(
+	[Value]
+)
+VALUES
+(
+	N'after'
+)
+
+-- SqlServer.2017.MS SqlServer.2017
+EXEC sp_executesql N'SET IDENTITY_INSERT [IdentityInsertLeakOther] ON;
+MERGE INTO [IdentityInsertLeakOther] [Target]
+USING (VALUES
+	(100,N''100'')
+) [Source]
+(
+	[Id],
+	[Value_1]
+)
+ON ([Target].[Id] = [Source].[Id])
+
+WHEN NOT MATCHED THEN
+INSERT
+(
+	[Id],
+	[Value]
+)
+VALUES
+(
+	[Source].[Id],
+	[Source].[Value_1]
+)
+;
+SET IDENTITY_INSERT [IdentityInsertLeakOther] OFF'
+
+-- SqlServer.2017.MS SqlServer.2017
+SELECT
+	[r].[Id]
+FROM
+	[IdentityInsertLeakOther] [r]
+
+-- SqlServer.2017.MS SqlServer.2017
+SELECT
+	COUNT(*)
+FROM
+	[IdentityInsertLeak] [r]
+WHERE
+	[r].[Value] = N'after'
+

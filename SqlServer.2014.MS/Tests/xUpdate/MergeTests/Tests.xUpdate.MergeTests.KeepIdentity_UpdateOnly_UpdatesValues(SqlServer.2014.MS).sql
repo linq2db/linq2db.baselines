@@ -1,0 +1,43 @@
+﻿-- SqlServer.2014.MS SqlServer.2014
+INSERT INTO [KeepIdentityTarget]
+(
+	[Value]
+)
+VALUES
+(
+	1
+)
+
+-- SqlServer.2014.MS SqlServer.2014
+SELECT TOP (2)
+	[t1].[Id],
+	[t1].[Value]
+FROM
+	[KeepIdentityTarget] [t1]
+
+-- SqlServer.2014.MS SqlServer.2014
+MERGE INTO [KeepIdentityTarget] [Target]
+USING (VALUES
+	(1,20), (101,100), (201,200)
+) [Source]
+(
+	[Id],
+	[Value_1]
+)
+ON ([Target].[Id] = [Source].[Id])
+
+WHEN MATCHED THEN
+UPDATE
+SET
+	[Value] = [Source].[Value_1]
+;
+
+-- SqlServer.2014.MS SqlServer.2014
+SELECT
+	[t1].[Id],
+	[t1].[Value]
+FROM
+	[KeepIdentityTarget] [t1]
+ORDER BY
+	[t1].[Id]
+

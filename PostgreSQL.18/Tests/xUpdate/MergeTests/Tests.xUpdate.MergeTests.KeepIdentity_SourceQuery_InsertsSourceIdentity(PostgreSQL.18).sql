@@ -1,0 +1,76 @@
+﻿-- PostgreSQL.18 PostgreSQL12
+INSERT INTO "KeepIdentityTarget"
+(
+	"Value"
+)
+VALUES
+(
+	1
+)
+
+-- PostgreSQL.18 PostgreSQL12
+SELECT
+	t1."Id",
+	t1."Value"
+FROM
+	"KeepIdentityTarget" t1
+LIMIT 2
+
+-- PostgreSQL.18 PostgreSQL12
+INSERT INTO "KeepIdentitySource"
+(
+	"Value"
+)
+VALUES
+(
+	1
+)
+
+-- PostgreSQL.18 PostgreSQL12
+DECLARE @existingId Integer -- Int32
+SET     @existingId = 1
+
+MERGE INTO "KeepIdentityTarget" "Target"
+USING (
+	SELECT
+		s."Id" + :existingId + 100 as "Id",
+		s."Value" + 100 as "Value_1"
+	FROM
+		"KeepIdentitySource" s
+) "Source"
+(
+	"Id",
+	"Value_1"
+)
+ON ("Target"."Id" = "Source"."Id")
+
+WHEN NOT MATCHED THEN
+INSERT
+(
+	"Id",
+	"Value"
+)
+OVERRIDING SYSTEM VALUE
+VALUES
+(
+	"Source"."Id",
+	"Source"."Value_1"
+)
+
+-- PostgreSQL.18 PostgreSQL12
+SELECT
+	t1."Id",
+	t1."Value"
+FROM
+	"KeepIdentitySource" t1
+LIMIT 2
+
+-- PostgreSQL.18 PostgreSQL12
+SELECT
+	t1."Id",
+	t1."Value"
+FROM
+	"KeepIdentityTarget" t1
+ORDER BY
+	t1."Id"
+
