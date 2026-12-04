@@ -1,0 +1,24 @@
+﻿-- MySql.5.7 MySql.5.7.MySql.Data MySql57
+SELECT
+	COUNT(*)
+FROM
+	(
+		SELECT CAST(NULL AS SIGNED) AS `item`
+		UNION ALL
+		SELECT 1
+		UNION ALL
+		SELECT NULL) `t1`
+
+-- MySql.5.7 MySql.5.7.MySql.Data MySql57
+SELECT
+	COUNT(*)
+FROM
+	(
+		SELECT CAST(NULL AS SIGNED) AS `item`
+		UNION ALL
+		SELECT 1
+		UNION ALL
+		SELECT NULL) `t1`
+WHERE
+	`t1`.`item` IS NULL
+
