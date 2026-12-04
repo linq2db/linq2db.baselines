@@ -1,8 +1,8 @@
 ﻿-- SqlServer.2014
-SET IDENTITY_INSERT [IdentityInsertLeak] ON;
+EXEC sp_executesql N'SET IDENTITY_INSERT [IdentityInsertLeak] ON;
 MERGE INTO [IdentityInsertLeak] [Target]
 USING (VALUES
-	(N'a',7), (N'b',7)
+	(N''a'',7), (N''b'',7)
 ) [Source]
 (
 	[Value_1],
@@ -22,10 +22,7 @@ VALUES
 	[Source].[Value_1]
 )
 ;
-SET IDENTITY_INSERT [IdentityInsertLeak] OFF
-
--- SqlServer.2014
-SET IDENTITY_INSERT [IdentityInsertLeak] OFF
+SET IDENTITY_INSERT [IdentityInsertLeak] OFF'
 
 -- SqlServer.2014
 INSERT INTO [IdentityInsertLeak]
@@ -38,10 +35,10 @@ VALUES
 )
 
 -- SqlServer.2014
-SET IDENTITY_INSERT [IdentityInsertLeakOther] ON;
+EXEC sp_executesql N'SET IDENTITY_INSERT [IdentityInsertLeakOther] ON;
 MERGE INTO [IdentityInsertLeakOther] [Target]
 USING (VALUES
-	(100,N'100')
+	(100,N''100'')
 ) [Source]
 (
 	[Id],
@@ -61,7 +58,7 @@ VALUES
 	[Source].[Value_1]
 )
 ;
-SET IDENTITY_INSERT [IdentityInsertLeakOther] OFF
+SET IDENTITY_INSERT [IdentityInsertLeakOther] OFF'
 
 -- SqlServer.2014
 SELECT
