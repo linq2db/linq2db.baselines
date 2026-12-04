@@ -18,10 +18,3 @@ FROM
 ORDER BY
 	r."Id"
 
--- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
-SELECT
-	t1."Id",
-	t1."D"
-FROM
-	"HeadroomValues" t1
-
