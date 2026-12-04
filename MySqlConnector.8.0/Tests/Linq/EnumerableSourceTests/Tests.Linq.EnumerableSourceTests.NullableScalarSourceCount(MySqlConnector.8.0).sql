@@ -1,0 +1,24 @@
+﻿-- MySqlConnector.8.0 MySql.8.0.MySqlConnector MySql80
+SELECT
+	COUNT(*)
+FROM
+	(
+		SELECT CAST(NULL AS SIGNED) AS `item`
+		UNION ALL
+		SELECT 1
+		UNION ALL
+		SELECT NULL) `t1`
+
+-- MySqlConnector.8.0 MySql.8.0.MySqlConnector MySql80
+SELECT
+	COUNT(*)
+FROM
+	(
+		SELECT CAST(NULL AS SIGNED) AS `item`
+		UNION ALL
+		SELECT 1
+		UNION ALL
+		SELECT NULL) `t1`
+WHERE
+	`t1`.`item` IS NULL
+
