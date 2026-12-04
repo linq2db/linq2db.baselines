@@ -1,16 +1,16 @@
 ﻿-- SqlServer.2016.MS SqlServer.2016
 SELECT
 	[p].[Id],
-	[x_1].[Kids]
+	(
+		SELECT DISTINCT
+			([x].[Id] - [x].[Id] % 10) / 10
+		FROM
+			[SetChild] [x]
+		WHERE
+			([x].[Id] - [x].[Id] % 10) / 10 = [p].[Id]
+	)
 FROM
 	[SetParent] [p]
-		LEFT JOIN (
-			SELECT DISTINCT
-				[x].[Id] / 10 as [K_1],
-				[x].[Id] / 10 as [Kids]
-			FROM
-				[SetChild] [x]
-		) [x_1] ON [x_1].[Kids] = [p].[Id]
 
 -- SqlServer.2016.MS SqlServer.2016
 SELECT
