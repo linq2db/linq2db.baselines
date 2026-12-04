@@ -76,9 +76,10 @@ SET IDENTITY_INSERT [KeepIdentityTarget] OFF
 
 -- SqlServer.2008
 SELECT
-	[t].[Id]
+	[t1].[Id],
+	[t1].[Value]
 FROM
-	[KeepIdentityTarget] [t]
+	[KeepIdentityTarget] [t1]
 ORDER BY
-	[t].[Id]
+	[t1].[Id]
 
