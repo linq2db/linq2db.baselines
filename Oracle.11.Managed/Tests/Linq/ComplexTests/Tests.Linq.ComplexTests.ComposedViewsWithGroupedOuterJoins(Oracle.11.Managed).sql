@@ -9,15 +9,9 @@ SELECT
 	r."MaxCapacity",
 	r."Quantity",
 	r."MaxCapacity" - r."Quantity",
-	CASE
-		WHEN v2."Id" IS NULL THEN NULL
-		ELSE COALESCE(CAST(vpcc."PeriodOrderLimit" AS Int),0)
-	END,
+	COALESCE(CAST(vpcc."PeriodOrderLimit" AS Int),0),
 	vsopc."Quantity",
-	CASE
-		WHEN v2."Id" IS NULL THEN NULL
-		ELSE COALESCE(CAST(vpcc."PeriodOrderLimit" AS Int),0) - Coalesce(vsopc."Quantity", 0)
-	END
+	COALESCE(CAST(vpcc."PeriodOrderLimit" AS Int),0) - Coalesce(vsopc."Quantity", 0)
 FROM
 	(
 		SELECT
@@ -25,10 +19,7 @@ FROM
 			vpc."CategoryId",
 			pop."ProductId",
 			COALESCE(CAST(pcc."PeriodOrderLimit" AS Int),0) as "MaxCapacity",
-			COALESCE(CASE
-				WHEN vsp."Id" IS NULL THEN NULL
-				ELSE COALESCE(vsp."Quantity",0)
-			END,0) as "Quantity"
+			COALESCE(COALESCE(vsp."Quantity",0),0) as "Quantity"
 		FROM
 			"CapacityOrderPeriod" op
 				INNER JOIN "CapacityPeriodProduct" pop ON op."Id" = pop."OrderPeriodId"
