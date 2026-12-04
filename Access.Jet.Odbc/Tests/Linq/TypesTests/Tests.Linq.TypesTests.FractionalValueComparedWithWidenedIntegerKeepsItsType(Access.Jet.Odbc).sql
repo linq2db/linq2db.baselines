@@ -1,0 +1,35 @@
+﻿-- Access.Jet.Odbc AccessODBC
+DECLARE @limit Double
+SET     @limit = 3.5
+
+SELECT
+	COUNT(*)
+FROM
+	[NumberWideningTable] [x]
+WHERE
+	[x].[Value] < ?
+
+-- Access.Jet.Odbc AccessODBC
+SELECT
+	COUNT(*)
+FROM
+	[NumberWideningTable] [x]
+WHERE
+	[x].[Value] < 3.5
+
+-- Access.Jet.Odbc AccessODBC
+SELECT
+	COUNT(*)
+FROM
+	[NumberWideningTable] [x]
+WHERE
+	[x].[Value] < 3.5
+
+-- Access.Jet.Odbc AccessODBC
+SELECT
+	COUNT(*)
+FROM
+	[NumberWideningTable] [x]
+WHERE
+	[x].[Value] = 3.5
+
