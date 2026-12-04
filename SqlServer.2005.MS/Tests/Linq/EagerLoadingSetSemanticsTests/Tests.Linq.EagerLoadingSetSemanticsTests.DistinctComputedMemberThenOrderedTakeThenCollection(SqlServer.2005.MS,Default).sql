@@ -16,9 +16,9 @@ FROM
 				FROM
 					(
 						SELECT DISTINCT
-							[c_1].[Id] / 10 as [K_1]
+							([x].[Id] - [x].[Id] % 10) / 10 as [K_1]
 						FROM
-							[SetChild] [c_1]
+							[SetChild] [x]
 					) [t1]
 				ORDER BY
 					[t1].[K_1]
@@ -31,14 +31,14 @@ DECLARE @take Int -- Int32
 SET     @take = 3
 
 SELECT TOP (@take)
-	[t1].[K_1]
+	[x_1].[K_1]
 FROM
 	(
 		SELECT DISTINCT
-			[x].[Id] / 10 as [K_1]
+			([x].[Id] - [x].[Id] % 10) / 10 as [K_1]
 		FROM
 			[SetChild] [x]
-	) [t1]
+	) [x_1]
 ORDER BY
-	[t1].[K_1]
+	[x_1].[K_1]
 
