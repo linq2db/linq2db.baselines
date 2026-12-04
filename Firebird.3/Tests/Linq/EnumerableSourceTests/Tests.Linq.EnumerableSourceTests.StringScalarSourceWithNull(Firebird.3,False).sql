@@ -1,0 +1,13 @@
+﻿-- Firebird.3 Firebird3
+SELECT
+	"n"."item",
+	"p"."PersonID"
+FROM
+	(
+		SELECT CAST('John' AS VARCHAR(4)) AS "item" FROM rdb$database
+		UNION ALL
+		SELECT NULL FROM rdb$database
+		UNION ALL
+		SELECT CAST('Jane' AS VARCHAR(4)) FROM rdb$database) "n"
+		INNER JOIN "Person" "p" ON "p"."FirstName" = "n"."item" OR "n"."item" IS NULL
+
