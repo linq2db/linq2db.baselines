@@ -2,10 +2,10 @@
 CREATE TRIGGER [IdentityInsertLeak_Insert] ON [IdentityInsertLeak] AFTER INSERT AS BEGIN RAISERROR('trigger error', 16, 1); END
 
 -- SqlServer.2012.MS SqlServer.2012
-SET IDENTITY_INSERT [IdentityInsertLeak] ON;
+EXEC sp_executesql N'SET IDENTITY_INSERT [IdentityInsertLeak] ON;
 MERGE INTO [IdentityInsertLeak] [Target]
 USING (VALUES
-	(10,N'10')
+	(10,N''10'')
 ) [Source]
 (
 	[Id],
@@ -25,10 +25,7 @@ VALUES
 	[Source].[Value_1]
 )
 ;
-SET IDENTITY_INSERT [IdentityInsertLeak] OFF
-
--- SqlServer.2012.MS SqlServer.2012
-SET IDENTITY_INSERT [IdentityInsertLeak] OFF
+SET IDENTITY_INSERT [IdentityInsertLeak] OFF'
 
 -- SqlServer.2012.MS SqlServer.2012
 DROP TRIGGER [IdentityInsertLeak_Insert]
@@ -52,10 +49,10 @@ VALUES
 )
 
 -- SqlServer.2012.MS SqlServer.2012
-SET IDENTITY_INSERT [IdentityInsertLeakOther] ON;
+EXEC sp_executesql N'SET IDENTITY_INSERT [IdentityInsertLeakOther] ON;
 MERGE INTO [IdentityInsertLeakOther] [Target]
 USING (VALUES
-	(100,N'100')
+	(100,N''100'')
 ) [Source]
 (
 	[Id],
@@ -75,7 +72,7 @@ VALUES
 	[Source].[Value_1]
 )
 ;
-SET IDENTITY_INSERT [IdentityInsertLeakOther] OFF
+SET IDENTITY_INSERT [IdentityInsertLeakOther] OFF'
 
 -- SqlServer.2012.MS SqlServer.2012
 SELECT
