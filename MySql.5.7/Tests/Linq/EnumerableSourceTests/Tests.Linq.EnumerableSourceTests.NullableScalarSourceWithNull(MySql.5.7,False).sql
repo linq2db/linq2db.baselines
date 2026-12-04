@@ -1,0 +1,13 @@
+﻿-- MySql.5.7 MySql.5.7.MySql.Data MySql57
+SELECT
+	`k_1`.`item`,
+	`p`.`ParentID`
+FROM
+	(
+		SELECT 1 AS `item`
+		UNION ALL
+		SELECT NULL
+		UNION ALL
+		SELECT 3) `k_1`
+		INNER JOIN `Parent` `p` ON `p`.`Value1` = `k_1`.`item` OR `k_1`.`item` IS NULL
+
