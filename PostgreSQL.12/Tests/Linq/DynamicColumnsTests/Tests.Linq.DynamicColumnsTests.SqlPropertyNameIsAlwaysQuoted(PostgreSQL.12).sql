@@ -1,0 +1,14 @@
+﻿-- PostgreSQL.12 PostgreSQL12
+SELECT
+	x."Id",
+	x."[Id] + 100 AS [Q1], [Region]"
+FROM
+	"QuotedNameRow" x
+
+-- PostgreSQL.12 PostgreSQL12
+SELECT
+	x."Id",
+	x."""Id"" + 100 AS ""Q1"", ""Region"""
+FROM
+	"QuotedNameRow" x
+
