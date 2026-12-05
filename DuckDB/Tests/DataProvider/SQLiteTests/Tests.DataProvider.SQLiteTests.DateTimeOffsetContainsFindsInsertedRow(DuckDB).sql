@@ -1,0 +1,50 @@
+﻿-- DuckDB
+DECLARE $Id INTEGER -- Int32
+SET     $Id = 1
+DECLARE $At TIMESTAMPTZ -- DateTimeOffset
+SET     $At = '2026-03-01 10:00:00+00'::TIMESTAMPTZ
+
+INSERT INTO DateTimeOffsetReading
+(
+	Id,
+	"At"
+)
+VALUES
+(
+	$Id,
+	$At
+)
+
+-- DuckDB
+DECLARE $Id INTEGER -- Int32
+SET     $Id = 2
+DECLARE $At TIMESTAMPTZ -- DateTimeOffset
+SET     $At = '2026-03-01 11:00:00.123456+00'::TIMESTAMPTZ
+
+INSERT INTO DateTimeOffsetReading
+(
+	Id,
+	"At"
+)
+VALUES
+(
+	$Id,
+	$At
+)
+
+-- DuckDB
+SELECT
+	COUNT(*)
+FROM
+	DateTimeOffsetReading r
+WHERE
+	r."At" IN ('2026-03-01 10:00:00+00'::TIMESTAMPTZ, '2026-03-01 11:00:00.123456+00'::TIMESTAMPTZ)
+
+-- DuckDB
+SELECT
+	COUNT(*)
+FROM
+	DateTimeOffsetReading r
+WHERE
+	r."At" NOT IN ('2026-03-01 10:00:00+00'::TIMESTAMPTZ, '2026-03-01 11:00:00.123456+00'::TIMESTAMPTZ)
+
