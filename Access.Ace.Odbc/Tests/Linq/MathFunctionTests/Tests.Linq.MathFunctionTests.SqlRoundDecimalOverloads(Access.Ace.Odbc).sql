@@ -2,9 +2,7 @@
 SELECT
 	[r].[Id],
 	Sgn([r].[D]) * (Int(Abs([r].[D])) + Int((Abs([r].[D]) - Int(Abs([r].[D]))) * 2)),
-	Sgn([r].[D]) * ((Int(Abs([r].[D]) * 10 ^ [r].[P]) + Int((Abs([r].[D]) * 10 ^ [r].[P] - Int(Abs([r].[D]) * 10 ^ [r].[P])) * 2)) / 10 ^ [r].[P]),
-	Round([r].[D], 0),
-	Round([r].[D], [r].[P])
+	Round([r].[D], 0)
 FROM
 	[RoundValues] [r]
 ORDER BY
