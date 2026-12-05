@@ -8,11 +8,3 @@ FROM
 ORDER BY
 	r.Id
 
--- ClickHouse.Driver ClickHouse
-SELECT
-	t1.Id,
-	t1.D,
-	t1.F
-FROM
-	MidpointValues t1
-
