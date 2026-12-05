@@ -12,11 +12,3 @@ FROM
 ORDER BY
 	[r].[Id]
 
--- SqlServer.2014.MS SqlServer.2014
-SELECT
-	[t1].[Id],
-	[t1].[D],
-	[t1].[F]
-FROM
-	[MidpointValues] [t1]
-
