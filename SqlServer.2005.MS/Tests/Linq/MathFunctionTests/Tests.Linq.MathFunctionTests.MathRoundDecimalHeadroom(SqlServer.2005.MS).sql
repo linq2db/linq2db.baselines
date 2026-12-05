@@ -15,10 +15,3 @@ FROM
 ORDER BY
 	[r].[Id]
 
--- SqlServer.2005.MS SqlServer.2005
-SELECT
-	[t1].[Id],
-	[t1].[D]
-FROM
-	[HeadroomValues] [t1]
-
