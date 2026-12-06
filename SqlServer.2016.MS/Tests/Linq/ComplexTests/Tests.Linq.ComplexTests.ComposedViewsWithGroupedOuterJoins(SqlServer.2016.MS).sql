@@ -18,7 +18,8 @@ FROM
 			[op].[Id] as [OrderPeriodId],
 			[vpc].[CategoryId],
 			COALESCE([pcc].[PeriodOrderLimit],0) as [MaxCapacity],
-			COALESCE(IIF([vsp].[Id] IS NULL, NULL, COALESCE([vsp].[Quantity],0)),0) as [Quantity]
+			COALESCE(IIF([vsp].[Id] IS NULL, NULL, COALESCE([vsp].[Quantity],0)),0) as [Quantity],
+			[pop].[ProductId]
 		FROM
 			[CapacityOrderPeriod] [op]
 				INNER JOIN [CapacityPeriodProduct] [pop] ON [op].[Id] = [pop].[OrderPeriodId]
