@@ -24,7 +24,8 @@ FROM
 			COALESCE(CASE
 				WHEN "vsp"."Id" IS NULL THEN NULL
 				ELSE COALESCE("vsp"."Quantity",0)
-			END,0) as "Quantity"
+			END,0) as "Quantity",
+			"pop"."ProductId"
 		FROM
 			"CapacityOrderPeriod" "op"
 				INNER JOIN "CapacityPeriodProduct" "pop" ON "op"."Id" = "pop"."OrderPeriodId"
