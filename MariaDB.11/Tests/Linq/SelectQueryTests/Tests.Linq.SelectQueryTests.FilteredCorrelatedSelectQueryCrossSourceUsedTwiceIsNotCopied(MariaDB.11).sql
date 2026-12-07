@@ -38,3 +38,47 @@ FROM
 				) IS NOT NULL
 	) `t1`
 
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+SELECT
+	`t1`.`ParentID`,
+	`t1`.`Value1`
+FROM
+	`Parent` `t1`
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+SELECT
+	`t1`.`ParentID`,
+	`t1`.`ChildID`
+FROM
+	`Child` `t1`
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+SELECT
+	1 as `c1`
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+SELECT
+	1 as `c1`
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+SELECT
+	1 as `c1`
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+SELECT
+	1 as `c1`
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+SELECT
+	1 as `c1`
+WHERE
+	1 = 0
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+SELECT
+	1 as `c1`
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+SELECT
+	1 as `c1`
+

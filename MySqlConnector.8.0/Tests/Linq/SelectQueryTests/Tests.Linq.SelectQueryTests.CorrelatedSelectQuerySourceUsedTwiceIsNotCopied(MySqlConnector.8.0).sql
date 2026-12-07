@@ -26,3 +26,66 @@ FROM
 			`Parent` `p`
 	) `t1`
 
+-- MySqlConnector.8.0 MySql.8.0.MySqlConnector MySql80
+SELECT
+	`t1`.`ParentID`,
+	`t1`.`Value1`
+FROM
+	`Parent` `t1`
+
+-- MySqlConnector.8.0 MySql.8.0.MySqlConnector MySql80
+SELECT
+	`t1`.`ParentID`,
+	`t1`.`ChildID`
+FROM
+	`Child` `t1`
+
+-- MySqlConnector.8.0 MySql.8.0.MySqlConnector MySql80
+DECLARE @p Int32
+SET     @p = 11
+
+SELECT
+	@p as `c1`
+
+-- MySqlConnector.8.0 MySql.8.0.MySqlConnector MySql80
+DECLARE @p Int32
+SET     @p = 21
+
+SELECT
+	@p as `c1`
+
+-- MySqlConnector.8.0 MySql.8.0.MySqlConnector MySql80
+DECLARE @p Int32
+SET     @p = 31
+
+SELECT
+	@p as `c1`
+
+-- MySqlConnector.8.0 MySql.8.0.MySqlConnector MySql80
+DECLARE @p Int32
+SET     @p = 41
+
+SELECT
+	@p as `c1`
+
+-- MySqlConnector.8.0 MySql.8.0.MySqlConnector MySql80
+DECLARE @p Int32
+SET     @p = NULL
+
+SELECT
+	@p as `c1`
+
+-- MySqlConnector.8.0 MySql.8.0.MySqlConnector MySql80
+DECLARE @p Int32
+SET     @p = 61
+
+SELECT
+	@p as `c1`
+
+-- MySqlConnector.8.0 MySql.8.0.MySqlConnector MySql80
+DECLARE @p Int32
+SET     @p = 77
+
+SELECT
+	@p as `c1`
+
