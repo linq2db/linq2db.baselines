@@ -1,22 +1,22 @@
 ﻿-- YDB Ydb
 SELECT
 	p.ParentID as ParentID,
-	name.FirstName as FirstName
+	n.FirstName as FirstName
 FROM
 	Parent p
-		LEFT JOIN Person name ON name.PersonID = p.ParentID
+		LEFT JOIN Person n ON n.PersonID = p.ParentID
 WHERE
-	name.FirstName < 'A'u OR name.FirstName IS NULL
+	n.FirstName < 'A'u OR n.FirstName IS NULL
 
 -- YDB Ydb
 SELECT
 	p.ParentID as ParentID,
-	name.FirstName as FirstName
+	n.FirstName as FirstName
 FROM
 	Parent p
-		LEFT JOIN Person name ON name.PersonID = p.ParentID
+		LEFT JOIN Person n ON n.PersonID = p.ParentID
 WHERE
-	'A'u > name.FirstName OR name.FirstName IS NULL
+	'A'u > n.FirstName OR n.FirstName IS NULL
 
 -- YDB Ydb
 SELECT
