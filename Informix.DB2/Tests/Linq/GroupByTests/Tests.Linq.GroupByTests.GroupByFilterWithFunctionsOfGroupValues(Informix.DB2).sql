@@ -2,14 +2,13 @@
 SELECT
 	CHAR_LENGTH(g_2.FirstName),
 	CHAR_LENGTH(g_2.MaxLength),
-	g_2.KeyRange
+	g_2.FirstName BETWEEN 'A' AND 'K'
 FROM
 	(
 		SELECT
 			g_1.FirstName,
 			SUM(g_1.PersonID) as Sum_1,
-			MAX(g_1.LastName) as MaxLength,
-			g_1.FirstName BETWEEN 'A' AND 'K' as KeyRange
+			MAX(g_1.LastName) as MaxLength
 		FROM
 			Person g_1
 		GROUP BY
