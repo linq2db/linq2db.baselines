@@ -21,37 +21,14 @@ ORDER BY
 
 -- Firebird.5 Firebird4
 SELECT
-	"k_1"."item",
-	"d"."Id",
-	"d"."DepartmentId",
-	"d"."Name",
-	"d"."Salary"
+	"e"."DepartmentId",
+	"e"."Id",
+	"e"."Name",
+	"e"."Salary"
 FROM
-	(
-		SELECT 101 AS "item" FROM rdb$database
-		UNION ALL
-		SELECT 102 FROM rdb$database
-		UNION ALL
-		SELECT 103 FROM rdb$database
-		UNION ALL
-		SELECT 201 FROM rdb$database
-		UNION ALL
-		SELECT 202 FROM rdb$database
-		UNION ALL
-		SELECT 203 FROM rdb$database
-		UNION ALL
-		SELECT 204 FROM rdb$database
-		UNION ALL
-		SELECT 301 FROM rdb$database
-		UNION ALL
-		SELECT 302 FROM rdb$database
-		UNION ALL
-		SELECT 303 FROM rdb$database
-		UNION ALL
-		SELECT 304 FROM rdb$database
-		UNION ALL
-		SELECT 305 FROM rdb$database) "k_1"
-		INNER JOIN "Employee" "d" ON "d"."DepartmentId" = "k_1"."item"
+	"Employee" "e"
+WHERE
+	"e"."DepartmentId" IN (101, 102, 103, 201, 202, 203, 204, 301, 302, 303, 304, 305)
 ORDER BY
-	"d"."Id"
+	"e"."Id"
 
