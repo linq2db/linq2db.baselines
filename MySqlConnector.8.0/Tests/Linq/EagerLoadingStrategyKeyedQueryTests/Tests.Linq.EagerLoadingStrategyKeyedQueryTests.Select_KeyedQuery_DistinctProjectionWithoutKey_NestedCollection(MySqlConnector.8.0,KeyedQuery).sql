@@ -1,0 +1,23 @@
+﻿-- MySqlConnector.8.0 MySql.8.0.MySqlConnector MySql80
+SELECT
+	`p`.`Id`
+FROM
+	`PkParent` `p`
+
+-- MySqlConnector.8.0 MySql.8.0.MySqlConnector MySql80
+SELECT DISTINCT
+	`c_1`.`ParentId`
+FROM
+	`PkChild` `c_1`
+WHERE
+	`c_1`.`ParentId` IN (1, 2, 3, 4)
+
+-- MySqlConnector.8.0 MySql.8.0.MySqlConnector MySql80
+SELECT
+	`g_1`.`ParentId`,
+	`g_1`.`Id`
+FROM
+	`PkGrandChild` `g_1`
+WHERE
+	`g_1`.`ParentId` IN (1, 2, 3, 4)
+
