@@ -9,16 +9,15 @@ ORDER BY
 
 -- SqlServer.Contained.MS SqlServer.2025
 SELECT
-	[k_1].[item],
+	[a_Logs].[ItemId],
 	[a_Tags].[Id],
 	[a_Tags].[LogId],
 	[a_Tags].[Name]
 FROM
-	(VALUES
-		(1), (2)
-	) [k_1]([item])
-		INNER JOIN [EagerOrderItemLog] [d] ON [k_1].[item] = [d].[ItemId]
-		INNER JOIN [EagerOrderItemTag] [a_Tags] ON [d].[Id] = [a_Tags].[LogId]
+	[EagerOrderItemLog] [a_Logs]
+		INNER JOIN [EagerOrderItemTag] [a_Tags] ON [a_Logs].[Id] = [a_Tags].[LogId]
+WHERE
+	[a_Logs].[ItemId] IN (1, 2)
 ORDER BY
-	[d].[Id] DESC
+	[a_Logs].[Id] DESC
 
