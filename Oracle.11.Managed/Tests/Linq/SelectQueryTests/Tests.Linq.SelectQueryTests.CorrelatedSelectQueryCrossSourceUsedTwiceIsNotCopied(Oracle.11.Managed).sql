@@ -20,3 +20,52 @@ FROM
 				"Child" c_1
 		) t1 ON t1."ParentID" = p."ParentID" AND t1."rn" = 1
 
+-- Oracle.11.Managed Oracle11
+SELECT
+	t1."ParentID",
+	t1."Value1"
+FROM
+	"Parent" t1
+
+-- Oracle.11.Managed Oracle11
+SELECT
+	t1."ParentID",
+	t1."ChildID"
+FROM
+	"Child" t1
+
+-- Oracle.11.Managed Oracle11
+SELECT
+	1
+FROM SYS.DUAL
+
+-- Oracle.11.Managed Oracle11
+SELECT
+	1
+FROM SYS.DUAL
+
+-- Oracle.11.Managed Oracle11
+SELECT
+	1
+FROM SYS.DUAL
+
+-- Oracle.11.Managed Oracle11
+SELECT
+	1
+FROM SYS.DUAL
+
+-- Oracle.11.Managed Oracle11
+SELECT
+	1
+FROM SYS.DUAL
+
+-- Oracle.11.Managed Oracle11
+SELECT
+	1
+FROM SYS.DUAL
+
+-- Oracle.11.Managed Oracle11
+SELECT
+	1
+FROM SYS.DUAL
+

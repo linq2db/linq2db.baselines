@@ -37,3 +37,110 @@ FROM
 		) r
 		INNER JOIN "Child" c_1 ON c_1."ParentID" = p."ParentID"
 
+-- Oracle.11.Managed Oracle11
+SELECT
+	t1."ParentID",
+	t1."Value1"
+FROM
+	"Parent" t1
+
+-- Oracle.11.Managed Oracle11
+SELECT
+	t1."ParentID",
+	t1."ChildID"
+FROM
+	"Child" t1
+
+-- Oracle.11.Managed Oracle11
+SELECT
+	t1."ParentID",
+	t1."ChildID",
+	t1."GrandChildID"
+FROM
+	"GrandChild" t1
+
+-- Oracle.11.Managed Oracle11
+SELECT
+	1
+FROM SYS.DUAL
+
+-- Oracle.11.Managed Oracle11
+SELECT
+	1
+FROM SYS.DUAL
+
+-- Oracle.11.Managed Oracle11
+SELECT
+	1
+FROM SYS.DUAL
+
+-- Oracle.11.Managed Oracle11
+SELECT
+	1
+FROM SYS.DUAL
+
+-- Oracle.11.Managed Oracle11
+SELECT
+	1
+FROM SYS.DUAL
+
+-- Oracle.11.Managed Oracle11
+SELECT
+	1
+FROM SYS.DUAL
+
+-- Oracle.11.Managed Oracle11
+SELECT
+	1
+FROM SYS.DUAL
+
+-- Oracle.11.Managed Oracle11
+SELECT
+	1
+FROM SYS.DUAL
+
+-- Oracle.11.Managed Oracle11
+SELECT
+	1
+FROM SYS.DUAL
+
+-- Oracle.11.Managed Oracle11
+SELECT
+	1
+FROM SYS.DUAL
+
+-- Oracle.11.Managed Oracle11
+SELECT
+	1
+FROM SYS.DUAL
+
+-- Oracle.11.Managed Oracle11
+SELECT
+	1
+FROM SYS.DUAL
+
+-- Oracle.11.Managed Oracle11
+SELECT
+	1
+FROM SYS.DUAL
+
+-- Oracle.11.Managed Oracle11
+SELECT
+	1
+FROM SYS.DUAL
+
+-- Oracle.11.Managed Oracle11
+SELECT
+	1
+FROM SYS.DUAL
+
+-- Oracle.11.Managed Oracle11
+SELECT
+	1
+FROM SYS.DUAL
+
+-- Oracle.11.Managed Oracle11
+SELECT
+	1
+FROM SYS.DUAL
+
