@@ -9,17 +9,12 @@ ORDER BY
 
 -- Oracle.21.Managed Oracle.Managed Oracle12
 SELECT
-	k_1."item",
-	d."Id",
-	d."CompanyId",
-	d."Name",
-	d."IsActive"
+	a_Departments."CompanyId",
+	a_Departments."Id",
+	a_Departments."Name",
+	a_Departments."IsActive"
 FROM
-	(
-		SELECT 1 AS "item" FROM sys.dual
-		UNION ALL
-		SELECT 2 FROM sys.dual
-		UNION ALL
-		SELECT 3 FROM sys.dual) k_1
-		INNER JOIN "Department" d ON k_1."item" = d."CompanyId"
+	"Department" a_Departments
+WHERE
+	a_Departments."CompanyId" IN (1, 2, 3)
 
