@@ -15,3 +15,66 @@ FROM
 				) as "A"
 		) x ON 1=1
 
+-- PostgreSQL.18 PostgreSQL12
+SELECT
+	t1."ParentID",
+	t1."Value1"
+FROM
+	"Parent" t1
+
+-- PostgreSQL.18 PostgreSQL12
+SELECT
+	t1."ParentID",
+	t1."ChildID"
+FROM
+	"Child" t1
+
+-- PostgreSQL.18 PostgreSQL12
+DECLARE @p Integer -- Int32
+SET     @p = 77
+
+SELECT
+	:p
+
+-- PostgreSQL.18 PostgreSQL12
+DECLARE @p Integer -- Int32
+SET     @p = 77
+
+SELECT
+	:p
+
+-- PostgreSQL.18 PostgreSQL12
+DECLARE @p Integer -- Int32
+SET     @p = 77
+
+SELECT
+	:p
+
+-- PostgreSQL.18 PostgreSQL12
+DECLARE @p Integer -- Int32
+SET     @p = 77
+
+SELECT
+	:p
+
+-- PostgreSQL.18 PostgreSQL12
+DECLARE @p Integer -- Int32
+SET     @p = 77
+
+SELECT
+	:p
+
+-- PostgreSQL.18 PostgreSQL12
+DECLARE @p Integer -- Int32
+SET     @p = 77
+
+SELECT
+	:p
+
+-- PostgreSQL.18 PostgreSQL12
+DECLARE @p Integer -- Int32
+SET     @p = 77
+
+SELECT
+	:p
+
