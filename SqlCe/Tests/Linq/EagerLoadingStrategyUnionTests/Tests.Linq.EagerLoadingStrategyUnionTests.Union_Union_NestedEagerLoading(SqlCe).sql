@@ -13,49 +13,29 @@ FROM
 
 -- SqlCe
 SELECT
-	[d].[CompanyId],
-	[d].[Id],
-	[d].[Name]
-FROM
-	[Department] [d]
-WHERE
-	[d].[CompanyId] IN (1, 2, 3)
-ORDER BY
-	[d].[Id]
-
--- SqlCe
-SELECT
-	[k_1].[item],
-	[d].[Id],
+	[m_1].[Id],
+	[d].[Id] as [Id_1],
 	[d].[DepartmentId],
 	[d].[Name],
 	[d].[Salary]
 FROM
-	(
-		SELECT 101 AS [item]
-		UNION ALL
-		SELECT 102 AS [item]
-		UNION ALL
-		SELECT 103 AS [item]
-		UNION ALL
-		SELECT 201 AS [item]
-		UNION ALL
-		SELECT 202 AS [item]
-		UNION ALL
-		SELECT 203 AS [item]
-		UNION ALL
-		SELECT 204 AS [item]
-		UNION ALL
-		SELECT 301 AS [item]
-		UNION ALL
-		SELECT 302 AS [item]
-		UNION ALL
-		SELECT 303 AS [item]
-		UNION ALL
-		SELECT 304 AS [item]
-		UNION ALL
-		SELECT 305 AS [item]) [k_1]
-		INNER JOIN [Employee] [d] ON [k_1].[item] = [d].[DepartmentId]
+	[Department] [m_1]
+		INNER JOIN [Employee] [d] ON [m_1].[Id] = [d].[DepartmentId]
+WHERE
+	[m_1].[CompanyId] IN (1, 2, 3)
 ORDER BY
-	[d].[Id]
+	[d].[Id],
+	[m_1].[Id]
+
+-- SqlCe
+SELECT
+	[a_Departments].[CompanyId],
+	[a_Departments].[Id],
+	[a_Departments].[Name]
+FROM
+	[Department] [a_Departments]
+WHERE
+	[a_Departments].[CompanyId] IN (1, 2, 3)
+ORDER BY
+	[a_Departments].[Id]
 
