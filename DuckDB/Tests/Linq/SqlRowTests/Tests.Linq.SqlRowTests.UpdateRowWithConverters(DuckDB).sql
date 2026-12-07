@@ -1,0 +1,25 @@
+﻿-- DuckDB
+DECLARE $Cents INTEGER -- Int32
+SET     $Cents = 100
+
+UPDATE
+	ConvertedInts
+SET
+	(Cents, Ints) = (src.Cents + $Cents, src.Ints * 100)
+FROM
+	ConvertedInts x
+		LEFT JOIN ConvertedInts src ON src.Id = x.Id - 1
+WHERE
+	x.Id = 2 AND ConvertedInts.Id = x.Id
+
+-- DuckDB
+SELECT
+	x.Id,
+	x.Cents,
+	x.Ints
+FROM
+	ConvertedInts x
+WHERE
+	x.Id = 2
+LIMIT 2
+
