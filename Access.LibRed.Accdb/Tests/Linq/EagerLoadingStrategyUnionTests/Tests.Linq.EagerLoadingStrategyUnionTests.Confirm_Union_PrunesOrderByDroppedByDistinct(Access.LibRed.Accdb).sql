@@ -6,16 +6,14 @@ FROM
 
 -- Access.LibRed.Accdb Access.LibRed AccessLibRed
 SELECT
-	[k_1].[item],
-	[d].[Id],
-	[d].[CompanyId],
-	[d].[Name],
-	[d].[IsActive]
+	[dd].[CompanyId],
+	[dd].[Id],
+	[dd].[Name],
+	[dd].[IsActive]
 FROM
-	(VALUES
-		(1), (2), (3)
-	) [k_1]([item])
-		INNER JOIN [Department] [d] ON ([d].[CompanyId] = [k_1].[item])
+	[Department] [dd]
+WHERE
+	[dd].[CompanyId] IN (1, 2, 3)
 ORDER BY
-	[d].[Id]
+	[dd].[Id]
 

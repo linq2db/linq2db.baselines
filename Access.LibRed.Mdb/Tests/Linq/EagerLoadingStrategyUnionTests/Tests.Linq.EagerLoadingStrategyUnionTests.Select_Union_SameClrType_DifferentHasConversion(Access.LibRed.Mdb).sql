@@ -8,29 +8,25 @@ ORDER BY
 
 -- Access.LibRed.Mdb Access.LibRed AccessLibRed
 SELECT
-	[k_1].[item],
-	[d].[Id],
-	[d].[DepartmentId],
-	[d].[Value]
+	[a].[DepartmentId],
+	[a].[Id],
+	[a].[Value]
 FROM
-	(VALUES
-		(101), (102), (103)
-	) [k_1]([item])
-		INNER JOIN [ConvA] [d] ON ([d].[DepartmentId] = [k_1].[item])
+	[ConvA] [a]
+WHERE
+	[a].[DepartmentId] IN (101, 102, 103)
 ORDER BY
-	[d].[Id]
+	[a].[Id]
 
 -- Access.LibRed.Mdb Access.LibRed AccessLibRed
 SELECT
-	[k_1].[item],
-	[d].[Id],
-	[d].[DepartmentId],
-	[d].[Value]
+	[b].[DepartmentId],
+	[b].[Id],
+	[b].[Value]
 FROM
-	(VALUES
-		(101), (102), (103)
-	) [k_1]([item])
-		INNER JOIN [ConvB] [d] ON ([d].[DepartmentId] = [k_1].[item])
+	[ConvB] [b]
+WHERE
+	[b].[DepartmentId] IN (101, 102, 103)
 ORDER BY
-	[d].[Id]
+	[b].[Id]
 

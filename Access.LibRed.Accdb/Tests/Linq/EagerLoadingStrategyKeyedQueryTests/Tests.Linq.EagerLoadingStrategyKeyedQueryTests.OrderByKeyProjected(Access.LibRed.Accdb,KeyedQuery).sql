@@ -9,13 +9,13 @@ ORDER BY
 
 -- Access.LibRed.Accdb Access.LibRed AccessLibRed
 SELECT
-	[l].[ItemId],
-	[l].[Id],
-	[l].[Log]
+	[a_Logs].[ItemId],
+	[a_Logs].[Id],
+	[a_Logs].[Log]
 FROM
-	[EagerOrderItemLog] [l]
+	[EagerOrderItemLog] [a_Logs]
 WHERE
-	[l].[ItemId] IN (1, 2)
+	[a_Logs].[ItemId] IN (1, 2)
 ORDER BY
-	[l].[Id] DESC
+	[a_Logs].[Id] DESC
 
