@@ -29,3 +29,66 @@ FROM
 					) [t1]
 		) [x_1]
 
+-- SqlCe
+SELECT
+	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
+
+-- SqlCe
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
+
+-- SqlCe
+DECLARE @p Int -- Int32
+SET     @p = 11
+
+SELECT
+	@p
+
+-- SqlCe
+DECLARE @p Int -- Int32
+SET     @p = 21
+
+SELECT
+	@p
+
+-- SqlCe
+DECLARE @p Int -- Int32
+SET     @p = 31
+
+SELECT
+	@p
+
+-- SqlCe
+DECLARE @p Int -- Int32
+SET     @p = 41
+
+SELECT
+	@p
+
+-- SqlCe
+DECLARE @p Int -- Int32
+SET     @p = NULL
+
+SELECT
+	@p
+
+-- SqlCe
+DECLARE @p Int -- Int32
+SET     @p = 61
+
+SELECT
+	@p
+
+-- SqlCe
+DECLARE @p Int -- Int32
+SET     @p = 77
+
+SELECT
+	@p
+
