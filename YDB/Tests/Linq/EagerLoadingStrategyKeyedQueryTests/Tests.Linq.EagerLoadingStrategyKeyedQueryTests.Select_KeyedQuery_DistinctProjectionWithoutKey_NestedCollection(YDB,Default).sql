@@ -1,0 +1,40 @@
+﻿-- YDB Ydb
+SELECT
+	m_1.ParentId as ParentId,
+	m_1.Id as Id,
+	d_2.Id as Id_1
+FROM
+	(
+		SELECT DISTINCT
+			d_1.ParentId as ParentId,
+			p.Id as Id
+		FROM
+			PkParent p
+				INNER JOIN (
+					SELECT DISTINCT
+						d.ParentId as ParentId
+					FROM
+						PkChild d
+				) d_1 ON d_1.ParentId = p.Id
+	) m_1
+		INNER JOIN PkGrandChild d_2 ON d_2.ParentId = m_1.ParentId
+
+-- YDB Ydb
+SELECT
+	m_1.Id as Id,
+	d_1.ParentId as ParentId
+FROM
+	PkParent m_1
+		INNER JOIN (
+			SELECT DISTINCT
+				d.ParentId as ParentId
+			FROM
+				PkChild d
+		) d_1 ON d_1.ParentId = m_1.Id
+
+-- YDB Ydb
+SELECT
+	p.Id as Id
+FROM
+	PkParent p
+

@@ -8,17 +8,21 @@ ORDER BY
 	i.Id
 
 -- YDB Ydb
+DECLARE Ids0_1 Int32
+SET     Ids0_1 = 1
+DECLARE Ids0_2 Int32
+SET     Ids0_2 = 2
+
 SELECT
-	k_1.item as item_1,
+	a_Logs.ItemId as ItemId,
 	a_Tags.Id as Id,
 	a_Tags.LogId as LogId,
 	a_Tags.Name as Name
 FROM
-	(VALUES
-		(1), (2)
-	) k_1(item)
-		INNER JOIN EagerOrderItemLog d ON k_1.item = d.ItemId
-		INNER JOIN EagerOrderItemTag a_Tags ON d.Id = a_Tags.LogId
+	EagerOrderItemLog a_Logs
+		INNER JOIN EagerOrderItemTag a_Tags ON a_Logs.Id = a_Tags.LogId
+WHERE
+	a_Logs.ItemId IN ($Ids0_1, $Ids0_2)
 ORDER BY
-	d.Id DESC
+	a_Logs.Id DESC
 
