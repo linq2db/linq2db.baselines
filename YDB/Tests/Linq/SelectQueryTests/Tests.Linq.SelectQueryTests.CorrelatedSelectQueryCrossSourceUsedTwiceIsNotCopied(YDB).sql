@@ -28,3 +28,45 @@ FROM
 				t1.rn = 1
 		) t2 ON t2.ParentID = p.ParentID
 
+-- YDB Ydb
+SELECT
+	t1.ParentID as ParentID,
+	t1.Value1 as Value1
+FROM
+	Parent t1
+
+-- YDB Ydb
+SELECT
+	t1.ParentID as ParentID,
+	t1.ChildID as ChildID
+FROM
+	Child t1
+
+-- YDB Ydb
+SELECT
+	1 as c1
+
+-- YDB Ydb
+SELECT
+	1 as c1
+
+-- YDB Ydb
+SELECT
+	1 as c1
+
+-- YDB Ydb
+SELECT
+	1 as c1
+
+-- YDB Ydb
+SELECT
+	1 as c1
+
+-- YDB Ydb
+SELECT
+	1 as c1
+
+-- YDB Ydb
+SELECT
+	1 as c1
+
