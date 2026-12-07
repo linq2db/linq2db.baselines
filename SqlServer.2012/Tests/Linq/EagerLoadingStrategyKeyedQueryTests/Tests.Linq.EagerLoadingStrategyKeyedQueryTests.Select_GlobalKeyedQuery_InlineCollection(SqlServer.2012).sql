@@ -9,16 +9,14 @@ ORDER BY
 
 -- SqlServer.2012
 SELECT
-	[k_1].[item],
-	[d].[Id],
 	[d].[CompanyId],
+	[d].[Id],
 	[d].[Name],
 	[d].[IsActive]
 FROM
-	(VALUES
-		(1), (2), (3)
-	) [k_1]([item])
-		INNER JOIN [Department] [d] ON [d].[CompanyId] = [k_1].[item]
+	[Department] [d]
+WHERE
+	[d].[CompanyId] IN (1, 2, 3)
 ORDER BY
 	[d].[Id]
 
