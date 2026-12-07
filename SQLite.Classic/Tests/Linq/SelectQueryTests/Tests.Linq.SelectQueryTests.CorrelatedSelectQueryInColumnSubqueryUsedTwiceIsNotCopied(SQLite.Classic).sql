@@ -27,3 +27,49 @@ SELECT
 FROM
 	[Parent] [p]
 
+-- SQLite.Classic SQLite
+SELECT
+	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
+
+-- SQLite.Classic SQLite
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
+
+-- SQLite.Classic SQLite
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID],
+	[t1].[GrandChildID]
+FROM
+	[GrandChild] [t1]
+
+-- SQLite.Classic SQLite
+SELECT
+	1
+
+-- SQLite.Classic SQLite
+SELECT
+	1
+
+-- SQLite.Classic SQLite
+SELECT
+	1
+
+-- SQLite.Classic SQLite
+SELECT
+	1
+
+-- SQLite.Classic SQLite
+SELECT
+	1
+
+-- SQLite.Classic SQLite
+SELECT
+	1
+
