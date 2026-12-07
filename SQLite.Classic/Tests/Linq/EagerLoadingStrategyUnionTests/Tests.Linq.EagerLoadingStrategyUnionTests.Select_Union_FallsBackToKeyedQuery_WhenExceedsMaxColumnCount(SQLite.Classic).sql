@@ -11,37 +11,27 @@ ORDER BY
 
 -- SQLite.Classic.MaxCol5 SQLite
 SELECT
-	[k_1].[item],
-	[d].[Id],
-	[d].[ParentId],
-	[d].[Name],
-	[d].[Value]
+	[a].[ParentId],
+	[a].[Id],
+	[a].[Name],
+	[a].[Value]
 FROM
-	(
-		SELECT NULL [item] WHERE 1 = 0
-		UNION ALL
-		VALUES
-			(1), (2), (3)
-		) [k_1]
-		INNER JOIN [MaxColChildA] [d] ON [d].[ParentId] = [k_1].[item]
+	[MaxColChildA] [a]
+WHERE
+	[a].[ParentId] IN (1, 2, 3)
 ORDER BY
-	[d].[Id]
+	[a].[Id]
 
 -- SQLite.Classic.MaxCol5 SQLite
 SELECT
-	[k_1].[item],
-	[d].[Id],
-	[d].[ParentId],
-	[d].[Name],
-	[d].[Rate]
+	[b].[ParentId],
+	[b].[Id],
+	[b].[Name],
+	[b].[Rate]
 FROM
-	(
-		SELECT NULL [item] WHERE 1 = 0
-		UNION ALL
-		VALUES
-			(1), (2), (3)
-		) [k_1]
-		INNER JOIN [MaxColChildB] [d] ON [d].[ParentId] = [k_1].[item]
+	[MaxColChildB] [b]
+WHERE
+	[b].[ParentId] IN (1, 2, 3)
 ORDER BY
-	[d].[Id]
+	[b].[Id]
 

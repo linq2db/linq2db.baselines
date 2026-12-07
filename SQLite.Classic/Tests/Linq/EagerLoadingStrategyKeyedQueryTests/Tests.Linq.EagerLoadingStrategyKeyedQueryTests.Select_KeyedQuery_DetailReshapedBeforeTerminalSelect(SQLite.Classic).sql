@@ -1,0 +1,49 @@
+﻿-- SQLite.Classic SQLite
+SELECT
+	[c_1].[Id]
+FROM
+	[Company] [c_1]
+ORDER BY
+	[c_1].[Id]
+
+-- SQLite.Classic SQLite
+SELECT
+	[k_1].[item],
+	[d_1].[S]
+FROM
+	(
+		SELECT NULL [item] WHERE 1 = 0
+		UNION ALL
+		VALUES
+			(1), (2), (3)
+		) [k_1]
+		INNER JOIN (
+			SELECT
+				SUM([d].[Id]) as [S],
+				[d].[CompanyId]
+			FROM
+				[Department] [d]
+			GROUP BY
+				[d].[CompanyId]
+		) [d_1] ON [d_1].[CompanyId] = [k_1].[item]
+
+-- SQLite.Classic SQLite
+SELECT
+	[d].[CompanyId],
+	[d].[Id],
+	[d].[Name],
+	[d].[IsActive]
+FROM
+	[Department] [d]
+WHERE
+	[d].[CompanyId] IN (1, 2, 3)
+
+-- SQLite.Classic SQLite
+SELECT
+	[d].[CompanyId],
+	[d].[Name]
+FROM
+	[Department] [d]
+WHERE
+	[d].[CompanyId] IN (1, 2, 3)
+

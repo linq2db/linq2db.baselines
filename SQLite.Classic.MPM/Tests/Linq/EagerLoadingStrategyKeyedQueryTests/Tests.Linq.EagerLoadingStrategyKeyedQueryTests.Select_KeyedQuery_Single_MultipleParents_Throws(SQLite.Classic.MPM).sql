@@ -8,19 +8,14 @@ LIMIT 2
 
 -- SQLite.Classic.MPM SQLite.Classic SQLite
 SELECT
-	[k_1].[item],
-	[d].[Id],
 	[d].[CompanyId],
+	[d].[Id],
 	[d].[Name],
 	[d].[IsActive]
 FROM
-	(
-		SELECT NULL [item] WHERE 1 = 0
-		UNION ALL
-		VALUES
-			(1), (2)
-		) [k_1]
-		INNER JOIN [Department] [d] ON [d].[CompanyId] = [k_1].[item]
+	[Department] [d]
+WHERE
+	[d].[CompanyId] IN (1, 2)
 ORDER BY
 	[d].[Id]
 
