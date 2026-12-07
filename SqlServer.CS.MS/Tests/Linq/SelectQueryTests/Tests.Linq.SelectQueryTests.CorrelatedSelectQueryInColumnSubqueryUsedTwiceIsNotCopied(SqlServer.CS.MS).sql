@@ -25,3 +25,49 @@ SELECT
 FROM
 	[Parent] [p]
 
+-- SqlServer.CS.MS SqlServer.2025
+SELECT
+	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
+
+-- SqlServer.CS.MS SqlServer.2025
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
+
+-- SqlServer.CS.MS SqlServer.2025
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID],
+	[t1].[GrandChildID]
+FROM
+	[GrandChild] [t1]
+
+-- SqlServer.CS.MS SqlServer.2025
+SELECT
+	1
+
+-- SqlServer.CS.MS SqlServer.2025
+SELECT
+	1
+
+-- SqlServer.CS.MS SqlServer.2025
+SELECT
+	1
+
+-- SqlServer.CS.MS SqlServer.2025
+SELECT
+	1
+
+-- SqlServer.CS.MS SqlServer.2025
+SELECT
+	1
+
+-- SqlServer.CS.MS SqlServer.2025
+SELECT
+	1
+

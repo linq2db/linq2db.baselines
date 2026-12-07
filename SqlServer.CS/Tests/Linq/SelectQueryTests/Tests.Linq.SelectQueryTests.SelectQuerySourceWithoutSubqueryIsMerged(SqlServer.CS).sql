@@ -6,3 +6,59 @@ SELECT
 FROM
 	[Parent] [p]
 
+-- SqlServer.CS SqlServer.2025
+SELECT
+	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
+
+-- SqlServer.CS SqlServer.2025
+DECLARE @p Int -- Int32
+SET     @p = 2
+
+SELECT
+	@p
+
+-- SqlServer.CS SqlServer.2025
+DECLARE @p Int -- Int32
+SET     @p = NULL
+
+SELECT
+	@p
+
+-- SqlServer.CS SqlServer.2025
+DECLARE @p Int -- Int32
+SET     @p = 4
+
+SELECT
+	@p
+
+-- SqlServer.CS SqlServer.2025
+DECLARE @p Int -- Int32
+SET     @p = NULL
+
+SELECT
+	@p
+
+-- SqlServer.CS SqlServer.2025
+DECLARE @p Int -- Int32
+SET     @p = 6
+
+SELECT
+	@p
+
+-- SqlServer.CS SqlServer.2025
+DECLARE @p Int -- Int32
+SET     @p = 7
+
+SELECT
+	@p
+
+-- SqlServer.CS SqlServer.2025
+DECLARE @p Int -- Int32
+SET     @p = 2
+
+SELECT
+	@p
+
