@@ -1,0 +1,19 @@
+﻿-- SqlServer.Contained SqlServer.2025
+SELECT
+	[t1].[Id],
+	[t1].[Flag],
+	[t1].[Dto],
+	[t1].[Dto2],
+	[t1].[Stamp],
+	[t1].[StampN]
+FROM
+	[MixedStampRow] [t1]
+ORDER BY
+	[t1].[Id]
+
+-- SqlServer.Contained SqlServer.2025
+SELECT
+	DatePart(hour, Coalesce([r].[StampN], [r].[Dto]))
+FROM
+	[MixedStampRow] [r]
+
