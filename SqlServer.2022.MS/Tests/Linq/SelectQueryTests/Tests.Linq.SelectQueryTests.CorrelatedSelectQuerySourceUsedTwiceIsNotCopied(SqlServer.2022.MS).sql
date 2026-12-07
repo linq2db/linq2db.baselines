@@ -19,3 +19,66 @@ FROM
 			[Parent] [p]
 	) [t1]
 
+-- SqlServer.2022.MS SqlServer.2022
+SELECT
+	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
+
+-- SqlServer.2022.MS SqlServer.2022
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
+
+-- SqlServer.2022.MS SqlServer.2022
+DECLARE @p Int -- Int32
+SET     @p = 11
+
+SELECT
+	@p
+
+-- SqlServer.2022.MS SqlServer.2022
+DECLARE @p Int -- Int32
+SET     @p = 21
+
+SELECT
+	@p
+
+-- SqlServer.2022.MS SqlServer.2022
+DECLARE @p Int -- Int32
+SET     @p = 31
+
+SELECT
+	@p
+
+-- SqlServer.2022.MS SqlServer.2022
+DECLARE @p Int -- Int32
+SET     @p = 41
+
+SELECT
+	@p
+
+-- SqlServer.2022.MS SqlServer.2022
+DECLARE @p Int -- Int32
+SET     @p = NULL
+
+SELECT
+	@p
+
+-- SqlServer.2022.MS SqlServer.2022
+DECLARE @p Int -- Int32
+SET     @p = 61
+
+SELECT
+	@p
+
+-- SqlServer.2022.MS SqlServer.2022
+DECLARE @p Int -- Int32
+SET     @p = 77
+
+SELECT
+	@p
+

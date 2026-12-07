@@ -15,3 +15,66 @@ FROM
 				) as [A]
 		) [x] ON 1=1
 
+-- SqlServer.2025.MS SqlServer.2025
+SELECT
+	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
+
+-- SqlServer.2025.MS SqlServer.2025
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
+
+-- SqlServer.2025.MS SqlServer.2025
+DECLARE @p Int -- Int32
+SET     @p = 77
+
+SELECT
+	@p
+
+-- SqlServer.2025.MS SqlServer.2025
+DECLARE @p Int -- Int32
+SET     @p = 77
+
+SELECT
+	@p
+
+-- SqlServer.2025.MS SqlServer.2025
+DECLARE @p Int -- Int32
+SET     @p = 77
+
+SELECT
+	@p
+
+-- SqlServer.2025.MS SqlServer.2025
+DECLARE @p Int -- Int32
+SET     @p = 77
+
+SELECT
+	@p
+
+-- SqlServer.2025.MS SqlServer.2025
+DECLARE @p Int -- Int32
+SET     @p = 77
+
+SELECT
+	@p
+
+-- SqlServer.2025.MS SqlServer.2025
+DECLARE @p Int -- Int32
+SET     @p = 77
+
+SELECT
+	@p
+
+-- SqlServer.2025.MS SqlServer.2025
+DECLARE @p Int -- Int32
+SET     @p = 77
+
+SELECT
+	@p
+
