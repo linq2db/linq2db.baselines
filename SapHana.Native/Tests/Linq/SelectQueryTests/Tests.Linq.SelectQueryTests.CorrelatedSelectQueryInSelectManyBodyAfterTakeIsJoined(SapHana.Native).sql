@@ -31,3 +31,110 @@ FROM
 		) "r"
 		INNER JOIN "Child" "c_1" ON "c_1"."ParentID" = "p"."ParentID"
 
+-- SapHana.Native SapHana
+SELECT
+	"t1"."ParentID",
+	"t1"."Value1"
+FROM
+	"Parent" "t1"
+
+-- SapHana.Native SapHana
+SELECT
+	"t1"."ParentID",
+	"t1"."ChildID"
+FROM
+	"Child" "t1"
+
+-- SapHana.Native SapHana
+SELECT
+	"t1"."ParentID",
+	"t1"."ChildID",
+	"t1"."GrandChildID"
+FROM
+	"GrandChild" "t1"
+
+-- SapHana.Native SapHana
+SELECT
+	1
+FROM DUMMY
+
+-- SapHana.Native SapHana
+SELECT
+	1
+FROM DUMMY
+
+-- SapHana.Native SapHana
+SELECT
+	1
+FROM DUMMY
+
+-- SapHana.Native SapHana
+SELECT
+	1
+FROM DUMMY
+
+-- SapHana.Native SapHana
+SELECT
+	1
+FROM DUMMY
+
+-- SapHana.Native SapHana
+SELECT
+	1
+FROM DUMMY
+
+-- SapHana.Native SapHana
+SELECT
+	1
+FROM DUMMY
+
+-- SapHana.Native SapHana
+SELECT
+	1
+FROM DUMMY
+
+-- SapHana.Native SapHana
+SELECT
+	1
+FROM DUMMY
+
+-- SapHana.Native SapHana
+SELECT
+	1
+FROM DUMMY
+
+-- SapHana.Native SapHana
+SELECT
+	1
+FROM DUMMY
+
+-- SapHana.Native SapHana
+SELECT
+	1
+FROM DUMMY
+
+-- SapHana.Native SapHana
+SELECT
+	1
+FROM DUMMY
+
+-- SapHana.Native SapHana
+SELECT
+	1
+FROM DUMMY
+
+-- SapHana.Native SapHana
+SELECT
+	1
+FROM DUMMY
+
+-- SapHana.Native SapHana
+SELECT
+	1
+FROM DUMMY
+
+-- SapHana.Native SapHana
+SELECT
+	1
+FROM DUMMY
+
