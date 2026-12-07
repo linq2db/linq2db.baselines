@@ -9,29 +9,29 @@ ORDER BY
 
 -- Access.LibRed.Accdb Access.LibRed AccessLibRed
 SELECT
-	[d].[CompanyId],
-	[d].[Id],
-	[d].[Name]
-FROM
-	[Department] [d]
-WHERE
-	[d].[CompanyId] IN (1, 2, 3)
-ORDER BY
-	[d].[Id]
-
--- Access.LibRed.Accdb Access.LibRed AccessLibRed
-SELECT
-	[k_1].[item],
-	[d].[Id],
+	[m_1].[Id],
+	[d].[Id] as [Id_1],
 	[d].[DepartmentId],
 	[d].[Name],
 	[d].[Salary]
 FROM
-	(VALUES
-		(101), (102), (103), (201), (202), (203), (204), (301), (302), (303),
-		(304), (305)
-	) [k_1]([item])
-		INNER JOIN [Employee] [d] ON ([k_1].[item] = [d].[DepartmentId])
+	[Department] [m_1]
+		INNER JOIN [Employee] [d] ON ([m_1].[Id] = [d].[DepartmentId])
+WHERE
+	[m_1].[CompanyId] IN (1, 2, 3)
 ORDER BY
-	[d].[Id]
+	[d].[Id],
+	[m_1].[Id]
+
+-- Access.LibRed.Accdb Access.LibRed AccessLibRed
+SELECT
+	[a_Departments].[CompanyId],
+	[a_Departments].[Id],
+	[a_Departments].[Name]
+FROM
+	[Department] [a_Departments]
+WHERE
+	[a_Departments].[CompanyId] IN (1, 2, 3)
+ORDER BY
+	[a_Departments].[Id]
 
