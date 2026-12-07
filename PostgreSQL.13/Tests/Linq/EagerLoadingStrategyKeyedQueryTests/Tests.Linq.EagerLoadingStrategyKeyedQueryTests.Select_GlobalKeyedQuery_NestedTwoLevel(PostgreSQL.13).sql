@@ -21,17 +21,14 @@ ORDER BY
 
 -- PostgreSQL.13 PostgreSQL12
 SELECT
-	k_1.item,
-	d."Id",
-	d."DepartmentId",
-	d."Name",
-	d."Salary"
+	e."DepartmentId",
+	e."Id",
+	e."Name",
+	e."Salary"
 FROM
-	(VALUES
-		(101), (102), (103), (201), (202), (203), (204), (301), (302), (303),
-		(304), (305)
-	) k_1(item)
-		INNER JOIN "Employee" d ON d."DepartmentId" = k_1.item
+	"Employee" e
+WHERE
+	e."DepartmentId" IN (101, 102, 103, 201, 202, 203, 204, 301, 302, 303, 304, 305)
 ORDER BY
-	d."Id"
+	e."Id"
 
