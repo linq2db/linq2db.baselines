@@ -10,38 +10,24 @@ ORDER BY
 -- Informix.DB2 Informix
 SELECT
 	m_1.Id,
-	d_1.Id,
-	d_1.DepartmentId,
-	d_1.Name,
-	d_1.Salary
+	d.Id,
+	d.DepartmentId,
+	d.Name,
+	d.Salary
 FROM
-	(
-		SELECT DISTINCT
-			d.Id
-		FROM
-			(
-				SELECT 1::Int AS "item" FROM table(set{1})
-				UNION ALL
-				SELECT 2::Int FROM table(set{1})
-				UNION ALL
-				SELECT 3::Int FROM table(set{1})) t1
-				INNER JOIN Department d ON t1."item" = d.CompanyId
-	) m_1
-		INNER JOIN Employee d_1 ON m_1.Id = d_1.DepartmentId
+	Department m_1
+		INNER JOIN Employee d ON m_1.Id = d.DepartmentId
+WHERE
+	m_1.CompanyId IN (1, 2, 3)
 
 -- Informix.DB2 Informix
 SELECT
-	k_1."item",
-	d.Id,
-	d.CompanyId,
-	d.Name,
-	d.IsActive
+	a_Departments.CompanyId,
+	a_Departments.Id,
+	a_Departments.Name,
+	a_Departments.IsActive
 FROM
-	(
-		SELECT 1::Int AS "item" FROM table(set{1})
-		UNION ALL
-		SELECT 2::Int FROM table(set{1})
-		UNION ALL
-		SELECT 3::Int FROM table(set{1})) k_1
-		INNER JOIN Department d ON k_1."item" = d.CompanyId
+	Department a_Departments
+WHERE
+	a_Departments.CompanyId IN (1, 2, 3)
 
