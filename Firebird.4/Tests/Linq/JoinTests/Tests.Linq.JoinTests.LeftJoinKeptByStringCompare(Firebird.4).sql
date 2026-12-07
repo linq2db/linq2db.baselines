@@ -1,22 +1,22 @@
 ﻿-- Firebird.4 Firebird4
 SELECT
 	"p"."ParentID",
-	"name"."FirstName"
+	"n"."FirstName"
 FROM
 	"Parent" "p"
-		LEFT JOIN "Person" "name" ON "name"."PersonID" = "p"."ParentID"
+		LEFT JOIN "Person" "n" ON "n"."PersonID" = "p"."ParentID"
 WHERE
-	"name"."FirstName" < 'A' OR "name"."FirstName" IS NULL
+	"n"."FirstName" < 'A' OR "n"."FirstName" IS NULL
 
 -- Firebird.4 Firebird4
 SELECT
 	"p"."ParentID",
-	"name"."FirstName"
+	"n"."FirstName"
 FROM
 	"Parent" "p"
-		LEFT JOIN "Person" "name" ON "name"."PersonID" = "p"."ParentID"
+		LEFT JOIN "Person" "n" ON "n"."PersonID" = "p"."ParentID"
 WHERE
-	'A' > "name"."FirstName" OR "name"."FirstName" IS NULL
+	'A' > "n"."FirstName" OR "n"."FirstName" IS NULL
 
 -- Firebird.4 Firebird4
 SELECT
