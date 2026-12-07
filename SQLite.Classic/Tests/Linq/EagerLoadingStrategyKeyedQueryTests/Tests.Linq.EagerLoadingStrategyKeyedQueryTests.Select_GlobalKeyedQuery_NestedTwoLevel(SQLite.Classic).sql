@@ -21,20 +21,14 @@ ORDER BY
 
 -- SQLite.Classic SQLite
 SELECT
-	[k_1].[item],
-	[d].[Id],
-	[d].[DepartmentId],
-	[d].[Name],
-	[d].[Salary]
+	[e].[DepartmentId],
+	[e].[Id],
+	[e].[Name],
+	[e].[Salary]
 FROM
-	(
-		SELECT NULL [item] WHERE 1 = 0
-		UNION ALL
-		VALUES
-			(101), (102), (103), (201), (202), (203), (204), (301), (302), (303),
-			(304), (305)
-		) [k_1]
-		INNER JOIN [Employee] [d] ON [d].[DepartmentId] = [k_1].[item]
+	[Employee] [e]
+WHERE
+	[e].[DepartmentId] IN (101, 102, 103, 201, 202, 203, 204, 301, 302, 303, 304, 305)
 ORDER BY
-	[d].[Id]
+	[e].[Id]
 
