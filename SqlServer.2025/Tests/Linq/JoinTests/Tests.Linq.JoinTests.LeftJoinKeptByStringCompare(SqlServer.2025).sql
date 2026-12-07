@@ -1,22 +1,22 @@
 ﻿-- SqlServer.2025
 SELECT
 	[p].[ParentID],
-	[name].[FirstName]
+	[n].[FirstName]
 FROM
 	[Parent] [p]
-		LEFT JOIN [Person] [name] ON [name].[PersonID] = [p].[ParentID]
+		LEFT JOIN [Person] [n] ON [n].[PersonID] = [p].[ParentID]
 WHERE
-	[name].[FirstName] < N'A' OR [name].[FirstName] IS NULL
+	[n].[FirstName] < N'A' OR [n].[FirstName] IS NULL
 
 -- SqlServer.2025
 SELECT
 	[p].[ParentID],
-	[name].[FirstName]
+	[n].[FirstName]
 FROM
 	[Parent] [p]
-		LEFT JOIN [Person] [name] ON [name].[PersonID] = [p].[ParentID]
+		LEFT JOIN [Person] [n] ON [n].[PersonID] = [p].[ParentID]
 WHERE
-	N'A' > [name].[FirstName] OR [name].[FirstName] IS NULL
+	N'A' > [n].[FirstName] OR [n].[FirstName] IS NULL
 
 -- SqlServer.2025
 SELECT
