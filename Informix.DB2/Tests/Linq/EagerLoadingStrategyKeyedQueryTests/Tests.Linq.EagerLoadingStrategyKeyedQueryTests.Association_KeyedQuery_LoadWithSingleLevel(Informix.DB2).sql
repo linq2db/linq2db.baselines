@@ -9,17 +9,12 @@ ORDER BY
 
 -- Informix.DB2 Informix
 SELECT
-	k_1."item",
-	d.Id,
-	d.CompanyId,
-	d.Name,
-	d.IsActive
+	a_Departments.CompanyId,
+	a_Departments.Id,
+	a_Departments.Name,
+	a_Departments.IsActive
 FROM
-	(
-		SELECT 1::Int AS "item" FROM table(set{1})
-		UNION ALL
-		SELECT 2::Int FROM table(set{1})
-		UNION ALL
-		SELECT 3::Int FROM table(set{1})) k_1
-		INNER JOIN Department d ON k_1."item" = d.CompanyId
+	Department a_Departments
+WHERE
+	a_Departments.CompanyId IN (1, 2, 3)
 

@@ -8,21 +8,14 @@ ORDER BY
 
 -- Informix.DB2 Informix
 SELECT
-	k_1."item",
-	d.Id,
 	d.CompanyId,
+	d.Id,
 	d.Name,
 	d.IsActive
 FROM
-	(
-		SELECT 1::Int AS "item" FROM table(set{1})
-		UNION ALL
-		SELECT 2::Int FROM table(set{1})
-		UNION ALL
-		SELECT 3::Int FROM table(set{1})) k_1
-		INNER JOIN Department d ON d.CompanyId = k_1."item"
+	Department d
 WHERE
-	d.IsActive
+	d.CompanyId IN (1, 2, 3) AND d.IsActive
 ORDER BY
 	d.Id
 

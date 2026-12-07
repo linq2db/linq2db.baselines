@@ -9,14 +9,14 @@ ORDER BY
 
 -- DB2 DB2.LUW DB2LUW
 SELECT
-	"l"."ItemId",
-	"l"."Id",
-	"l"."Log"
+	"a_Logs"."ItemId",
+	"a_Logs"."Id",
+	"a_Logs"."Log"
 FROM
-	"EagerOrderItemLog" "l"
+	"EagerOrderItemLog" "a_Logs"
 WHERE
-	"l"."ItemId" IN (1, 2)
+	"a_Logs"."ItemId" IN (1, 2)
 ORDER BY
-	"l"."ItemId",
-	"l"."Id" DESC
+	"a_Logs"."ItemId",
+	"a_Logs"."Id" DESC
 

@@ -21,37 +21,14 @@ ORDER BY
 
 -- Informix.DB2 Informix
 SELECT
-	k_1."item",
-	d.Id,
-	d.DepartmentId,
-	d.Name,
-	d.Salary
+	e.DepartmentId,
+	e.Id,
+	e.Name,
+	e.Salary
 FROM
-	(
-		SELECT 101::Int AS "item" FROM table(set{1})
-		UNION ALL
-		SELECT 102::Int FROM table(set{1})
-		UNION ALL
-		SELECT 103::Int FROM table(set{1})
-		UNION ALL
-		SELECT 201::Int FROM table(set{1})
-		UNION ALL
-		SELECT 202::Int FROM table(set{1})
-		UNION ALL
-		SELECT 203::Int FROM table(set{1})
-		UNION ALL
-		SELECT 204::Int FROM table(set{1})
-		UNION ALL
-		SELECT 301::Int FROM table(set{1})
-		UNION ALL
-		SELECT 302::Int FROM table(set{1})
-		UNION ALL
-		SELECT 303::Int FROM table(set{1})
-		UNION ALL
-		SELECT 304::Int FROM table(set{1})
-		UNION ALL
-		SELECT 305::Int FROM table(set{1})) k_1
-		INNER JOIN Employee d ON d.DepartmentId = k_1."item"
+	Employee e
+WHERE
+	e.DepartmentId IN (101, 102, 103, 201, 202, 203, 204, 301, 302, 303, 304, 305)
 ORDER BY
-	d.Id
+	e.Id
 
