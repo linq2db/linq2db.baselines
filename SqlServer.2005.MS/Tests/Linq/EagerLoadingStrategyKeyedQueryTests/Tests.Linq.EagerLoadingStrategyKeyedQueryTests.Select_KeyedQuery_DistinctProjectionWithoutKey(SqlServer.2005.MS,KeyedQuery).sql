@@ -5,24 +5,11 @@ FROM
 	[PkParent] [p]
 
 -- SqlServer.2005.MS SqlServer.2005
-SELECT
-	[k_1].[item],
-	[d_1].[M_1]
+SELECT DISTINCT
+	[c_1].[ParentId],
+	[c_1].[Id] % 2
 FROM
-	(
-		SELECT 1 AS [item]
-		UNION ALL
-		SELECT 2
-		UNION ALL
-		SELECT 3
-		UNION ALL
-		SELECT 4) [k_1]
-		CROSS APPLY (
-			SELECT DISTINCT
-				[d].[Id] % 2 as [M_1]
-			FROM
-				[PkChild] [d]
-			WHERE
-				[d].[ParentId] = [k_1].[item]
-		) [d_1]
+	[PkChild] [c_1]
+WHERE
+	[c_1].[ParentId] IN (1, 2, 3, 4)
 

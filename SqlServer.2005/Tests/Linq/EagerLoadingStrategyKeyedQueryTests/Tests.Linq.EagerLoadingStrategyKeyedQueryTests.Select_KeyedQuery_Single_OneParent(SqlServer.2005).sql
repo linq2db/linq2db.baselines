@@ -9,15 +9,14 @@ WHERE
 
 -- SqlServer.2005
 SELECT
-	[k_1].[item],
-	[d].[Id],
 	[d].[CompanyId],
+	[d].[Id],
 	[d].[Name],
 	[d].[IsActive]
 FROM
-	(
-		SELECT 1 AS [item]) [k_1]
-		INNER JOIN [Department] [d] ON [d].[CompanyId] = [k_1].[item]
+	[Department] [d]
+WHERE
+	[d].[CompanyId] IN (1)
 ORDER BY
 	[d].[Id]
 
