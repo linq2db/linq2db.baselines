@@ -38,3 +38,47 @@ FROM
 				) IS NOT NULL
 	) t1
 
+-- PostgreSQL.9.2 PostgreSQL
+SELECT
+	t1."ParentID",
+	t1."Value1"
+FROM
+	"Parent" t1
+
+-- PostgreSQL.9.2 PostgreSQL
+SELECT
+	t1."ParentID",
+	t1."ChildID"
+FROM
+	"Child" t1
+
+-- PostgreSQL.9.2 PostgreSQL
+SELECT
+	1
+
+-- PostgreSQL.9.2 PostgreSQL
+SELECT
+	1
+
+-- PostgreSQL.9.2 PostgreSQL
+SELECT
+	1
+
+-- PostgreSQL.9.2 PostgreSQL
+SELECT
+	1
+WHERE
+	1 = 0
+
+-- PostgreSQL.9.2 PostgreSQL
+SELECT
+	1
+
+-- PostgreSQL.9.2 PostgreSQL
+SELECT
+	1
+
+-- PostgreSQL.9.2 PostgreSQL
+SELECT
+	1
+
