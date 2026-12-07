@@ -21,3 +21,110 @@ FROM
 	Parent p
 		INNER JOIN Child r ON r.ParentID = p.ParentID
 
+-- Informix.DB2 Informix
+SELECT
+	t1.ParentID,
+	t1.Value1
+FROM
+	Parent t1
+
+-- Informix.DB2 Informix
+SELECT
+	t1.ParentID,
+	t1.ChildID
+FROM
+	Child t1
+
+-- Informix.DB2 Informix
+SELECT
+	t1.ParentID,
+	t1.ChildID,
+	t1.GrandChildID
+FROM
+	GrandChild t1
+
+-- Informix.DB2 Informix
+SELECT
+	1
+FROM table(set{1})
+
+-- Informix.DB2 Informix
+SELECT
+	1
+FROM table(set{1})
+
+-- Informix.DB2 Informix
+SELECT
+	1
+FROM table(set{1})
+
+-- Informix.DB2 Informix
+SELECT
+	1
+FROM table(set{1})
+
+-- Informix.DB2 Informix
+SELECT
+	1
+FROM table(set{1})
+
+-- Informix.DB2 Informix
+SELECT
+	1
+FROM table(set{1})
+
+-- Informix.DB2 Informix
+SELECT
+	1
+FROM table(set{1})
+
+-- Informix.DB2 Informix
+SELECT
+	1
+FROM table(set{1})
+
+-- Informix.DB2 Informix
+SELECT
+	1
+FROM table(set{1})
+
+-- Informix.DB2 Informix
+SELECT
+	1
+FROM table(set{1})
+
+-- Informix.DB2 Informix
+SELECT
+	1
+FROM table(set{1})
+
+-- Informix.DB2 Informix
+SELECT
+	1
+FROM table(set{1})
+
+-- Informix.DB2 Informix
+SELECT
+	1
+FROM table(set{1})
+
+-- Informix.DB2 Informix
+SELECT
+	1
+FROM table(set{1})
+
+-- Informix.DB2 Informix
+SELECT
+	1
+FROM table(set{1})
+
+-- Informix.DB2 Informix
+SELECT
+	1
+FROM table(set{1})
+
+-- Informix.DB2 Informix
+SELECT
+	1
+FROM table(set{1})
+

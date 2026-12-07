@@ -26,3 +26,66 @@ FROM
 			Parent p
 	) t1
 
+-- DuckDB
+SELECT
+	t1.ParentID,
+	t1.Value1
+FROM
+	Parent t1
+
+-- DuckDB
+SELECT
+	t1.ParentID,
+	t1.ChildID
+FROM
+	Child t1
+
+-- DuckDB
+DECLARE $p INTEGER -- Int32
+SET     $p = 11
+
+SELECT
+	$p
+
+-- DuckDB
+DECLARE $p INTEGER -- Int32
+SET     $p = 21
+
+SELECT
+	$p
+
+-- DuckDB
+DECLARE $p INTEGER -- Int32
+SET     $p = 31
+
+SELECT
+	$p
+
+-- DuckDB
+DECLARE $p INTEGER -- Int32
+SET     $p = 41
+
+SELECT
+	$p
+
+-- DuckDB
+DECLARE $p INTEGER -- Int32
+SET     $p = NULL
+
+SELECT
+	$p
+
+-- DuckDB
+DECLARE $p INTEGER -- Int32
+SET     $p = 61
+
+SELECT
+	$p
+
+-- DuckDB
+DECLARE $p INTEGER -- Int32
+SET     $p = 77
+
+SELECT
+	$p
+
