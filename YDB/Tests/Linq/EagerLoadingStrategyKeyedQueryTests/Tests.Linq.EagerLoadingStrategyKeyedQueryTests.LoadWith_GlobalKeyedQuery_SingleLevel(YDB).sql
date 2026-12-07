@@ -8,15 +8,20 @@ ORDER BY
 	t1.Id
 
 -- YDB Ydb
+DECLARE Ids0_1 Int32
+SET     Ids0_1 = 1
+DECLARE Ids0_2 Int32
+SET     Ids0_2 = 2
+DECLARE Ids0_3 Int32
+SET     Ids0_3 = 3
+
 SELECT
-	k_1.item as item_1,
-	d.Id as Id,
-	d.CompanyId as CompanyId,
-	d.Name as Name,
-	d.IsActive as IsActive
+	a_Departments.CompanyId as CompanyId,
+	a_Departments.Id as Id,
+	a_Departments.Name as Name,
+	a_Departments.IsActive as IsActive
 FROM
-	(VALUES
-		(1), (2), (3)
-	) k_1(item)
-		INNER JOIN Department d ON k_1.item = d.CompanyId
+	Department a_Departments
+WHERE
+	a_Departments.CompanyId IN ($Ids0_1, $Ids0_2, $Ids0_3)
 

@@ -8,34 +8,40 @@ ORDER BY
 	t1.Id
 
 -- YDB Ydb
+DECLARE Ids0_1 Int32
+SET     Ids0_1 = 1
+DECLARE Ids0_2 Int32
+SET     Ids0_2 = 2
+DECLARE Ids0_3 Int32
+SET     Ids0_3 = 3
+
 SELECT
 	m_1.Id as Id,
-	d_1.Id as Id_1,
-	d_1.DepartmentId as DepartmentId,
-	d_1.Name as Name,
-	d_1.Salary as Salary
+	d.Id as Id_1,
+	d.DepartmentId as DepartmentId,
+	d.Name as Name,
+	d.Salary as Salary
 FROM
-	(
-		SELECT DISTINCT
-			d.Id as Id
-		FROM
-			(VALUES
-				(1), (2), (3)
-			) t1(item)
-				INNER JOIN Department d ON t1.item = d.CompanyId
-	) m_1
-		INNER JOIN Employee d_1 ON m_1.Id = d_1.DepartmentId
+	Department m_1
+		INNER JOIN Employee d ON m_1.Id = d.DepartmentId
+WHERE
+	m_1.CompanyId IN ($Ids0_1, $Ids0_2, $Ids0_3)
 
 -- YDB Ydb
+DECLARE Ids0_1 Int32
+SET     Ids0_1 = 1
+DECLARE Ids0_2 Int32
+SET     Ids0_2 = 2
+DECLARE Ids0_3 Int32
+SET     Ids0_3 = 3
+
 SELECT
-	k_1.item as item_1,
-	d.Id as Id,
-	d.CompanyId as CompanyId,
-	d.Name as Name,
-	d.IsActive as IsActive
+	a_Departments.CompanyId as CompanyId,
+	a_Departments.Id as Id,
+	a_Departments.Name as Name,
+	a_Departments.IsActive as IsActive
 FROM
-	(VALUES
-		(1), (2), (3)
-	) k_1(item)
-		INNER JOIN Department d ON k_1.item = d.CompanyId
+	Department a_Departments
+WHERE
+	a_Departments.CompanyId IN ($Ids0_1, $Ids0_2, $Ids0_3)
 
