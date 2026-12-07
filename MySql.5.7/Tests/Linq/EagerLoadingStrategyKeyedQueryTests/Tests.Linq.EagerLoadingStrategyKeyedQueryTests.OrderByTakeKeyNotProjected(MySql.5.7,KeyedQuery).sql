@@ -9,16 +9,13 @@ ORDER BY
 
 -- MySql.5.7 MySql.5.7.MySql.Data MySql57
 SELECT
-	`k_1`.`item`,
-	`d`.`Id`,
-	`d`.`ItemId`,
-	`d`.`Log`
+	`a_Logs`.`ItemId`,
+	`a_Logs`.`Id`,
+	`a_Logs`.`Log`
 FROM
-	(
-		SELECT 1 AS `item`
-		UNION ALL
-		SELECT 2) `k_1`
-		INNER JOIN `EagerOrderItemLog` `d` ON `k_1`.`item` = `d`.`ItemId`
+	`EagerOrderItemLog` `a_Logs`
+WHERE
+	`a_Logs`.`ItemId` IN (1, 2)
 ORDER BY
-	`d`.`Id`
+	`a_Logs`.`Id`
 

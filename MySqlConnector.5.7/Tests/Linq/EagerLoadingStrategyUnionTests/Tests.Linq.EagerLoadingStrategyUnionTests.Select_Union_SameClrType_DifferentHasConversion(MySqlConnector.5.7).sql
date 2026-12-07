@@ -8,35 +8,25 @@ ORDER BY
 
 -- MySqlConnector.5.7 MySql.5.7.MySqlConnector MySql57
 SELECT
-	`k_1`.`item`,
-	`d`.`Id`,
-	`d`.`DepartmentId`,
-	`d`.`Value`
+	`a`.`DepartmentId`,
+	`a`.`Id`,
+	`a`.`Value`
 FROM
-	(
-		SELECT 101 AS `item`
-		UNION ALL
-		SELECT 102
-		UNION ALL
-		SELECT 103) `k_1`
-		INNER JOIN `ConvA` `d` ON `d`.`DepartmentId` = `k_1`.`item`
+	`ConvA` `a`
+WHERE
+	`a`.`DepartmentId` IN (101, 102, 103)
 ORDER BY
-	`d`.`Id`
+	`a`.`Id`
 
 -- MySqlConnector.5.7 MySql.5.7.MySqlConnector MySql57
 SELECT
-	`k_1`.`item`,
-	`d`.`Id`,
-	`d`.`DepartmentId`,
-	`d`.`Value`
+	`b`.`DepartmentId`,
+	`b`.`Id`,
+	`b`.`Value`
 FROM
-	(
-		SELECT 101 AS `item`
-		UNION ALL
-		SELECT 102
-		UNION ALL
-		SELECT 103) `k_1`
-		INNER JOIN `ConvB` `d` ON `d`.`DepartmentId` = `k_1`.`item`
+	`ConvB` `b`
+WHERE
+	`b`.`DepartmentId` IN (101, 102, 103)
 ORDER BY
-	`d`.`Id`
+	`b`.`Id`
 
