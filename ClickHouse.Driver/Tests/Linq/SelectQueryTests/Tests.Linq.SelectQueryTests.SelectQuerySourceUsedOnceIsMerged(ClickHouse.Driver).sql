@@ -18,6 +18,48 @@ FROM
 
 -- ClickHouse.Driver ClickHouse
 SELECT
+	t1.ParentID,
+	t1.Value1
+FROM
+	Parent t1
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	t1.ParentID,
+	t1.ChildID
+FROM
+	Child t1
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	11
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	21
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	31
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	41
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	toInt32(NULL)
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	61
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	77
+
+-- ClickHouse.Driver ClickHouse
+SELECT
 	p.ParentID
 FROM
 	Parent p
@@ -35,6 +77,48 @@ ORDER BY
 
 -- ClickHouse.Driver ClickHouse
 SELECT
+	t1.ParentID,
+	t1.Value1
+FROM
+	Parent t1
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	t1.ParentID,
+	t1.ChildID
+FROM
+	Child t1
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	11
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	21
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	31
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	41
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	toInt32(NULL)
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	61
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	77
+
+-- ClickHouse.Driver ClickHouse
+SELECT
 	p.ParentID
 FROM
 	Parent p
@@ -48,6 +132,48 @@ FROM
 		) t1 ON t1.ParentID = p.ParentID AND t1.rn = 1
 WHERE
 	t1.x IS NULL
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	t1.ParentID,
+	t1.Value1
+FROM
+	Parent t1
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	t1.ParentID,
+	t1.ChildID
+FROM
+	Child t1
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	11
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	21
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	31
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	41
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	toInt32(NULL)
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	61
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	77
 
 -- ClickHouse.Driver ClickHouse
 SELECT
@@ -69,6 +195,48 @@ FROM
 
 -- ClickHouse.Driver ClickHouse
 SELECT
+	t1.ParentID,
+	t1.Value1
+FROM
+	Parent t1
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	t1.ParentID,
+	t1.ChildID
+FROM
+	Child t1
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	11
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	21
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	31
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	41
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	toInt32(NULL)
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	61
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	77
+
+-- ClickHouse.Driver ClickHouse
+SELECT
 	p.ParentID,
 	CASE
 		WHEN t1.ChildID IS NOT NULL THEN 'a'
@@ -84,4 +252,46 @@ FROM
 			FROM
 				Child c_1
 		) t1 ON t1.ParentID = p.ParentID AND t1.rn = 1
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	t1.ParentID,
+	t1.Value1
+FROM
+	Parent t1
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	t1.ParentID,
+	t1.ChildID
+FROM
+	Child t1
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	1
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	1
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	1
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	1
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	1
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	1
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	1
 

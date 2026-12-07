@@ -18,6 +18,48 @@ FROM
 
 -- ClickHouse.MySql ClickHouse
 SELECT
+	t1.ParentID,
+	t1.Value1
+FROM
+	Parent t1
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	t1.ParentID,
+	t1.ChildID
+FROM
+	Child t1
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	11
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	21
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	31
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	41
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	toInt32(NULL)
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	61
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	77
+
+-- ClickHouse.MySql ClickHouse
+SELECT
 	p.ParentID
 FROM
 	Parent p
@@ -35,6 +77,48 @@ ORDER BY
 
 -- ClickHouse.MySql ClickHouse
 SELECT
+	t1.ParentID,
+	t1.Value1
+FROM
+	Parent t1
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	t1.ParentID,
+	t1.ChildID
+FROM
+	Child t1
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	11
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	21
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	31
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	41
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	toInt32(NULL)
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	61
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	77
+
+-- ClickHouse.MySql ClickHouse
+SELECT
 	p.ParentID
 FROM
 	Parent p
@@ -48,6 +132,48 @@ FROM
 		) t1 ON t1.ParentID = p.ParentID AND t1.rn = 1
 WHERE
 	t1.x IS NULL
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	t1.ParentID,
+	t1.Value1
+FROM
+	Parent t1
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	t1.ParentID,
+	t1.ChildID
+FROM
+	Child t1
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	11
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	21
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	31
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	41
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	toInt32(NULL)
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	61
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	77
 
 -- ClickHouse.MySql ClickHouse
 SELECT
@@ -69,6 +195,48 @@ FROM
 
 -- ClickHouse.MySql ClickHouse
 SELECT
+	t1.ParentID,
+	t1.Value1
+FROM
+	Parent t1
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	t1.ParentID,
+	t1.ChildID
+FROM
+	Child t1
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	11
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	21
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	31
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	41
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	toInt32(NULL)
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	61
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	77
+
+-- ClickHouse.MySql ClickHouse
+SELECT
 	p.ParentID,
 	CASE
 		WHEN t1.ChildID IS NOT NULL THEN 'a'
@@ -84,4 +252,46 @@ FROM
 			FROM
 				Child c_1
 		) t1 ON t1.ParentID = p.ParentID AND t1.rn = 1
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	t1.ParentID,
+	t1.Value1
+FROM
+	Parent t1
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	t1.ParentID,
+	t1.ChildID
+FROM
+	Child t1
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	1
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	1
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	1
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	1
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	1
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	1
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	1
 

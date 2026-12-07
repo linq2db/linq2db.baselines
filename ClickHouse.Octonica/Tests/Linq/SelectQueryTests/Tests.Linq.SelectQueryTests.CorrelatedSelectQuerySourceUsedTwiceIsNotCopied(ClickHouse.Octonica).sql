@@ -20,3 +20,45 @@ FROM
 				Child c_1
 		) t1 ON t1.ParentID = p.ParentID AND t1.rn = 1
 
+-- ClickHouse.Octonica ClickHouse
+SELECT
+	t1.ParentID,
+	t1.Value1
+FROM
+	Parent t1
+
+-- ClickHouse.Octonica ClickHouse
+SELECT
+	t1.ParentID,
+	t1.ChildID
+FROM
+	Child t1
+
+-- ClickHouse.Octonica ClickHouse
+SELECT
+	11
+
+-- ClickHouse.Octonica ClickHouse
+SELECT
+	21
+
+-- ClickHouse.Octonica ClickHouse
+SELECT
+	31
+
+-- ClickHouse.Octonica ClickHouse
+SELECT
+	41
+
+-- ClickHouse.Octonica ClickHouse
+SELECT
+	toInt32(NULL)
+
+-- ClickHouse.Octonica ClickHouse
+SELECT
+	61
+
+-- ClickHouse.Octonica ClickHouse
+SELECT
+	77
+
