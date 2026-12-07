@@ -39,3 +39,54 @@ FROM
 				) IS NOT NULL
 	) "t1"
 
+-- Firebird.3 Firebird3
+SELECT
+	"t1"."ParentID",
+	"t1"."Value1"
+FROM
+	"Parent" "t1"
+
+-- Firebird.3 Firebird3
+SELECT
+	"t1"."ParentID",
+	"t1"."ChildID"
+FROM
+	"Child" "t1"
+
+-- Firebird.3 Firebird3
+SELECT
+	1
+FROM rdb$database
+
+-- Firebird.3 Firebird3
+SELECT
+	1
+FROM rdb$database
+
+-- Firebird.3 Firebird3
+SELECT
+	1
+FROM rdb$database
+
+-- Firebird.3 Firebird3
+SELECT
+	1
+FROM rdb$database
+
+-- Firebird.3 Firebird3
+SELECT
+	1
+FROM rdb$database
+WHERE
+	1 = 0
+
+-- Firebird.3 Firebird3
+SELECT
+	1
+FROM rdb$database
+
+-- Firebird.3 Firebird3
+SELECT
+	1
+FROM rdb$database
+
