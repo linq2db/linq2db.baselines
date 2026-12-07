@@ -3,11 +3,10 @@ SELECT
 	[t1].[Id],
 	[t1].[Flag],
 	[t1].[Dto],
-	[t1].[Dto2],
 	[t1].[Stamp],
 	[t1].[StampN]
 FROM
-	[MixedStampRow] [t1]
+	[MixedPairRow] [t1]
 ORDER BY
 	[t1].[Id]
 
@@ -18,7 +17,7 @@ SET     @hour = 11
 SELECT
 	COUNT(*)
 FROM
-	[MixedStampRow] [r]
+	[MixedPairRow] [r]
 WHERE
 	DatePart(hour, Coalesce([r].[StampN], [r].[Dto])) = @hour
 
@@ -29,7 +28,7 @@ SET     @hour = 11
 SELECT
 	COUNT(*)
 FROM
-	[MixedStampRow] [r]
+	[MixedPairRow] [r]
 WHERE
 	DatePart(hour, IIF([r].[Flag] = 1, [r].[Dto], [r].[Stamp])) = @hour
 
@@ -40,7 +39,7 @@ SET     @hour = 12
 SELECT
 	COUNT(*)
 FROM
-	[MixedStampRow] [r]
+	[MixedPairRow] [r]
 WHERE
 	DatePart(hour, Coalesce([r].[StampN], [r].[Dto])) = @hour
 
@@ -51,7 +50,7 @@ SET     @hour = 12
 SELECT
 	COUNT(*)
 FROM
-	[MixedStampRow] [r]
+	[MixedPairRow] [r]
 WHERE
 	DatePart(hour, IIF([r].[Flag] = 1, [r].[Dto], [r].[Stamp])) = @hour
 
@@ -62,7 +61,7 @@ SET     @hour = 17
 SELECT
 	COUNT(*)
 FROM
-	[MixedStampRow] [r]
+	[MixedPairRow] [r]
 WHERE
 	DatePart(hour, Coalesce([r].[StampN], [r].[Dto])) = @hour
 
@@ -73,7 +72,7 @@ SET     @hour = 17
 SELECT
 	COUNT(*)
 FROM
-	[MixedStampRow] [r]
+	[MixedPairRow] [r]
 WHERE
 	DatePart(hour, IIF([r].[Flag] = 1, [r].[Dto], [r].[Stamp])) = @hour
 
@@ -81,5 +80,5 @@ WHERE
 SELECT DISTINCT
 	DatePart(hour, Coalesce([g_1].[StampN], [g_1].[Dto]))
 FROM
-	[MixedStampRow] [g_1]
+	[MixedPairRow] [g_1]
 
