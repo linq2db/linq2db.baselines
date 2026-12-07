@@ -10,32 +10,24 @@ ORDER BY
 -- SqlServer.2016.MS SqlServer.2016
 SELECT
 	[m_1].[Id],
-	[d_1].[Id],
-	[d_1].[DepartmentId],
-	[d_1].[Name],
-	[d_1].[Salary]
+	[d].[Id],
+	[d].[DepartmentId],
+	[d].[Name],
+	[d].[Salary]
 FROM
-	(
-		SELECT DISTINCT
-			[d].[Id]
-		FROM
-			(VALUES
-				(1), (2), (3)
-			) [t1]([item])
-				INNER JOIN [Department] [d] ON [t1].[item] = [d].[CompanyId]
-	) [m_1]
-		INNER JOIN [Employee] [d_1] ON [m_1].[Id] = [d_1].[DepartmentId]
+	[Department] [m_1]
+		INNER JOIN [Employee] [d] ON [m_1].[Id] = [d].[DepartmentId]
+WHERE
+	[m_1].[CompanyId] IN (1, 2, 3)
 
 -- SqlServer.2016.MS SqlServer.2016
 SELECT
-	[k_1].[item],
-	[d].[Id],
-	[d].[CompanyId],
-	[d].[Name],
-	[d].[IsActive]
+	[a_Departments].[CompanyId],
+	[a_Departments].[Id],
+	[a_Departments].[Name],
+	[a_Departments].[IsActive]
 FROM
-	(VALUES
-		(1), (2), (3)
-	) [k_1]([item])
-		INNER JOIN [Department] [d] ON [k_1].[item] = [d].[CompanyId]
+	[Department] [a_Departments]
+WHERE
+	[a_Departments].[CompanyId] IN (1, 2, 3)
 
