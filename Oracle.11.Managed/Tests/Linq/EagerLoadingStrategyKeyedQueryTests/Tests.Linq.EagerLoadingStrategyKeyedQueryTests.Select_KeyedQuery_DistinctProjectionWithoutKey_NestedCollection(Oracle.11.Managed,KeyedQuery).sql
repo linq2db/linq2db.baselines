@@ -5,24 +5,12 @@ FROM
 	"PkParent" p
 
 -- Oracle.11.Managed Oracle11
-SELECT
-	k_1."item",
-	d_1."ParentId"
+SELECT DISTINCT
+	c_1."ParentId"
 FROM
-	(
-		SELECT 1 AS "item" FROM sys.dual
-		UNION ALL
-		SELECT 2 FROM sys.dual
-		UNION ALL
-		SELECT 3 FROM sys.dual
-		UNION ALL
-		SELECT 4 FROM sys.dual) k_1
-		INNER JOIN (
-			SELECT DISTINCT
-				d."ParentId"
-			FROM
-				"PkChild" d
-		) d_1 ON d_1."ParentId" = k_1."item"
+	"PkChild" c_1
+WHERE
+	c_1."ParentId" IN (1, 2, 3, 4)
 
 -- Oracle.11.Managed Oracle11
 SELECT
