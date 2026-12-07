@@ -16,3 +16,73 @@ FROM
 			FROM SYS.DUAL
 		) x ON 1=1
 
+-- Oracle.18.Managed Oracle.Managed Oracle12
+SELECT
+	t1."ParentID",
+	t1."Value1"
+FROM
+	"Parent" t1
+
+-- Oracle.18.Managed Oracle.Managed Oracle12
+SELECT
+	t1."ParentID",
+	t1."ChildID"
+FROM
+	"Child" t1
+
+-- Oracle.18.Managed Oracle.Managed Oracle12
+DECLARE @p Int32
+SET     @p = 77
+
+SELECT
+	:p
+FROM SYS.DUAL
+
+-- Oracle.18.Managed Oracle.Managed Oracle12
+DECLARE @p Int32
+SET     @p = 77
+
+SELECT
+	:p
+FROM SYS.DUAL
+
+-- Oracle.18.Managed Oracle.Managed Oracle12
+DECLARE @p Int32
+SET     @p = 77
+
+SELECT
+	:p
+FROM SYS.DUAL
+
+-- Oracle.18.Managed Oracle.Managed Oracle12
+DECLARE @p Int32
+SET     @p = 77
+
+SELECT
+	:p
+FROM SYS.DUAL
+
+-- Oracle.18.Managed Oracle.Managed Oracle12
+DECLARE @p Int32
+SET     @p = 77
+
+SELECT
+	:p
+FROM SYS.DUAL
+
+-- Oracle.18.Managed Oracle.Managed Oracle12
+DECLARE @p Int32
+SET     @p = 77
+
+SELECT
+	:p
+FROM SYS.DUAL
+
+-- Oracle.18.Managed Oracle.Managed Oracle12
+DECLARE @p Int32
+SET     @p = 77
+
+SELECT
+	:p
+FROM SYS.DUAL
+
