@@ -13,7 +13,7 @@ ORDER BY
 
 -- SqlServer.2012
 SELECT
-	DatePart(hour, IIF([r].[Flag] = 1, [r].[Stamp], DATETIMEOFFSETFROMPARTS(2026, 12, 7, 13, 59, 48, 6615596, 0, 0, 7)))
+	DatePart(hour, IIF([r].[Flag] = 1, [r].[Stamp], DATETIMEOFFSETFROMPARTS(2026, 12, 7, 19, 51, 11, 7997953, 0, 0, 7)))
 FROM
 	[MixedStampRow] [r]
 WHERE
