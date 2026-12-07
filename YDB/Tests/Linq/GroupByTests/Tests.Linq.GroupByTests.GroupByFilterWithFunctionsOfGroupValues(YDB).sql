@@ -2,14 +2,13 @@
 SELECT
 	Unicode::GetLength(g_2.FirstName) as KeyLength,
 	Unicode::GetLength(g_2.MaxLength) as MaxLength,
-	g_2.KeyRange as KeyRange
+	g_2.FirstName BETWEEN 'A'u AND 'K'u as c1
 FROM
 	(
 		SELECT
 			g_1.FirstName as FirstName,
 			SUM(g_1.PersonID) as Sum_1,
-			MAX(g_1.LastName) as MaxLength,
-			g_1.FirstName BETWEEN 'A'u AND 'K'u as KeyRange
+			MAX(g_1.LastName) as MaxLength
 		FROM
 			Person g_1
 		GROUP BY
