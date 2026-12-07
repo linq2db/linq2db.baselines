@@ -15,7 +15,7 @@ FROM
 				1 as c1
 			FROM
 				"NullableOnlyRow" n
-		) n_1 ON n_1."A" = c_1."ChildID" OR n_1."A" = -1
+		) n_1 ON n_1."A" >= c_1."ChildID" AND n_1."A" <= c_1."ChildID"
 WHERE
 	c_1."ChildID" = 11 OR c_1."ChildID" = 21 OR c_1."ChildID" = 22
 
