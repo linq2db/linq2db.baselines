@@ -1,6 +1,6 @@
 ﻿-- Oracle.12.Managed Oracle.Managed Oracle12
 SELECT
-	TRUNC(CAST(Add_Months(t."DateTimeValue", t."SmallIntValue" * 3) - GreatEst(EXTRACT(DAY FROM Add_Months(t."DateTimeValue", t."SmallIntValue" * 3)) - EXTRACT(DAY FROM t."DateTimeValue"), 0) AS timestamp) + NumToDsInterval(MOD(EXTRACT(SECOND FROM CAST(t."DateTimeValue" AS timestamp(7))), 1), 'SECOND'))
+	TRUNC(t."DateTimeValue" + t."SmallIntValue" * INTERVAL '3' MONTH)
 FROM
 	"LinqDataTypes" t
 
