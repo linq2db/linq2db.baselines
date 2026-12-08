@@ -2,14 +2,13 @@
 SELECT
 	Len([g_2].[FirstName]),
 	Len([g_2].[MaxLength]),
-	[g_2].[KeyRange]
+	IIF([g_2].[FirstName] BETWEEN N'A' AND N'K', 1, 0)
 FROM
 	(
 		SELECT
 			[g_1].[FirstName],
 			SUM([g_1].[PersonID]) as [Sum_1],
-			MAX([g_1].[LastName]) as [MaxLength],
-			IIF([g_1].[FirstName] BETWEEN N'A' AND N'K', 1, 0) as [KeyRange]
+			MAX([g_1].[LastName]) as [MaxLength]
 		FROM
 			[Person] [g_1]
 		GROUP BY
