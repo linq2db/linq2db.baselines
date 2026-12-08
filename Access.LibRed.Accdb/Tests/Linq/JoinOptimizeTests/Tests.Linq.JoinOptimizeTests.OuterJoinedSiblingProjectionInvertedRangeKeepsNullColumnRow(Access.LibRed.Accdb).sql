@@ -2,12 +2,20 @@
 SELECT
 	[c_1].[ChildID],
 	CASE
-		WHEN [n].[B] IS NULL THEN [c_1].[ParentID]
+		WHEN [n_1].[c1] IS NULL THEN NULL
+		WHEN [n_1].[B] IS NULL THEN [c_1].[ParentID]
 		ELSE NULL
 	END
 FROM
 	[Child] [c_1]
-		LEFT JOIN [NullableOnlyRow] [n] ON ([n].[A] >= [c_1].[ChildID] OR [n].[A] IS NULL)
+		LEFT JOIN (
+			SELECT
+				[n].[B],
+				[n].[A],
+				1 as [c1]
+			FROM
+				[NullableOnlyRow] [n]
+		) [n_1] ON ([n_1].[A] >= [c_1].[ChildID] OR [n_1].[A] IS NULL)
 WHERE
 	[c_1].[ChildID] = 11 OR [c_1].[ChildID] = 21 OR [c_1].[ChildID] = 22
 

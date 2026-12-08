@@ -1,6 +1,7 @@
 ﻿-- Access.LibRed.Mdb Access.LibRed AccessLibRed
 SELECT
 	[p].[ParentID],
+	[gc3_1].[not_null],
 	[gc3_1].[ParentID] as [ParentID_1],
 	[gc3_1].[ChildID],
 	[gc3_1].[GrandChildID]
@@ -11,7 +12,8 @@ FROM
 			SELECT
 				[gc3].[ParentID],
 				[gc3].[ChildID],
-				[gc3].[GrandChildID]
+				[gc3].[GrandChildID],
+				1 as [not_null]
 			FROM
 				[GrandChild] [gc3]
 					INNER JOIN (
@@ -24,6 +26,5 @@ FROM
 					) [t1] ON ([gc3].[GrandChildID] = [t1].[c1])
 		) [gc3_1] ON ([p].[ParentID] = [gc3_1].[ParentID])
 WHERE
-	NOT ([gc3_1].[ParentID] IS NOT NULL AND [gc3_1].[ChildID] IS NOT NULL AND [gc3_1].[GrandChildID] IS NOT NULL) OR
-	([gc3_1].[GrandChildID] NOT IN (111, 222) OR [gc3_1].[GrandChildID] IS NULL)
+	[gc3_1].[not_null] IS NULL OR ([gc3_1].[GrandChildID] NOT IN (111, 222) OR [gc3_1].[GrandChildID] IS NULL)
 
