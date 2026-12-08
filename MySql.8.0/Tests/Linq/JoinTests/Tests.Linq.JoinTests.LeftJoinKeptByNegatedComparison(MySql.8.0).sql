@@ -54,6 +54,54 @@ FROM
 	`Parent` `p`
 		LEFT JOIN `Child` `v` ON `v`.`ParentID` = `p`.`ParentID`
 WHERE
+	`v`.`ChildID` <= 20 OR `v`.`ChildID` IS NULL
+
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+SELECT
+	`t1`.`ParentID`,
+	`t1`.`Value1`
+FROM
+	`Parent` `t1`
+
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+SELECT
+	`t1`.`ParentID`,
+	`t1`.`ChildID`
+FROM
+	`Child` `t1`
+
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+SELECT
+	`p`.`ParentID`,
+	`v`.`ChildID`
+FROM
+	`Parent` `p`
+		LEFT JOIN `Child` `v` ON `v`.`ParentID` = `p`.`ParentID`
+WHERE
+	`v`.`ChildID` >= 20 OR `v`.`ChildID` IS NULL
+
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+SELECT
+	`t1`.`ParentID`,
+	`t1`.`Value1`
+FROM
+	`Parent` `t1`
+
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+SELECT
+	`t1`.`ParentID`,
+	`t1`.`ChildID`
+FROM
+	`Child` `t1`
+
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+SELECT
+	`p`.`ParentID`,
+	`v`.`ChildID`
+FROM
+	`Parent` `p`
+		LEFT JOIN `Child` `v` ON `v`.`ParentID` = `p`.`ParentID`
+WHERE
 	20 > `v`.`ChildID` OR `v`.`ChildID` IS NULL
 
 -- MySql.8.0 MySql.8.0.MySql.Data MySql80
