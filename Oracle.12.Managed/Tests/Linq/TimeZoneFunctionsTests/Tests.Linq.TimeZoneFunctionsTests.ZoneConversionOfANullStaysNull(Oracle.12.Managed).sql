@@ -29,11 +29,14 @@ WHERE
 	r."DtN" IS NULL
 
 -- Oracle.12.Managed Oracle.Managed Oracle12
+DECLARE @wallClock TimeStamp -- DateTime
+SET     @wallClock = TIMESTAMP '2020-06-15 13:20:00.000000'
+
 SELECT
 	COUNT(*)
 FROM
 	"NullableRow" r
 WHERE
-	CAST((r."DtoN" AT TIME ZONE 'Europe/Prague') AS timestamp(7)) <> TO_TIMESTAMP('2020-06-15 13:20:00.000', 'YYYY-MM-DD HH24:MI:SS.FF3') OR
+	CAST((r."DtoN" AT TIME ZONE 'Europe/Prague') AS timestamp(7)) <> :wallClock OR
 	(r."DtoN" AT TIME ZONE 'Europe/Prague') IS NULL
 
