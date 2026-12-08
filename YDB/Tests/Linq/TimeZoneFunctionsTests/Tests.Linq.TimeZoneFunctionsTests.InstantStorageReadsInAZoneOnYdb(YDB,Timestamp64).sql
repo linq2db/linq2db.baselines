@@ -10,7 +10,7 @@ DECLARE zone Text(13) -- String
 SET     zone = 'Europe/Prague'u
 
 SELECT
-	DateTime::GetHour(Unwrap(CAST(DateTime::MakeTimestamp64(DateTime::Update(DateTime::Split(AddTimezone(r.V, CAST($zone AS String))), "GMT" AS Timezone)) AS Timestamp64))) as Hour_1,
+	DateTime::GetHour(Unwrap(AddTimezone(r.V, CAST($zone AS String)))) as Hour_1,
 	Unwrap(CAST(DateTime::MakeTimestamp64(DateTime::Update(DateTime::Split(AddTimezone(r.V, CAST('UTC'u AS String))), "GMT" AS Timezone)) AS Timestamp64)) as Utc
 FROM
 	InstantRow r
