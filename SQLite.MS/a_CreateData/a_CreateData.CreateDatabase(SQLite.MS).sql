@@ -420,8 +420,8 @@ INSERT INTO [InheritanceParent]
 	[Name]
 )
 VALUES
-(1,NULL,NULL),
-(2,1,NULL),
+(1,NULL,''),
+(2,1,''),
 (3,2,'InheritanceParent2')
 
 -- SQLite.MS SQLite
@@ -878,8 +878,8 @@ INSERT INTO [InheritanceParent]
 	[Name]
 )
 VALUES
-(1,NULL,NULL),
-(2,1,NULL),
+(1,NULL,''),
+(2,1,''),
 (3,2,'InheritanceParent2')
 
 -- SQLite.MS.Data SQLite.MS SQLite
