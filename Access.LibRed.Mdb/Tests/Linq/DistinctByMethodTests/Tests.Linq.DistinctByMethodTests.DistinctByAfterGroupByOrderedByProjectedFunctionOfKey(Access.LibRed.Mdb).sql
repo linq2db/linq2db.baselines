@@ -14,8 +14,8 @@ FROM
 				SELECT
 					[g_1].[ParentID] MOD 2 as [c1],
 					-[g_1].[ParentID] as [N],
-					[g_1].[ParentID] as [Key_1],
-					COUNT(*) as [Count_1]
+					COUNT(*) as [Count_1],
+					[g_1].[ParentID] as [Key_1]
 				FROM
 					[Parent] [g_1]
 				GROUP BY
