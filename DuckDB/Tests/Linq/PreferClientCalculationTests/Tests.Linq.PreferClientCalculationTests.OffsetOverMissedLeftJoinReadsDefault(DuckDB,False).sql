@@ -24,7 +24,7 @@ FROM
 
 -- DuckDB
 SELECT
-	EXTRACT(year FROM (Coalesce(j.Moment, '0001-01-01 00:00:00+00'::TIMESTAMPTZ) AT TIME ZONE 'UTC'))
+	EXTRACT(year FROM Coalesce(j.Moment, '0001-01-01 00:00:00+00'::TIMESTAMPTZ))
 FROM
 	MissedMomentEntity e
 		LEFT JOIN MissedMomentEntity j ON j.Id = e.Id + 1000
