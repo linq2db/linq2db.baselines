@@ -1,8 +1,8 @@
 ﻿-- PostgreSQL.9.5 PostgreSQL
 DECLARE @p1 Varchar(3) -- String
 SET     @p1 = 'ONE'
-DECLARE @p Varchar(3) -- String
-SET     @p = 'two'
+DECLARE @p2 Varchar(3) -- String
+SET     @p2 = 'two'
 
 SELECT
 	x.id,
@@ -10,7 +10,7 @@ SELECT
 FROM
 	"NamedParameterItem" x
 WHERE
-	UPPER(value) = UPPER(:p1) OR UPPER(value) = UPPER(:p)
+	LOWER(value) = LOWER(:p1) OR LOWER(value) = LOWER(:p2)
 ORDER BY
 	x.id
 
