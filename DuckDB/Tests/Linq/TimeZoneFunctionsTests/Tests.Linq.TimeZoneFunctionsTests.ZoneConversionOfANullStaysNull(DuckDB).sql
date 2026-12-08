@@ -37,12 +37,13 @@ WHERE
 -- DuckDB
 DECLARE $zone NVarChar(13) -- String
 SET     $zone = 'Europe/Prague'
+DECLARE $wallClock TIMESTAMP -- DateTime2
+SET     $wallClock = '2020-06-15 13:20:00.000000'::TIMESTAMP
 
 SELECT
 	COUNT(*)
 FROM
 	NullableRow r
 WHERE
-	(r.DtoN AT TIME ZONE $zone) <> make_timestamp(2020, 6, 15, 13, 20, CAST(0 AS DOUBLE)) OR
-	(r.DtoN AT TIME ZONE $zone) IS NULL
+	(r.DtoN AT TIME ZONE $zone) <> $wallClock OR (r.DtoN AT TIME ZONE $zone) IS NULL
 
