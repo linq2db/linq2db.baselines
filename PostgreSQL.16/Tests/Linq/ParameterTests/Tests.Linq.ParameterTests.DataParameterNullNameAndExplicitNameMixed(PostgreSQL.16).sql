@@ -10,7 +10,7 @@ SELECT
 FROM
 	"NamedParameterItem" x
 WHERE
-	UPPER(value) = UPPER(:p1) OR UPPER(value) = UPPER(:p)
+	LOWER(value) = LOWER(:p1) OR LOWER(value) = LOWER(:p)
 ORDER BY
 	x.id
 
