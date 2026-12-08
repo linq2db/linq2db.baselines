@@ -20,8 +20,8 @@ FROM
 						WHEN [g_1].[Value1] IS NULL THEN 0
 						ELSE [g_1].[Value1]
 					END as [c2],
-					[g_1].[Value1] as [Key_1],
-					COUNT(*) as [Count_1]
+					COUNT(*) as [Count_1],
+					[g_1].[Value1] as [Key_1]
 				FROM
 					[Parent] [g_1]
 				GROUP BY

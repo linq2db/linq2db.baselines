@@ -49,8 +49,8 @@ FROM
 					SELECT
 						[al_group_2].[AlertCode],
 						[al_group_2].[Id],
-						[al_group_2].[CreationDate],
 						MAX([au_1].[TransactionDate]) as [LastUpdate],
+						[al_group_2].[CreationDate],
 						[al_group_2].[AlertKey]
 					FROM
 						[Alert] [al_group_2]
