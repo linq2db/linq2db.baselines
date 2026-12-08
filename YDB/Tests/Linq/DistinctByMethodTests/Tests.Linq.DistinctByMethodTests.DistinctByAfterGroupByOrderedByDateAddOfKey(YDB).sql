@@ -14,8 +14,8 @@ FROM
 				SELECT
 					g_2.Year_1 as Year_1,
 					g_2.Key_1 + DateTime::IntervalFromDays(Unwrap(CAST(Double('1') AS Int32))) as c1,
-					g_2.Key_1 as Key_1,
-					COUNT(*) as Count_1
+					COUNT(*) as Count_1,
+					g_2.Key_1 as Key_1
 				FROM
 					(
 						SELECT
