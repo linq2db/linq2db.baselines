@@ -1,0 +1,35 @@
+﻿-- Access.Jet.Odbc AccessODBC
+SELECT
+	[t2].[Id],
+	CStr('Q1'),
+	[t2].[Amount]
+FROM
+	(
+		SELECT TOP 1
+			[t1].[Q1] as [Amount],
+			[t1].[Id]
+		FROM
+			[QuarterlySales] [t1]
+		ORDER BY
+			[t1].[Id] DESC
+	) [t2]
+WHERE
+	[t2].[Amount] IS NOT NULL
+UNION ALL
+SELECT
+	[t3].[Id],
+	CStr('Q3'),
+	[t3].[Q3]
+FROM
+	(
+		SELECT TOP 1
+			[row_1].[Q3],
+			[row_1].[Id]
+		FROM
+			[QuarterlySales] [row_1]
+		ORDER BY
+			[row_1].[Id] DESC
+	) [t3]
+WHERE
+	[t3].[Q3] IS NOT NULL
+

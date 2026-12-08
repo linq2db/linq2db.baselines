@@ -1,0 +1,245 @@
+﻿-- DB2 DB2.LUW DB2LUW
+WITH CTE_1
+(
+	"Detail_Id",
+	"Detail_CompanyId",
+	"Detail_Name",
+	"Detail_IsActive",
+	"field",
+	"Key_1"
+)
+AS
+(
+	SELECT
+		"d"."Id",
+		"d"."CompanyId",
+		"d"."Name",
+		"d"."IsActive",
+		ROW_NUMBER() OVER (ORDER BY "d"."Id"),
+		0
+	FROM
+		"Department" "d"
+	ORDER BY
+		"d"."Id"
+),
+CTE_2 ("field")
+AS
+(
+	SELECT
+		0
+	FROM SYSIBM.SYSDUMMY1
+	FETCH NEXT 0 ROWS ONLY
+)
+SELECT
+	"t3"."Item1",
+	"t3"."Item2",
+	"t3"."Item3",
+	"t3"."Item4",
+	"t3"."Item5",
+	"t3"."Item6",
+	"t3"."Item7"
+FROM
+	(
+		SELECT
+			CAST(0 AS Int) as "Item1",
+			"t1"."field" as "Item3",
+			"t1"."Key_1" as "Item2",
+			"t1"."Detail_Id" as "Item4",
+			"t1"."Detail_CompanyId" as "Item5",
+			"t1"."Detail_Name" as "Item6",
+			"t1"."Detail_IsActive" as "Item7"
+		FROM
+			CTE_1 "t1"
+		UNION ALL
+		SELECT
+			CAST(1 AS Int) as "Item1",
+			"t2"."field" as "Item3",
+			CAST(0 AS Int) as "Item2",
+			CAST(NULL AS Int) as "Item4",
+			CAST(NULL AS Int) as "Item5",
+			CAST(NULL AS NVarChar(255)) as "Item6",
+			CAST(NULL AS smallint) as "Item7"
+		FROM
+			CTE_2 "t2"
+	) "t3"
+ORDER BY
+	"t3"."Item1",
+	"t3"."Item3",
+	"t3"."Item2"
+
+-- DB2 DB2.LUW DB2LUW
+WITH CTE_1
+(
+	"Detail_Id",
+	"Detail_CompanyId",
+	"Detail_Name",
+	"Detail_IsActive",
+	"field",
+	"Key_1"
+)
+AS
+(
+	SELECT
+		"d"."Id",
+		"d"."CompanyId",
+		"d"."Name",
+		"d"."IsActive",
+		ROW_NUMBER() OVER (ORDER BY "d"."Id"),
+		0
+	FROM
+		"Department" "d"
+	ORDER BY
+		"d"."Id"
+),
+CTE_2 ("field")
+AS
+(
+	SELECT
+		0
+	FROM SYSIBM.SYSDUMMY1
+	FETCH NEXT 0 ROWS ONLY
+)
+SELECT
+	"t3"."Item1",
+	"t3"."Item2",
+	"t3"."Item3",
+	"t3"."Item4",
+	"t3"."Item5",
+	"t3"."Item6",
+	"t3"."Item7"
+FROM
+	(
+		SELECT
+			CAST(0 AS Int) as "Item1",
+			"t1"."field" as "Item3",
+			"t1"."Key_1" as "Item2",
+			"t1"."Detail_Id" as "Item4",
+			"t1"."Detail_CompanyId" as "Item5",
+			"t1"."Detail_Name" as "Item6",
+			"t1"."Detail_IsActive" as "Item7"
+		FROM
+			CTE_1 "t1"
+		UNION ALL
+		SELECT
+			CAST(1 AS Int) as "Item1",
+			"t2"."field" as "Item3",
+			CAST(0 AS Int) as "Item2",
+			CAST(NULL AS Int) as "Item4",
+			CAST(NULL AS Int) as "Item5",
+			CAST(NULL AS NVarChar(255)) as "Item6",
+			CAST(NULL AS smallint) as "Item7"
+		FROM
+			CTE_2 "t2"
+	) "t3"
+ORDER BY
+	"t3"."Item1",
+	"t3"."Item3",
+	"t3"."Item2"
+
+-- DB2 DB2.LUW DB2LUW
+WITH CTE_1
+(
+	"Detail_Id",
+	"Detail_CompanyId",
+	"Detail_Name",
+	"Detail_IsActive",
+	"field",
+	"Key_1"
+)
+AS
+(
+	SELECT
+		"d"."Id",
+		"d"."CompanyId",
+		"d"."Name",
+		"d"."IsActive",
+		ROW_NUMBER() OVER (ORDER BY "d"."Id"),
+		0
+	FROM
+		"Department" "d"
+	ORDER BY
+		"d"."Id"
+),
+CTE_2 ("field")
+AS
+(
+	SELECT
+		0
+	FROM SYSIBM.SYSDUMMY1
+	FETCH NEXT 0 ROWS ONLY
+)
+SELECT
+	"t3"."Item1",
+	"t3"."Item2",
+	"t3"."Item3",
+	"t3"."Item4",
+	"t3"."Item5",
+	"t3"."Item6",
+	"t3"."Item7"
+FROM
+	(
+		SELECT
+			CAST(0 AS Int) as "Item1",
+			"t1"."field" as "Item3",
+			"t1"."Key_1" as "Item2",
+			"t1"."Detail_Id" as "Item4",
+			"t1"."Detail_CompanyId" as "Item5",
+			"t1"."Detail_Name" as "Item6",
+			"t1"."Detail_IsActive" as "Item7"
+		FROM
+			CTE_1 "t1"
+		UNION ALL
+		SELECT
+			CAST(1 AS Int) as "Item1",
+			"t2"."field" as "Item3",
+			CAST(0 AS Int) as "Item2",
+			CAST(NULL AS Int) as "Item4",
+			CAST(NULL AS Int) as "Item5",
+			CAST(NULL AS NVarChar(255)) as "Item6",
+			CAST(NULL AS smallint) as "Item7"
+		FROM
+			CTE_2 "t2"
+	) "t3"
+ORDER BY
+	"t3"."Item1",
+	"t3"."Item3",
+	"t3"."Item2"
+
+-- DB2 DB2.LUW DB2LUW
+WITH CTE_1
+(
+	"Detail_Id",
+	"Detail_CompanyId",
+	"Detail_Name",
+	"Detail_IsActive",
+	"field",
+	"Key_1"
+)
+AS
+(
+	SELECT
+		"d"."Id",
+		"d"."CompanyId",
+		"d"."Name",
+		"d"."IsActive",
+		ROW_NUMBER() OVER (ORDER BY "d"."Id"),
+		0
+	FROM
+		"Department" "d"
+	ORDER BY
+		"d"."Id"
+)
+SELECT
+	0,
+	"t1"."Key_1",
+	"t1"."field",
+	"t1"."Detail_Id",
+	"t1"."Detail_CompanyId",
+	"t1"."Detail_Name",
+	"t1"."Detail_IsActive"
+FROM
+	CTE_1 "t1"
+ORDER BY
+	"t1"."field",
+	"t1"."Key_1"
+

@@ -1,7 +1,7 @@
 ﻿-- Informix.DB2 Informix
 MERGE INTO UnusedSourceTable Target
 USING (
-	SELECT 1 FROM table(set{1})) Source
+	SELECT 1 AS Unused FROM table(set{1})) Source
 (
 Unused
 )

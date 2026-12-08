@@ -10,3 +10,11 @@ FROM
 WHERE
 	Len([a_Doctor].[Taxonomy]) >= 0 OR [a_Doctor].[Taxonomy] IS NULL
 
+-- Access.Jet.OleDb AccessOleDb
+SELECT
+	[t1].[FirstName]
+FROM
+	[Person] [t1]
+ORDER BY
+	[t1].[PersonID]
+

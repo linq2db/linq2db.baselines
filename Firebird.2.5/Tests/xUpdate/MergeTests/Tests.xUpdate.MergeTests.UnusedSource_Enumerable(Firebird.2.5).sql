@@ -1,7 +1,7 @@
 ﻿-- Firebird.2.5 Firebird
 MERGE INTO "UnusedSourceTable" "Target"
 USING (
-	SELECT 1 FROM rdb$database) "Source"
+	SELECT 1 AS "Unused" FROM rdb$database) "Source"
 (
 "Unused"
 )

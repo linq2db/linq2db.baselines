@@ -1,0 +1,19 @@
+﻿-- Firebird.3 Firebird3
+SELECT
+	"row_1"."Id",
+	CAST('Q1' AS VARCHAR(2)),
+	"row_1"."Jan",
+	"row_1"."Feb",
+	"row_1"."Mar"
+FROM
+	"MonthlySales" "row_1"
+UNION ALL
+SELECT
+	"row_2"."Id",
+	CAST('Q2' AS VARCHAR(2)),
+	"row_2"."Apr",
+	"row_2"."May",
+	"row_2"."Jun"
+FROM
+	"MonthlySales" "row_2"
+

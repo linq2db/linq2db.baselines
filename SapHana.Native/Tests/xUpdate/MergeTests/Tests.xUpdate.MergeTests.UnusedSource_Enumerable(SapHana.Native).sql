@@ -1,7 +1,7 @@
 ﻿-- SapHana.Native SapHana
 MERGE INTO "UnusedSourceTable" "Target"
 USING (
-	SELECT 1 FROM DUMMY) "Source"
+	SELECT 1 AS "Unused" FROM DUMMY) "Source"
 ON ("Target"."Value" = 5)
 
 WHEN NOT MATCHED THEN

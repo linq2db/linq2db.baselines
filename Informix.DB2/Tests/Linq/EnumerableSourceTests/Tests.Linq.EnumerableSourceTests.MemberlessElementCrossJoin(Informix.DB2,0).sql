@@ -1,0 +1,17 @@
+﻿-- Informix.DB2 Informix
+SELECT
+	p.PersonID
+FROM
+	Person p
+		CROSS JOIN (SELECT 1 Unused FROM table(set{1}) WHERE 1 = 0) r
+
+-- Informix.DB2 Informix
+SELECT
+	t1.FirstName,
+	t1.PersonID,
+	t1.LastName,
+	t1.MiddleName,
+	t1.Gender
+FROM
+	Person t1
+

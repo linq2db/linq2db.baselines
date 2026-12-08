@@ -1,7 +1,7 @@
 ﻿-- Sybase.Managed Sybase
 MERGE INTO [UnusedSourceTable] [Target]
 USING (
-	SELECT 1) [Source]
+	SELECT 1 AS [Unused]) [Source]
 (
 [Unused]
 )

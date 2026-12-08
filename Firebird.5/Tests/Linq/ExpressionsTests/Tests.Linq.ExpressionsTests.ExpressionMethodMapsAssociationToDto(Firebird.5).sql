@@ -10,3 +10,11 @@ FROM
 WHERE
 	CHAR_LENGTH("a_Doctor"."Taxonomy") >= 0 OR "a_Doctor"."Taxonomy" IS NULL
 
+-- Firebird.5 Firebird4
+SELECT
+	"t1"."FirstName"
+FROM
+	"Person" "t1"
+ORDER BY
+	"t1"."PersonID"
+

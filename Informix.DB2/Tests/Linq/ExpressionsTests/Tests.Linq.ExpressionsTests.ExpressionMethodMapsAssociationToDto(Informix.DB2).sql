@@ -10,3 +10,11 @@ FROM
 WHERE
 	CHAR_LENGTH(a_Doctor.Taxonomy || '.') >= 1 OR a_Doctor.Taxonomy IS NULL
 
+-- Informix.DB2 Informix
+SELECT
+	t1.FirstName
+FROM
+	Person t1
+ORDER BY
+	t1.PersonID
+
