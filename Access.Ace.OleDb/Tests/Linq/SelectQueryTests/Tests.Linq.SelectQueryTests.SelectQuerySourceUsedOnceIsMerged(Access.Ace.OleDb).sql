@@ -14,6 +14,69 @@ FROM
 
 -- Access.Ace.OleDb AccessOleDb
 SELECT
+	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
+
+-- Access.Ace.OleDb AccessOleDb
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
+
+-- Access.Ace.OleDb AccessOleDb
+DECLARE @p Integer -- Int32
+SET     @p = 11
+
+SELECT
+	CVar(@p)
+
+-- Access.Ace.OleDb AccessOleDb
+DECLARE @p Integer -- Int32
+SET     @p = 21
+
+SELECT
+	CVar(@p)
+
+-- Access.Ace.OleDb AccessOleDb
+DECLARE @p Integer -- Int32
+SET     @p = 31
+
+SELECT
+	CVar(@p)
+
+-- Access.Ace.OleDb AccessOleDb
+DECLARE @p Integer -- Int32
+SET     @p = 41
+
+SELECT
+	CVar(@p)
+
+-- Access.Ace.OleDb AccessOleDb
+DECLARE @p Integer -- Int32
+SET     @p = NULL
+
+SELECT
+	CVar(@p)
+
+-- Access.Ace.OleDb AccessOleDb
+DECLARE @p Integer -- Int32
+SET     @p = 61
+
+SELECT
+	CVar(@p)
+
+-- Access.Ace.OleDb AccessOleDb
+DECLARE @p Integer -- Int32
+SET     @p = 77
+
+SELECT
+	CVar(@p)
+
+-- Access.Ace.OleDb AccessOleDb
+SELECT
 	[t1].[ParentID]
 FROM
 	(
@@ -33,6 +96,69 @@ FROM
 ORDER BY
 	[t1].[x],
 	[t1].[ParentID]
+
+-- Access.Ace.OleDb AccessOleDb
+SELECT
+	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
+
+-- Access.Ace.OleDb AccessOleDb
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
+
+-- Access.Ace.OleDb AccessOleDb
+DECLARE @p Integer -- Int32
+SET     @p = 11
+
+SELECT
+	CVar(@p)
+
+-- Access.Ace.OleDb AccessOleDb
+DECLARE @p Integer -- Int32
+SET     @p = 21
+
+SELECT
+	CVar(@p)
+
+-- Access.Ace.OleDb AccessOleDb
+DECLARE @p Integer -- Int32
+SET     @p = 31
+
+SELECT
+	CVar(@p)
+
+-- Access.Ace.OleDb AccessOleDb
+DECLARE @p Integer -- Int32
+SET     @p = 41
+
+SELECT
+	CVar(@p)
+
+-- Access.Ace.OleDb AccessOleDb
+DECLARE @p Integer -- Int32
+SET     @p = NULL
+
+SELECT
+	CVar(@p)
+
+-- Access.Ace.OleDb AccessOleDb
+DECLARE @p Integer -- Int32
+SET     @p = 61
+
+SELECT
+	CVar(@p)
+
+-- Access.Ace.OleDb AccessOleDb
+DECLARE @p Integer -- Int32
+SET     @p = 77
+
+SELECT
+	CVar(@p)
 
 -- Access.Ace.OleDb AccessOleDb
 SELECT
@@ -58,6 +184,69 @@ WHERE
 -- Access.Ace.OleDb AccessOleDb
 SELECT
 	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
+
+-- Access.Ace.OleDb AccessOleDb
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
+
+-- Access.Ace.OleDb AccessOleDb
+DECLARE @p Integer -- Int32
+SET     @p = 11
+
+SELECT
+	CVar(@p)
+
+-- Access.Ace.OleDb AccessOleDb
+DECLARE @p Integer -- Int32
+SET     @p = 21
+
+SELECT
+	CVar(@p)
+
+-- Access.Ace.OleDb AccessOleDb
+DECLARE @p Integer -- Int32
+SET     @p = 31
+
+SELECT
+	CVar(@p)
+
+-- Access.Ace.OleDb AccessOleDb
+DECLARE @p Integer -- Int32
+SET     @p = 41
+
+SELECT
+	CVar(@p)
+
+-- Access.Ace.OleDb AccessOleDb
+DECLARE @p Integer -- Int32
+SET     @p = NULL
+
+SELECT
+	CVar(@p)
+
+-- Access.Ace.OleDb AccessOleDb
+DECLARE @p Integer -- Int32
+SET     @p = 61
+
+SELECT
+	CVar(@p)
+
+-- Access.Ace.OleDb AccessOleDb
+DECLARE @p Integer -- Int32
+SET     @p = 77
+
+SELECT
+	CVar(@p)
+
+-- Access.Ace.OleDb AccessOleDb
+SELECT
+	[t1].[ParentID],
 	IIF([t1].[x] IS NOT NULL, 'a', 'b')
 FROM
 	(
@@ -77,6 +266,69 @@ FROM
 
 -- Access.Ace.OleDb AccessOleDb
 SELECT
+	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
+
+-- Access.Ace.OleDb AccessOleDb
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
+
+-- Access.Ace.OleDb AccessOleDb
+DECLARE @p Integer -- Int32
+SET     @p = 11
+
+SELECT
+	CVar(@p)
+
+-- Access.Ace.OleDb AccessOleDb
+DECLARE @p Integer -- Int32
+SET     @p = 21
+
+SELECT
+	CVar(@p)
+
+-- Access.Ace.OleDb AccessOleDb
+DECLARE @p Integer -- Int32
+SET     @p = 31
+
+SELECT
+	CVar(@p)
+
+-- Access.Ace.OleDb AccessOleDb
+DECLARE @p Integer -- Int32
+SET     @p = 41
+
+SELECT
+	CVar(@p)
+
+-- Access.Ace.OleDb AccessOleDb
+DECLARE @p Integer -- Int32
+SET     @p = NULL
+
+SELECT
+	CVar(@p)
+
+-- Access.Ace.OleDb AccessOleDb
+DECLARE @p Integer -- Int32
+SET     @p = 61
+
+SELECT
+	CVar(@p)
+
+-- Access.Ace.OleDb AccessOleDb
+DECLARE @p Integer -- Int32
+SET     @p = 77
+
+SELECT
+	CVar(@p)
+
+-- Access.Ace.OleDb AccessOleDb
+SELECT
 	[p].[ParentID],
 	IIF((
 		SELECT TOP 1
@@ -88,4 +340,46 @@ SELECT
 	) IS NOT NULL, 'a', 'b')
 FROM
 	[Parent] [p]
+
+-- Access.Ace.OleDb AccessOleDb
+SELECT
+	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
+
+-- Access.Ace.OleDb AccessOleDb
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
+
+-- Access.Ace.OleDb AccessOleDb
+SELECT
+	1
+
+-- Access.Ace.OleDb AccessOleDb
+SELECT
+	1
+
+-- Access.Ace.OleDb AccessOleDb
+SELECT
+	1
+
+-- Access.Ace.OleDb AccessOleDb
+SELECT
+	1
+
+-- Access.Ace.OleDb AccessOleDb
+SELECT
+	1
+
+-- Access.Ace.OleDb AccessOleDb
+SELECT
+	1
+
+-- Access.Ace.OleDb AccessOleDb
+SELECT
+	1
 
