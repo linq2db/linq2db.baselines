@@ -14,8 +14,8 @@ FROM
 				SELECT
 					g_2.Year_1,
 					g_2.Key_1 + Interval (1) Day to Day as c1,
-					g_2.Key_1,
-					COUNT(*) as Count_1
+					COUNT(*) as Count_1,
+					g_2.Key_1
 				FROM
 					(
 						SELECT

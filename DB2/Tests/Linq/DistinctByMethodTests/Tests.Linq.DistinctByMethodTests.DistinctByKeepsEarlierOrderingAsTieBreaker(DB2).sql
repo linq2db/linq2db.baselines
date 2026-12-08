@@ -6,8 +6,8 @@ FROM
 	(
 		SELECT
 			ROW_NUMBER() OVER (PARTITION BY "e"."ChildID" ORDER BY "e"."ParentID") as "RowNumber",
-			"e"."ChildID",
-			"e"."ParentID"
+			"e"."ParentID",
+			"e"."ChildID"
 		FROM
 			"Child" "e"
 	) "t1"
