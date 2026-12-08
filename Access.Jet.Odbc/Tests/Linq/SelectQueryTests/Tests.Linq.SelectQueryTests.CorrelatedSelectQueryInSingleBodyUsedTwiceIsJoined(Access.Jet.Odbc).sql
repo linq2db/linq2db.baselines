@@ -29,3 +29,45 @@ WHERE
 			[c_1].[ChildID] = [p].[ParentID] * 10 + 1
 	)
 
+-- Access.Jet.Odbc AccessODBC
+SELECT
+	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
+
+-- Access.Jet.Odbc AccessODBC
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
+
+-- Access.Jet.Odbc AccessODBC
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID],
+	[t1].[GrandChildID]
+FROM
+	[GrandChild] [t1]
+
+-- Access.Jet.Odbc AccessODBC
+SELECT
+	1
+
+-- Access.Jet.Odbc AccessODBC
+SELECT
+	1
+
+-- Access.Jet.Odbc AccessODBC
+SELECT
+	1
+
+-- Access.Jet.Odbc AccessODBC
+SELECT
+	1
+
+-- Access.Jet.Odbc AccessODBC
+SELECT
+	1
+

@@ -14,6 +14,69 @@ FROM
 
 -- Access.Jet.Odbc AccessODBC
 SELECT
+	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
+
+-- Access.Jet.Odbc AccessODBC
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
+
+-- Access.Jet.Odbc AccessODBC
+DECLARE @p Int -- Int32
+SET     @p = 11
+
+SELECT
+	CVar(?)
+
+-- Access.Jet.Odbc AccessODBC
+DECLARE @p Int -- Int32
+SET     @p = 21
+
+SELECT
+	CVar(?)
+
+-- Access.Jet.Odbc AccessODBC
+DECLARE @p Int -- Int32
+SET     @p = 31
+
+SELECT
+	CVar(?)
+
+-- Access.Jet.Odbc AccessODBC
+DECLARE @p Int -- Int32
+SET     @p = 41
+
+SELECT
+	CVar(?)
+
+-- Access.Jet.Odbc AccessODBC
+DECLARE @p Int -- Int32
+SET     @p = NULL
+
+SELECT
+	CVar(?)
+
+-- Access.Jet.Odbc AccessODBC
+DECLARE @p Int -- Int32
+SET     @p = 61
+
+SELECT
+	CVar(?)
+
+-- Access.Jet.Odbc AccessODBC
+DECLARE @p Int -- Int32
+SET     @p = 77
+
+SELECT
+	CVar(?)
+
+-- Access.Jet.Odbc AccessODBC
+SELECT
 	[t1].[ParentID]
 FROM
 	(
@@ -33,6 +96,69 @@ FROM
 ORDER BY
 	[t1].[x],
 	[t1].[ParentID]
+
+-- Access.Jet.Odbc AccessODBC
+SELECT
+	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
+
+-- Access.Jet.Odbc AccessODBC
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
+
+-- Access.Jet.Odbc AccessODBC
+DECLARE @p Int -- Int32
+SET     @p = 11
+
+SELECT
+	CVar(?)
+
+-- Access.Jet.Odbc AccessODBC
+DECLARE @p Int -- Int32
+SET     @p = 21
+
+SELECT
+	CVar(?)
+
+-- Access.Jet.Odbc AccessODBC
+DECLARE @p Int -- Int32
+SET     @p = 31
+
+SELECT
+	CVar(?)
+
+-- Access.Jet.Odbc AccessODBC
+DECLARE @p Int -- Int32
+SET     @p = 41
+
+SELECT
+	CVar(?)
+
+-- Access.Jet.Odbc AccessODBC
+DECLARE @p Int -- Int32
+SET     @p = NULL
+
+SELECT
+	CVar(?)
+
+-- Access.Jet.Odbc AccessODBC
+DECLARE @p Int -- Int32
+SET     @p = 61
+
+SELECT
+	CVar(?)
+
+-- Access.Jet.Odbc AccessODBC
+DECLARE @p Int -- Int32
+SET     @p = 77
+
+SELECT
+	CVar(?)
 
 -- Access.Jet.Odbc AccessODBC
 SELECT
@@ -58,6 +184,69 @@ WHERE
 -- Access.Jet.Odbc AccessODBC
 SELECT
 	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
+
+-- Access.Jet.Odbc AccessODBC
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
+
+-- Access.Jet.Odbc AccessODBC
+DECLARE @p Int -- Int32
+SET     @p = 11
+
+SELECT
+	CVar(?)
+
+-- Access.Jet.Odbc AccessODBC
+DECLARE @p Int -- Int32
+SET     @p = 21
+
+SELECT
+	CVar(?)
+
+-- Access.Jet.Odbc AccessODBC
+DECLARE @p Int -- Int32
+SET     @p = 31
+
+SELECT
+	CVar(?)
+
+-- Access.Jet.Odbc AccessODBC
+DECLARE @p Int -- Int32
+SET     @p = 41
+
+SELECT
+	CVar(?)
+
+-- Access.Jet.Odbc AccessODBC
+DECLARE @p Int -- Int32
+SET     @p = NULL
+
+SELECT
+	CVar(?)
+
+-- Access.Jet.Odbc AccessODBC
+DECLARE @p Int -- Int32
+SET     @p = 61
+
+SELECT
+	CVar(?)
+
+-- Access.Jet.Odbc AccessODBC
+DECLARE @p Int -- Int32
+SET     @p = 77
+
+SELECT
+	CVar(?)
+
+-- Access.Jet.Odbc AccessODBC
+SELECT
+	[t1].[ParentID],
 	IIF([t1].[x] IS NOT NULL, 'a', 'b')
 FROM
 	(
@@ -77,6 +266,69 @@ FROM
 
 -- Access.Jet.Odbc AccessODBC
 SELECT
+	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
+
+-- Access.Jet.Odbc AccessODBC
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
+
+-- Access.Jet.Odbc AccessODBC
+DECLARE @p Int -- Int32
+SET     @p = 11
+
+SELECT
+	CVar(?)
+
+-- Access.Jet.Odbc AccessODBC
+DECLARE @p Int -- Int32
+SET     @p = 21
+
+SELECT
+	CVar(?)
+
+-- Access.Jet.Odbc AccessODBC
+DECLARE @p Int -- Int32
+SET     @p = 31
+
+SELECT
+	CVar(?)
+
+-- Access.Jet.Odbc AccessODBC
+DECLARE @p Int -- Int32
+SET     @p = 41
+
+SELECT
+	CVar(?)
+
+-- Access.Jet.Odbc AccessODBC
+DECLARE @p Int -- Int32
+SET     @p = NULL
+
+SELECT
+	CVar(?)
+
+-- Access.Jet.Odbc AccessODBC
+DECLARE @p Int -- Int32
+SET     @p = 61
+
+SELECT
+	CVar(?)
+
+-- Access.Jet.Odbc AccessODBC
+DECLARE @p Int -- Int32
+SET     @p = 77
+
+SELECT
+	CVar(?)
+
+-- Access.Jet.Odbc AccessODBC
+SELECT
 	[p].[ParentID],
 	IIF((
 		SELECT TOP 1
@@ -88,4 +340,46 @@ SELECT
 	) IS NOT NULL, 'a', 'b')
 FROM
 	[Parent] [p]
+
+-- Access.Jet.Odbc AccessODBC
+SELECT
+	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
+
+-- Access.Jet.Odbc AccessODBC
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
+
+-- Access.Jet.Odbc AccessODBC
+SELECT
+	1
+
+-- Access.Jet.Odbc AccessODBC
+SELECT
+	1
+
+-- Access.Jet.Odbc AccessODBC
+SELECT
+	1
+
+-- Access.Jet.Odbc AccessODBC
+SELECT
+	1
+
+-- Access.Jet.Odbc AccessODBC
+SELECT
+	1
+
+-- Access.Jet.Odbc AccessODBC
+SELECT
+	1
+
+-- Access.Jet.Odbc AccessODBC
+SELECT
+	1
 
