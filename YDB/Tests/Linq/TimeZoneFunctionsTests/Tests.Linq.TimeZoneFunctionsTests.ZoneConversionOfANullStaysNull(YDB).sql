@@ -37,12 +37,14 @@ WHERE
 -- YDB Ydb
 DECLARE zone Text(13) -- String
 SET     zone = 'Europe/Prague'u
+DECLARE wallClock Timestamp -- DateTime2
+SET     wallClock = Timestamp('2020-06-15T13:20:00.000000Z')
 
 SELECT
 	COUNT(*) as Count_1
 FROM
 	NullableRow r
 WHERE
-	CAST(DateTime::MakeTimestamp(DateTime::Update(DateTime::Split(AddTimezone(r.DtoN, CAST($zone AS String))), "GMT" AS Timezone)) AS Timestamp) <> DateTime::MakeTimestamp(DateTime::ParseIso8601(Unicode::ReplaceAll('2020-'u || Unicode::Substring(Unwrap(CAST(106 AS Text)), 1, 2) || '-'u || Unicode::Substring(Unwrap(CAST(115 AS Text)), 1, 2) || ' 'u || Unicode::Substring(Unwrap(CAST(113 AS Text)), 1, 2) || ':'u || Unicode::Substring(Unwrap(CAST(120 AS Text)), 1, 2) || ':'u || Unicode::Substring(Unwrap(CAST(100 AS Text)), 1, 2), ' 'u, 'T'u) || 'Z'u)) OR
+	CAST(DateTime::MakeTimestamp(DateTime::Update(DateTime::Split(AddTimezone(r.DtoN, CAST($zone AS String))), "GMT" AS Timezone)) AS Timestamp) <> $wallClock OR
 	DateTime::MakeTimestamp(DateTime::Update(DateTime::Split(AddTimezone(r.DtoN, CAST($zone AS String))), "GMT" AS Timezone)) IS NULL
 
