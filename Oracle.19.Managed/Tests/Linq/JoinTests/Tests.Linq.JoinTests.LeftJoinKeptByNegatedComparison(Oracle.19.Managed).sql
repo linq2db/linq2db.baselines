@@ -54,6 +54,54 @@ FROM
 	"Parent" p
 		LEFT JOIN "Child" v ON v."ParentID" = p."ParentID"
 WHERE
+	v."ChildID" <= 20 OR v."ChildID" IS NULL
+
+-- Oracle.19.Managed Oracle.Managed Oracle12
+SELECT
+	t1."ParentID",
+	t1."Value1"
+FROM
+	"Parent" t1
+
+-- Oracle.19.Managed Oracle.Managed Oracle12
+SELECT
+	t1."ParentID",
+	t1."ChildID"
+FROM
+	"Child" t1
+
+-- Oracle.19.Managed Oracle.Managed Oracle12
+SELECT
+	p."ParentID",
+	v."ChildID"
+FROM
+	"Parent" p
+		LEFT JOIN "Child" v ON v."ParentID" = p."ParentID"
+WHERE
+	v."ChildID" >= 20 OR v."ChildID" IS NULL
+
+-- Oracle.19.Managed Oracle.Managed Oracle12
+SELECT
+	t1."ParentID",
+	t1."Value1"
+FROM
+	"Parent" t1
+
+-- Oracle.19.Managed Oracle.Managed Oracle12
+SELECT
+	t1."ParentID",
+	t1."ChildID"
+FROM
+	"Child" t1
+
+-- Oracle.19.Managed Oracle.Managed Oracle12
+SELECT
+	p."ParentID",
+	v."ChildID"
+FROM
+	"Parent" p
+		LEFT JOIN "Child" v ON v."ParentID" = p."ParentID"
+WHERE
 	20 > v."ChildID" OR v."ChildID" IS NULL
 
 -- Oracle.19.Managed Oracle.Managed Oracle12
