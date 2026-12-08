@@ -36,12 +36,14 @@ WHERE
 -- SqlServer.CS SqlServer.2025
 DECLARE @zone NVarChar(4000) -- String
 SET     @zone = N'Central European Standard Time'
+DECLARE @wallClock DateTime2
+SET     @wallClock = DATETIME2FROMPARTS(2020, 6, 15, 13, 20, 0, 0, 7)
 
 SELECT
 	COUNT(*)
 FROM
 	[NullableRow] [r]
 WHERE
-	CAST(([r].[DtoN] AT TIME ZONE @zone) AS DateTime2) <> DATETIME2FROMPARTS(2020, 6, 15, 13, 20, 0, 0, 3) OR
+	CAST(([r].[DtoN] AT TIME ZONE @zone) AS DateTime2) <> @wallClock OR
 	([r].[DtoN] AT TIME ZONE @zone) IS NULL
 
