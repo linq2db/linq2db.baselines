@@ -1,20 +1,81 @@
 ﻿-- Access.Jet.OleDb AccessOleDb
 SELECT
-	[t2].[ParentID],
-	[t2].[A] + [t2].[ParentID],
-	[t2].[A] * [t2].[Value1]
-FROM
+	[p].[ParentID],
 	(
 		SELECT
-			[p].[ParentID],
-			(
-				SELECT
-					MAX([t1].[ChildID])
-				FROM
-					[Child] [t1]
-			) as [A],
-			[p].[Value1]
+			MAX([t1].[ChildID])
 		FROM
-			[Parent] [p]
-	) [t2]
+			[Child] [t1]
+	) + [p].[ParentID],
+	(
+		SELECT
+			MAX([t1].[ChildID])
+		FROM
+			[Child] [t1]
+	) * [p].[Value1]
+FROM
+	[Parent] [p]
+
+-- Access.Jet.OleDb AccessOleDb
+SELECT
+	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
+
+-- Access.Jet.OleDb AccessOleDb
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
+
+-- Access.Jet.OleDb AccessOleDb
+DECLARE @p Integer -- Int32
+SET     @p = 77
+
+SELECT
+	CVar(@p)
+
+-- Access.Jet.OleDb AccessOleDb
+DECLARE @p Integer -- Int32
+SET     @p = 77
+
+SELECT
+	CVar(@p)
+
+-- Access.Jet.OleDb AccessOleDb
+DECLARE @p Integer -- Int32
+SET     @p = 77
+
+SELECT
+	CVar(@p)
+
+-- Access.Jet.OleDb AccessOleDb
+DECLARE @p Integer -- Int32
+SET     @p = 77
+
+SELECT
+	CVar(@p)
+
+-- Access.Jet.OleDb AccessOleDb
+DECLARE @p Integer -- Int32
+SET     @p = 77
+
+SELECT
+	CVar(@p)
+
+-- Access.Jet.OleDb AccessOleDb
+DECLARE @p Integer -- Int32
+SET     @p = 77
+
+SELECT
+	CVar(@p)
+
+-- Access.Jet.OleDb AccessOleDb
+DECLARE @p Integer -- Int32
+SET     @p = 77
+
+SELECT
+	CVar(@p)
 
