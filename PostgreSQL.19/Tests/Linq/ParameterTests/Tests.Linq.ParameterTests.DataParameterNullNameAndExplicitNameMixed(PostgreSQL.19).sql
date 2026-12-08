@@ -1,8 +1,8 @@
 ﻿-- PostgreSQL.19 PostgreSQL12
 DECLARE @p1 Varchar(3) -- String
 SET     @p1 = 'ONE'
-DECLARE @p2 Varchar(3) -- String
-SET     @p2 = 'two'
+DECLARE @p Varchar(3) -- String
+SET     @p = 'two'
 
 SELECT
 	x.id,
