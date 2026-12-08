@@ -1086,8 +1086,8 @@ INSERT INTO "InheritanceParent"
 	"TypeDiscriminator",
 	"Name"
 )
-SELECT 1,NULL,CAST(NULL AS VarChar(255) CHARACTER SET UNICODE_FSS) FROM rdb$database UNION ALL
-SELECT 2,1,NULL FROM rdb$database UNION ALL
+SELECT 1,NULL,CAST('' AS VarChar(255) CHARACTER SET UNICODE_FSS) FROM rdb$database UNION ALL
+SELECT 2,1,'' FROM rdb$database UNION ALL
 SELECT 3,2,'InheritanceParent2' FROM rdb$database
 
 -- Firebird.3 Firebird3
