@@ -13,17 +13,14 @@ ORDER BY
 
 -- Firebird.2.5 Firebird
 SELECT
-	"k_1"."item",
-	"d"."Id",
 	"d"."CompanyId",
+	"d"."Id",
 	"d"."Name",
 	"d"."IsActive"
 FROM
-	(
-		SELECT 2 AS "item" FROM rdb$database
-		UNION ALL
-		SELECT 3 FROM rdb$database) "k_1"
-		INNER JOIN "Department" "d" ON "d"."CompanyId" = "k_1"."item"
+	"Department" "d"
+WHERE
+	"d"."CompanyId" IN (2, 3)
 ORDER BY
 	"d"."Id"
 
