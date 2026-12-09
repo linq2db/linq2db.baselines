@@ -180,7 +180,7 @@ FROM
 				1 as c1
 			FROM
 				"CTE_1" x
-		) x_1 ON x_1."Value1" >= p."ParentID" AND x_1."Value1" <= p."ParentID"
+		) x_1 ON x_1."Value1" = p."ParentID" OR x_1."Value1" = -1
 WHERE
 	p."ParentID" = 1 OR p."ParentID" = 4 OR p."ParentID" = 5
 
