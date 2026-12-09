@@ -1,0 +1,87 @@
+﻿-- DB2 DB2.LUW DB2LUW
+SELECT
+	"p"."ParentID",
+	CASE
+		WHEN (
+			SELECT
+				MAX("c_1"."ChildID")
+			FROM
+				"Child" "c_1"
+			WHERE
+				"c_1"."ParentID" = "p"."ParentID"
+		) IS NOT NULL
+			THEN 'a'
+		ELSE 'b'
+	END,
+	CASE
+		WHEN (
+			SELECT
+				MAX("c_1"."ChildID")
+			FROM
+				"Child" "c_1"
+			WHERE
+				"c_1"."ParentID" = "p"."ParentID"
+		) IS NOT NULL
+			THEN 'c'
+		ELSE 'd'
+	END,
+	(
+		SELECT
+			MIN("c_2"."ChildID")
+		FROM
+			"Child" "c_2"
+		WHERE
+			"c_2"."ParentID" = "p"."ParentID"
+	)
+FROM
+	"Parent" "p"
+
+-- DB2 DB2.LUW DB2LUW
+SELECT
+	"t1"."ParentID",
+	"t1"."Value1"
+FROM
+	"Parent" "t1"
+
+-- DB2 DB2.LUW DB2LUW
+SELECT
+	"t1"."ParentID",
+	"t1"."ChildID"
+FROM
+	"Child" "t1"
+
+-- DB2 DB2.LUW DB2LUW
+SELECT
+	1
+FROM SYSIBM.SYSDUMMY1
+
+-- DB2 DB2.LUW DB2LUW
+SELECT
+	1
+FROM SYSIBM.SYSDUMMY1
+
+-- DB2 DB2.LUW DB2LUW
+SELECT
+	1
+FROM SYSIBM.SYSDUMMY1
+
+-- DB2 DB2.LUW DB2LUW
+SELECT
+	1
+FROM SYSIBM.SYSDUMMY1
+
+-- DB2 DB2.LUW DB2LUW
+SELECT
+	1
+FROM SYSIBM.SYSDUMMY1
+
+-- DB2 DB2.LUW DB2LUW
+SELECT
+	1
+FROM SYSIBM.SYSDUMMY1
+
+-- DB2 DB2.LUW DB2LUW
+SELECT
+	1
+FROM SYSIBM.SYSDUMMY1
+

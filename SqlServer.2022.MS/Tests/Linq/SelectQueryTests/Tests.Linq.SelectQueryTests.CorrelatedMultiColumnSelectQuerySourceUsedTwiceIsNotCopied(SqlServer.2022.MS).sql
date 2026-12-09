@@ -1,0 +1,72 @@
+﻿-- SqlServer.2022.MS SqlServer.2022
+SELECT
+	[t1].[ParentID],
+	IIF([t1].[Max_1] IS NOT NULL, N'a', N'b'),
+	IIF([t1].[Max_1] IS NOT NULL, N'c', N'd'),
+	[t1].[Min_1]
+FROM
+	(
+		SELECT
+			[p].[ParentID],
+			(
+				SELECT
+					MAX([c_1].[ChildID])
+				FROM
+					[Child] [c_1]
+				WHERE
+					[c_1].[ParentID] = [p].[ParentID]
+			) as [Max_1],
+			(
+				SELECT
+					MIN([c_2].[ChildID])
+				FROM
+					[Child] [c_2]
+				WHERE
+					[c_2].[ParentID] = [p].[ParentID]
+			) as [Min_1]
+		FROM
+			[Parent] [p]
+	) [t1]
+
+-- SqlServer.2022.MS SqlServer.2022
+SELECT
+	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
+
+-- SqlServer.2022.MS SqlServer.2022
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
+
+-- SqlServer.2022.MS SqlServer.2022
+SELECT
+	1
+
+-- SqlServer.2022.MS SqlServer.2022
+SELECT
+	1
+
+-- SqlServer.2022.MS SqlServer.2022
+SELECT
+	1
+
+-- SqlServer.2022.MS SqlServer.2022
+SELECT
+	1
+
+-- SqlServer.2022.MS SqlServer.2022
+SELECT
+	1
+
+-- SqlServer.2022.MS SqlServer.2022
+SELECT
+	1
+
+-- SqlServer.2022.MS SqlServer.2022
+SELECT
+	1
+
