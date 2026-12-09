@@ -8,19 +8,14 @@ ORDER BY
 
 -- SQLite.Classic.MPU SQLite.Classic SQLite
 SELECT
-	[k_1].[item],
-	[d].[Id],
-	[d].[Value],
-	[d].[GroupId],
-	[d].[Name]
+	[i].[GroupId],
+	[i].[Id],
+	[i].[Value],
+	[i].[Name]
 FROM
-	(
-		SELECT NULL [item] WHERE 1 = 0
-		UNION ALL
-		VALUES
-			(1), (2), (3), (4)
-		) [k_1]
-		INNER JOIN [BatchItem] [d] ON [d].[GroupId] = [k_1].[item]
+	[BatchItem] [i]
+WHERE
+	[i].[GroupId] IN (1, 2, 3, 4)
 
 -- SQLite.Classic.MPU SQLite.Classic SQLite
 SELECT
@@ -52,19 +47,14 @@ ORDER BY
 
 -- SQLite.Classic.MPU SQLite.Classic SQLite
 SELECT
-	[k_1].[item],
-	[d].[Id],
-	[d].[Value],
-	[d].[GroupId],
-	[d].[Name]
+	[i].[GroupId],
+	[i].[Id],
+	[i].[Value],
+	[i].[Name]
 FROM
-	(
-		SELECT NULL [item] WHERE 1 = 0
-		UNION ALL
-		VALUES
-			(1), (2), (3), (4)
-		) [k_1]
-		INNER JOIN [BatchItem] [d] ON [d].[GroupId] = [k_1].[item]
+	[BatchItem] [i]
+WHERE
+	[i].[GroupId] IN (1, 2, 3, 4)
 
 -- SQLite.Classic.MPU SQLite.Classic SQLite
 SELECT
