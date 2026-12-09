@@ -17,8 +17,8 @@ FROM
 				SELECT
 					"g_2"."Year_1",
 					Add_Seconds("g_2"."Key_1", ? * 3600) as "c1",
-					COUNT(*) as "Count_1",
-					"g_2"."Key_1"
+					"g_2"."Key_1",
+					COUNT(*) as "Count_1"
 				FROM
 					(
 						SELECT
