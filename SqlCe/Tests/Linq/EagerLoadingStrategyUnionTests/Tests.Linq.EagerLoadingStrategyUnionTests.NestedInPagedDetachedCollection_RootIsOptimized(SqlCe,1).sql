@@ -14,17 +14,14 @@ OFFSET @skip ROWS FETCH NEXT @take ROWS ONLY
 
 -- SqlCe
 SELECT
-	[k_1].[item],
-	[d].[Id],
 	[d].[CompanyId],
+	[d].[Id],
 	[d].[Name],
 	[d].[IsActive]
 FROM
-	(
-		SELECT 2 AS [item]
-		UNION ALL
-		SELECT 3 AS [item]) [k_1]
-		INNER JOIN [Department] [d] ON [d].[CompanyId] = [k_1].[item]
+	[Department] [d]
+WHERE
+	[d].[CompanyId] IN (2, 3)
 ORDER BY
 	[d].[Id]
 
