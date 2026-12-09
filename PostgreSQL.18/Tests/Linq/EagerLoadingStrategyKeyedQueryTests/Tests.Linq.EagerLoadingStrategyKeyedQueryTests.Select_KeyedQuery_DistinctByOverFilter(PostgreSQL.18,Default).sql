@@ -15,6 +15,8 @@ FROM
 				Floor(c_1."Id"::decimal % 2)::Int,
 				c_1."Id"
 		) d ON 1=1
+ORDER BY
+	d."Id"
 
 -- PostgreSQL.18 PostgreSQL12
 SELECT
