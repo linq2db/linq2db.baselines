@@ -1,45 +1,49 @@
 ﻿-- SqlServer.2022
 SELECT
-	[r].[Id],
-	[r].[RowNumber],
-	[r].[NullableRowNumber],
-	[r].[Shifted],
-	[r].[IsHighestId],
-	[r].[LegacyRowNumber]
+	[r_1].[Id],
+	[r_1].[RowNumber],
+	[r_1].[NullableRowNumber],
+	[r_1].[Shifted],
+	[r_1].[IsHighestId],
+	[r_1].[LegacyRowNumber]
 FROM
 	[WindowFunctionTestEntity] [t_1]
 		LEFT JOIN (
 			SELECT
-				[t].[Id],
-				CAST(ROW_NUMBER() OVER (ORDER BY [t].[Id] DESC) AS Int) as [RowNumber],
-				ROW_NUMBER() OVER (ORDER BY [t].[Id] DESC) as [NullableRowNumber],
-				ROW_NUMBER() OVER (ORDER BY [t].[Id] DESC) + 100 as [Shifted],
-				IIF(ROW_NUMBER() OVER (ORDER BY [t].[Id] DESC) = 1, 1, 0) as [IsHighestId],
-				CAST(ROW_NUMBER() OVER (ORDER BY [t].[Id] DESC) AS Int) as [LegacyRowNumber]
+				[r].[Id],
+				CAST([r].[RowNumber] AS Int) as [RowNumber],
+				[r].[RowNumber] as [NullableRowNumber],
+				[r].[RowNumber] + 100 as [Shifted],
+				IIF([r].[RowNumber] = 1, 1, 0) as [IsHighestId],
+				CAST([r].[LegacyRowNumber] AS Int) as [LegacyRowNumber]
 			FROM
-				[WindowFunctionTestEntity] [t]
-		) [r] ON [r].[Id] = [t_1].[Id]
+				(
+					SELECT
+						[t].[Id],
+						ROW_NUMBER() OVER (ORDER BY [t].[Id] DESC) as [RowNumber],
+						ROW_NUMBER() OVER (ORDER BY [t].[Id] DESC) as [LegacyRowNumber]
+					FROM
+						[WindowFunctionTestEntity] [t]
+				) [r]
+		) [r_1] ON [r_1].[Id] = [t_1].[Id]
 WHERE
 	[t_1].[Id] % 2 = 0
 
 -- SqlServer.2022
 SELECT
 	[t1].[Id],
+	CAST([t1].[RowNumber] AS Int),
 	[t1].[RowNumber],
-	[t1].[NullableRowNumber],
-	[t1].[Shifted],
-	[t1].[IsHighestId],
-	[t1].[LegacyRowNumber]
+	[t1].[RowNumber] + 100,
+	IIF([t1].[RowNumber] = 1, 1, 0),
+	CAST([t1].[LegacyRowNumber] AS Int)
 FROM
 	[WindowFunctionTestEntity] [t_1]
 		INNER JOIN (
 			SELECT
 				[t].[Id],
-				CAST(ROW_NUMBER() OVER (ORDER BY [t].[Id] DESC) AS Int) as [RowNumber],
-				ROW_NUMBER() OVER (ORDER BY [t].[Id] DESC) as [NullableRowNumber],
-				ROW_NUMBER() OVER (ORDER BY [t].[Id] DESC) + 100 as [Shifted],
-				IIF(ROW_NUMBER() OVER (ORDER BY [t].[Id] DESC) = 1, 1, 0) as [IsHighestId],
-				CAST(ROW_NUMBER() OVER (ORDER BY [t].[Id] DESC) AS Int) as [LegacyRowNumber]
+				ROW_NUMBER() OVER (ORDER BY [t].[Id] DESC) as [RowNumber],
+				ROW_NUMBER() OVER (ORDER BY [t].[Id] DESC) as [LegacyRowNumber]
 			FROM
 				[WindowFunctionTestEntity] [t]
 		) [t1] ON [t1].[Id] = [t_1].[Id]
