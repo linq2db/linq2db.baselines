@@ -1,24 +1,31 @@
 ﻿-- Access.LibRed.Accdb Access.LibRed AccessLibRed
 SELECT
-	[r].[Id],
-	[r].[RowNumber],
-	[r].[NullableRowNumber],
-	[r].[Shifted],
-	[r].[IsHighestId],
-	[r].[LegacyRowNumber]
+	[r_1].[Id],
+	[r_1].[RowNumber],
+	[r_1].[NullableRowNumber],
+	[r_1].[Shifted],
+	[r_1].[IsHighestId],
+	[r_1].[LegacyRowNumber]
 FROM
 	[WindowFunctionTestEntity] [t_1]
 		LEFT JOIN (
 			SELECT
-				[t].[Id],
-				ROW_NUMBER() OVER (ORDER BY [t].[Id] DESC) as [RowNumber],
-				ROW_NUMBER() OVER (ORDER BY [t].[Id] DESC) as [NullableRowNumber],
-				ROW_NUMBER() OVER (ORDER BY [t].[Id] DESC) + 100 as [Shifted],
-				ROW_NUMBER() OVER (ORDER BY [t].[Id] DESC) = 1 as [IsHighestId],
-				ROW_NUMBER() OVER (ORDER BY [t].[Id] DESC) as [LegacyRowNumber]
+				[r].[Id],
+				[r].[RowNumber],
+				[r].[RowNumber] as [NullableRowNumber],
+				[r].[RowNumber] + 100 as [Shifted],
+				[r].[RowNumber] = 1 as [IsHighestId],
+				[r].[LegacyRowNumber]
 			FROM
-				[WindowFunctionTestEntity] [t]
-		) [r] ON ([r].[Id] = [t_1].[Id])
+				(
+					SELECT
+						[t].[Id],
+						ROW_NUMBER() OVER (ORDER BY [t].[Id] DESC) as [RowNumber],
+						ROW_NUMBER() OVER (ORDER BY [t].[Id] DESC) as [LegacyRowNumber]
+					FROM
+						[WindowFunctionTestEntity] [t]
+				) [r]
+		) [r_1] ON ([r_1].[Id] = [t_1].[Id])
 WHERE
 	[t_1].[Id] MOD 2 = 0
 
@@ -26,9 +33,9 @@ WHERE
 SELECT
 	[t1].[Id],
 	[t1].[RowNumber],
-	[t1].[NullableRowNumber],
-	[t1].[Shifted],
-	[t1].[IsHighestId],
+	[t1].[RowNumber] as [RowNumber_1],
+	[t1].[RowNumber] + 100 as [Shifted],
+	[t1].[RowNumber] = 1 as [IsHighestId],
 	[t1].[LegacyRowNumber]
 FROM
 	[WindowFunctionTestEntity] [t_1]
@@ -36,9 +43,6 @@ FROM
 			SELECT
 				[t].[Id],
 				ROW_NUMBER() OVER (ORDER BY [t].[Id] DESC) as [RowNumber],
-				ROW_NUMBER() OVER (ORDER BY [t].[Id] DESC) as [NullableRowNumber],
-				ROW_NUMBER() OVER (ORDER BY [t].[Id] DESC) + 100 as [Shifted],
-				ROW_NUMBER() OVER (ORDER BY [t].[Id] DESC) = 1 as [IsHighestId],
 				ROW_NUMBER() OVER (ORDER BY [t].[Id] DESC) as [LegacyRowNumber]
 			FROM
 				[WindowFunctionTestEntity] [t]
