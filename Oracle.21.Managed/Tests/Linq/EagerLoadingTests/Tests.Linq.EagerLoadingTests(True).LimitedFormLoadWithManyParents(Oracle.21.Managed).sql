@@ -15,11 +15,11 @@ FROM
 				SELECT
 					t1."Id"
 				FROM
-					"Issue5865Master" t1
+					"ManyParentsMaster" t1
 				FETCH NEXT :take ROWS ONLY
 			) t2
 	) m_1
-		INNER JOIN "Issue5865Detail" d ON m_1."Id" = d."MasterId"
+		INNER JOIN "ManyParentsDetail" d ON m_1."Id" = d."MasterId"
 
 -- Oracle.21.Managed Oracle.Managed Oracle12
 DECLARE @take Int32
@@ -28,6 +28,6 @@ SET     @take = 300
 SELECT
 	t1."Id"
 FROM
-	"Issue5865Master" t1
+	"ManyParentsMaster" t1
 FETCH NEXT :take ROWS ONLY
 
