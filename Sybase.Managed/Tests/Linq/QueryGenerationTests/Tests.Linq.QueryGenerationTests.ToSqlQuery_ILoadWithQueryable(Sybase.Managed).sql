@@ -8,27 +8,6 @@ WHERE
 	[p].[ParentID] = 1
 
 -- Sybase.Managed Sybase
-SELECT
-	[m_1].[ParentID],
-	[d].[ParentID],
-	[d].[ChildID]
-FROM
-	(
-		SELECT DISTINCT
-			[t1].[ParentID]
-		FROM
-			(
-				SELECT TOP 2
-					[p].[ParentID]
-				FROM
-					[Parent] [p]
-				WHERE
-					[p].[ParentID] = 1
-			) [t1]
-	) [m_1]
-		INNER JOIN [Child] [d] ON [m_1].[ParentID] = [d].[ParentID]
-
--- Sybase.Managed Sybase
 SELECT TOP 2
 	[p].[ParentID],
 	[p].[Value1]
@@ -36,4 +15,14 @@ FROM
 	[Parent] [p]
 WHERE
 	[p].[ParentID] = 1
+
+-- Sybase.Managed Sybase
+SELECT
+	[k_1].[item],
+	[d].[ParentID],
+	[d].[ChildID]
+FROM
+	(
+		SELECT 1 AS [item]) [k_1]
+		INNER JOIN [Child] [d] ON [k_1].[item] = [d].[ParentID]
 
