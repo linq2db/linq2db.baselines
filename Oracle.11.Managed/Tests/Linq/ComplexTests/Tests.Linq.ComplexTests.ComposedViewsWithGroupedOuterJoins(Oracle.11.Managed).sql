@@ -23,12 +23,12 @@ FROM
 		SELECT
 			op."Id" as "OrderPeriodId",
 			vpc."CategoryId",
+			pop."ProductId",
 			COALESCE(CAST(pcc."PeriodOrderLimit" AS Int),0) as "MaxCapacity",
 			COALESCE(CASE
 				WHEN vsp."Id" IS NULL THEN NULL
 				ELSE COALESCE(vsp."Quantity",0)
-			END,0) as "Quantity",
-			pop."ProductId"
+			END,0) as "Quantity"
 		FROM
 			"CapacityOrderPeriod" op
 				INNER JOIN "CapacityPeriodProduct" pop ON op."Id" = pop."OrderPeriodId"
