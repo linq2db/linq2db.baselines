@@ -12,14 +12,14 @@ FROM
 				SELECT TOP 300
 					[t1].[Id]
 				FROM
-					[Issue5865Master] [t1]
+					[ManyParentsMaster] [t1]
 			) [t2]
 	) [m_1]
-		INNER JOIN [Issue5865Detail] [d] ON ([m_1].[Id] = [d].[MasterId])
+		INNER JOIN [ManyParentsDetail] [d] ON ([m_1].[Id] = [d].[MasterId])
 
 -- Access.Ace.Odbc AccessODBC
 SELECT TOP 300
 	[t1].[Id]
 FROM
-	[Issue5865Master] [t1]
+	[ManyParentsMaster] [t1]
 
