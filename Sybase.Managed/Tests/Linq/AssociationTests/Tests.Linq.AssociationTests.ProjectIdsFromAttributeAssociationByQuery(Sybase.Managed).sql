@@ -20,21 +20,6 @@ VALUES
 )
 
 -- Sybase.Managed Sybase
-SELECT
-	[m_1].[Id],
-	[d].[Id]
-FROM
-	(
-		SELECT TOP 1
-			[x].[Id]
-		FROM
-			[ForumTopic] [x]
-		WHERE
-			[x].[Id] = 6
-	) [m_1]
-		INNER JOIN [ForumMessage] [d] ON [d].[TopicId] = [m_1].[Id]
-
--- Sybase.Managed Sybase
 SELECT TOP 1
 	[x].[Id],
 	[x].[Title],
@@ -43,4 +28,13 @@ FROM
 	[ForumTopic] [x]
 WHERE
 	[x].[Id] = 6
+
+-- Sybase.Managed Sybase
+SELECT
+	[t].[TopicId],
+	[t].[Id]
+FROM
+	[ForumMessage] [t]
+WHERE
+	[t].[TopicId] IN (6)
 
