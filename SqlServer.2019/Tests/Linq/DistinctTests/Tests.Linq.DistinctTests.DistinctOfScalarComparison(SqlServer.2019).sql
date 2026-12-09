@@ -5,16 +5,37 @@ FROM
 	[Child] [c_1]
 
 -- SqlServer.2019
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
+
+-- SqlServer.2019
 SELECT DISTINCT
 	IIF([c_1].[ParentID] <> 1, 1, 0)
 FROM
 	[Child] [c_1]
 
 -- SqlServer.2019
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
+
+-- SqlServer.2019
 SELECT DISTINCT
 	IIF([p].[Value1] IS NULL, 1, 0)
 FROM
 	[Parent] [p]
+
+-- SqlServer.2019
+SELECT
+	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
 
 -- SqlServer.2019
 SELECT
