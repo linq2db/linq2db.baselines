@@ -14,8 +14,8 @@ FROM
 				SELECT
 					Mod(g_2.Key_1, 2) as c1,
 					-g_2.Key_1 as c2,
-					COUNT(*) as C_1,
-					g_2.Key_1
+					g_2.Key_1,
+					COUNT(*) as C_1
 				FROM
 					(
 						SELECT DISTINCT
