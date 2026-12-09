@@ -15,6 +15,8 @@ FROM
 				c_1.Id % 2,
 				c_1.Id
 		) d ON 1=1
+ORDER BY
+	d.Id
 
 -- DuckDB
 SELECT
