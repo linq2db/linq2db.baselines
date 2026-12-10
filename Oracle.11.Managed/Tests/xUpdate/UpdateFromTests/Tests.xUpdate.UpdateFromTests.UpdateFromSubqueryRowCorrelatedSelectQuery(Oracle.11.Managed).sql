@@ -15,7 +15,10 @@ SET
 				ELSE NULL
 			END
 		FROM
-			"UpdateRowCheck" t1
+			"UpdateRowDiagnostic" d_1
+				LEFT JOIN "UpdateRowCheck" t2 ON 1=1
+		WHERE
+			d_1."Status" = 0 AND "UpdateRowDiagnostic"."Id" = d_1."Id"
 	)
 WHERE
 	d."Status" = 0
