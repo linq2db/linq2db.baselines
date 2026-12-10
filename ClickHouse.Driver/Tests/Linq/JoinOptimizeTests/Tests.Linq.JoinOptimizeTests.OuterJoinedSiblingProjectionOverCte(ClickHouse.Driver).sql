@@ -23,6 +23,20 @@ WHERE
 	p.ParentID = 1 OR p.ParentID = 4 OR p.ParentID = 5
 
 -- ClickHouse.Driver ClickHouse
+SELECT
+	t1.ParentID,
+	t1.Value1
+FROM
+	Parent t1
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	t1.ParentID,
+	t1.ChildID
+FROM
+	Child t1
+
+-- ClickHouse.Driver ClickHouse
 WITH CTE_1 AS
 (
 	SELECT
@@ -45,6 +59,20 @@ FROM
 		LEFT JOIN CTE_1 x ON x.ParentID >= p.ParentID AND x.ParentID <= p.ParentID
 WHERE
 	p.ParentID = 1 OR p.ParentID = 4 OR p.ParentID = 5
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	t1.ParentID,
+	t1.Value1
+FROM
+	Parent t1
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	t1.ParentID,
+	t1.ChildID
+FROM
+	Child t1
 
 -- ClickHouse.Driver ClickHouse
 WITH CTE_1 AS
@@ -71,6 +99,20 @@ WHERE
 	p.ParentID = 1 OR p.ParentID = 4 OR p.ParentID = 5
 
 -- ClickHouse.Driver ClickHouse
+SELECT
+	t1.ParentID,
+	t1.Value1
+FROM
+	Parent t1
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	t1.ParentID,
+	t1.ChildID
+FROM
+	Child t1
+
+-- ClickHouse.Driver ClickHouse
 WITH CTE_1 AS
 (
 	SELECT
@@ -92,6 +134,20 @@ FROM
 		LEFT JOIN CTE_1 x ON x.Value1 >= p.ParentID AND x.Value1 <= p.ParentID
 WHERE
 	p.ParentID = 1 OR p.ParentID = 4 OR p.ParentID = 5
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	t1.ParentID,
+	t1.Value1
+FROM
+	Parent t1
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	t1.ParentID,
+	t1.ChildID
+FROM
+	Child t1
 
 -- ClickHouse.Driver ClickHouse
 WITH CTE_1 AS
@@ -122,4 +178,18 @@ FROM
 		) x_1 ON x_1.Value1 = p.ParentID OR x_1.Value1 = -1
 WHERE
 	p.ParentID = 1 OR p.ParentID = 4 OR p.ParentID = 5
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	t1.ParentID,
+	t1.Value1
+FROM
+	Parent t1
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	t1.ParentID,
+	t1.ChildID
+FROM
+	Child t1
 
