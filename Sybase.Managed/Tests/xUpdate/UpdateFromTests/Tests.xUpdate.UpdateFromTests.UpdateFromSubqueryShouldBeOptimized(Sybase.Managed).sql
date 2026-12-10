@@ -11,22 +11,38 @@ UPDATE
 SET
 	[FirstName] = (
 		SELECT
-			[canChange].[FirstName]
+			CASE
+				WHEN [canChange_1].[Id] IS NOT NULL THEN [canChange_1].[FirstName]
+				ELSE [x_1].[FirstName]
+			END
 		FROM
-			[UpdateSubquerySourceTable] [canChange]
+			[UpdateSubquerySourceTable] [x_1]
+				LEFT JOIN [UpdateSubquerySourceTable] [canChange_1] ON [canChange_1].[Id] = [x_1].[Id] + 1
 		WHERE
-			[canChange].[Id] = [UpdateSubquerySourceTable].[Id] + 1
+			[x_1].[Id] = 1 AND [UpdateSubquerySourceTable].[Id] = [x_1].[Id]
 	),
 	[LastName] = (
 		SELECT
-			[canChange_1].[LastName]
+			CASE
+				WHEN [canChange_2].[Id] IS NOT NULL THEN [canChange_2].[LastName]
+				ELSE [x_2].[LastName]
+			END
 		FROM
-			[UpdateSubquerySourceTable] [canChange_1]
+			[UpdateSubquerySourceTable] [x_2]
+				LEFT JOIN [UpdateSubquerySourceTable] [canChange_2] ON [canChange_2].[Id] = [x_2].[Id] + 1
 		WHERE
-			[canChange_1].[Id] = [UpdateSubquerySourceTable].[Id] + 1
+			[x_2].[Id] = 1 AND [UpdateSubquerySourceTable].[Id] = [x_2].[Id]
 	)
 WHERE
-	[UpdateSubquerySourceTable].[Id] = 1
+	EXISTS(
+		SELECT
+			*
+		FROM
+			[UpdateSubquerySourceTable] [x]
+				LEFT JOIN [UpdateSubquerySourceTable] [canChange] ON [canChange].[Id] = [x].[Id] + 1
+		WHERE
+			[x].[Id] = 1 AND [UpdateSubquerySourceTable].[Id] = [x].[Id]
+	)
 
 -- Sybase.Managed Sybase
 SELECT
