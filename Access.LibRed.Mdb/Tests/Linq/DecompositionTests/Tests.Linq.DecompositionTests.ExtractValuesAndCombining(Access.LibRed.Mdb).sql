@@ -86,11 +86,11 @@ FROM
 	(
 		SELECT
 			[t].[Kind] = 1 OR [t].[Kind] = 2 as [Top],
+			[t].[Kind] = 1 as [Color],
 			Mid([t].[ItemCode], 1, 2) as [ItemCode],
 			[t].[Color] as [Name],
 			Mid([t].[ItemCode], 3, 2) as [ItemCode_1],
-			[t].[Style] as [Name_1],
-			[t].[Kind] = 1 as [Color]
+			[t].[Style] as [Name_1]
 		FROM
 			[Item] [t]
 	) [t1]
@@ -115,9 +115,9 @@ FROM
 			[t_1].[Kind] = 1 OR [t_1].[Kind] = 3 as [Bottom],
 			Mid([t_1].[ItemCode], 5, 2) as [ItemCode],
 			[t_1].[Color],
+			[t_1].[Kind] = 1 as [Size_1],
 			Mid([t_1].[ItemCode], 7, 2) as [ItemCode_1],
-			[t_1].[Style] as [Style_1],
-			[t_1].[Kind] = 1 as [Size_1]
+			[t_1].[Style] as [Style_1]
 		FROM
 			[Item] [t_1]
 	) [t2]
@@ -151,9 +151,9 @@ FROM
 	(
 		SELECT
 			[x].[Top],
-			[x].[Color_1] as [Color],
+			[x].[Color],
 			[x].[ItemCode],
-			[x].[Color] as [Name],
+			[x].[Color_1] as [Name],
 			[x].[ItemCode_1],
 			[x].[Style_1] as [Name_1],
 			IIF(False, '', NULL) as [ItemCode_2],
@@ -165,11 +165,11 @@ FROM
 			(
 				SELECT
 					[t].[Kind] = 1 OR [t].[Kind] = 2 as [Top],
+					[t].[Kind] = 1 as [Color],
 					Mid([t].[ItemCode], 1, 2) as [ItemCode],
-					[t].[Color],
+					[t].[Color] as [Color_1],
 					Mid([t].[ItemCode], 3, 2) as [ItemCode_1],
-					[t].[Style] as [Style_1],
-					[t].[Kind] = 1 as [Color_1]
+					[t].[Style] as [Style_1]
 				FROM
 					[Item] [t]
 			) [x]
@@ -194,9 +194,9 @@ FROM
 					[t_1].[Kind] = 1 OR [t_1].[Kind] = 3 as [Bottom],
 					Mid([t_1].[ItemCode], 5, 2) as [ItemCode],
 					[t_1].[Color],
+					[t_1].[Kind] = 1 as [Size_1],
 					Mid([t_1].[ItemCode], 7, 2) as [ItemCode_1],
-					[t_1].[Style] as [Style_1],
-					[t_1].[Kind] = 1 as [Size_1]
+					[t_1].[Style] as [Style_1]
 				FROM
 					[Item] [t_1]
 			) [t1]
@@ -233,9 +233,9 @@ FROM
 	(
 		SELECT
 			[x].[Top],
-			[x].[Color_1] as [Color],
+			[x].[Color],
 			[x].[ItemCode],
-			[x].[Color] as [Name],
+			[x].[Color_1] as [Name],
 			[x].[ItemCode_1],
 			[x].[Style_1] as [Name_1],
 			IIF(False, '', NULL) as [ItemCode_2],
@@ -247,11 +247,11 @@ FROM
 			(
 				SELECT
 					[t].[Kind] = 1 OR [t].[Kind] = 2 as [Top],
+					[t].[Kind] = 1 as [Color],
 					Mid([t].[ItemCode], 1, 2) as [ItemCode],
-					[t].[Color],
+					[t].[Color] as [Color_1],
 					Mid([t].[ItemCode], 3, 2) as [ItemCode_1],
-					[t].[Style] as [Style_1],
-					[t].[Kind] = 1 as [Color_1]
+					[t].[Style] as [Style_1]
 				FROM
 					[Item] [t]
 			) [x]
@@ -276,9 +276,9 @@ FROM
 					[t_1].[Kind] = 1 OR [t_1].[Kind] = 3 as [Bottom],
 					Mid([t_1].[ItemCode], 5, 2) as [ItemCode],
 					[t_1].[Color],
+					[t_1].[Kind] = 1 as [Size_1],
 					Mid([t_1].[ItemCode], 7, 2) as [ItemCode_1],
-					[t_1].[Style] as [Style_1],
-					[t_1].[Kind] = 1 as [Size_1]
+					[t_1].[Style] as [Style_1]
 				FROM
 					[Item] [t_1]
 			) [t1]
@@ -316,9 +316,9 @@ FROM
 	(
 		SELECT
 			[x].[Top],
-			[x].[Color_1] as [Color],
+			[x].[Color],
 			[x].[ItemCode],
-			[x].[Color] as [Name],
+			[x].[Color_1] as [Name],
 			[x].[ItemCode_1],
 			[x].[Style_1] as [Name_1],
 			IIF(False, '', NULL) as [ItemCode_2],
@@ -330,11 +330,11 @@ FROM
 			(
 				SELECT
 					[t].[Kind] = 1 OR [t].[Kind] = 2 as [Top],
+					[t].[Kind] = 1 as [Color],
 					Mid([t].[ItemCode], 1, 2) as [ItemCode],
-					[t].[Color],
+					[t].[Color] as [Color_1],
 					Mid([t].[ItemCode], 3, 2) as [ItemCode_1],
-					[t].[Style] as [Style_1],
-					[t].[Kind] = 1 as [Color_1]
+					[t].[Style] as [Style_1]
 				FROM
 					[Item] [t]
 			) [x]
@@ -359,9 +359,9 @@ FROM
 					[t_1].[Kind] = 1 OR [t_1].[Kind] = 3 as [Bottom],
 					Mid([t_1].[ItemCode], 5, 2) as [ItemCode],
 					[t_1].[Color],
+					[t_1].[Kind] = 1 as [Size_1],
 					Mid([t_1].[ItemCode], 7, 2) as [ItemCode_1],
-					[t_1].[Style] as [Style_1],
-					[t_1].[Kind] = 1 as [Size_1]
+					[t_1].[Style] as [Style_1]
 				FROM
 					[Item] [t_1]
 			) [t1]
@@ -398,9 +398,9 @@ FROM
 	(
 		SELECT
 			[x].[Top],
-			[x].[Color_1] as [Color],
+			[x].[Color],
 			[x].[ItemCode],
-			[x].[Color] as [Name],
+			[x].[Color_1] as [Name],
 			[x].[ItemCode_1],
 			[x].[Style_1] as [Name_1],
 			IIF(False, '', NULL) as [ItemCode_2],
@@ -412,11 +412,11 @@ FROM
 			(
 				SELECT
 					[t].[Kind] = 1 OR [t].[Kind] = 2 as [Top],
+					[t].[Kind] = 1 as [Color],
 					Mid([t].[ItemCode], 1, 2) as [ItemCode],
-					[t].[Color],
+					[t].[Color] as [Color_1],
 					Mid([t].[ItemCode], 3, 2) as [ItemCode_1],
-					[t].[Style] as [Style_1],
-					[t].[Kind] = 1 as [Color_1]
+					[t].[Style] as [Style_1]
 				FROM
 					[Item] [t]
 			) [x]
@@ -441,9 +441,9 @@ FROM
 					[t_1].[Kind] = 1 OR [t_1].[Kind] = 3 as [Bottom],
 					Mid([t_1].[ItemCode], 5, 2) as [ItemCode],
 					[t_1].[Color],
+					[t_1].[Kind] = 1 as [Size_1],
 					Mid([t_1].[ItemCode], 7, 2) as [ItemCode_1],
-					[t_1].[Style] as [Style_1],
-					[t_1].[Kind] = 1 as [Size_1]
+					[t_1].[Style] as [Style_1]
 				FROM
 					[Item] [t_1]
 			) [t1]
