@@ -52,7 +52,10 @@ SET
 				ELSE NULL
 			END
 		FROM
-			UpdateRowCheck t2
+			UpdateRowDiagnostic d_2
+				LEFT JOIN UpdateRowCheck t3 ON 1=1
+		WHERE
+			d_2.Status = 0 AND UpdateRowDiagnostic.Id = d_2.Id
 	)
 WHERE
 	d.Status = 0
