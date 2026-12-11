@@ -1,21 +1,20 @@
 ﻿-- SqlServer.2012.MS SqlServer.2012
 SELECT
 	[c_1].[ChildID],
-	IIF([error].[c1] = 1 OR [error].[c2] = 1, 5, 3),
-	IIF([error].[c1] = 1 OR [error].[c2] = 1, N'bad', NULL)
+	IIF([error].[c1] IS NOT NULL, 5, 3),
+	[error].[c1]
 FROM
 	[Parent] [p]
 		CROSS JOIN [Child] [c_1]
 		OUTER APPLY (
 			SELECT
-				IIF([c_1].[ChildID] <> [p].[ParentID] * 10 + 1, 1, 0) as [c1],
-				IIF(NOT EXISTS(
+				IIF([c_1].[ChildID] <> [p].[ParentID] * 10 + 1 OR NOT EXISTS(
 					SELECT
 						[p].[Value1]
 					INTERSECT
 					SELECT
 						[c_1].[ParentID]
-				), 1, 0) as [c2]
+				), N'bad', NULL) as [c1]
 		) [error]
 WHERE
 	[c_1].[ParentID] = [p].[ParentID]
