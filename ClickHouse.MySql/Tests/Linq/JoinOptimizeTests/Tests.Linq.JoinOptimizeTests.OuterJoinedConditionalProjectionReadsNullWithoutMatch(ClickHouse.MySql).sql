@@ -20,15 +20,16 @@ FROM
 -- ClickHouse.MySql ClickHouse
 SELECT
 	p.ParentID,
-	x.X
+	CASE
+		WHEN x.ParentID IS NULL THEN NULL
+		WHEN x.Value1 IS NULL THEN 'none'
+		ELSE NULL
+	END
 FROM
 	Parent p
 		LEFT JOIN (
 			SELECT
-				CASE
-					WHEN q.Value1 IS NULL THEN 'none'
-					ELSE NULL
-				END as X,
+				q.Value1 as Value1,
 				q.ParentID as ParentID
 			FROM
 				Parent q
