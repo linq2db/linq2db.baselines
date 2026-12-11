@@ -9,22 +9,6 @@ ORDER BY
 
 -- Access.LibRed.Mdb Access.LibRed AccessLibRed
 SELECT
-	[m_1].[Id],
-	[d].[Id] as [Id_1],
-	[d].[DepartmentId],
-	[d].[Name],
-	[d].[Salary]
-FROM
-	[Department] [m_1]
-		INNER JOIN [Employee] [d] ON ([m_1].[Id] = [d].[DepartmentId])
-WHERE
-	[m_1].[CompanyId] IN (1, 2, 3)
-ORDER BY
-	[d].[Id],
-	[m_1].[Id]
-
--- Access.LibRed.Mdb Access.LibRed AccessLibRed
-SELECT
 	[a_Departments].[CompanyId],
 	[a_Departments].[Id],
 	[a_Departments].[Name]
@@ -34,4 +18,17 @@ WHERE
 	[a_Departments].[CompanyId] IN (1, 2, 3)
 ORDER BY
 	[a_Departments].[Id]
+
+-- Access.LibRed.Mdb Access.LibRed AccessLibRed
+SELECT
+	[a_Employees].[DepartmentId],
+	[a_Employees].[Id],
+	[a_Employees].[Name],
+	[a_Employees].[Salary]
+FROM
+	[Employee] [a_Employees]
+WHERE
+	[a_Employees].[DepartmentId] IN (101, 102, 103, 201, 202, 203, 204, 301, 302, 303, 304, 305)
+ORDER BY
+	[a_Employees].[Id]
 
