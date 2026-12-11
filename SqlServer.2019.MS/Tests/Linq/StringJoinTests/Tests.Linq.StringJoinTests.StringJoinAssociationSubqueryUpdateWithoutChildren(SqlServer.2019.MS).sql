@@ -8,11 +8,11 @@ FROM
 	[SampleClass] [t]
 		OUTER APPLY (
 			SELECT
-				STRING_AGG([a_Children].[NotNullableValue], N', ') as [Result_1]
+				STRING_AGG([a_ChildrenByPK].[NotNullableValue], N', ') as [Result_1]
 			FROM
-				[SampleClass] [a_Children]
+				[SampleClass] [a_ChildrenByPK]
 			WHERE
-				[t].[Id] = [a_Children].[Id] AND [a_Children].[PK] <> [t].[PK]
+				[t].[PK] = [a_ChildrenByPK].[Id]
 		) [t1]
 
 -- SqlServer.2019.MS SqlServer.2019
