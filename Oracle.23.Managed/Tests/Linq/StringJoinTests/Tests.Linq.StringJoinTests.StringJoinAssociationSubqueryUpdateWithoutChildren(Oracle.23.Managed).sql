@@ -10,11 +10,11 @@ SET
 			"SampleClass" t_1
 				OUTER APPLY (
 					SELECT
-						LISTAGG(a_Children."NotNullableValue", ', ') WITHIN GROUP (ORDER BY a_Children."NotNullableValue") as "Result_1"
+						LISTAGG(a_ChildrenByPK."NotNullableValue", ', ') WITHIN GROUP (ORDER BY a_ChildrenByPK."NotNullableValue") as "Result_1"
 					FROM
-						"SampleClass" a_Children
+						"SampleClass" a_ChildrenByPK
 					WHERE
-						t_1."Id" = a_Children."Id" AND a_Children.PK <> t_1.PK
+						t_1.PK = a_ChildrenByPK."Id"
 				) t1
 		WHERE
 			"SampleClass".PK = t_1.PK
