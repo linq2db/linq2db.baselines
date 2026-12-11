@@ -4,19 +4,19 @@ UPDATE
 SET
 	"VarcharValue" = Coalesce((
 		SELECT
-			LIST("a_Children"."NotNullableValue", ', ')
+			LIST("a_ChildrenByPK"."NotNullableValue", ', ')
 		FROM
-			"SampleClass" "a_Children"
+			"SampleClass" "a_ChildrenByPK"
 		WHERE
-			"t"."Id" = "a_Children"."Id" AND "a_Children".PK <> "t".PK
+			"t".PK = "a_ChildrenByPK"."Id"
 	), ''),
 	"NVarcharValue" = Coalesce((
 		SELECT
-			LIST("a_Children"."NotNullableValue", ', ')
+			LIST("a_ChildrenByPK"."NotNullableValue", ', ')
 		FROM
-			"SampleClass" "a_Children"
+			"SampleClass" "a_ChildrenByPK"
 		WHERE
-			"t"."Id" = "a_Children"."Id" AND "a_Children".PK <> "t".PK
+			"t".PK = "a_ChildrenByPK"."Id"
 	), '')
 
 -- Firebird.2.5 Firebird
