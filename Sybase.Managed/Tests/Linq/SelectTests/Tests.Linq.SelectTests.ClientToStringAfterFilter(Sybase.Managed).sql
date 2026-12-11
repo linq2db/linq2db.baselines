@@ -40,6 +40,49 @@ FROM
 	[Person] [t1]
 
 -- Sybase.Managed Sybase
+SELECT
+	[t].[ID],
+	[t].[DateTimeValue]
+FROM
+	[LinqDataTypes] [t]
+WHERE
+	[t].[ID] > 0
+
+-- Sybase.Managed Sybase
+SELECT
+	[t1].[ID],
+	[t1].[MoneyValue],
+	[t1].[DateTimeValue],
+	[t1].[BoolValue],
+	[t1].[GuidValue],
+	[t1].[BinaryValue],
+	[t1].[SmallIntValue],
+	[t1].[StringValue]
+FROM
+	[LinqDataTypes] [t1]
+
+-- Sybase.Managed Sybase
+SELECT
+	[t].[BoolValue]
+FROM
+	[LinqDataTypes] [t]
+WHERE
+	[t].[ID] > 0
+
+-- Sybase.Managed Sybase
+SELECT
+	[t1].[ID],
+	[t1].[MoneyValue],
+	[t1].[DateTimeValue],
+	[t1].[BoolValue],
+	[t1].[GuidValue],
+	[t1].[BinaryValue],
+	[t1].[SmallIntValue],
+	[t1].[StringValue]
+FROM
+	[LinqDataTypes] [t1]
+
+-- Sybase.Managed Sybase
 SELECT TOP 100
 	[t].[ID],
 	[t].[BoolValue]

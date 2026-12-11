@@ -17,8 +17,8 @@ FROM
 					(
 						SELECT
 							ROW_NUMBER() OVER (PARTITION BY e_1.c1 ORDER BY e_1.c1 DESC, e_1.ParentID DESC) as RowNumber,
-							e_1.Value1 as Value1,
-							e_1.ParentID as ParentID
+							e_1.ParentID as ParentID,
+							e_1.Value1 as Value1
 						FROM
 							(
 								SELECT
