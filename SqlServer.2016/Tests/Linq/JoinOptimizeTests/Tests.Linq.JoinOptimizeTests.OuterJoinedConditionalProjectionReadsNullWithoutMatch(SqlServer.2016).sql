@@ -20,12 +20,16 @@ FROM
 -- SqlServer.2016
 SELECT
 	[p].[ParentID],
-	[x].[X]
+	CASE
+		WHEN [x].[ParentID] IS NULL THEN NULL
+		WHEN [x].[Value1] IS NULL THEN N'none'
+		ELSE NULL
+	END
 FROM
 	[Parent] [p]
 		LEFT JOIN (
 			SELECT
-				IIF([q].[Value1] IS NULL, N'none', NULL) as [X],
+				[q].[Value1],
 				[q].[ParentID]
 			FROM
 				[Parent] [q]
