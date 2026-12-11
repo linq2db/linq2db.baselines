@@ -6,8 +6,8 @@ FROM
 	(
 		SELECT
 			ROW_NUMBER() OVER (PARTITION BY [e].[ChildID] ORDER BY [e].[ParentID]) as [RowNumber],
-			[e].[ParentID],
-			[e].[ChildID]
+			[e].[ChildID],
+			[e].[ParentID]
 		FROM
 			[Child] [e]
 	) [t1]
