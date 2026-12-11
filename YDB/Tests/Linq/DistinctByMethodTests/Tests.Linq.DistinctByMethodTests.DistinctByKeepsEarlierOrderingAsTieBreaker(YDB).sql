@@ -6,8 +6,8 @@ FROM
 	(
 		SELECT
 			ROW_NUMBER() OVER (PARTITION BY e.ChildID ORDER BY e.ParentID) as RowNumber,
-			e.ParentID as ParentID,
-			e.ChildID as ChildID
+			e.ChildID as ChildID,
+			e.ParentID as ParentID
 		FROM
 			Child e
 	) t1
