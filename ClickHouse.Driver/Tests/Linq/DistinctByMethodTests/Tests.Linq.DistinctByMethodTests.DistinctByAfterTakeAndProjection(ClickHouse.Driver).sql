@@ -6,8 +6,8 @@ FROM
 	(
 		SELECT
 			toInt64(ROW_NUMBER() OVER (PARTITION BY e.Value1 ORDER BY e.ParentID DESC)) as RowNumber,
-			e.Value1 as Value1,
-			e.ParentID as ParentID
+			e.ParentID as ParentID,
+			e.Value1 as Value1
 		FROM
 			(
 				SELECT
