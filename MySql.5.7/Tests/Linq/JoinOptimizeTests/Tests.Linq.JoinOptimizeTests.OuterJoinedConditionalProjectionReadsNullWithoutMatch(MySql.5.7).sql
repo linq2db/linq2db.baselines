@@ -20,15 +20,16 @@ FROM
 -- MySql.5.7 MySql.5.7.MySql.Data MySql57
 SELECT
 	`p`.`ParentID`,
-	`x`.`X`
+	CASE
+		WHEN `x`.`ParentID` IS NULL THEN NULL
+		WHEN `x`.`Value1` IS NULL THEN 'none'
+		ELSE NULL
+	END
 FROM
 	`Parent` `p`
 		LEFT JOIN (
 			SELECT
-				CASE
-					WHEN `q`.`Value1` IS NULL THEN 'none'
-					ELSE NULL
-				END as `X`,
+				`q`.`Value1`,
 				`q`.`ParentID`
 			FROM
 				`Parent` `q`
