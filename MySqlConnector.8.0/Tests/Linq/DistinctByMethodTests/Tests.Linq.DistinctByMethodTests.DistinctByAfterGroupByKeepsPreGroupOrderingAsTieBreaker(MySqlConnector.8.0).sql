@@ -6,8 +6,8 @@ FROM
 	(
 		SELECT
 			ROW_NUMBER() OVER (PARTITION BY `e_1`.`Key_1` ORDER BY `e_1`.`Count_1`) as `RowNumber`,
-			`e_1`.`Count_1`,
-			`e_1`.`Key_1`
+			`e_1`.`Key_1`,
+			`e_1`.`Count_1`
 		FROM
 			(
 				SELECT
