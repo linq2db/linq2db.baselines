@@ -4,39 +4,31 @@ UPDATE
 SET
 	`t`.`VarcharValue` = Coalesce((
 		SELECT
-			GROUP_CONCAT(CASE
-				WHEN `t1`.`PK` <> `t`.`PK` THEN `t1`.`NotNullableValue`
-				ELSE NULL
-			END SEPARATOR ', ')
+			GROUP_CONCAT(`t1`.`NotNullableValue` SEPARATOR ', ')
 		FROM
 			(
 				SELECT
-					`a_Children`.`PK`,
-					`a_Children`.`NotNullableValue`,
-					`a_Children`.`Id`
+					`a_ChildrenByPK`.`NotNullableValue`,
+					`a_ChildrenByPK`.`Id`
 				FROM
-					`SampleClass` `a_Children`
+					`SampleClass` `a_ChildrenByPK`
 			) `t1`
 		WHERE
-			`t`.`Id` = `t1`.`Id`
+			`t`.`PK` = `t1`.`Id`
 	), ''),
 	`t`.`NVarcharValue` = Coalesce((
 		SELECT
-			GROUP_CONCAT(CASE
-				WHEN `t1`.`PK` <> `t`.`PK` THEN `t1`.`NotNullableValue`
-				ELSE NULL
-			END SEPARATOR ', ')
+			GROUP_CONCAT(`t1`.`NotNullableValue` SEPARATOR ', ')
 		FROM
 			(
 				SELECT
-					`a_Children`.`PK`,
-					`a_Children`.`NotNullableValue`,
-					`a_Children`.`Id`
+					`a_ChildrenByPK`.`NotNullableValue`,
+					`a_ChildrenByPK`.`Id`
 				FROM
-					`SampleClass` `a_Children`
+					`SampleClass` `a_ChildrenByPK`
 			) `t1`
 		WHERE
-			`t`.`Id` = `t1`.`Id`
+			`t`.`PK` = `t1`.`Id`
 	), '')
 
 -- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
