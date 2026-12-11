@@ -5,19 +5,19 @@ SET
 	("Status", "ErrorMessage") = (
 		SELECT
 			CASE
-				WHEN error.c1 OR error.c2 THEN 5
+				WHEN error.c1 IS NOT NULL THEN 5
 				ELSE 3
 			END,
-			CASE
-				WHEN error.c1 OR error.c2 THEN 'bad'
-				ELSE NULL
-			END
+			error.c1
 		FROM
 			"UpdateRowCheck" t1
 				LEFT JOIN LATERAL (
 					SELECT
-						t1."Field1" IS DISTINCT FROM "UpdateRowDiagnostic"."Field1" as c1,
-						t1."Field2" IS DISTINCT FROM "UpdateRowDiagnostic"."Field2" as c2
+						CASE
+							WHEN t1."Field1" IS DISTINCT FROM "UpdateRowDiagnostic"."Field1" OR t1."Field2" IS DISTINCT FROM "UpdateRowDiagnostic"."Field2"
+								THEN 'bad'
+							ELSE NULL
+						END as c1
 				) error ON 1=1
 	)
 WHERE
