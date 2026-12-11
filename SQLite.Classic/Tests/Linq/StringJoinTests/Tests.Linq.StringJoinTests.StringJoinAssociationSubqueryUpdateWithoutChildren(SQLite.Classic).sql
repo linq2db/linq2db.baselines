@@ -4,25 +4,19 @@ UPDATE
 SET
 	[VarcharValue] = Coalesce((
 		SELECT
-			GROUP_CONCAT(CASE
-				WHEN [a_Children].[PK] <> [SampleClass].[PK] THEN [a_Children].[NotNullableValue]
-				ELSE NULL
-			END, ', ')
+			GROUP_CONCAT([a_ChildrenByPK].[NotNullableValue], ', ')
 		FROM
-			[SampleClass] [a_Children]
+			[SampleClass] [a_ChildrenByPK]
 		WHERE
-			[SampleClass].[Id] = [a_Children].[Id]
+			[SampleClass].[PK] = [a_ChildrenByPK].[Id]
 	), ''),
 	[NVarcharValue] = Coalesce((
 		SELECT
-			GROUP_CONCAT(CASE
-				WHEN [a_Children].[PK] <> [SampleClass].[PK] THEN [a_Children].[NotNullableValue]
-				ELSE NULL
-			END, ', ')
+			GROUP_CONCAT([a_ChildrenByPK].[NotNullableValue], ', ')
 		FROM
-			[SampleClass] [a_Children]
+			[SampleClass] [a_ChildrenByPK]
 		WHERE
-			[SampleClass].[Id] = [a_Children].[Id]
+			[SampleClass].[PK] = [a_ChildrenByPK].[Id]
 	), '')
 
 -- SQLite.Classic SQLite
