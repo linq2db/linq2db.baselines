@@ -4,19 +4,19 @@ UPDATE
 SET
 	"VarcharValue" = Coalesce((
 		SELECT
-			LISTAGG("a_Children"."NotNullableValue", ', ')
+			LISTAGG("a_ChildrenByPK"."NotNullableValue", ', ')
 		FROM
-			"SampleClass" "a_Children"
+			"SampleClass" "a_ChildrenByPK"
 		WHERE
-			"t"."Id" = "a_Children"."Id" AND "a_Children".PK <> "t".PK
+			"t".PK = "a_ChildrenByPK"."Id"
 	), ''),
 	"NVarcharValue" = Coalesce((
 		SELECT
-			LISTAGG("a_Children"."NotNullableValue", ', ')
+			LISTAGG("a_ChildrenByPK"."NotNullableValue", ', ')
 		FROM
-			"SampleClass" "a_Children"
+			"SampleClass" "a_ChildrenByPK"
 		WHERE
-			"t"."Id" = "a_Children"."Id" AND "a_Children".PK <> "t".PK
+			"t".PK = "a_ChildrenByPK"."Id"
 	), '')
 
 -- DB2 DB2.LUW DB2LUW
