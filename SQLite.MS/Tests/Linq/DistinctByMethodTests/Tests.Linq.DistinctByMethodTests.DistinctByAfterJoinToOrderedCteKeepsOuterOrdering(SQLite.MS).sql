@@ -20,8 +20,8 @@ FROM
 	(
 		SELECT
 			ROW_NUMBER() OVER (PARTITION BY [e].[Value1] ORDER BY [e].[ParentID] DESC) as [RowNumber],
-			[e].[ParentID],
-			[e].[Value1]
+			[e].[Value1],
+			[e].[ParentID]
 		FROM
 			[Parent] [e]
 				INNER JOIN [CTE_1] [c_1] ON [e].[ParentID] = [c_1].[ParentID]

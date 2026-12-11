@@ -18,8 +18,8 @@ FROM
 	(
 		SELECT
 			ROW_NUMBER() OVER (PARTITION BY [e].[Value1] ORDER BY [e].[ParentID] DESC) as [RowNumber],
-			[e].[ParentID],
 			[e].[Value1],
+			[e].[ParentID],
 			[c_1].[Count_1]
 		FROM
 			[Parent] [e]
