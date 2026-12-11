@@ -3,14 +3,11 @@ UPDATE
 	`SampleClass` `t`
 		LEFT JOIN LATERAL (
 			SELECT
-				GROUP_CONCAT(CASE
-					WHEN `a_Children`.`PK` <> `t`.`PK` THEN `a_Children`.`NotNullableValue`
-					ELSE NULL
-				END SEPARATOR ', ') as `Result_1`
+				GROUP_CONCAT(`a_ChildrenByPK`.`NotNullableValue` SEPARATOR ', ') as `Result_1`
 			FROM
-				`SampleClass` `a_Children`
+				`SampleClass` `a_ChildrenByPK`
 			WHERE
-				`t`.`Id` = `a_Children`.`Id`
+				`t`.`PK` = `a_ChildrenByPK`.`Id`
 		) `t1` ON 1=1
 SET
 	`t`.`VarcharValue` = Coalesce(`t1`.`Result_1`, ''),
