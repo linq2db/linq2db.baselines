@@ -9,39 +9,23 @@ ORDER BY
 
 -- SapHana.Odbc SapHanaOdbc
 SELECT
-	"m_1"."Id",
-	"d_1"."Id",
-	"d_1"."DepartmentId",
-	"d_1"."Name",
-	"d_1"."Salary"
+	"a_Departments"."CompanyId",
+	"a_Departments"."Id",
+	"a_Departments"."Name",
+	"a_Departments"."IsActive"
 FROM
-	(
-		SELECT DISTINCT
-			"d"."Id"
-		FROM
-			(
-				SELECT 1 AS "item" FROM DUMMY
-				UNION ALL
-				SELECT 2 FROM DUMMY
-				UNION ALL
-				SELECT 3 FROM DUMMY) "t1"
-				INNER JOIN "Department" "d" ON "t1"."item" = "d"."CompanyId"
-	) "m_1"
-		INNER JOIN "Employee" "d_1" ON "m_1"."Id" = "d_1"."DepartmentId"
+	"Department" "a_Departments"
+WHERE
+	"a_Departments"."CompanyId" IN (1, 2, 3)
 
 -- SapHana.Odbc SapHanaOdbc
 SELECT
-	"k_1"."item",
-	"d"."Id",
-	"d"."CompanyId",
-	"d"."Name",
-	"d"."IsActive"
+	"a_Employees"."DepartmentId",
+	"a_Employees"."Id",
+	"a_Employees"."Name",
+	"a_Employees"."Salary"
 FROM
-	(
-		SELECT 1 AS "item" FROM DUMMY
-		UNION ALL
-		SELECT 2 FROM DUMMY
-		UNION ALL
-		SELECT 3 FROM DUMMY) "k_1"
-		INNER JOIN "Department" "d" ON "k_1"."item" = "d"."CompanyId"
+	"Employee" "a_Employees"
+WHERE
+	"a_Employees"."DepartmentId" IN (101, 102, 103, 201, 202, 203, 204, 301, 302, 303, 304, 305)
 

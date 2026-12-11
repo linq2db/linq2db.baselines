@@ -9,33 +9,23 @@ ORDER BY
 
 -- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
 SELECT
-	m_1."Id",
-	d_1."Id",
-	d_1."DepartmentId",
-	d_1."Name",
-	d_1."Salary"
+	"a_Departments"."CompanyId",
+	"a_Departments"."Id",
+	"a_Departments"."Name",
+	"a_Departments"."IsActive"
 FROM
-	(
-		SELECT DISTINCT
-			d."Id"
-		FROM
-			(VALUES
-				(1), (2), (3)
-			) t1(item)
-				INNER JOIN "Department" d ON t1.item = d."CompanyId"
-	) m_1
-		INNER JOIN "Employee" d_1 ON m_1."Id" = d_1."DepartmentId"
+	"Department" "a_Departments"
+WHERE
+	"a_Departments"."CompanyId" IN (1, 2, 3)
 
 -- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
 SELECT
-	k_1.item,
-	d."Id",
-	d."CompanyId",
-	d."Name",
-	d."IsActive"
+	"a_Employees"."DepartmentId",
+	"a_Employees"."Id",
+	"a_Employees"."Name",
+	"a_Employees"."Salary"
 FROM
-	(VALUES
-		(1), (2), (3)
-	) k_1(item)
-		INNER JOIN "Department" d ON k_1.item = d."CompanyId"
+	"Employee" "a_Employees"
+WHERE
+	"a_Employees"."DepartmentId" IN (101, 102, 103, 201, 202, 203, 204, 301, 302, 303, 304, 305)
 

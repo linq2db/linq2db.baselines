@@ -7,18 +7,13 @@ FROM
 
 -- SQLite.MS SQLite
 SELECT
-	[k_1].[item],
-	[d].[Id],
-	[d].[ParentCode],
-	[d].[Value]
+	[c_1].[ParentCode],
+	[c_1].[Id],
+	[c_1].[Value]
 FROM
-	(
-		SELECT NULL [item] WHERE 1 = 0
-		UNION ALL
-		VALUES
-			('zzB'), ('zza')
-		) [k_1]
-		INNER JOIN [StringKeyChild] [d] ON [d].[ParentCode] = [k_1].[item] OR [d].[ParentCode] IS NULL AND [k_1].[item] IS NULL
+	[StringKeyChild] [c_1]
+WHERE
+	[c_1].[ParentCode] IN ('zzB', 'zza')
 ORDER BY
-	[d].[Id]
+	[c_1].[Id]
 

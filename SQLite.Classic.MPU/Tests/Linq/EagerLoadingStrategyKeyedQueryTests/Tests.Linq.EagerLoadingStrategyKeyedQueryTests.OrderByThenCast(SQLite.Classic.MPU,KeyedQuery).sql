@@ -9,18 +9,13 @@ ORDER BY
 
 -- SQLite.Classic.MPU SQLite.Classic SQLite
 SELECT
-	[k_1].[item],
-	[d].[Id],
-	[d].[ItemId],
-	[d].[Log]
+	[a_Logs].[ItemId],
+	[a_Logs].[Id],
+	[a_Logs].[Log]
 FROM
-	(
-		SELECT NULL [item] WHERE 1 = 0
-		UNION ALL
-		VALUES
-			(1), (2)
-		) [k_1]
-		INNER JOIN [EagerOrderItemLog] [d] ON [k_1].[item] = [d].[ItemId]
+	[EagerOrderItemLog] [a_Logs]
+WHERE
+	[a_Logs].[ItemId] IN (1, 2)
 ORDER BY
-	[d].[Id] DESC
+	[a_Logs].[Id] DESC
 

@@ -8,32 +8,42 @@ ORDER BY
 	d.Id
 
 -- YDB Ydb
+DECLARE Ids0_1 Int32
+SET     Ids0_1 = 101
+DECLARE Ids0_2 Int32
+SET     Ids0_2 = 102
+DECLARE Ids0_3 Int32
+SET     Ids0_3 = 103
+
 SELECT
-	k_1.item as item_1,
-	d.Id as Id,
-	d.DepartmentId as DepartmentId,
-	d.Name as Name,
-	d.Salary as Salary
+	e.DepartmentId as DepartmentId,
+	e.Id as Id,
+	e.Name as Name,
+	e.Salary as Salary
 FROM
-	(VALUES
-		(101), (102), (103)
-	) k_1(item)
-		INNER JOIN Employee d ON d.DepartmentId = k_1.item
+	Employee e
+WHERE
+	e.DepartmentId IN ($Ids0_1, $Ids0_2, $Ids0_3)
 ORDER BY
-	d.Id
+	e.Id
 
 -- YDB Ydb
+DECLARE Ids0_1 Int32
+SET     Ids0_1 = 101
+DECLARE Ids0_2 Int32
+SET     Ids0_2 = 102
+DECLARE Ids0_3 Int32
+SET     Ids0_3 = 103
+
 SELECT
-	k_1.item as item_1,
-	d.Id as Id,
-	d.DepartmentId as DepartmentId,
-	d.Name as Name,
-	d.Rate as Rate
+	c_1.DepartmentId as DepartmentId,
+	c_1.Id as Id,
+	c_1.Name as Name,
+	c_1.Rate as Rate
 FROM
-	(VALUES
-		(101), (102), (103)
-	) k_1(item)
-		INNER JOIN Contractor d ON d.DepartmentId = k_1.item
+	Contractor c_1
+WHERE
+	c_1.DepartmentId IN ($Ids0_1, $Ids0_2, $Ids0_3)
 ORDER BY
-	d.Id
+	c_1.Id
 

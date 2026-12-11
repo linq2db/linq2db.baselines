@@ -8,21 +8,14 @@ ORDER BY
 
 -- Firebird.5 Firebird4
 SELECT
-	"k_1"."item",
-	"d"."Id",
 	"d"."CompanyId",
+	"d"."Id",
 	"d"."Name",
 	"d"."IsActive"
 FROM
-	(
-		SELECT 1 AS "item" FROM rdb$database
-		UNION ALL
-		SELECT 2 FROM rdb$database
-		UNION ALL
-		SELECT 3 FROM rdb$database) "k_1"
-		INNER JOIN "Department" "d" ON "d"."CompanyId" = "k_1"."item"
+	"Department" "d"
 WHERE
-	"d"."IsActive"
+	"d"."CompanyId" IN (1, 2, 3) AND "d"."IsActive"
 ORDER BY
 	"d"."Id"
 

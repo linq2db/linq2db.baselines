@@ -9,37 +9,27 @@ ORDER BY
 
 -- SQLite.MS SQLite
 SELECT
-	[k_1].[item],
-	[d].[Id],
-	[d].[DepartmentId],
-	[d].[Name],
-	[d].[Salary]
+	[e].[DepartmentId],
+	[e].[Id],
+	[e].[Name],
+	[e].[Salary]
 FROM
-	(
-		SELECT NULL [item] WHERE 1 = 0
-		UNION ALL
-		VALUES
-			(101), (102), (103)
-		) [k_1]
-		INNER JOIN [Employee] [d] ON [d].[DepartmentId] = [k_1].[item]
+	[Employee] [e]
+WHERE
+	[e].[DepartmentId] IN (101, 102, 103)
 ORDER BY
-	[d].[Id]
+	[e].[Id]
 
 -- SQLite.MS SQLite
 SELECT
-	[k_1].[item],
-	[d].[Id],
-	[d].[DepartmentId],
-	[d].[Name],
-	[d].[Rate]
+	[c_1].[DepartmentId],
+	[c_1].[Id],
+	[c_1].[Name],
+	[c_1].[Rate]
 FROM
-	(
-		SELECT NULL [item] WHERE 1 = 0
-		UNION ALL
-		VALUES
-			(101), (102), (103)
-		) [k_1]
-		INNER JOIN [Contractor] [d] ON [d].[DepartmentId] = [k_1].[item]
+	[Contractor] [c_1]
+WHERE
+	[c_1].[DepartmentId] IN (101, 102, 103)
 ORDER BY
-	[d].[Id]
+	[c_1].[Id]
 

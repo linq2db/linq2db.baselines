@@ -9,16 +9,13 @@ ORDER BY
 
 -- Firebird.5 Firebird4
 SELECT
-	"k_1"."item",
-	"d"."Id",
-	"d"."ItemId",
-	"d"."Log"
+	"a_Logs"."ItemId",
+	"a_Logs"."Id",
+	"a_Logs"."Log"
 FROM
-	(
-		SELECT 1 AS "item" FROM rdb$database
-		UNION ALL
-		SELECT 2 FROM rdb$database) "k_1"
-		INNER JOIN "EagerOrderItemLog" "d" ON "k_1"."item" = "d"."ItemId"
+	"EagerOrderItemLog" "a_Logs"
+WHERE
+	"a_Logs"."ItemId" IN (1, 2)
 ORDER BY
-	"d"."Id" DESC
+	"a_Logs"."Id" DESC
 

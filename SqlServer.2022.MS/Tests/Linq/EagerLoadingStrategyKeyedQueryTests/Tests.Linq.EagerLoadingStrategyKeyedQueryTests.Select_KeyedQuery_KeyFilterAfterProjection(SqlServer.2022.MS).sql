@@ -6,10 +6,10 @@ FROM
 
 -- SqlServer.2022.MS SqlServer.2022
 SELECT
-	[x].[ParentId],
-	[x].[Id]
+	[c_1].[ParentId],
+	[c_1].[Id]
 FROM
-	[PkChild] [x]
+	[PkChild] [c_1]
 WHERE
-	[x].[ParentId] IN (1, 2, 3, 4)
+	[c_1].[ParentId] IN (1, 2, 3, 4)
 

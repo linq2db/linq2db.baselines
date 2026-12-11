@@ -9,99 +9,38 @@ ORDER BY
 
 -- SqlCe
 SELECT
-	[d].[CompanyId],
-	[d].[Id],
-	[d].[Name]
+	[a_Departments].[CompanyId],
+	[a_Departments].[Id],
+	[a_Departments].[Name]
 FROM
-	[Department] [d]
+	[Department] [a_Departments]
 WHERE
-	[d].[CompanyId] IN (1, 2, 3)
+	[a_Departments].[CompanyId] IN (1, 2, 3)
 ORDER BY
-	[d].[Id]
+	[a_Departments].[Id]
 
 -- SqlCe
 SELECT
-	[e].[DepartmentId],
-	[e].[Id],
-	[e].[Name],
-	[e].[Salary]
+	[a_Employees].[DepartmentId],
+	[a_Employees].[Id],
+	[a_Employees].[Name],
+	[a_Employees].[Salary]
 FROM
-	[Employee] [e]
+	[Employee] [a_Employees]
 WHERE
-	[e].[DepartmentId] IN (101, 102, 103, 201, 202, 203, 204, 301, 302, 303, 304, 305)
+	[a_Employees].[DepartmentId] IN (101, 102, 103, 201, 202, 203, 204, 301, 302, 303, 304, 305)
 ORDER BY
-	[e].[Id]
+	[a_Employees].[Id]
 
 -- SqlCe
 SELECT
-	[k_1].[item],
-	[d].[Id],
-	[d].[EmployeeId],
-	[d].[Title]
+	[a_Tasks].[EmployeeId],
+	[a_Tasks].[Id],
+	[a_Tasks].[Title]
 FROM
-	(
-		SELECT 10101 AS [item]
-		UNION ALL
-		SELECT 10201 AS [item]
-		UNION ALL
-		SELECT 10202 AS [item]
-		UNION ALL
-		SELECT 10301 AS [item]
-		UNION ALL
-		SELECT 10302 AS [item]
-		UNION ALL
-		SELECT 10303 AS [item]
-		UNION ALL
-		SELECT 20101 AS [item]
-		UNION ALL
-		SELECT 20201 AS [item]
-		UNION ALL
-		SELECT 20202 AS [item]
-		UNION ALL
-		SELECT 20301 AS [item]
-		UNION ALL
-		SELECT 20302 AS [item]
-		UNION ALL
-		SELECT 20303 AS [item]
-		UNION ALL
-		SELECT 20401 AS [item]
-		UNION ALL
-		SELECT 20402 AS [item]
-		UNION ALL
-		SELECT 20403 AS [item]
-		UNION ALL
-		SELECT 20404 AS [item]
-		UNION ALL
-		SELECT 30101 AS [item]
-		UNION ALL
-		SELECT 30201 AS [item]
-		UNION ALL
-		SELECT 30202 AS [item]
-		UNION ALL
-		SELECT 30301 AS [item]
-		UNION ALL
-		SELECT 30302 AS [item]
-		UNION ALL
-		SELECT 30303 AS [item]
-		UNION ALL
-		SELECT 30401 AS [item]
-		UNION ALL
-		SELECT 30402 AS [item]
-		UNION ALL
-		SELECT 30403 AS [item]
-		UNION ALL
-		SELECT 30404 AS [item]
-		UNION ALL
-		SELECT 30501 AS [item]
-		UNION ALL
-		SELECT 30502 AS [item]
-		UNION ALL
-		SELECT 30503 AS [item]
-		UNION ALL
-		SELECT 30504 AS [item]
-		UNION ALL
-		SELECT 30505 AS [item]) [k_1]
-		INNER JOIN [EmployeeTask] [d] ON [k_1].[item] = [d].[EmployeeId]
+	[EmployeeTask] [a_Tasks]
+WHERE
+	[a_Tasks].[EmployeeId] IN (10101, 10201, 10202, 10301, 10302, 10303, 20101, 20201, 20202, 20301, 20302, 20303, 20401, 20402, 20403, 20404, 30101, 30201, 30202, 30301, 30302, 30303, 30401, 30402, 30403, 30404, 30501, 30502, 30503, 30504, 30505)
 ORDER BY
-	[d].[Id]
+	[a_Tasks].[Id]
 

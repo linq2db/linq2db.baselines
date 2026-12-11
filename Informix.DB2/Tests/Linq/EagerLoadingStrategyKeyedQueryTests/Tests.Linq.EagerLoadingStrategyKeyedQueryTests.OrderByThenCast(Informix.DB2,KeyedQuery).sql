@@ -9,16 +9,13 @@ ORDER BY
 
 -- Informix.DB2 Informix
 SELECT
-	k_1."item",
-	d.Id,
-	d.ItemId,
-	d.Log
+	a_Logs.ItemId,
+	a_Logs.Id,
+	a_Logs.Log
 FROM
-	(
-		SELECT 1::Int AS "item" FROM table(set{1})
-		UNION ALL
-		SELECT 2::Int FROM table(set{1})) k_1
-		INNER JOIN EagerOrderItemLog d ON k_1."item" = d.ItemId
+	EagerOrderItemLog a_Logs
+WHERE
+	a_Logs.ItemId IN (1, 2)
 ORDER BY
-	d.Id DESC
+	a_Logs.Id DESC
 

@@ -9,49 +9,26 @@ ORDER BY
 
 -- Sybase.Managed Sybase
 SELECT
-	[d].[CompanyId],
-	[d].[Id],
-	[d].[Name]
+	[a_Departments].[CompanyId],
+	[a_Departments].[Id],
+	[a_Departments].[Name]
 FROM
-	[Department] [d]
+	[Department] [a_Departments]
 WHERE
-	[d].[CompanyId] IN (1, 2, 3)
+	[a_Departments].[CompanyId] IN (1, 2, 3)
 ORDER BY
-	[d].[Id]
+	[a_Departments].[Id]
 
 -- Sybase.Managed Sybase
 SELECT
-	[k_1].[item],
-	[d].[Id],
-	[d].[DepartmentId],
-	[d].[Name],
-	[d].[Salary]
+	[a_Employees].[DepartmentId],
+	[a_Employees].[Id],
+	[a_Employees].[Name],
+	[a_Employees].[Salary]
 FROM
-	(
-		SELECT 101 AS [item]
-		UNION ALL
-		SELECT 102
-		UNION ALL
-		SELECT 103
-		UNION ALL
-		SELECT 201
-		UNION ALL
-		SELECT 202
-		UNION ALL
-		SELECT 203
-		UNION ALL
-		SELECT 204
-		UNION ALL
-		SELECT 301
-		UNION ALL
-		SELECT 302
-		UNION ALL
-		SELECT 303
-		UNION ALL
-		SELECT 304
-		UNION ALL
-		SELECT 305) [k_1]
-		INNER JOIN [Employee] [d] ON [k_1].[item] = [d].[DepartmentId]
+	[Employee] [a_Employees]
+WHERE
+	[a_Employees].[DepartmentId] IN (101, 102, 103, 201, 202, 203, 204, 301, 302, 303, 304, 305)
 ORDER BY
-	[d].[Id]
+	[a_Employees].[Id]
 

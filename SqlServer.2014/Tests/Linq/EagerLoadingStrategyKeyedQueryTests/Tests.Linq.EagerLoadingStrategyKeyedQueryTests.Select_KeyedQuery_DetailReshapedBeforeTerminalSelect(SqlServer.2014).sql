@@ -1,0 +1,57 @@
+﻿-- SqlServer.2014
+SELECT
+	[c_1].[Id]
+FROM
+	[Company] [c_1]
+ORDER BY
+	[c_1].[Id]
+
+-- SqlServer.2014
+SELECT
+	[k_1].[item],
+	[d_1].[S]
+FROM
+	(VALUES
+		(1), (2), (3)
+	) [k_1]([item])
+		CROSS APPLY (
+			SELECT
+				SUM([d].[Id]) as [S]
+			FROM
+				[Department] [d]
+			WHERE
+				[d].[CompanyId] = [k_1].[item]
+			GROUP BY
+				[d].[CompanyId]
+		) [d_1]
+
+-- SqlServer.2014
+SELECT
+	[k_1].[item],
+	[d_1].[Key_1],
+	[d_1].[Count_1]
+FROM
+	(VALUES
+		(1), (2), (3)
+	) [k_1]([item])
+		CROSS APPLY (
+			SELECT
+				[d].[IsActive] as [Key_1],
+				COUNT(*) as [Count_1]
+			FROM
+				[Department] [d]
+			WHERE
+				[d].[CompanyId] = [k_1].[item]
+			GROUP BY
+				[d].[IsActive]
+		) [d_1]
+
+-- SqlServer.2014
+SELECT
+	[d].[CompanyId],
+	[d].[Name]
+FROM
+	[Department] [d]
+WHERE
+	[d].[CompanyId] IN (1, 2, 3)
+

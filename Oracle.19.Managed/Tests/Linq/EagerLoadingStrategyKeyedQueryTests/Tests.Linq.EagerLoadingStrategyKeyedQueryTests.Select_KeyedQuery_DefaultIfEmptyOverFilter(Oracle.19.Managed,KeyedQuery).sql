@@ -1,0 +1,21 @@
+﻿-- Oracle.19.Managed Oracle.Managed Oracle12
+SELECT
+	p."Id"
+FROM
+	"PkParent" p
+
+-- Oracle.19.Managed Oracle.Managed Oracle12
+SELECT
+	k_1."item",
+	d."Id"
+FROM
+	(
+		SELECT 1 AS "item" FROM sys.dual
+		UNION ALL
+		SELECT 2 FROM sys.dual
+		UNION ALL
+		SELECT 3 FROM sys.dual
+		UNION ALL
+		SELECT 4 FROM sys.dual) k_1
+		LEFT JOIN "PkChild" d ON d."ParentId" = k_1."item" AND d."Id" > 25
+
