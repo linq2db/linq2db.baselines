@@ -4,40 +4,44 @@ UPDATE
 SET
 	("Message", "Fatal") = (
 		SELECT
-			t2."Message",
+			t1."Message",
 			CASE
-				WHEN t2."c1" = 0 THEN 1
+				WHEN t1."c1" = 0 THEN 1
 				ELSE 0
 			END
 		FROM
-			"UpdateRowDupTarget" t_1
-				CROSS APPLY (
-					SELECT
-						CASE
-							WHEN dup_2."Id" IS NOT NULL THEN 'dup'
-							ELSE 'none'
-						END as "Message",
-						CASE
-							WHEN dup_2."Id" IS NOT NULL THEN 1
-							ELSE 0
-						END as "c1"
-					FROM
-						(
+			(
+				SELECT
+					CASE
+						WHEN (
 							SELECT
-								1 as "c1"
-							FROM SYS.DUAL
-						) t1
-							OUTER APPLY (
-								SELECT
-									dup_1."Id"
-								FROM
-									"UpdateRowDupSearch" dup_1
-								WHERE
-									dup_1."Code" = t_1."Code" AND ROWNUM <= 1
-							) dup_2
-				) t2
+								dup_1."Id"
+							FROM
+								"UpdateRowDupSearch" dup_1
+							WHERE
+								dup_1."Code" = t_1."Code" AND ROWNUM <= 1
+						) IS NOT NULL
+							THEN 'dup'
+						ELSE 'none'
+					END as "Message",
+					CASE
+						WHEN (
+							SELECT
+								dup_1."Id"
+							FROM
+								"UpdateRowDupSearch" dup_1
+							WHERE
+								dup_1."Code" = t_1."Code" AND ROWNUM <= 1
+						) IS NOT NULL
+							THEN 1
+						ELSE 0
+					END as "c1",
+					t_1."Id"
+				FROM
+					"UpdateRowDupTarget" t_1
+			) t1
 		WHERE
-			t2."c1" = 1 AND "UpdateRowDupTarget"."Id" = t_1."Id"
+			t1."c1" = 1 AND "UpdateRowDupTarget"."Id" = t1."Id"
 	)
 WHERE
 	EXISTS(
