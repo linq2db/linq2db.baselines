@@ -6,11 +6,11 @@ SET
 		SELECT
 			Coalesce((
 				SELECT
-					LIST("a_Children"."NotNullableValue", ', ')
+					LIST("a_ChildrenByPK"."NotNullableValue", ', ')
 				FROM
-					"SampleClass" "a_Children"
+					"SampleClass" "a_ChildrenByPK"
 				WHERE
-					"t_1"."Id" = "a_Children"."Id" AND "a_Children".PK <> "t_1".PK
+					"t_1".PK = "a_ChildrenByPK"."Id"
 			), '')
 		FROM
 			"SampleClass" "t_1"
@@ -21,11 +21,11 @@ SET
 		SELECT
 			Coalesce((
 				SELECT
-					LIST("a_Children_1"."NotNullableValue", ', ')
+					LIST("a_ChildrenByPK_1"."NotNullableValue", ', ')
 				FROM
-					"SampleClass" "a_Children_1"
+					"SampleClass" "a_ChildrenByPK_1"
 				WHERE
-					"t_2"."Id" = "a_Children_1"."Id" AND "a_Children_1".PK <> "t_2".PK
+					"t_2".PK = "a_ChildrenByPK_1"."Id"
 			), '')
 		FROM
 			"SampleClass" "t_2"
