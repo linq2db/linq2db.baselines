@@ -8,11 +8,11 @@ FROM
 	SampleClass t
 		LEFT JOIN LATERAL (
 			SELECT
-				STRING_AGG(a_Children.NotNullableValue, ', ') FILTER (WHERE a_Children.PK <> t.PK) as Result_1
+				STRING_AGG(a_ChildrenByPK.NotNullableValue, ', ') as Result_1
 			FROM
-				SampleClass a_Children
+				SampleClass a_ChildrenByPK
 			WHERE
-				t.Id = a_Children.Id
+				t.PK = a_ChildrenByPK.Id
 		) t1 ON 1=1
 WHERE
 	SampleClass.PK = t.PK
