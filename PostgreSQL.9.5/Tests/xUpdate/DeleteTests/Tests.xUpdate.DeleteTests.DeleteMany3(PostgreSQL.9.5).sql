@@ -80,9 +80,9 @@ WHERE
 				INNER JOIN "GrandChild" "a_GrandChildren" ON "a_Children"."ParentID" = "a_GrandChildren"."ParentID" AND "a_Children"."ChildID" = "a_GrandChildren"."ChildID"
 		WHERE
 			gc."ParentID" IN (1001) AND
-			t1."ParentID" = "a_GrandChildren"."ParentID" AND
-			t1."ChildID" = "a_GrandChildren"."ChildID" AND
-			t1."GrandChildID" = "a_GrandChildren"."GrandChildID"
+			(t1."ParentID" = "a_GrandChildren"."ParentID" OR t1."ParentID" IS NULL AND "a_GrandChildren"."ParentID" IS NULL) AND
+			(t1."ChildID" = "a_GrandChildren"."ChildID" OR t1."ChildID" IS NULL AND "a_GrandChildren"."ChildID" IS NULL) AND
+			(t1."GrandChildID" = "a_GrandChildren"."GrandChildID" OR t1."GrandChildID" IS NULL AND "a_GrandChildren"."GrandChildID" IS NULL)
 	)
 
 -- PostgreSQL.9.5 PostgreSQL
