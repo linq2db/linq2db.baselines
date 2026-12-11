@@ -40,6 +40,49 @@ FROM
 	[Person] [t1]
 
 -- SqlServer.Contained SqlServer.2025
+SELECT
+	[t].[ID],
+	[t].[DateTimeValue]
+FROM
+	[LinqDataTypes] [t]
+WHERE
+	[t].[ID] > 0
+
+-- SqlServer.Contained SqlServer.2025
+SELECT
+	[t1].[ID],
+	[t1].[MoneyValue],
+	[t1].[DateTimeValue],
+	[t1].[BoolValue],
+	[t1].[GuidValue],
+	[t1].[BinaryValue],
+	[t1].[SmallIntValue],
+	[t1].[StringValue]
+FROM
+	[LinqDataTypes] [t1]
+
+-- SqlServer.Contained SqlServer.2025
+SELECT
+	[t].[BoolValue]
+FROM
+	[LinqDataTypes] [t]
+WHERE
+	[t].[ID] > 0
+
+-- SqlServer.Contained SqlServer.2025
+SELECT
+	[t1].[ID],
+	[t1].[MoneyValue],
+	[t1].[DateTimeValue],
+	[t1].[BoolValue],
+	[t1].[GuidValue],
+	[t1].[BinaryValue],
+	[t1].[SmallIntValue],
+	[t1].[StringValue]
+FROM
+	[LinqDataTypes] [t1]
+
+-- SqlServer.Contained SqlServer.2025
 DECLARE @take Int -- Int32
 SET     @take = 100
 
