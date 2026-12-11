@@ -1,0 +1,34 @@
+﻿-- Firebird.3 Firebird3
+UPDATE
+	"SampleClass" "t"
+SET
+	"VarcharValue" = Coalesce((
+		SELECT
+			LIST("a_Children"."NotNullableValue", ', ')
+		FROM
+			"SampleClass" "a_Children"
+		WHERE
+			"t"."Id" = "a_Children"."Id" AND "a_Children".PK <> "t".PK
+	), ''),
+	"NVarcharValue" = Coalesce((
+		SELECT
+			LIST("a_Children"."NotNullableValue", ', ')
+		FROM
+			"SampleClass" "a_Children"
+		WHERE
+			"t"."Id" = "a_Children"."Id" AND "a_Children".PK <> "t".PK
+	), '')
+
+-- Firebird.3 Firebird3
+SELECT
+	"t1".PK,
+	"t1"."Id",
+	"t1"."NullableValue",
+	"t1"."NotNullableValue",
+	"t1"."VarcharValue",
+	"t1"."NVarcharValue"
+FROM
+	"SampleClass" "t1"
+ORDER BY
+	"t1".PK
+
