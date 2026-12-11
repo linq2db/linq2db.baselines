@@ -20,16 +20,15 @@ FROM
 -- YDB Ydb
 SELECT
 	p.ParentID as ParentID,
-	CASE
-		WHEN x.ParentID IS NULL THEN NULL
-		WHEN x.Value1 IS NULL THEN 'none'u
-		ELSE NULL
-	END as X
+	x.X as X
 FROM
 	Parent p
 		LEFT JOIN (
 			SELECT
-				q.Value1 as Value1,
+				CASE
+					WHEN q.Value1 IS NULL THEN 'none'u
+					ELSE NULL
+				END as X,
 				q.ParentID as ParentID
 			FROM
 				Parent q
