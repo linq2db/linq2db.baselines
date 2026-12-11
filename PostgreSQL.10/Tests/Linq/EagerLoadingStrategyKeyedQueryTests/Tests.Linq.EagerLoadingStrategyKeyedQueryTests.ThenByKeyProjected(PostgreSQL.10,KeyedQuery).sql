@@ -9,14 +9,14 @@ ORDER BY
 
 -- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
 SELECT
-	l."ItemId",
-	l."Id",
-	l."Log"
+	"a_Logs"."ItemId",
+	"a_Logs"."Id",
+	"a_Logs"."Log"
 FROM
-	"EagerOrderItemLog" l
+	"EagerOrderItemLog" "a_Logs"
 WHERE
-	l."ItemId" IN (1, 2)
+	"a_Logs"."ItemId" IN (1, 2)
 ORDER BY
-	l."ItemId",
-	l."Id" DESC
+	"a_Logs"."ItemId",
+	"a_Logs"."Id" DESC
 
