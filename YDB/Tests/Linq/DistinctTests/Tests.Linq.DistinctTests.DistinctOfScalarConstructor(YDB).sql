@@ -1,0 +1,14 @@
+﻿-- YDB Ydb
+SELECT DISTINCT
+	c_1.ChildID as ChildID,
+	0 as Time_1
+FROM
+	Child c_1
+
+-- YDB Ydb
+SELECT
+	t1.ParentID as ParentID,
+	t1.ChildID as ChildID
+FROM
+	Child t1
+
