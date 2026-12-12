@@ -7,9 +7,9 @@ FROM
 	(
 		SELECT
 			ROW_NUMBER() OVER (PARTITION BY "e"."Value1" ORDER BY "c_1"."ChildID", "e"."ParentID" DESC) as "RowNumber",
-			"e"."Value1",
 			"c_1"."ChildID",
-			"e"."ParentID"
+			"e"."ParentID",
+			"e"."Value1"
 		FROM
 			"Parent" "e"
 				RIGHT JOIN "Child" "c_1" ON "e"."ParentID" = "c_1"."ParentID"
