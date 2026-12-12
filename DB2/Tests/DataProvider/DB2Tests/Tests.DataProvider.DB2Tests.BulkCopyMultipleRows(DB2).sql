@@ -10131,11 +10131,30 @@ VALUES
 (13000,14000,15000,16000,17000,18000,19000,'A','',NULL,NULL,NULL,NULL,BX'010203',NULL,CAST('2020-02-29-17.54.55.123123' AS TIMESTAMP(6)),NULL,NULL,NULL)
 
 -- DB2 DB2.LUW DB2LUW
-DECLARE @maxId Integer(4) -- Int32
-SET     @maxId = 2
+SELECT
+	MAX("t1".ID)
+FROM
+	ALLTYPES "t1"
+
+-- DB2 DB2.LUW DB2LUW
+DECLARE @lo Integer(4) -- Int32
+SET     @lo = 2
+DECLARE @hi Integer(4) -- Int32
+SET     @hi = 10002
 
 DELETE FROM
 	ALLTYPES "p"
 WHERE
-	"p".ID > @maxId
+	"p".ID > @lo AND "p".ID <= @hi
+
+-- DB2 DB2.LUW DB2LUW
+DECLARE @lo Integer(4) -- Int32
+SET     @lo = 10002
+DECLARE @hi Integer(4) -- Int32
+SET     @hi = 20002
+
+DELETE FROM
+	ALLTYPES "p"
+WHERE
+	"p".ID > @lo AND "p".ID <= @hi
 
