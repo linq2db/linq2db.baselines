@@ -6,12 +6,14 @@ FROM
 
 -- Access.LibRed.Mdb Access.LibRed AccessLibRed
 SELECT
-	[d].[CompanyId],
+	[k_1].[item],
 	[d].[Id],
+	[d].[CompanyId],
 	[d].[Name],
 	[d].[IsActive]
 FROM
-	[Department] [d]
-WHERE
-	[d].[CompanyId] IN (1, 2, 3)
+	(VALUES
+		(1), (2), (3)
+	) [k_1]([item])
+		INNER JOIN [Department] [d] ON ([d].[CompanyId] = [k_1].[item])
 

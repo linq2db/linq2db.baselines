@@ -11,12 +11,15 @@ ORDER BY
 
 -- Access.LibRed.Accdb Access.LibRed AccessLibRed
 SELECT
-	[e].[DepartmentId],
-	[e].[Id],
-	[e].[Name],
-	[e].[Salary]
+	[k_1].[item],
+	[d].[Id],
+	[d].[DepartmentId],
+	[d].[Name],
+	[d].[Salary]
 FROM
-	[Employee] [e]
-WHERE
-	[e].[DepartmentId] IN (101, 102, 103, 201, 202, 203, 204, 301, 302, 303, 304, 305)
+	(VALUES
+		(101), (102), (103), (201), (202), (203), (204), (301), (302), (303),
+		(304), (305)
+	) [k_1]([item])
+		INNER JOIN [Employee] [d] ON ([d].[DepartmentId] = [k_1].[item])
 
