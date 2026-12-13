@@ -5,11 +5,24 @@ FROM
 	"PkParent" p
 
 -- Oracle.18.Managed Oracle.Managed Oracle12
-SELECT DISTINCT
-	c_1."ParentId",
-	MOD(c_1."Id", 2)
+SELECT
+	k_1."item",
+	d_1.M_1
 FROM
-	"PkChild" c_1
-WHERE
-	c_1."ParentId" IN (1, 2, 3, 4)
+	(
+		SELECT 1 AS "item" FROM sys.dual
+		UNION ALL
+		SELECT 2 FROM sys.dual
+		UNION ALL
+		SELECT 3 FROM sys.dual
+		UNION ALL
+		SELECT 4 FROM sys.dual) k_1
+		CROSS APPLY (
+			SELECT DISTINCT
+				MOD(d."Id", 2) as M_1
+			FROM
+				"PkChild" d
+			WHERE
+				d."ParentId" = k_1."item"
+		) d_1
 

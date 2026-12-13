@@ -8,14 +8,21 @@ ORDER BY
 
 -- Oracle.18.Managed Oracle.Managed Oracle12
 SELECT
-	d."CompanyId",
+	k_1."item",
 	d."Id",
+	d."CompanyId",
 	d."Name",
 	d."IsActive"
 FROM
-	"Department" d
+	(
+		SELECT 1 AS "item" FROM sys.dual
+		UNION ALL
+		SELECT 2 FROM sys.dual
+		UNION ALL
+		SELECT 3 FROM sys.dual) k_1
+		INNER JOIN "Department" d ON d."CompanyId" = k_1."item"
 WHERE
-	d."CompanyId" IN (1, 2, 3) AND d."IsActive" = 1
+	d."IsActive" = 1
 ORDER BY
 	d."Id"
 

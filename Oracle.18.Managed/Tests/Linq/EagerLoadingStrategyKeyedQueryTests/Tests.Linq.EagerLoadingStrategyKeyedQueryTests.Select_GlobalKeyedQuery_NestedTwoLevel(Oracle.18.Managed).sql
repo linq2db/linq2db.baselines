@@ -21,14 +21,37 @@ ORDER BY
 
 -- Oracle.18.Managed Oracle.Managed Oracle12
 SELECT
-	e."DepartmentId",
-	e."Id",
-	e."Name",
-	e."Salary"
+	k_1."item",
+	d."Id",
+	d."DepartmentId",
+	d."Name",
+	d."Salary"
 FROM
-	"Employee" e
-WHERE
-	e."DepartmentId" IN (101, 102, 103, 201, 202, 203, 204, 301, 302, 303, 304, 305)
+	(
+		SELECT 101 AS "item" FROM sys.dual
+		UNION ALL
+		SELECT 102 FROM sys.dual
+		UNION ALL
+		SELECT 103 FROM sys.dual
+		UNION ALL
+		SELECT 201 FROM sys.dual
+		UNION ALL
+		SELECT 202 FROM sys.dual
+		UNION ALL
+		SELECT 203 FROM sys.dual
+		UNION ALL
+		SELECT 204 FROM sys.dual
+		UNION ALL
+		SELECT 301 FROM sys.dual
+		UNION ALL
+		SELECT 302 FROM sys.dual
+		UNION ALL
+		SELECT 303 FROM sys.dual
+		UNION ALL
+		SELECT 304 FROM sys.dual
+		UNION ALL
+		SELECT 305 FROM sys.dual) k_1
+		INNER JOIN "Employee" d ON d."DepartmentId" = k_1."item"
 ORDER BY
-	e."Id"
+	d."Id"
 

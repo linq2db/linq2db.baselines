@@ -9,27 +9,37 @@ ORDER BY
 
 -- Oracle.18.Managed Oracle.Managed Oracle12
 SELECT
-	e."DepartmentId",
-	e."Id",
-	e."Name",
-	e."Salary"
+	k_1."item",
+	d."Id",
+	d."DepartmentId",
+	d."Name",
+	d."Salary"
 FROM
-	"Employee" e
-WHERE
-	e."DepartmentId" IN (101, 102, 103)
+	(
+		SELECT 101 AS "item" FROM sys.dual
+		UNION ALL
+		SELECT 102 FROM sys.dual
+		UNION ALL
+		SELECT 103 FROM sys.dual) k_1
+		INNER JOIN "Employee" d ON d."DepartmentId" = k_1."item"
 ORDER BY
-	e."Id"
+	d."Id"
 
 -- Oracle.18.Managed Oracle.Managed Oracle12
 SELECT
-	c_1."DepartmentId",
-	c_1."Id",
-	c_1."Name",
-	c_1."Rate"
+	k_1."item",
+	d."Id",
+	d."DepartmentId",
+	d."Name",
+	d."Rate"
 FROM
-	"Contractor" c_1
-WHERE
-	c_1."DepartmentId" IN (101, 102, 103)
+	(
+		SELECT 101 AS "item" FROM sys.dual
+		UNION ALL
+		SELECT 102 FROM sys.dual
+		UNION ALL
+		SELECT 103 FROM sys.dual) k_1
+		INNER JOIN "Contractor" d ON d."DepartmentId" = k_1."item"
 ORDER BY
-	c_1."Id"
+	d."Id"
 
