@@ -9,14 +9,16 @@ WHERE
 
 -- SqlServer.2017
 SELECT
-	[d].[CompanyId],
+	[k_1].[item],
 	[d].[Id],
+	[d].[CompanyId],
 	[d].[Name],
 	[d].[IsActive]
 FROM
-	[Department] [d]
-WHERE
-	[d].[CompanyId] IN (1)
+	(VALUES
+		(1)
+	) [k_1]([item])
+		INNER JOIN [Department] [d] ON [d].[CompanyId] = [k_1].[item]
 ORDER BY
 	[d].[Id]
 
