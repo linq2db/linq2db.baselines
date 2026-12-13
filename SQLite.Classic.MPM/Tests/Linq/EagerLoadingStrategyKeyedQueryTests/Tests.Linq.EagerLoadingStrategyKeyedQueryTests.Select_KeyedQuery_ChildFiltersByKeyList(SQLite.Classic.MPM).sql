@@ -8,12 +8,17 @@ WHERE
 
 -- SQLite.Classic.MPM SQLite.Classic SQLite
 SELECT
-	[c_1].[ParentId],
-	[c_1].[Id]
+	[k_1].[item],
+	[d].[Id],
+	[d].[ParentId]
 FROM
-	[PkChild] [c_1]
-WHERE
-	[c_1].[ParentId] IN (3, 4)
+	(
+		SELECT NULL [item] WHERE 1 = 0
+		UNION ALL
+		VALUES
+			(3), (4)
+		) [k_1]
+		INNER JOIN [PkChild] [d] ON [d].[ParentId] = [k_1].[item]
 
 -- SQLite.Classic.MPM SQLite.Classic SQLite
 SELECT

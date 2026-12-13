@@ -9,23 +9,39 @@ ORDER BY
 
 -- SQLite.Classic.MPU SQLite.Classic SQLite
 SELECT
-	[a_Departments].[CompanyId],
-	[a_Departments].[Id],
-	[a_Departments].[Name],
-	[a_Departments].[IsActive]
+	[m_1].[Id],
+	[d_1].[Id],
+	[d_1].[DepartmentId],
+	[d_1].[Name],
+	[d_1].[Salary]
 FROM
-	[Department] [a_Departments]
-WHERE
-	[a_Departments].[CompanyId] IN (1, 2, 3)
+	(
+		SELECT DISTINCT
+			[d].[Id]
+		FROM
+			(
+				SELECT NULL [item] WHERE 1 = 0
+				UNION ALL
+				VALUES
+					(1), (2), (3)
+				) [t1]
+				INNER JOIN [Department] [d] ON [t1].[item] = [d].[CompanyId]
+	) [m_1]
+		INNER JOIN [Employee] [d_1] ON [m_1].[Id] = [d_1].[DepartmentId]
 
 -- SQLite.Classic.MPU SQLite.Classic SQLite
 SELECT
-	[a_Employees].[DepartmentId],
-	[a_Employees].[Id],
-	[a_Employees].[Name],
-	[a_Employees].[Salary]
+	[k_1].[item],
+	[d].[Id],
+	[d].[CompanyId],
+	[d].[Name],
+	[d].[IsActive]
 FROM
-	[Employee] [a_Employees]
-WHERE
-	[a_Employees].[DepartmentId] IN (101, 102, 103, 201, 202, 203, 204, 301, 302, 303, 304, 305)
+	(
+		SELECT NULL [item] WHERE 1 = 0
+		UNION ALL
+		VALUES
+			(1), (2), (3)
+		) [k_1]
+		INNER JOIN [Department] [d] ON [k_1].[item] = [d].[CompanyId]
 

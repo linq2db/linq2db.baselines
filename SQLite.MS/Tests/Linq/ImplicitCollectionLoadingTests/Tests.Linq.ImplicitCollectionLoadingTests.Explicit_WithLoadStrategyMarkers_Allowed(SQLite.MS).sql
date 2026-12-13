@@ -74,12 +74,17 @@ ORDER BY
 
 -- SQLite.MS SQLite
 SELECT
-	[a_Children].[ParentID],
-	[a_Children].[ChildID]
+	[k_1].[item],
+	[d].[ParentID],
+	[d].[ChildID]
 FROM
-	[Child] [a_Children]
-WHERE
-	[a_Children].[ParentID] IN (1, 2, 3, 4, 5, 6, 7)
+	(
+		SELECT NULL [item] WHERE 1 = 0
+		UNION ALL
+		VALUES
+			(1), (2), (3), (4), (5), (6), (7)
+		) [k_1]
+		INNER JOIN [Child] [d] ON [k_1].[item] = [d].[ParentID]
 
 -- SQLite.MS SQLite
 SELECT

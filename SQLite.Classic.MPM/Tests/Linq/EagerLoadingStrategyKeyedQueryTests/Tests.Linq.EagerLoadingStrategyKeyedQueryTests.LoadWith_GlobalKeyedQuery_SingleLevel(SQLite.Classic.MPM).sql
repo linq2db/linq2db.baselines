@@ -9,12 +9,17 @@ ORDER BY
 
 -- SQLite.Classic.MPM SQLite.Classic SQLite
 SELECT
-	[a_Departments].[CompanyId],
-	[a_Departments].[Id],
-	[a_Departments].[Name],
-	[a_Departments].[IsActive]
+	[k_1].[item],
+	[d].[Id],
+	[d].[CompanyId],
+	[d].[Name],
+	[d].[IsActive]
 FROM
-	[Department] [a_Departments]
-WHERE
-	[a_Departments].[CompanyId] IN (1, 2, 3)
+	(
+		SELECT NULL [item] WHERE 1 = 0
+		UNION ALL
+		VALUES
+			(1), (2), (3)
+		) [k_1]
+		INNER JOIN [Department] [d] ON [k_1].[item] = [d].[CompanyId]
 
