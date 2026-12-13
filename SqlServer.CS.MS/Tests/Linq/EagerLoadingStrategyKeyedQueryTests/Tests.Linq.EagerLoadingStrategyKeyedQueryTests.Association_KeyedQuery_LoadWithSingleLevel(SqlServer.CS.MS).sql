@@ -9,12 +9,14 @@ ORDER BY
 
 -- SqlServer.CS.MS SqlServer.2025
 SELECT
-	[a_Departments].[CompanyId],
-	[a_Departments].[Id],
-	[a_Departments].[Name],
-	[a_Departments].[IsActive]
+	[k_1].[item],
+	[d].[Id],
+	[d].[CompanyId],
+	[d].[Name],
+	[d].[IsActive]
 FROM
-	[Department] [a_Departments]
-WHERE
-	[a_Departments].[CompanyId] IN (1, 2, 3)
+	(VALUES
+		(1), (2), (3)
+	) [k_1]([item])
+		INNER JOIN [Department] [d] ON [k_1].[item] = [d].[CompanyId]
 

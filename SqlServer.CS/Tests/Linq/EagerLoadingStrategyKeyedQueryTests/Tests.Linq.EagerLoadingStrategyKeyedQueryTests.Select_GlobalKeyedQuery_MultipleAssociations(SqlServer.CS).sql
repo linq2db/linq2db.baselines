@@ -9,27 +9,31 @@ ORDER BY
 
 -- SqlServer.CS SqlServer.2025
 SELECT
-	[e].[DepartmentId],
-	[e].[Id],
-	[e].[Name],
-	[e].[Salary]
+	[k_1].[item],
+	[d].[Id],
+	[d].[DepartmentId],
+	[d].[Name],
+	[d].[Salary]
 FROM
-	[Employee] [e]
-WHERE
-	[e].[DepartmentId] IN (101, 102, 103)
+	(VALUES
+		(101), (102), (103)
+	) [k_1]([item])
+		INNER JOIN [Employee] [d] ON [d].[DepartmentId] = [k_1].[item]
 ORDER BY
-	[e].[Id]
+	[d].[Id]
 
 -- SqlServer.CS SqlServer.2025
 SELECT
-	[c_1].[DepartmentId],
-	[c_1].[Id],
-	[c_1].[Name],
-	[c_1].[Rate]
+	[k_1].[item],
+	[d].[Id],
+	[d].[DepartmentId],
+	[d].[Name],
+	[d].[Rate]
 FROM
-	[Contractor] [c_1]
-WHERE
-	[c_1].[DepartmentId] IN (101, 102, 103)
+	(VALUES
+		(101), (102), (103)
+	) [k_1]([item])
+		INNER JOIN [Contractor] [d] ON [d].[DepartmentId] = [k_1].[item]
 ORDER BY
-	[c_1].[Id]
+	[d].[Id]
 
