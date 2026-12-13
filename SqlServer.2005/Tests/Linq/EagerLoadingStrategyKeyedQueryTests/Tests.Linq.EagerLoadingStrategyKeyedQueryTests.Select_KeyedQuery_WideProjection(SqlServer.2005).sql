@@ -69,14 +69,19 @@ ORDER BY
 
 -- SqlServer.2005
 SELECT
-	[d].[CompanyId],
+	[k_1].[item],
 	[d].[Id],
+	[d].[CompanyId],
 	[d].[Name],
 	[d].[IsActive]
 FROM
-	[Department] [d]
-WHERE
-	[d].[CompanyId] IN (1, 2, 3)
+	(
+		SELECT 1 AS [item]
+		UNION ALL
+		SELECT 2
+		UNION ALL
+		SELECT 3) [k_1]
+		INNER JOIN [Department] [d] ON [d].[CompanyId] = [k_1].[item]
 ORDER BY
 	[d].[Id]
 

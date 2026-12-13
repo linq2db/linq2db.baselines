@@ -14,11 +14,17 @@ AS
 		[PkChild] [t1]
 )
 SELECT
-	[c_1].[ParentId],
+	[k_1].[item],
 	[g_1].[Id]
 FROM
-	[PkChild] [c_1]
-		INNER JOIN [CTE_1] [g_1] ON [c_1].[Id] = [g_1].[Id]
-WHERE
-	[c_1].[ParentId] IN (1, 2, 3, 4)
+	(
+		SELECT 1 AS [item]
+		UNION ALL
+		SELECT 2
+		UNION ALL
+		SELECT 3
+		UNION ALL
+		SELECT 4) [k_1]
+		INNER JOIN [PkChild] [d] ON [d].[ParentId] = [k_1].[item]
+		INNER JOIN [CTE_1] [g_1] ON [d].[Id] = [g_1].[Id]
 
