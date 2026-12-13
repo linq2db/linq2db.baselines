@@ -9,15 +9,17 @@ ORDER BY
 
 -- ClickHouse.MySql ClickHouse
 SELECT
-	a_Logs.ItemId,
+	k_1.item,
 	a_Tags.Id,
 	a_Tags.LogId,
 	a_Tags.Name
 FROM
-	EagerOrderItemLog a_Logs
-		INNER JOIN EagerOrderItemTag a_Tags ON a_Logs.Id = a_Tags.LogId
-WHERE
-	a_Logs.ItemId IN (1, 2)
+	(
+		SELECT 1 AS item
+		UNION ALL
+		SELECT 2) k_1
+		INNER JOIN EagerOrderItemLog d ON k_1.item = d.ItemId
+		INNER JOIN EagerOrderItemTag a_Tags ON d.Id = a_Tags.LogId
 ORDER BY
-	a_Logs.Id DESC
+	d.Id DESC
 

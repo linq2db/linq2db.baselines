@@ -6,10 +6,17 @@ FROM
 
 -- ClickHouse.Driver ClickHouse
 SELECT
-	c_1.ParentId,
-	c_1.Id
+	k_1.item,
+	d.Id,
+	d.ParentId
 FROM
-	PkChild c_1
-WHERE
-	c_1.ParentId IN (1, 2, 3, 4)
+	(
+		SELECT 1 AS item
+		UNION ALL
+		SELECT 2
+		UNION ALL
+		SELECT 3
+		UNION ALL
+		SELECT 4) k_1
+		INNER JOIN PkChild d ON d.ParentId = k_1.item
 

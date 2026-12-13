@@ -9,27 +9,37 @@ ORDER BY
 
 -- ClickHouse.MySql ClickHouse
 SELECT
-	e.DepartmentId,
-	e.Id,
-	e.Name,
-	e.Salary
+	k_1.item,
+	d.Id,
+	d.DepartmentId,
+	d.Name,
+	d.Salary
 FROM
-	Employee e
-WHERE
-	e.DepartmentId IN (101, 102, 103)
+	(
+		SELECT 101 AS item
+		UNION ALL
+		SELECT 102
+		UNION ALL
+		SELECT 103) k_1
+		INNER JOIN Employee d ON d.DepartmentId = k_1.item
 ORDER BY
-	e.Id
+	d.Id
 
 -- ClickHouse.MySql ClickHouse
 SELECT
-	c_1.DepartmentId,
-	c_1.Id,
-	c_1.Name,
-	c_1.Rate
+	k_1.item,
+	d.Id,
+	d.DepartmentId,
+	d.Name,
+	d.Rate
 FROM
-	Contractor c_1
-WHERE
-	c_1.DepartmentId IN (101, 102, 103)
+	(
+		SELECT 101 AS item
+		UNION ALL
+		SELECT 102
+		UNION ALL
+		SELECT 103) k_1
+		INNER JOIN Contractor d ON d.DepartmentId = k_1.item
 ORDER BY
-	c_1.Id
+	d.Id
 
