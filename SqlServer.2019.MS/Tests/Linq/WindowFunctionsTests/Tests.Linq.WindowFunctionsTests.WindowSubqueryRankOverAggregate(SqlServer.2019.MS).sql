@@ -1,22 +1,15 @@
 ﻿-- SqlServer.2019.MS SqlServer.2019
 SELECT
-	[t_1].[Id],
+	[t].[Id],
 	[r].[Key_1],
 	[r].[Count_1],
 	[r].[Rank]
 FROM
-	[WindowFunctionTestEntity] [t_1]
+	[WindowFunctionTestEntity] [t]
 		LEFT JOIN (
 			SELECT
 				[g_2].[Key_1],
-				RANK() OVER (ORDER BY (
-					SELECT
-						COUNT(*)
-					FROM
-						[WindowFunctionTestEntity] [t]
-					WHERE
-						[g_2].[Key_1] = [t].[CategoryId]
-				) DESC, [g_2].[Key_1]) as [Rank],
+				RANK() OVER (ORDER BY [g_2].[Count_1] DESC, [g_2].[Key_1]) as [Rank],
 				[g_2].[Count_1]
 			FROM
 				(
@@ -28,9 +21,9 @@ FROM
 					GROUP BY
 						[g_1].[CategoryId]
 				) [g_2]
-		) [r] ON [r].[Key_1] = [t_1].[CategoryId]
+		) [r] ON [r].[Key_1] = [t].[CategoryId]
 WHERE
-	[t_1].[Id] % 2 = 0
+	[t].[Id] % 2 = 0
 
 -- SqlServer.2019.MS SqlServer.2019
 SELECT
@@ -38,18 +31,11 @@ SELECT
 	[t1].[Count_1],
 	[t1].[Rank]
 FROM
-	[WindowFunctionTestEntity] [t_1]
+	[WindowFunctionTestEntity] [t]
 		INNER JOIN (
 			SELECT
 				[g_2].[Key_1],
-				RANK() OVER (ORDER BY (
-					SELECT
-						COUNT(*)
-					FROM
-						[WindowFunctionTestEntity] [t]
-					WHERE
-						[g_2].[Key_1] = [t].[CategoryId]
-				) DESC, [g_2].[Key_1]) as [Rank],
+				RANK() OVER (ORDER BY [g_2].[Count_1] DESC, [g_2].[Key_1]) as [Rank],
 				[g_2].[Count_1]
 			FROM
 				(
@@ -61,7 +47,7 @@ FROM
 					GROUP BY
 						[g_1].[CategoryId]
 				) [g_2]
-		) [t1] ON [t1].[Key_1] = [t_1].[CategoryId]
+		) [t1] ON [t1].[Key_1] = [t].[CategoryId]
 WHERE
-	[t_1].[Id] % 2 = 0
+	[t].[Id] % 2 = 0
 
