@@ -9,15 +9,16 @@ ORDER BY
 
 -- PostgreSQL.19 PostgreSQL12
 SELECT
-	"a_Logs"."ItemId",
+	k_1.item,
 	"a_Tags"."Id",
 	"a_Tags"."LogId",
 	"a_Tags"."Name"
 FROM
-	"EagerOrderItemLog" "a_Logs"
-		INNER JOIN "EagerOrderItemTag" "a_Tags" ON "a_Logs"."Id" = "a_Tags"."LogId"
-WHERE
-	"a_Logs"."ItemId" IN (1, 2)
+	(VALUES
+		(1), (2)
+	) k_1(item)
+		INNER JOIN "EagerOrderItemLog" d ON k_1.item = d."ItemId"
+		INNER JOIN "EagerOrderItemTag" "a_Tags" ON d."Id" = "a_Tags"."LogId"
 ORDER BY
-	"a_Logs"."Id" DESC
+	d."Id" DESC
 

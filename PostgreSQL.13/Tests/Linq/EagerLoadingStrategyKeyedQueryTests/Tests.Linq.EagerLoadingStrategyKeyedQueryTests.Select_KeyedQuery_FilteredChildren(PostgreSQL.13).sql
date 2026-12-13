@@ -8,14 +8,18 @@ ORDER BY
 
 -- PostgreSQL.13 PostgreSQL12
 SELECT
-	d."CompanyId",
+	k_1.item,
 	d."Id",
+	d."CompanyId",
 	d."Name",
 	d."IsActive"
 FROM
-	"Department" d
+	(VALUES
+		(1), (2), (3)
+	) k_1(item)
+		INNER JOIN "Department" d ON d."CompanyId" = k_1.item
 WHERE
-	d."CompanyId" IN (1, 2, 3) AND d."IsActive"
+	d."IsActive"
 ORDER BY
 	d."Id"
 
