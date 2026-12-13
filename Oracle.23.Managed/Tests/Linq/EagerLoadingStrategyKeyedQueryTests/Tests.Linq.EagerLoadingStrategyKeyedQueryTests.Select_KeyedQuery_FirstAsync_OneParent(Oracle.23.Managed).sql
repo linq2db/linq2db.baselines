@@ -10,14 +10,15 @@ FETCH NEXT 1 ROWS ONLY
 
 -- Oracle.23.Managed Oracle.Managed Oracle12
 SELECT
-	d."CompanyId",
+	k_1."item",
 	d."Id",
+	d."CompanyId",
 	d."Name",
 	d."IsActive"
 FROM
-	"Department" d
-WHERE
-	d."CompanyId" IN (1)
+	(
+		SELECT 1 AS "item" FROM sys.dual) k_1
+		INNER JOIN "Department" d ON d."CompanyId" = k_1."item"
 ORDER BY
 	d."Id"
 

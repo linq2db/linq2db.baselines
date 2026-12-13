@@ -9,13 +9,16 @@ ORDER BY
 
 -- Oracle.21.Managed Oracle.Managed Oracle12
 SELECT
-	a_Logs."ItemId",
-	a_Logs."Id",
-	a_Logs."Log"
+	k_1."item",
+	d."Id",
+	d."ItemId",
+	d."Log"
 FROM
-	"EagerOrderItemLog" a_Logs
-WHERE
-	a_Logs."ItemId" IN (1, 2)
+	(
+		SELECT 1 AS "item" FROM sys.dual
+		UNION ALL
+		SELECT 2 FROM sys.dual) k_1
+		INNER JOIN "EagerOrderItemLog" d ON k_1."item" = d."ItemId"
 ORDER BY
-	a_Logs."Id" DESC
+	d."Id" DESC
 
