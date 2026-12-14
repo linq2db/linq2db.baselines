@@ -1,12 +1,20 @@
 ﻿-- PostgreSQL.18 PostgreSQL12
-SELECT DISTINCT ON (p."ParentID", p."Value1")
-	p."ParentID",
-	p."Value1"
+SELECT
+	t1."ParentID",
+	t1."Value1"
 FROM
-	"Parent" p
+	(
+		SELECT DISTINCT ON (p."ParentID", p."Value1")
+			p."ParentID",
+			p."Value1"
+		FROM
+			"Parent" p
+		ORDER BY
+			p."ParentID" DESC,
+			p."Value1"
+	) t1
 ORDER BY
-	p."ParentID",
-	p."Value1"
+	t1."ParentID" DESC
 
 -- PostgreSQL.18 PostgreSQL12
 SELECT

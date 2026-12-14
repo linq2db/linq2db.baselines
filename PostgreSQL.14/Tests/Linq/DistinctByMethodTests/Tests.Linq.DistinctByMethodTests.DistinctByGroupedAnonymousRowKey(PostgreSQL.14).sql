@@ -1,20 +1,28 @@
 ﻿-- PostgreSQL.14 PostgreSQL.13 PostgreSQL12
-SELECT DISTINCT ON (t1."Key_1", t1."Count_1")
-	t1."Key_1",
-	t1."Count_1"
+SELECT
+	t2."Key_1",
+	t2."Count_1"
 FROM
 	(
-		SELECT
-			g_1."Value1" as "Key_1",
-			COUNT(*) as "Count_1"
+		SELECT DISTINCT ON (t1."Key_1", t1."Count_1")
+			t1."Key_1",
+			t1."Count_1"
 		FROM
-			"Parent" g_1
-		GROUP BY
-			g_1."Value1"
-	) t1
+			(
+				SELECT
+					g_1."Value1" as "Key_1",
+					COUNT(*) as "Count_1"
+				FROM
+					"Parent" g_1
+				GROUP BY
+					g_1."Value1"
+			) t1
+		ORDER BY
+			t1."Key_1",
+			t1."Count_1"
+	) t2
 ORDER BY
-	t1."Key_1",
-	t1."Count_1"
+	t2."Key_1"
 
 -- PostgreSQL.14 PostgreSQL.13 PostgreSQL12
 SELECT
