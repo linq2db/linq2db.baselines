@@ -1,0 +1,15 @@
+﻿-- Access.Ace.Odbc AccessODBC
+SELECT
+	[p].[Id]
+FROM
+	[PkParent] [p]
+
+-- Access.Ace.Odbc AccessODBC
+SELECT
+	[c_1].[ParentId],
+	[c_1].[Id] MOD 2
+FROM
+	[PkChild] [c_1]
+WHERE
+	[c_1].[ParentId] IN (1, 2, 3, 4)
+
