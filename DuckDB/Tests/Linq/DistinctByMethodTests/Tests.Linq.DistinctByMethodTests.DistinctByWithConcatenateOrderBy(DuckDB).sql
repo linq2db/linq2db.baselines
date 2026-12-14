@@ -15,4 +15,6 @@ FROM
 			END,
 			p.ParentID DESC
 	) p_1
+ORDER BY
+	p_1.ParentID DESC
 
