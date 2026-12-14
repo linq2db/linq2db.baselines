@@ -14,7 +14,7 @@ FROM
 				[n].[B],
 				1 as [c1]
 			FROM
-				[NullableOnlyRow] [n]
+				[KeyedNullableRow] [n]
 		) [n_1] ON ([n_1].[A] = [c_1].[ChildID] OR [n_1].[A] = -1)
 WHERE
 	[c_1].[ChildID] = 11 OR [c_1].[ChildID] = 21 OR [c_1].[ChildID] = 22
@@ -28,8 +28,9 @@ FROM
 
 -- Access.LibRed.Mdb Access.LibRed AccessLibRed
 SELECT
+	[t1].[Id],
 	[t1].[A],
 	[t1].[B]
 FROM
-	[NullableOnlyRow] [t1]
+	[KeyedNullableRow] [t1]
 
