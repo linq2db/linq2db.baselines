@@ -9,12 +9,12 @@ ORDER BY
 
 -- Firebird.4 Firebird4
 SELECT
-	"l"."ItemId",
-	"l"."Log"
+	"a_Logs"."ItemId",
+	"a_Logs"."Log"
 FROM
-	"EagerOrderItemLog" "l"
+	"EagerOrderItemLog" "a_Logs"
 WHERE
-	"l"."ItemId" IN (1, 2)
+	"a_Logs"."ItemId" IN (1, 2)
 ORDER BY
-	"l"."Id"
+	"a_Logs"."Id"
 

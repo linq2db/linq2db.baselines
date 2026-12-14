@@ -1,0 +1,15 @@
+﻿-- Firebird.4 Firebird4
+SELECT
+	"p"."Id"
+FROM
+	"PkParent" "p"
+
+-- Firebird.4 Firebird4
+SELECT DISTINCT
+	"c_1"."ParentId",
+	Mod("c_1"."Id", 2)
+FROM
+	"PkChild" "c_1"
+WHERE
+	"c_1"."ParentId" IN (1, 2, 3, 4)
+
