@@ -9,13 +9,13 @@ ORDER BY
 
 -- SqlServer.Contained.MS SqlServer.2025
 SELECT
-	[l].[ItemId],
-	[l].[Log]
+	[a_Logs].[ItemId],
+	[a_Logs].[Log]
 FROM
-	[EagerOrderItemLog] [l]
+	[EagerOrderItemLog] [a_Logs]
 WHERE
-	[l].[ItemId] IN (1, 2)
+	[a_Logs].[ItemId] IN (1, 2)
 ORDER BY
-	[l].[ItemId],
-	[l].[Id] DESC
+	[a_Logs].[ItemId],
+	[a_Logs].[Id] DESC
 
