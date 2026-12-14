@@ -1,14 +1,12 @@
 ﻿-- Oracle.23.Managed Oracle.Managed Oracle12
 SELECT
-	x."Id",
-	x."[Id] + 100 AS [Q1], [Region]"
+	x."[Id] + 100"
 FROM
 	"QuotedNameRow" x
 
 -- Oracle.23.Managed Oracle.Managed Oracle12
 SELECT
-	x."Id",
-	x.""Id" + 100 AS "Q1", "Region""
+	x.""Id" + 100"
 FROM
 	"QuotedNameRow" x
 
