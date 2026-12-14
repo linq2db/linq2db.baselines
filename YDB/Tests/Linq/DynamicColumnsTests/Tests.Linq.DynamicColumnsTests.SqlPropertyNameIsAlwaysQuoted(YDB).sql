@@ -1,14 +1,12 @@
 ﻿-- YDB Ydb
 SELECT
-	x.Id as Id,
-	x.`[Id] + 100 AS [Q1], [Region]` as Id100ASQ1Region
+	x.`[Id] + 100` as Id100
 FROM
 	QuotedNameRow x
 
 -- YDB Ydb
 SELECT
-	x.Id as Id,
-	x.`"Id" + 100 AS "Q1", "Region"` as Id100ASQ1Region
+	x.`"Id" + 100` as Id100
 FROM
 	QuotedNameRow x
 
