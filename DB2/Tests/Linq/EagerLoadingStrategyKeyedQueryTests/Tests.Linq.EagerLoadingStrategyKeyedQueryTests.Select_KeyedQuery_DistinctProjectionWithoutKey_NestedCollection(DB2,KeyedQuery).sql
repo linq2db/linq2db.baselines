@@ -5,19 +5,12 @@ FROM
 	"PkParent" "p"
 
 -- DB2 DB2.LUW DB2LUW
-SELECT
-	"k_1"."item",
-	"d_1"."ParentId"
+SELECT DISTINCT
+	"c_1"."ParentId"
 FROM
-	(VALUES
-		(1), (2), (3), (4)
-	) "k_1"("item")
-		INNER JOIN (
-			SELECT DISTINCT
-				"d"."ParentId"
-			FROM
-				"PkChild" "d"
-		) "d_1" ON "d_1"."ParentId" = "k_1"."item"
+	"PkChild" "c_1"
+WHERE
+	"c_1"."ParentId" IN (1, 2, 3, 4)
 
 -- DB2 DB2.LUW DB2LUW
 SELECT
