@@ -36,3 +36,25 @@ SELECT
 FROM
 	"Child" t1
 
+-- PostgreSQL.18 PostgreSQL12
+SELECT
+	dbmoney."ParentID",
+	visible."Value1"
+FROM
+	"Parent" dbmoney
+		INNER JOIN "Parent" import ON dbmoney."ParentID" = import."ParentID"
+		INNER JOIN "Parent" invisible ON import."ParentID" = invisible."ParentID"
+		INNER JOIN "Parent" partitions ON invisible."ParentID" = partitions."ParentID"
+		INNER JOIN "Parent" replcheck ON partitions."ParentID" = replcheck."ParentID"
+		INNER JOIN "Parent" respect ON replcheck."ParentID" = respect."ParentID"
+		INNER JOIN "Parent" small ON respect."ParentID" = small."ParentID"
+		INNER JOIN "Parent" unwind ON small."ParentID" = unwind."ParentID"
+		INNER JOIN "Parent" visible ON unwind."ParentID" = visible."ParentID"
+
+-- PostgreSQL.18 PostgreSQL12
+SELECT
+	t1."ParentID",
+	t1."Value1"
+FROM
+	"Parent" t1
+
