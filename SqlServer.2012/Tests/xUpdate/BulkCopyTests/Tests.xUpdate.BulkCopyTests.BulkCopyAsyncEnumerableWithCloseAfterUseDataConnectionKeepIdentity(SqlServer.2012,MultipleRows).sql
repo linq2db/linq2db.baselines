@@ -1,14 +1,10 @@
 ﻿-- SqlServer.2012
-SET IDENTITY_INSERT [IdentitySimpleBulkCopyTable] ON
-
--- SqlServer.2012
+EXEC sp_executesql N'SET IDENTITY_INSERT [IdentitySimpleBulkCopyTable] ON;
 INSERT INTO [IdentitySimpleBulkCopyTable]
 (
 	[Id]
 )
 VALUES
-(2)
-
--- SqlServer.2012
-SET IDENTITY_INSERT [IdentitySimpleBulkCopyTable] OFF
+(2);
+SET IDENTITY_INSERT [IdentitySimpleBulkCopyTable] OFF'
 
