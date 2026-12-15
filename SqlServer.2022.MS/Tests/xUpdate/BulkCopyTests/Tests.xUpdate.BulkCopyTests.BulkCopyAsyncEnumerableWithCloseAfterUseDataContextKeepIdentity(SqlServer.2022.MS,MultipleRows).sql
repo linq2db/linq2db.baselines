@@ -1,14 +1,10 @@
 ﻿-- SqlServer.2022.MS SqlServer.2022
-SET IDENTITY_INSERT [IdentitySimpleBulkCopyTable] ON
-
--- SqlServer.2022.MS SqlServer.2022
+EXEC sp_executesql N'SET IDENTITY_INSERT [IdentitySimpleBulkCopyTable] ON;
 INSERT INTO [IdentitySimpleBulkCopyTable]
 (
 	[Id]
 )
 VALUES
-(2)
-
--- SqlServer.2022.MS SqlServer.2022
-SET IDENTITY_INSERT [IdentitySimpleBulkCopyTable] OFF
+(2);
+SET IDENTITY_INSERT [IdentitySimpleBulkCopyTable] OFF'
 
