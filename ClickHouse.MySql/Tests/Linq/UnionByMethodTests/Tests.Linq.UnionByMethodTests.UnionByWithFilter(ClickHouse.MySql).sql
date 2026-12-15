@@ -15,20 +15,20 @@ FROM
 		FROM
 			(
 				SELECT
-					e.Id as Id,
 					e.Key as Key_1,
+					toInt32(0) as SourceIndex,
+					e.Id as Id,
 					e.Value as Value_1,
-					e.Priority as Priority,
-					toInt32(0) as SourceIndex
+					e.Priority as Priority
 				FROM
 					UnionByLeft e
 				UNION ALL
 				SELECT
-					x.Id as Id,
 					x.Key as Key_1,
+					toInt32(1) as SourceIndex,
+					x.Id as Id,
 					x.Value as Value_1,
-					x.Priority as Priority,
-					toInt32(1) as SourceIndex
+					x.Priority as Priority
 				FROM
 					UnionByRight x
 				WHERE
