@@ -15,20 +15,20 @@ FROM
 		FROM
 			(
 				SELECT
-					`e`.`Id`,
 					`e`.`Key` as `Key_1`,
+					CAST(0 AS SIGNED) as `SourceIndex`,
+					`e`.`Id`,
 					`e`.`Value` as `Value_1`,
-					`e`.`Priority`,
-					CAST(0 AS SIGNED) as `SourceIndex`
+					`e`.`Priority`
 				FROM
 					`UnionByLeft` `e`
 				UNION ALL
 				SELECT
-					`x`.`Id`,
 					`x`.`Key` as `Key_1`,
+					CAST(1 AS SIGNED) as `SourceIndex`,
+					`x`.`Id`,
 					`x`.`Value` as `Value_1`,
-					`x`.`Priority`,
-					CAST(1 AS SIGNED) as `SourceIndex`
+					`x`.`Priority`
 				FROM
 					`UnionByRight` `x`
 				WHERE
