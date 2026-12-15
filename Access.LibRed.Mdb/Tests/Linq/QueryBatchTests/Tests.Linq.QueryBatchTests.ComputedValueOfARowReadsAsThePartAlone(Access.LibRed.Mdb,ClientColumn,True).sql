@@ -9,8 +9,8 @@ FROM
 
 -- Access.LibRed.Mdb Access.LibRed AccessLibRed
 SELECT
-	[t1].[Item1],
-	[t1].[Item1_1]
+	[t1].[not_null],
+	[t1].[Item1]
 FROM
 	(
 		SELECT
@@ -18,8 +18,8 @@ FROM
 	) [t2]
 		LEFT JOIN (
 			SELECT
-				1 as [Item1],
-				[i].[Id] as [Item1_1]
+				1 as [not_null],
+				[i].[Id] as [Item1]
 			FROM
 				[BatchItem] [i]
 			WHERE
