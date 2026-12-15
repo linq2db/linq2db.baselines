@@ -1,0 +1,75 @@
+﻿-- DuckDB
+INSERT INTO KeepIdentityTarget
+(
+	"Value"
+)
+VALUES
+(
+	1
+)
+
+-- DuckDB
+SELECT
+	t1.Id,
+	t1."Value"
+FROM
+	KeepIdentityTarget t1
+LIMIT 2
+
+-- DuckDB
+INSERT INTO KeepIdentitySource
+(
+	"Value"
+)
+VALUES
+(
+	1
+)
+
+-- DuckDB
+DECLARE $existingId INTEGER -- Int32
+SET     $existingId = 1
+
+MERGE INTO KeepIdentityTarget Target
+USING (
+	SELECT
+		s.Id + $existingId + 100 as Id,
+		s."Value" + 100 as Value_1
+	FROM
+		KeepIdentitySource s
+) Source
+(
+	Id,
+	Value_1
+)
+ON (Target.Id = Source.Id)
+
+WHEN NOT MATCHED THEN
+INSERT
+(
+	Id,
+	"Value"
+)
+VALUES
+(
+	Source.Id,
+	Source.Value_1
+)
+
+-- DuckDB
+SELECT
+	t1.Id,
+	t1."Value"
+FROM
+	KeepIdentitySource t1
+LIMIT 2
+
+-- DuckDB
+SELECT
+	t1.Id,
+	t1."Value"
+FROM
+	KeepIdentityTarget t1
+ORDER BY
+	t1.Id
+

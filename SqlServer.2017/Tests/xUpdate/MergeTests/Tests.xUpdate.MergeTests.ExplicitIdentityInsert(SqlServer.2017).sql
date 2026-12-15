@@ -8,7 +8,7 @@ FROM
 DECLARE @ID Int -- Int32
 SET     @ID = 12
 
-SET IDENTITY_INSERT [Person] ON
+SET IDENTITY_INSERT [Person] ON;
 MERGE INTO [Person] [Target]
 USING (
 	SELECT

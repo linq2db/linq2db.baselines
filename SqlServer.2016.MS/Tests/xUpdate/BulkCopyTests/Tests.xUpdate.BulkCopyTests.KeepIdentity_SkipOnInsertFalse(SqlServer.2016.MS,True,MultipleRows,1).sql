@@ -14,9 +14,7 @@ VALUES
 SELECT SCOPE_IDENTITY()
 
 -- SqlServer.2016.MS SqlServer.2016
-SET IDENTITY_INSERT [AllTypes] ON
-
--- SqlServer.2016.MS SqlServer.2016
+EXEC sp_executesql N'SET IDENTITY_INSERT [AllTypes] ON;
 INSERT INTO [AllTypes]
 (
 	[ID],
@@ -24,10 +22,8 @@ INSERT INTO [AllTypes]
 )
 VALUES
 (13,200),
-(23,300)
-
--- SqlServer.2016.MS SqlServer.2016
-SET IDENTITY_INSERT [AllTypes] OFF
+(23,300);
+SET IDENTITY_INSERT [AllTypes] OFF'
 
 -- SqlServer.2016.MS SqlServer.2016
 DECLARE @lastId Int -- Int32
