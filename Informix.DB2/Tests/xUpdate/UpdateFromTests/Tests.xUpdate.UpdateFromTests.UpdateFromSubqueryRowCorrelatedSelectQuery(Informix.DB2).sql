@@ -1,8 +1,34 @@
 ﻿-- Informix.DB2 Informix
 UPDATE
-	UpdateRowDiagnostic
+	UpdateRowDiagnostic d
 SET
 	Status = (
+		SELECT
+			CASE
+				WHEN NOT EXISTS(
+					SELECT
+						t1.Field1
+					FROM table(set{1})
+					INTERSECT
+					SELECT
+						d.Field1
+					FROM table(set{1})
+				) OR NOT EXISTS(
+					SELECT
+						t1.Field2
+					FROM table(set{1})
+					INTERSECT
+					SELECT
+						d.Field2
+					FROM table(set{1})
+				)
+					THEN 5
+				ELSE 3
+			END
+		FROM
+			UpdateRowCheck t1
+	),
+	ErrorMessage = (
 		SELECT
 			CASE
 				WHEN NOT EXISTS(
@@ -11,7 +37,7 @@ SET
 					FROM table(set{1})
 					INTERSECT
 					SELECT
-						UpdateRowDiagnostic.Field1
+						d.Field1
 					FROM table(set{1})
 				) OR NOT EXISTS(
 					SELECT
@@ -19,51 +45,17 @@ SET
 					FROM table(set{1})
 					INTERSECT
 					SELECT
-						UpdateRowDiagnostic.Field2
-					FROM table(set{1})
-				)
-					THEN 5
-				ELSE 3
-			END
-		FROM
-			UpdateRowCheck t2
-	),
-	ErrorMessage = (
-		SELECT
-			CASE
-				WHEN NOT EXISTS(
-					SELECT
-						t3.Field1
-					FROM table(set{1})
-					INTERSECT
-					SELECT
-						UpdateRowDiagnostic.Field1
-					FROM table(set{1})
-				) OR NOT EXISTS(
-					SELECT
-						t3.Field2
-					FROM table(set{1})
-					INTERSECT
-					SELECT
-						UpdateRowDiagnostic.Field2
+						d.Field2
 					FROM table(set{1})
 				)
 					THEN 'bad'
 				ELSE NULL
 			END
 		FROM
-			UpdateRowCheck t3
+			UpdateRowCheck t2
 	)
 WHERE
-	EXISTS(
-		SELECT
-			*
-		FROM
-			UpdateRowDiagnostic d
-				LEFT JOIN UpdateRowCheck t1 ON 1=1
-		WHERE
-			d.Status = 0 AND UpdateRowDiagnostic.Id = d.Id
-	)
+	d.Status = 0
 
 -- Informix.DB2 Informix
 SELECT
