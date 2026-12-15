@@ -36,3 +36,17 @@ SELECT
 FROM
 	Child t1
 
+-- YDB Ydb
+SELECT
+	dbmoney.ParentID as ParentID,
+	dbmoney.Value1 as Value1
+FROM
+	Parent dbmoney
+
+-- YDB Ydb
+SELECT
+	t1.ParentID as ParentID,
+	t1.Value1 as Value1
+FROM
+	Parent t1
+
