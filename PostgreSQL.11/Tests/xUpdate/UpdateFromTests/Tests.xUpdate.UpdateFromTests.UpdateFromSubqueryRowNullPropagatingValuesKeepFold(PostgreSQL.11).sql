@@ -1,0 +1,28 @@
+﻿-- PostgreSQL.11 PostgreSQL
+UPDATE
+	"UpdateSubquerySourceTable"
+SET
+	("FirstName", "LastName") = (
+		SELECT
+			"canChange"."FirstName",
+			"canChange"."LastName"
+		FROM
+			(
+				SELECT
+					1 as c1
+			) t1
+				LEFT JOIN "UpdateSubquerySourceTable" "canChange" ON "canChange"."Id" = "UpdateSubquerySourceTable"."Id" + 1
+	)
+WHERE
+	"UpdateSubquerySourceTable"."Id" = 1 OR "UpdateSubquerySourceTable"."Id" = 3
+
+-- PostgreSQL.11 PostgreSQL
+SELECT
+	t1."Id",
+	t1."FirstName",
+	t1."LastName"
+FROM
+	"UpdateSubquerySourceTable" t1
+ORDER BY
+	t1."Id"
+

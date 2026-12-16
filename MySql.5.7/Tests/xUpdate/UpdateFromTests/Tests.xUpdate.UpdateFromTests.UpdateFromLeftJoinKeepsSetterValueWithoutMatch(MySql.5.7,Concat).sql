@@ -1,0 +1,19 @@
+﻿-- MySql.5.7 MySql.5.7.MySql.Data MySql57
+UPDATE
+	`UpdateSubquerySourceTable` `x`
+		LEFT JOIN `UpdateSubquerySourceTable` `a` ON `a`.`Id` = `x`.`Id` + 1
+SET
+	`x`.`LastName` = CONCAT(Coalesce(`a`.`FirstName`, ''), '!')
+WHERE
+	`x`.`Id` = 1 OR `x`.`Id` = 3
+
+-- MySql.5.7 MySql.5.7.MySql.Data MySql57
+SELECT
+	`t1`.`Id`,
+	`t1`.`FirstName`,
+	`t1`.`LastName`
+FROM
+	`UpdateSubquerySourceTable` `t1`
+ORDER BY
+	`t1`.`Id`
+
