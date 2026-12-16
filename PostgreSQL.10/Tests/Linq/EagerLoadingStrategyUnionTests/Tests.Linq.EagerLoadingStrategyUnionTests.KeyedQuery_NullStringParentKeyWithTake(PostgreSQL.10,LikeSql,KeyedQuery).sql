@@ -1,0 +1,27 @@
+﻿-- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
+SELECT
+	p."Id",
+	p."Code"
+FROM
+	"NullKeyStringParent" p
+
+-- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
+SELECT
+	k_1.item,
+	d_1."Id"
+FROM
+	(VALUES
+		(NULL), ('a'), ('c')
+	) k_1(item)
+		INNER JOIN LATERAL (
+			SELECT
+				d."Id"
+			FROM
+				"NullKeyStringChild" d
+			WHERE
+				d."ParentCode" = k_1.item
+			ORDER BY
+				d."Id"
+			LIMIT 2
+		) d_1 ON 1=1
+
