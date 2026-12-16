@@ -9,6 +9,7 @@ SELECT
 		WHEN t1.Max_1 IS NOT NULL THEN 'c'
 		ELSE 'd'
 	END,
+	t1.c1,
 	t1.Min_1
 FROM
 	(
@@ -22,6 +23,7 @@ FROM
 				WHERE
 					c_1.ParentID = p.ParentID
 			) as Max_1,
+			1 as c1,
 			(
 				SELECT
 					MIN(c_2.ChildID)
