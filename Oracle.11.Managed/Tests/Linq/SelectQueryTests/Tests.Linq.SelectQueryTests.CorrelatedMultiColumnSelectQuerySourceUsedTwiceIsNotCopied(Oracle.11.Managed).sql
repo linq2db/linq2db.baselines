@@ -25,6 +25,7 @@ SELECT
 			THEN 'c'
 		ELSE 'd'
 	END,
+	1,
 	(
 		SELECT
 			MIN(c_2."ChildID")
