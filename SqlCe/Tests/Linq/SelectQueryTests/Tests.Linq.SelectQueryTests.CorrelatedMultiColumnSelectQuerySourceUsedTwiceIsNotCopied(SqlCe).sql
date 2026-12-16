@@ -9,14 +9,12 @@ SELECT
 		WHEN [x_1].[Max_1] IS NOT NULL THEN 'c'
 		ELSE 'd'
 	END,
-	[x_1].[not_null],
 	[x_1].[Min_1]
 FROM
 	[Parent] [p]
 		OUTER APPLY (
 			SELECT
 				[t1].[Max_1],
-				1 as [not_null],
 				[t2].[Min_1]
 			FROM
 				(
