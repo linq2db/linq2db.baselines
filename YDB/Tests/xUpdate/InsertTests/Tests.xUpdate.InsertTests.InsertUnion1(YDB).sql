@@ -17,13 +17,13 @@ FROM
 	(
 		SELECT
 			c_1.ParentID as ParentID,
-			Unwrap(CAST(Math::Floor(Unwrap(CAST(c_1.ChildID AS Double)) / 10) AS Int32)) as Value1
+			Unwrap(CAST(Math::Floor(Unwrap(CAST(c_1.ChildID AS Double)) / Double('10')) AS Int32)) as Value1
 		FROM
 			Child c_1
 		UNION
 		SELECT
 			Coalesce(c_2.ParentID, 0) as ParentID,
-			Unwrap(CAST(Math::Floor(Unwrap(CAST(Coalesce(c_2.GrandChildID, 0) AS Double)) / 100) AS Int32)) as Value1
+			Unwrap(CAST(Math::Floor(Unwrap(CAST(Coalesce(c_2.GrandChildID, 0) AS Double)) / Double('100')) AS Int32)) as Value1
 		FROM
 			GrandChild c_2
 	) t1
