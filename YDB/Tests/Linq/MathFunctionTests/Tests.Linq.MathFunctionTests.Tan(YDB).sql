@@ -4,7 +4,7 @@ SELECT
 FROM
 	(
 		SELECT
-			Math::Floor(Math::Tan(Unwrap(CAST(p.MoneyValue AS Double)) / Unwrap(CAST(Decimal('15', 6, 2) AS Double))) * Double('15')) as Value_1
+			Math::Floor(Math::Tan(Unwrap(CAST(p.MoneyValue AS Double)) / Double('15')) * Double('15')) as Value_1
 		FROM
 			LinqDataTypes p
 	) t
