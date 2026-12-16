@@ -19,14 +19,6 @@ SELECT
 	) IS NOT NULL, 'c', 'd'),
 	(
 		SELECT
-			MAX([c_1].[ChildID])
-		FROM
-			[Child] [c_1]
-		WHERE
-			[c_1].[ParentID] = [p].[ParentID]
-	),
-	(
-		SELECT
 			MIN([c_2].[ChildID])
 		FROM
 			[Child] [c_2]
