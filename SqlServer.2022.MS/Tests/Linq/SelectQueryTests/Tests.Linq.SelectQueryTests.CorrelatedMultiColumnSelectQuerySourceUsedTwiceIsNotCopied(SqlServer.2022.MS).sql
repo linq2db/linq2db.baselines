@@ -3,7 +3,6 @@ SELECT
 	[t1].[ParentID],
 	IIF([t1].[Max_1] IS NOT NULL, N'a', N'b'),
 	IIF([t1].[Max_1] IS NOT NULL, N'c', N'd'),
-	[t1].[c1],
 	[t1].[Min_1]
 FROM
 	(
@@ -17,7 +16,6 @@ FROM
 				WHERE
 					[c_1].[ParentID] = [p].[ParentID]
 			) as [Max_1],
-			1 as [c1],
 			(
 				SELECT
 					MIN([c_2].[ChildID])
