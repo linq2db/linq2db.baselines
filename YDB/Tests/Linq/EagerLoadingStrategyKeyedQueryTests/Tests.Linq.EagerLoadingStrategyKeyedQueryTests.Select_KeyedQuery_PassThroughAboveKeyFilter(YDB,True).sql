@@ -21,10 +21,10 @@ DECLARE Ids0_7 Int32
 SET     Ids0_7 = 7
 
 SELECT
-	a_Children.ParentID as ParentID,
-	a_Children.ChildID as ChildID
+	c_1.ParentID as ParentID,
+	c_1.ChildID as ChildID
 FROM
-	Child a_Children
+	Child c_1
 WHERE
-	a_Children.ParentID IN ($Ids0_1, $Ids0_2, $Ids0_3, $Ids0_4, $Ids0_5, $Ids0_6, $Ids0_7)
+	c_1.ParentID IN ($Ids0_1, $Ids0_2, $Ids0_3, $Ids0_4, $Ids0_5, $Ids0_6, $Ids0_7)
 

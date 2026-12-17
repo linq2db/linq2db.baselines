@@ -46,10 +46,10 @@ DECLARE Ids0_3 Int32
 SET     Ids0_3 = 3
 
 SELECT
-	d.CompanyId as CompanyId,
-	d.Name as Name
+	r.CompanyId as CompanyId,
+	r.Name as Name
 FROM
-	Department d
+	Department r
 WHERE
-	d.CompanyId IN ($Ids0_1, $Ids0_2, $Ids0_3)
+	r.CompanyId IN ($Ids0_1, $Ids0_2, $Ids0_3)
 

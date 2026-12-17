@@ -15,10 +15,10 @@ DECLARE Ids0_4 Int32
 SET     Ids0_4 = 4
 
 SELECT
-	c_1.ParentId as ParentId,
-	c_1.Id as Id
+	x.ParentId as ParentId,
+	x.Id as Id
 FROM
-	PkChild c_1
+	PkChild x
 WHERE
-	c_1.ParentId IN ($Ids0_1, $Ids0_2, $Ids0_3, $Ids0_4)
+	x.ParentId IN ($Ids0_1, $Ids0_2, $Ids0_3, $Ids0_4)
 

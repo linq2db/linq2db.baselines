@@ -21,11 +21,11 @@ $CTE_1 = 	SELECT
 ;
 
 SELECT
-	c_1.ParentId as ParentId,
+	x.ParentId as ParentId,
 	g_1.Id as Id
 FROM
-	PkChild c_1
-		INNER JOIN $CTE_1 g_1 ON c_1.Id = g_1.Id
+	PkChild x
+		INNER JOIN $CTE_1 g_1 ON x.Id = g_1.Id
 WHERE
-	c_1.ParentId IN ($Ids0_1, $Ids0_2, $Ids0_3, $Ids0_4)
+	x.ParentId IN ($Ids0_1, $Ids0_2, $Ids0_3, $Ids0_4)
 

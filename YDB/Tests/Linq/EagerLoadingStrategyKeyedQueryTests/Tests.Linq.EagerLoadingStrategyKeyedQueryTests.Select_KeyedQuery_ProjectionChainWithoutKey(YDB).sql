@@ -15,14 +15,14 @@ DECLARE Ids0_4 Int32
 SET     Ids0_4 = 4
 
 SELECT
-	c_1.ParentId as ParentId,
-	c_1.Id as Id,
-	(c_1.Id % 10) * 2 as Twice
+	x.ParentId as ParentId,
+	x.Id as Id,
+	(x.Id % 10) * 2 as Twice
 FROM
-	PkChild c_1
+	PkChild x
 WHERE
-	c_1.ParentId IN ($Ids0_1, $Ids0_2, $Ids0_3, $Ids0_4) AND
-	c_1.Id % 10 > 0
+	x.ParentId IN ($Ids0_1, $Ids0_2, $Ids0_3, $Ids0_4) AND
+	x.Id % 10 > 0
 ORDER BY
-	c_1.Id DESC
+	x.Id DESC
 

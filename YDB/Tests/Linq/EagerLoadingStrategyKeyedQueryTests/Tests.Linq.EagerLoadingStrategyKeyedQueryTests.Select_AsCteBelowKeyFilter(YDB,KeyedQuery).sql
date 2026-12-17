@@ -22,10 +22,10 @@ $CTE_1 = 	SELECT
 ;
 
 SELECT
-	t2.ParentId as Key_1,
-	t2.Id as Id
+	c_1.ParentId as Key_1,
+	c_1.Id as Id
 FROM
-	$CTE_1 t2
+	$CTE_1 c_1
 WHERE
-	t2.ParentId IN ($Ids0_1, $Ids0_2, $Ids0_3, $Ids0_4)
+	c_1.ParentId IN ($Ids0_1, $Ids0_2, $Ids0_3, $Ids0_4)
 

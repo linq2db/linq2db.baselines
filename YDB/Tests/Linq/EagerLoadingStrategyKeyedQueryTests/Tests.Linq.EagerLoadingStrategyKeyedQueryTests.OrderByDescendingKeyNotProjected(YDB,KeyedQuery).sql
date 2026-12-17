@@ -14,12 +14,12 @@ DECLARE Ids0_2 Int32
 SET     Ids0_2 = 2
 
 SELECT
-	a_Logs.ItemId as ItemId,
-	a_Logs.Log as Log
+	l.ItemId as ItemId,
+	l.Log as Log
 FROM
-	EagerOrderItemLog a_Logs
+	EagerOrderItemLog l
 WHERE
-	a_Logs.ItemId IN ($Ids0_1, $Ids0_2)
+	l.ItemId IN ($Ids0_1, $Ids0_2)
 ORDER BY
-	a_Logs.Id DESC
+	l.Id DESC
 
