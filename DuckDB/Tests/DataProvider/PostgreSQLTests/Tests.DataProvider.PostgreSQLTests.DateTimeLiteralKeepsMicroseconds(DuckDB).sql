@@ -1,0 +1,10 @@
+﻿-- DuckDB
+SELECT
+	r.Id
+FROM
+	MicrosecondLiteralRow r
+WHERE
+	r.CreatedAt IN ('2026-03-01 10:00:00.123456'::TIMESTAMP, '2026-03-01 00:00:00.000900'::TIMESTAMP)
+ORDER BY
+	r.Id
+
