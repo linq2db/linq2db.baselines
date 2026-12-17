@@ -6,10 +6,10 @@ FROM
 
 -- SqlServer.2017
 SELECT DISTINCT
-	[c_1].[ParentId],
-	[c_1].[Id] % 2
+	[x].[ParentId],
+	[x].[Id] % 2
 FROM
-	[PkChild] [c_1]
+	[PkChild] [x]
 WHERE
-	[c_1].[ParentId] IN (1, 2, 3, 4)
+	[x].[ParentId] IN (1, 2, 3, 4)
 
