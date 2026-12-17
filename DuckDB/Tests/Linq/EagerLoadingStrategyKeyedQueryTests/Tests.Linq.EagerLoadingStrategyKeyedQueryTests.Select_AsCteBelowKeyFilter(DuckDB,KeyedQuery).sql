@@ -15,10 +15,10 @@ AS
 		PkChild t1
 )
 SELECT
-	t2.ParentId,
-	t2.Id
+	c_1.ParentId,
+	c_1.Id
 FROM
-	CTE_1 t2
+	CTE_1 c_1
 WHERE
-	t2.ParentId IN (1, 2, 3, 4)
+	c_1.ParentId IN (1, 2, 3, 4)
 
