@@ -6,10 +6,10 @@ FROM
 
 -- Oracle.12.Managed Oracle.Managed Oracle12
 SELECT
-	c_1."ParentId",
-	c_1."Id"
+	x."ParentId",
+	x."Id"
 FROM
-	"PkChild" c_1
+	"PkChild" x
 WHERE
-	c_1."ParentId" IN (1, 2, 3, 4)
+	x."ParentId" IN (1, 2, 3, 4)
 
