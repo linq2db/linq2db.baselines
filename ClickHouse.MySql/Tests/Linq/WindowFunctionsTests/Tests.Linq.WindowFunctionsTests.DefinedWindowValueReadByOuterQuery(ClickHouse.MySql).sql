@@ -1,0 +1,32 @@
+﻿-- ClickHouse.MySql ClickHouse
+SELECT
+	r_1.CategoryId
+FROM
+	(
+		SELECT
+			toInt64(ROW_NUMBER() OVER (ORDER BY r.Number_1 DESC, r.Key_1)) as Number_1,
+			r.Key_1 as CategoryId
+		FROM
+			(
+				SELECT
+					COUNT(*) as Number_1,
+					g_1.CategoryId as Key_1
+				FROM
+					WindowFunctionTestEntity g_1
+				GROUP BY
+					g_1.CategoryId
+			) r
+	) r_1
+WHERE
+	r_1.Number_1 = toInt64(1)
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	g_1.CategoryId
+FROM
+	WindowFunctionTestEntity g_1
+GROUP BY
+	g_1.CategoryId
+ORDER BY
+	toInt64(ROW_NUMBER() OVER (ORDER BY COUNT(*), g_1.CategoryId))
+
