@@ -10,26 +10,21 @@ FROM
 
 -- Command 2
 SELECT
-	[t1].[Item1],
-	[t1].[c1],
-	[t1].[Id],
-	[t1].[GroupId]
+	IIF([i].[Id] IS NULL, NULL, 1),
+	CASE
+		WHEN [i].[Id] IS NULL THEN NULL
+		WHEN [i].[Id] > 0 THEN 1
+		WHEN [i].[Id] <= 0 OR [i].[Id] IS NULL THEN 0
+		ELSE NULL
+	END,
+	[i].[Id],
+	[i].[GroupId]
 FROM
 	(
 		SELECT
 			1 as [c1]
-	) [t2]
-		LEFT JOIN (
-			SELECT
-				IIF([i].[Id] > 0, 1, 0) as [c1],
-				[i].[Id],
-				[i].[GroupId],
-				1 as [Item1]
-			FROM
-				[BatchItem] [i]
-			WHERE
-				[i].[Id] = 1
-		) [t1] ON 1=1
+	) [t1]
+		LEFT JOIN [BatchItem] [i] ON [i].[Id] = 1
 -- SqlServer.2017.MS SqlServer.2017
 SELECT TOP (2)
 	IIF([i].[Id] > 0, 1, 0),

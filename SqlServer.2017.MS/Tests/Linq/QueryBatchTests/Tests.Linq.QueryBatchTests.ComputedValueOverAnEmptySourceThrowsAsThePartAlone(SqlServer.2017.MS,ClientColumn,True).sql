@@ -18,19 +18,11 @@ FROM
 
 -- Command 2
 SELECT
-	[t1].[not_null],
-	[t1].[Item1]
+	IIF([i].[Id] IS NULL, NULL, 1),
+	[i].[Id]
 FROM
 	(
 		SELECT
 			1 as [c1]
-	) [t2]
-		LEFT JOIN (
-			SELECT
-				1 as [not_null],
-				[i].[Id] as [Item1]
-			FROM
-				[BatchItem] [i]
-			WHERE
-				[i].[Id] > 100
-		) [t1] ON 1=1
+	) [t1]
+		LEFT JOIN [BatchItem] [i] ON [i].[Id] > 100

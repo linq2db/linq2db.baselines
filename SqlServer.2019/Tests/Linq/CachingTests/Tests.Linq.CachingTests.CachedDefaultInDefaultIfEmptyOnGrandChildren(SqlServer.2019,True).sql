@@ -16,26 +16,15 @@ FROM
 		) [t1]
 		OUTER APPLY (
 			SELECT TOP (1)
-				IIF([d].[not_null] IS NOT NULL, [d].[ParentID], NULL) as [ParentID],
-				IIF([d].[not_null] IS NOT NULL, [d].[ChildID], NULL) as [ChildID],
-				IIF([d].[not_null] IS NOT NULL, [d].[GrandChildID], NULL) as [GrandChildID]
+				[d].[ParentID],
+				IIF([d].[ParentID] IS NOT NULL, [d].[ChildID], NULL) as [ChildID],
+				IIF([d].[ParentID] IS NOT NULL, [d].[GrandChildID], NULL) as [GrandChildID]
 			FROM
 				(
 					SELECT
 						1 as [c1]
 				) [t2]
-					LEFT JOIN (
-						SELECT
-							1 as [not_null],
-							[a_GrandChildren_1].[ParentID],
-							[a_GrandChildren_1].[ChildID],
-							[a_GrandChildren_1].[GrandChildID]
-						FROM
-							[GrandChild] [a_GrandChildren_1]
-						WHERE
-							[x].[ParentID] = [a_GrandChildren_1].[ParentID] AND
-							[x].[ChildID] = [a_GrandChildren_1].[ChildID]
-					) [d] ON 1=1
+					LEFT JOIN [GrandChild] [d] ON [x].[ParentID] = [d].[ParentID] AND [x].[ChildID] = [d].[ChildID]
 		) [t3]
 		LEFT JOIN [Parent] [a_Parent] ON [x].[ParentID] = [a_Parent].[ParentID]
 WHERE
@@ -69,26 +58,15 @@ FROM
 		) [t1]
 		OUTER APPLY (
 			SELECT TOP (1)
-				IIF([d].[not_null] IS NOT NULL, [d].[ParentID], NULL) as [ParentID],
-				IIF([d].[not_null] IS NOT NULL, [d].[ChildID], NULL) as [ChildID],
-				IIF([d].[not_null] IS NOT NULL, [d].[GrandChildID], NULL) as [GrandChildID]
+				[d].[ParentID],
+				IIF([d].[ParentID] IS NOT NULL, [d].[ChildID], NULL) as [ChildID],
+				IIF([d].[ParentID] IS NOT NULL, [d].[GrandChildID], NULL) as [GrandChildID]
 			FROM
 				(
 					SELECT
 						1 as [c1]
 				) [t2]
-					LEFT JOIN (
-						SELECT
-							1 as [not_null],
-							[a_GrandChildren_1].[ParentID],
-							[a_GrandChildren_1].[ChildID],
-							[a_GrandChildren_1].[GrandChildID]
-						FROM
-							[GrandChild] [a_GrandChildren_1]
-						WHERE
-							[x].[ParentID] = [a_GrandChildren_1].[ParentID] AND
-							[x].[ChildID] = [a_GrandChildren_1].[ChildID]
-					) [d] ON 1=1
+					LEFT JOIN [GrandChild] [d] ON [x].[ParentID] = [d].[ParentID] AND [x].[ChildID] = [d].[ChildID]
 		) [t3]
 		LEFT JOIN [Parent] [a_Parent] ON [x].[ParentID] = [a_Parent].[ParentID]
 WHERE
