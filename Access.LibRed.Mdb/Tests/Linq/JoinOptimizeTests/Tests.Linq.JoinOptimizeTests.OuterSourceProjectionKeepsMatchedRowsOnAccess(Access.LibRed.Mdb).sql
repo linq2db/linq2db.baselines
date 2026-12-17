@@ -2,18 +2,12 @@
 SELECT
 	[p].[ParentID],
 	CASE
-		WHEN [v_1].[not_null] IS NOT NULL THEN [p].[Value1]
+		WHEN [v].[PersonID] IS NOT NULL THEN [p].[Value1]
 		ELSE NULL
 	END
 FROM
 	[Parent] [p]
-		LEFT JOIN (
-			SELECT
-				1 as [not_null],
-				[v].[PersonID]
-			FROM
-				[Person] [v]
-		) [v_1] ON ([v_1].[PersonID] = [p].[ParentID])
+		LEFT JOIN [Person] [v] ON ([v].[PersonID] = [p].[ParentID])
 WHERE
 	[p].[ParentID] <= 4
 
@@ -37,18 +31,14 @@ FROM
 -- Access.LibRed.Mdb Access.LibRed AccessLibRed
 SELECT
 	[p].[ParentID],
-	[v_1].[not_null],
-	[v_1].[MiddleName]
+	CASE
+		WHEN [v].[PersonID] IS NULL THEN NULL
+		ELSE 1
+	END,
+	[v].[MiddleName]
 FROM
 	[Parent] [p]
-		LEFT JOIN (
-			SELECT
-				[v].[MiddleName],
-				1 as [not_null],
-				[v].[PersonID]
-			FROM
-				[Person] [v]
-		) [v_1] ON ([v_1].[PersonID] = [p].[ParentID])
+		LEFT JOIN [Person] [v] ON ([v].[PersonID] = [p].[ParentID])
 WHERE
 	[p].[ParentID] <= 4
 
