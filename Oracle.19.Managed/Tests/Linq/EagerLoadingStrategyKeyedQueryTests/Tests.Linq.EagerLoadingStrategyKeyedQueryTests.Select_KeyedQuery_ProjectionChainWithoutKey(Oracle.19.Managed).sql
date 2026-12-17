@@ -6,13 +6,13 @@ FROM
 
 -- Oracle.19.Managed Oracle.Managed Oracle12
 SELECT
-	c_1."ParentId",
-	c_1."Id",
-	MOD(c_1."Id", 10) * 2
+	x."ParentId",
+	x."Id",
+	MOD(x."Id", 10) * 2
 FROM
-	"PkChild" c_1
+	"PkChild" x
 WHERE
-	c_1."ParentId" IN (1, 2, 3, 4) AND MOD(c_1."Id", 10) > 0
+	x."ParentId" IN (1, 2, 3, 4) AND MOD(x."Id", 10) > 0
 ORDER BY
-	c_1."Id" DESC
+	x."Id" DESC
 

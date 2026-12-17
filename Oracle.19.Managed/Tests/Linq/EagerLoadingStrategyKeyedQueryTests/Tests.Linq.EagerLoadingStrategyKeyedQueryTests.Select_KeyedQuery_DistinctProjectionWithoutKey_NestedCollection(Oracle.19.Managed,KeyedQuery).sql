@@ -6,11 +6,11 @@ FROM
 
 -- Oracle.19.Managed Oracle.Managed Oracle12
 SELECT DISTINCT
-	c_1."ParentId"
+	x."ParentId"
 FROM
-	"PkChild" c_1
+	"PkChild" x
 WHERE
-	c_1."ParentId" IN (1, 2, 3, 4)
+	x."ParentId" IN (1, 2, 3, 4)
 
 -- Oracle.19.Managed Oracle.Managed Oracle12
 SELECT
