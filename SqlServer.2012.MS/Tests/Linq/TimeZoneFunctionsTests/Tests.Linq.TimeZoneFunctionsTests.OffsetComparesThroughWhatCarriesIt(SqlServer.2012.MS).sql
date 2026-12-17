@@ -40,13 +40,11 @@ SELECT
 	COUNT(*)
 FROM
 	[ZonedRow] [a]
-		LEFT JOIN (
-			SELECT
-				[b].[Id],
-				CAST(DatePart(tz, [b].[Dto]) AS BigInt) * 600000000 as [Offset_1]
-			FROM
-				[ZonedRow] [b]
-		) [b_1] ON [a].[Id] + 1 = [b_1].[Id]
+		LEFT JOIN [ZonedRow] [b] ON [a].[Id] + 1 = [b].[Id]
 WHERE
-	IIF([b_1].[Id] IS NULL, CAST(DatePart(tz, [a].[Dto]) AS BigInt) * 600000000, [b_1].[Offset_1]) = @Ticks
+	CASE
+		WHEN [b].[Id] IS NULL THEN CAST(DatePart(tz, [a].[Dto]) AS BigInt) * 600000000
+		WHEN [b].[Id] IS NULL THEN NULL
+		ELSE CAST(DatePart(tz, [b].[Dto]) AS BigInt) * 600000000
+	END = @Ticks
 
