@@ -2,19 +2,13 @@
 SELECT
 	[c_1].[ChildID],
 	CASE
-		WHEN [v_1].[not_null] IS NOT NULL THEN [p].[Value1]
+		WHEN [v].[ChildID] IS NOT NULL THEN [p].[Value1]
 		ELSE NULL
 	END
 FROM
 	[Parent] [p]
 		CROSS JOIN [Child] [c_1]
-		LEFT JOIN (
-			SELECT
-				1 as [not_null],
-				[v].[ChildID]
-			FROM
-				[GrandChild] [v]
-		) [v_1] ON [v_1].[ChildID] = [c_1].[ChildID]
+		LEFT JOIN [GrandChild] [v] ON [v].[ChildID] = [c_1].[ChildID]
 WHERE
 	[c_1].[ParentID] = [p].[ParentID]
 
