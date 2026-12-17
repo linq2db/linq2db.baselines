@@ -1,0 +1,29 @@
+﻿-- SqlServer.2012.MS SqlServer.2012
+WITH [a] ([Id], [Weight])
+AS
+(
+	SELECT
+		[e].[Id],
+		[e].[Big]
+	FROM
+		[FjItemA] [e]
+),
+[b] ([Id], [Weight])
+AS
+(
+	SELECT
+		[e_1].[Id],
+		[e_1].[Big]
+	FROM
+		[FjItemB] [e_1]
+)
+SELECT
+	IIF([x].[Id] IS NOT NULL, [x].[Id], [y].[Id]),
+	[x].[Id],
+	[x].[Weight],
+	[y].[Id],
+	[y].[Weight]
+FROM
+	[a] [x]
+		FULL JOIN [b] [y] ON [x].[Id] = [y].[Id]
+
