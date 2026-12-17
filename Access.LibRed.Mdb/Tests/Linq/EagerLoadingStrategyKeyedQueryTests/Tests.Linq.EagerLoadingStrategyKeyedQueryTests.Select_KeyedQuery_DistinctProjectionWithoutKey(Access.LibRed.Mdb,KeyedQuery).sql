@@ -6,10 +6,10 @@ FROM
 
 -- Access.LibRed.Mdb Access.LibRed AccessLibRed
 SELECT DISTINCT
-	[c_1].[ParentId],
-	[c_1].[Id] MOD 2
+	[x].[ParentId],
+	[x].[Id] MOD 2
 FROM
-	[PkChild] [c_1]
+	[PkChild] [x]
 WHERE
-	[c_1].[ParentId] IN (1, 2, 3, 4)
+	[x].[ParentId] IN (1, 2, 3, 4)
 

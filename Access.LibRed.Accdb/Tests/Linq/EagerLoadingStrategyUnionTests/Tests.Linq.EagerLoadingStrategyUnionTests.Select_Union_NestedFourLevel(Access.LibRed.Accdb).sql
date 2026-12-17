@@ -9,28 +9,28 @@ ORDER BY
 
 -- Access.LibRed.Accdb Access.LibRed AccessLibRed
 SELECT
-	[a_Departments].[CompanyId],
-	[a_Departments].[Id],
-	[a_Departments].[Name]
+	[d].[CompanyId],
+	[d].[Id],
+	[d].[Name]
 FROM
-	[Department] [a_Departments]
+	[Department] [d]
 WHERE
-	[a_Departments].[CompanyId] IN (1, 2, 3)
+	[d].[CompanyId] IN (1, 2, 3)
 ORDER BY
-	[a_Departments].[Id]
+	[d].[Id]
 
 -- Access.LibRed.Accdb Access.LibRed AccessLibRed
 SELECT
-	[a_Employees].[DepartmentId],
-	[a_Employees].[Id],
-	[a_Employees].[Name],
-	[a_Employees].[Salary]
+	[e].[DepartmentId],
+	[e].[Id],
+	[e].[Name],
+	[e].[Salary]
 FROM
-	[Employee] [a_Employees]
+	[Employee] [e]
 WHERE
-	[a_Employees].[DepartmentId] IN (101, 102, 103, 201, 202, 203, 204, 301, 302, 303, 304, 305)
+	[e].[DepartmentId] IN (101, 102, 103, 201, 202, 203, 204, 301, 302, 303, 304, 305)
 ORDER BY
-	[a_Employees].[Id]
+	[e].[Id]
 
 -- Access.LibRed.Accdb Access.LibRed AccessLibRed
 SELECT
