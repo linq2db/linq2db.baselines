@@ -6,19 +6,19 @@ FROM
 
 -- PostgreSQL.16 PostgreSQL.15 PostgreSQL12
 SELECT
-	"a_Departments"."CompanyId",
-	"a_Departments"."Id"
+	d."CompanyId",
+	d."Id"
 FROM
-	"Department" "a_Departments"
+	"Department" d
 WHERE
-	"a_Departments"."CompanyId" IN (1, 2, 3)
+	d."CompanyId" IN (1, 2, 3)
 
 -- PostgreSQL.16 PostgreSQL.15 PostgreSQL12
 SELECT
-	"a_Employees"."DepartmentId",
-	"a_Employees"."Id"
+	e."DepartmentId",
+	e."Id"
 FROM
-	"Employee" "a_Employees"
+	"Employee" e
 WHERE
-	"a_Employees"."DepartmentId" IN (101, 102, 103, 201, 202, 203, 204, 301, 302, 303, 304, 305)
+	e."DepartmentId" IN (101, 102, 103, 201, 202, 203, 204, 301, 302, 303, 304, 305)
 
