@@ -19,13 +19,14 @@ FROM
 -- SapHana.Native SapHana
 DECLARE @Item1 Integer -- Int32
 SET     @Item1 = 2
-DECLARE @Item1_1 Integer -- Int32
-SET     @Item1_1 = 2
 
 SELECT
-	"t1"."Item1_1",
 	CASE
-		WHEN "t1"."Item1" IS NOT NULL THEN :"Item1"
+		WHEN "i"."Id" IS NULL THEN NULL
+		ELSE 1
+	END,
+	CASE
+		WHEN "i"."Id" IS NOT NULL THEN :"Item1"
 		ELSE NULL
 	END
 FROM
@@ -33,14 +34,6 @@ FROM
 		SELECT
 			1 as "c1"
 		FROM DUMMY
-	) "t2"
-		LEFT JOIN (
-			SELECT
-				:"Item1_1" as "Item1",
-				1 as "Item1_1"
-			FROM
-				"BatchItem" "i"
-			WHERE
-				"i"."Id" > 100
-		) "t1" ON 1=1
+	) "t1"
+		LEFT JOIN "BatchItem" "i" ON "i"."Id" > 100
 
