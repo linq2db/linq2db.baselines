@@ -16,8 +16,8 @@ WHERE
 
 -- MySqlConnector.8.0 MySql.8.0.MySqlConnector MySql80
 SELECT
-	`t1`.`ParentId`,
-	`t1`.`Id`
+	`x`.`ParentId`,
+	`x`.`Id`
 FROM
 	(
 		SELECT
@@ -28,7 +28,7 @@ FROM
 			`PkChild` `c_1`
 		WHERE
 			`c_1`.`ParentId` IN (1, 2, 3, 4)
-	) `t1`
+	) `x`
 WHERE
-	`t1`.`Rn` = 1
+	`x`.`Rn` = 1
 

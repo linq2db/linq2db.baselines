@@ -16,10 +16,10 @@ WHERE
 
 -- MySql.8.0 MySql.8.0.MySql.Data MySql80
 SELECT
-	`c_1`.`ParentId`,
-	`c_1`.`Id`
+	`x`.`ParentId`,
+	`x`.`Id`
 FROM
-	`PkChild` `c_1`
+	`PkChild` `x`
 WHERE
-	`c_1`.`ParentId` IN (1, 2, 3, 4)
+	`x`.`ParentId` IN (1, 2, 3, 4)
 

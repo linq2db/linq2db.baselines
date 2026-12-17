@@ -54,10 +54,10 @@ FROM
 
 -- MySql.8.0 MySql.8.0.MySql.Data MySql80
 SELECT
-	`d`.`CompanyId`,
-	`d`.`Name`
+	`r`.`CompanyId`,
+	`r`.`Name`
 FROM
-	`Department` `d`
+	`Department` `r`
 WHERE
-	`d`.`CompanyId` IN (1, 2, 3)
+	`r`.`CompanyId` IN (1, 2, 3)
 

@@ -13,15 +13,15 @@ FROM
 
 -- MySql.5.7 MySql.5.7.MySql.Data MySql57
 SELECT
-	`a_Departments`.`CompanyId`,
-	`a_Departments`.`Id`,
-	`a_Departments`.`Name`
+	`d`.`CompanyId`,
+	`d`.`Id`,
+	`d`.`Name`
 FROM
-	`Department` `a_Departments`
+	`Department` `d`
 WHERE
-	`a_Departments`.`CompanyId` IN (1, 2, 3)
+	`d`.`CompanyId` IN (1, 2, 3)
 ORDER BY
-	`a_Departments`.`Id`
+	`d`.`Id`
 
 -- MySql.5.7 MySql.5.7.MySql.Data MySql57
 SELECT

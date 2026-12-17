@@ -6,10 +6,10 @@ FROM
 
 -- MySqlConnector.8.0 MySql.8.0.MySqlConnector MySql80
 SELECT
-	`a_Children`.`ParentID`,
-	`a_Children`.`ChildID`
+	`c_1`.`ParentID`,
+	`c_1`.`ChildID`
 FROM
-	`Child` `a_Children`
+	`Child` `c_1`
 WHERE
-	`a_Children`.`ParentID` IN (1, 2, 3, 4, 5, 6, 7)
+	`c_1`.`ParentID` IN (1, 2, 3, 4, 5, 6, 7)
 
