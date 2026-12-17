@@ -8,22 +8,14 @@ FROM
 	[BatchItem] [t1]
 ;
 SELECT
-	[t1].[Item1_1],
-	IIF([t1].[Item1] IS NOT NULL, 2, NULL)
+	IIF([i].[Id] IS NULL, NULL, 1),
+	IIF([i].[Id] IS NOT NULL, 2, NULL)
 FROM
 	(
 		SELECT
 			1 as [c1]
-	) [t2]
-		LEFT JOIN (
-			SELECT
-				2 as [Item1],
-				1 as [Item1_1]
-			FROM
-				[BatchItem] [i]
-			WHERE
-				[i].[Id] = 1
-		) [t1] ON 1=1
+	) [t1]
+		LEFT JOIN [BatchItem] [i] ON [i].[Id] = 1
 
 -- SqlServer.CS SqlServer.2025
 SELECT TOP (2)
