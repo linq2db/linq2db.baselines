@@ -11,18 +11,12 @@ SET     Ids0_4 = 4
 SELECT
 	p.PersonID as PersonID,
 	CASE
-		WHEN m_2.MiddleName IS NULL THEN 'default2'u
-		ELSE m_2.MiddleName
+		WHEN m_1.PersonID IS NULL THEN 'default2'u
+		ELSE Coalesce(m_1.MiddleName, 'default1'u)
 	END as MiddleName
 FROM
 	Person p
-		LEFT JOIN (
-			SELECT
-				Coalesce(m_1.MiddleName, 'default1'u) as MiddleName,
-				m_1.PersonID + 1 as c1
-			FROM
-				Person m_1
-		) m_2 ON p.PersonID = m_2.c1
+		LEFT JOIN Person m_1 ON p.PersonID = m_1.PersonID + 1
 WHERE
 	p.PersonID IN ($Ids0_1, $Ids0_2, $Ids0_3, $Ids0_4)
 ORDER BY
