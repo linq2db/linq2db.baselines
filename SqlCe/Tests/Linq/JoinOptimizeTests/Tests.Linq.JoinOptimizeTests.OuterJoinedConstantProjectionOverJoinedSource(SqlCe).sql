@@ -1,0 +1,35 @@
+﻿-- SqlCe
+SELECT
+	[c_1].[ChildID],
+	CASE
+		WHEN [v].[ChildID] IS NOT NULL THEN 5
+		ELSE NULL
+	END
+FROM
+	[Child] [c_1]
+		LEFT JOIN [GrandChild] [v]
+			INNER JOIN [Parent] [p] ON [v].[ParentID] = [p].[ParentID]
+		ON [v].[ChildID] = [c_1].[ChildID]
+
+-- SqlCe
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
+
+-- SqlCe
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID],
+	[t1].[GrandChildID]
+FROM
+	[GrandChild] [t1]
+
+-- SqlCe
+SELECT
+	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
+
