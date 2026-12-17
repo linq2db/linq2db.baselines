@@ -1,16 +1,10 @@
 ﻿-- SqlServer.CS SqlServer.2025
 SELECT
 	[p].[PersonID],
-	IIF([m_2].[MiddleName] IS NULL, N'default2', [m_2].[MiddleName])
+	IIF([m_1].[PersonID] IS NULL, N'default2', Coalesce([m_1].[MiddleName], N'default1'))
 FROM
 	[Person] [p]
-		LEFT JOIN (
-			SELECT
-				Coalesce([m_1].[MiddleName], N'default1') as [MiddleName],
-				[m_1].[PersonID] + 1 as [c1]
-			FROM
-				[Person] [m_1]
-		) [m_2] ON [p].[PersonID] = [m_2].[c1]
+		LEFT JOIN [Person] [m_1] ON [p].[PersonID] = [m_1].[PersonID] + 1
 ORDER BY
 	[p].[PersonID]
 

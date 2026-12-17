@@ -1,19 +1,16 @@
 ﻿-- SQLite.MS SQLite
 SELECT
 	[c_1].[ChildID],
-	[v_1].[not_null],
+	CASE
+		WHEN [v].[ChildID] IS NULL THEN NULL
+		ELSE 1
+	END,
 	[p].[ParentID],
 	[p].[Value1]
 FROM
 	[Parent] [p]
 		CROSS JOIN [Child] [c_1]
-		LEFT JOIN (
-			SELECT
-				1 as [not_null],
-				[v].[ChildID]
-			FROM
-				[GrandChild] [v]
-		) [v_1] ON [v_1].[ChildID] = [c_1].[ChildID]
+		LEFT JOIN [GrandChild] [v] ON [v].[ChildID] = [c_1].[ChildID]
 WHERE
 	[c_1].[ParentID] = [p].[ParentID]
 

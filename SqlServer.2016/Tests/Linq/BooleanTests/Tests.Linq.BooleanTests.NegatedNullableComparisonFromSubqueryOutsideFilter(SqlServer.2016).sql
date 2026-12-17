@@ -1,18 +1,10 @@
 ﻿-- SqlServer.2016
 SELECT
 	[c_1].[ChildID],
-	IIF([x_1].[c1] IS NULL, NULL, [x_1].[ParentID])
+	[x].[ParentID]
 FROM
 	[Child] [c_1]
-		LEFT JOIN (
-			SELECT
-				IIF([x].[Value1] = 1, 1, 0) as [c1],
-				[x].[ParentID]
-			FROM
-				[Parent] [x]
-			WHERE
-				[x].[Value1] <> 1 OR [x].[Value1] IS NULL
-		) [x_1] ON [x_1].[ParentID] = [c_1].[ParentID]
+		LEFT JOIN [Parent] [x] ON [x].[ParentID] = [c_1].[ParentID] AND ([x].[Value1] <> 1 OR [x].[Value1] IS NULL)
 
 -- SqlServer.2016
 SELECT

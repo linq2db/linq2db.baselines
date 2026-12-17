@@ -1,21 +1,25 @@
 ﻿-- Firebird.5 Firebird4
 SELECT
-	"p"."ParentID",
-	"gc3_1"."not_null",
-	"gc3_1"."ParentID",
-	"gc3_1"."ChildID",
-	"gc3_1"."GrandChildID"
+	"t2"."ParentID_1",
+	"t2"."not_null",
+	"t2"."ParentID",
+	"t2"."ChildID",
+	"t2"."GrandChildID"
 FROM
-	"Child" "ch"
-		INNER JOIN "Parent" "p" ON "ch"."ParentID" = "p"."ParentID"
-		LEFT JOIN (
-			SELECT
-				"gc3"."ParentID",
-				"gc3"."ChildID",
-				"gc3"."GrandChildID",
-				1 as "not_null"
-			FROM
-				"GrandChild" "gc3"
+	(
+		SELECT
+			"gc3"."ParentID",
+			"gc3"."ChildID",
+			"gc3"."GrandChildID",
+			CASE
+				WHEN "gc3"."ParentID" IS NULL THEN NULL
+				ELSE 1
+			END as "not_null",
+			"p"."ParentID" as "ParentID_1"
+		FROM
+			"Child" "ch"
+				INNER JOIN "Parent" "p" ON "ch"."ParentID" = "p"."ParentID"
+				LEFT JOIN "GrandChild" "gc3"
 					INNER JOIN (
 						SELECT
 							MAX("max_1"."GrandChildID") as "c1"
@@ -24,7 +28,8 @@ FROM
 						GROUP BY
 							"max_1"."ChildID"
 					) "t1" ON "gc3"."GrandChildID" = "t1"."c1"
-		) "gc3_1" ON "p"."ParentID" = "gc3_1"."ParentID"
+				ON "p"."ParentID" = "gc3"."ParentID"
+	) "t2"
 WHERE
-	"gc3_1"."not_null" IS NULL OR ("gc3_1"."GrandChildID" NOT IN (111, 222) OR "gc3_1"."GrandChildID" IS NULL)
+	"t2"."not_null" IS NULL OR ("t2"."GrandChildID" NOT IN (111, 222) OR "t2"."GrandChildID" IS NULL)
 

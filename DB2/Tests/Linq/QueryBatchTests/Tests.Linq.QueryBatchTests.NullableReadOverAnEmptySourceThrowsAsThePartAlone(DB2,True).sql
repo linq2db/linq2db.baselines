@@ -18,21 +18,16 @@ FROM
 
 -- DB2 DB2.LUW DB2LUW
 SELECT
-	"t1"."Item1",
-	"t1"."Item1_1"
+	CASE
+		WHEN "i"."Id" IS NULL THEN NULL
+		ELSE 1
+	END,
+	"i"."Name"
 FROM
 	(
 		SELECT
 			1 as "c1"
 		FROM SYSIBM.SYSDUMMY1
-	) "t2"
-		LEFT JOIN (
-			SELECT
-				1 as "Item1",
-				"i"."Name" as "Item1_1"
-			FROM
-				"BatchItem" "i"
-			WHERE
-				"i"."Id" > 100
-		) "t1" ON 1=1
+	) "t1"
+		LEFT JOIN "BatchItem" "i" ON "i"."Id" > 100
 

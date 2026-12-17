@@ -10,26 +10,22 @@ FROM
 
 -- Command 2
 SELECT
-	t1."Item1",
-	t1.c1,
-	t1."Id",
-	t1."GroupId"
+	CASE
+		WHEN i."Id" IS NULL THEN NULL
+		ELSE 1
+	END,
+	CASE
+		WHEN i."Id" IS NULL THEN NULL
+		ELSE i."Id" > 0
+	END,
+	i."Id",
+	i."GroupId"
 FROM
 	(
 		SELECT
 			1 as c1
-	) t2
-		LEFT JOIN (
-			SELECT
-				i."Id" > 0 as c1,
-				i."Id",
-				i."GroupId",
-				1 as "Item1"
-			FROM
-				"BatchItem" i
-			WHERE
-				i."Id" = 1
-		) t1 ON 1=1
+	) t1
+		LEFT JOIN "BatchItem" i ON i."Id" = 1
 -- PostgreSQL.13 PostgreSQL12
 SELECT
 	i."Id" > 0,

@@ -1,31 +1,32 @@
 ﻿-- Access.LibRed.Mdb Access.LibRed AccessLibRed
 SELECT
-	[c_1].[ChildID],
+	[sub].[ChildID],
+	[t2].[Max_1]
+FROM
 	(
 		SELECT
-			MAX(CASE
-				WHEN [d].[not_null] IS NOT NULL THEN [p].[ParentID]
-				ELSE -1
-			END)
+			[c_1].[ChildID],
+			[p].[ParentID],
+			[c_1].[ParentID] as [ParentID_1]
 		FROM
-			(
-				SELECT
-					1 as [c1]
-			) [t1]
-				LEFT JOIN (
+			[Parent] [p],
+			[Child] [c_1]
+	) [sub]
+		OUTER APPLY (
+			SELECT
+				MAX(CASE
+					WHEN [d].[ChildID] IS NOT NULL THEN [sub].[ParentID]
+					ELSE -1
+				END) as [Max_1]
+			FROM
+				(
 					SELECT
-						1 as [not_null]
-					FROM
-						[GrandChild] [g_1]
-					WHERE
-						[g_1].[ChildID] = [c_1].[ChildID]
-				) [d] ON 1=1
-	)
-FROM
-	[Parent] [p],
-	[Child] [c_1]
+						1 as [c1]
+				) [t1]
+					LEFT JOIN [GrandChild] [d] ON ([d].[ChildID] = [sub].[ChildID])
+		) [t2]
 WHERE
-	[c_1].[ParentID] = [p].[ParentID]
+	[sub].[ParentID_1] = [sub].[ParentID]
 
 -- Access.LibRed.Mdb Access.LibRed AccessLibRed
 SELECT
@@ -51,32 +52,33 @@ FROM
 
 -- Access.LibRed.Mdb Access.LibRed AccessLibRed
 SELECT
-	[c_1].[ChildID],
+	[sub].[ChildID],
+	[t2].[Max_1]
+FROM
 	(
 		SELECT
-			MAX(CASE
-				WHEN [d].[not_null] IS NOT NULL THEN [p].[ParentID]
-				ELSE -1
-			END)
+			[c_1].[ChildID],
+			[p].[ParentID],
+			[c_1].[ParentID] as [ParentID_1]
 		FROM
-			(
-				SELECT
-					1 as [c1]
-			) [t1]
-				LEFT JOIN (
+			[Parent] [p],
+			[Child] [c_1]
+	) [sub]
+		OUTER APPLY (
+			SELECT
+				MAX(CASE
+					WHEN [d].[ChildID] IS NOT NULL THEN [sub].[ParentID]
+					ELSE -1
+				END) as [Max_1]
+			FROM
+				(
 					SELECT
-						1 as [not_null]
-					FROM
-						[GrandChild] [g_1]
-					WHERE
-						[g_1].[ChildID] = [c_1].[ChildID]
-				) [d] ON 1=1
-	)
-FROM
-	[Parent] [p],
-	[Child] [c_1]
+						1 as [c1]
+				) [t1]
+					LEFT JOIN [GrandChild] [d] ON ([d].[ChildID] = [sub].[ChildID])
+		) [t2]
 WHERE
-	[c_1].[ParentID] = [p].[ParentID]
+	[sub].[ParentID_1] = [sub].[ParentID]
 
 -- Access.LibRed.Mdb Access.LibRed AccessLibRed
 SELECT
