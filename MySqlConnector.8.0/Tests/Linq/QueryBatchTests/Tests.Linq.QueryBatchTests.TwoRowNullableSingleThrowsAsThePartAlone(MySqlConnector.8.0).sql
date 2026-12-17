@@ -17,17 +17,14 @@ FROM
 
 -- Command 2
 SELECT
-	`t1`.`Item1`,
-	`t1`.`Item1_1`
+	CASE
+		WHEN `i`.`Id` IS NULL THEN NULL
+		ELSE 1
+	END,
+	`i`.`Value`
 FROM
 	(
 		SELECT
 			1 as `c1`
-	) `t2`
-		LEFT JOIN (
-			SELECT
-				1 as `Item1`,
-				`i`.`Value` as `Item1_1`
-			FROM
-				`BatchItem` `i`
-		) `t1` ON 1=1
+	) `t1`
+		LEFT JOIN `BatchItem` `i` ON 1=1
