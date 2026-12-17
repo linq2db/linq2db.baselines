@@ -17,16 +17,13 @@ FROM
 		) t1 ON 1=1
 		LEFT JOIN LATERAL (
 			SELECT
+				d."ParentID",
 				CASE
-					WHEN d.not_null IS NOT NULL THEN d."ParentID"
-					ELSE NULL
-				END as "ParentID",
-				CASE
-					WHEN d.not_null IS NOT NULL THEN d."ChildID"
+					WHEN d."ParentID" IS NOT NULL THEN d."ChildID"
 					ELSE NULL
 				END as "ChildID",
 				CASE
-					WHEN d.not_null IS NOT NULL THEN d."GrandChildID"
+					WHEN d."ParentID" IS NOT NULL THEN d."GrandChildID"
 					ELSE NULL
 				END as "GrandChildID"
 			FROM
@@ -34,17 +31,7 @@ FROM
 					SELECT
 						1 as c1
 				) t2
-					LEFT JOIN (
-						SELECT
-							1 as not_null,
-							"a_GrandChildren_1"."ParentID",
-							"a_GrandChildren_1"."ChildID",
-							"a_GrandChildren_1"."GrandChildID"
-						FROM
-							"GrandChild" "a_GrandChildren_1"
-						WHERE
-							x."ParentID" = "a_GrandChildren_1"."ParentID" AND x."ChildID" = "a_GrandChildren_1"."ChildID"
-					) d ON 1=1
+					LEFT JOIN "GrandChild" d ON x."ParentID" = d."ParentID" AND x."ChildID" = d."ChildID"
 			LIMIT 1
 		) t3 ON 1=1
 		LEFT JOIN "Parent" "a_Parent" ON x."ParentID" = "a_Parent"."ParentID"
@@ -88,16 +75,13 @@ FROM
 		) t1 ON 1=1
 		LEFT JOIN LATERAL (
 			SELECT
+				d."ParentID",
 				CASE
-					WHEN d.not_null IS NOT NULL THEN d."ParentID"
-					ELSE NULL
-				END as "ParentID",
-				CASE
-					WHEN d.not_null IS NOT NULL THEN d."ChildID"
+					WHEN d."ParentID" IS NOT NULL THEN d."ChildID"
 					ELSE NULL
 				END as "ChildID",
 				CASE
-					WHEN d.not_null IS NOT NULL THEN d."GrandChildID"
+					WHEN d."ParentID" IS NOT NULL THEN d."GrandChildID"
 					ELSE NULL
 				END as "GrandChildID"
 			FROM
@@ -105,17 +89,7 @@ FROM
 					SELECT
 						1 as c1
 				) t2
-					LEFT JOIN (
-						SELECT
-							1 as not_null,
-							"a_GrandChildren_1"."ParentID",
-							"a_GrandChildren_1"."ChildID",
-							"a_GrandChildren_1"."GrandChildID"
-						FROM
-							"GrandChild" "a_GrandChildren_1"
-						WHERE
-							x."ParentID" = "a_GrandChildren_1"."ParentID" AND x."ChildID" = "a_GrandChildren_1"."ChildID"
-					) d ON 1=1
+					LEFT JOIN "GrandChild" d ON x."ParentID" = d."ParentID" AND x."ChildID" = d."ChildID"
 			LIMIT 1
 		) t3 ON 1=1
 		LEFT JOIN "Parent" "a_Parent" ON x."ParentID" = "a_Parent"."ParentID"
