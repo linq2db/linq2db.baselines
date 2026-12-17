@@ -6,13 +6,12 @@ FROM
 	Parent p
 		LEFT JOIN (
 			SELECT
-				1 + ch.ParentID as ParentID,
-				1 as not_null
+				c_1.ParentID as ParentID
 			FROM
-				GrandChild ch
+				GrandChild c_1
 			WHERE
-				ch.ParentID > 0
-		) ch_1 ON p.ParentID = ch_1.ParentID
+				c_1.ParentID > 0
+		) ch ON p.ParentID = 1 + ch.ParentID
 WHERE
-	ch_1.not_null IS NULL
+	ch.ParentID IS NULL
 

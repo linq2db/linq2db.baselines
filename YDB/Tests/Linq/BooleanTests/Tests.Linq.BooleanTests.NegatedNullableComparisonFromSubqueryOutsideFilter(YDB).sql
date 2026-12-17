@@ -1,24 +1,17 @@
 ﻿-- YDB Ydb
 SELECT
 	c_1.ChildID as ChildID,
-	CASE
-		WHEN x_1.c1 IS NULL THEN NULL
-		ELSE x_1.ParentID
-	END as ParentID
+	x.ParentID as ParentID
 FROM
 	Child c_1
 		LEFT JOIN (
 			SELECT
-				CASE
-					WHEN x.Value1 = 1 THEN true
-					ELSE false
-				END as c1,
-				x.ParentID as ParentID
+				p.ParentID as ParentID
 			FROM
-				Parent x
+				Parent p
 			WHERE
-				x.Value1 <> 1 OR x.Value1 IS NULL
-		) x_1 ON x_1.ParentID = c_1.ParentID
+				p.Value1 <> 1 OR p.Value1 IS NULL
+		) x ON x.ParentID = c_1.ParentID
 
 -- YDB Ydb
 SELECT
