@@ -48,10 +48,10 @@ FROM
 
 -- PostgreSQL.11 PostgreSQL
 SELECT
-	d."CompanyId",
-	d."Name"
+	r."CompanyId",
+	r."Name"
 FROM
-	"Department" d
+	"Department" r
 WHERE
-	d."CompanyId" IN (1, 2, 3)
+	r."CompanyId" IN (1, 2, 3)
 
