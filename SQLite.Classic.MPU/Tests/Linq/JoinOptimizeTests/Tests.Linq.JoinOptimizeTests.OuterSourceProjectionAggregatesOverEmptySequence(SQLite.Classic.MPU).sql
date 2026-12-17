@@ -4,7 +4,7 @@ SELECT
 	(
 		SELECT
 			MAX(CASE
-				WHEN [d].[not_null] IS NOT NULL THEN [p].[ParentID]
+				WHEN [d].[ChildID] IS NOT NULL THEN [p].[ParentID]
 				ELSE NULL
 			END)
 		FROM
@@ -12,14 +12,7 @@ SELECT
 				SELECT
 					1 as [c1]
 			) [t1]
-				LEFT JOIN (
-					SELECT
-						1 as [not_null]
-					FROM
-						[GrandChild] [g_1]
-					WHERE
-						[g_1].[ChildID] = [c_1].[ChildID]
-				) [d] ON 1=1
+				LEFT JOIN [GrandChild] [d] ON [d].[ChildID] = [c_1].[ChildID]
 	)
 FROM
 	[Parent] [p],
@@ -55,7 +48,7 @@ SELECT
 	(
 		SELECT
 			MAX(CASE
-				WHEN [d].[not_null] IS NOT NULL THEN [t1].[ParentID]
+				WHEN [d].[ChildID] IS NOT NULL THEN [t1].[ParentID]
 				ELSE NULL
 			END)
 		FROM
@@ -63,14 +56,7 @@ SELECT
 				SELECT
 					1 as [c1]
 			) [t2]
-				LEFT JOIN (
-					SELECT
-						1 as [not_null]
-					FROM
-						[GrandChild] [x]
-					WHERE
-						[t1].[ChildID] = [x].[ChildID]
-				) [d] ON 1=1
+				LEFT JOIN [GrandChild] [d] ON [t1].[ChildID] = [d].[ChildID]
 	)
 FROM
 	[Child] [t1]

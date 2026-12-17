@@ -44,29 +44,24 @@ SELECT
 		SELECT
 			COUNT(*)
 		FROM
-			[Employees] [e2_1]
+			[Employees] [e2]
 		WHERE
-			[e2_1].[ReportsTo] = [employee].[ReportsTo]
+			[e2].[ReportsTo] = [employee].[ReportsTo]
 	),
-	[manager_1].[ManagerLastName],
-	[manager_1].[ManagerFirstName],
-	[manager_1].[ManagerNumberOfSubordinates]
+	[manager].[LastName],
+	[manager].[FirstName],
+	CASE
+		WHEN [manager].[EmployeeID] IS NULL THEN NULL
+		ELSE (
+			SELECT
+				COUNT(*)
+			FROM
+				[Employees] [e2_1]
+			WHERE
+				[e2_1].[ReportsTo] = [manager].[ReportsTo]
+		)
+	END
 FROM
 	[Employees] [employee]
-		LEFT JOIN (
-			SELECT
-				[manager].[LastName] as [ManagerLastName],
-				[manager].[FirstName] as [ManagerFirstName],
-				(
-					SELECT
-						COUNT(*)
-					FROM
-						[Employees] [e2]
-					WHERE
-						[e2].[ReportsTo] = [manager].[ReportsTo]
-				) as [ManagerNumberOfSubordinates],
-				[manager].[EmployeeID]
-			FROM
-				[Employees] [manager]
-		) [manager_1] ON [employee].[ReportsTo] = [manager_1].[EmployeeID]
+		LEFT JOIN [Employees] [manager] ON [employee].[ReportsTo] = [manager].[EmployeeID]
 

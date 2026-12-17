@@ -1,0 +1,21 @@
+﻿-- SQLite.Classic SQLite
+SELECT
+	[c_1].[ChildID],
+	[g_2].[not_null],
+	[g_2].[ParentID],
+	[g_2].[ChildID],
+	[g_2].[GrandChildID]
+FROM
+	(
+		SELECT
+			[g_1].[ChildID],
+			[g_1].[ParentID],
+			[g_1].[GrandChildID],
+			1 as [not_null]
+		FROM
+			[GrandChild] [g_1]
+		WHERE
+			[g_1].[ChildID] = 11
+	) [g_2]
+		RIGHT JOIN [Child] [c_1] ON [g_2].[ChildID] = [c_1].[ChildID]
+
