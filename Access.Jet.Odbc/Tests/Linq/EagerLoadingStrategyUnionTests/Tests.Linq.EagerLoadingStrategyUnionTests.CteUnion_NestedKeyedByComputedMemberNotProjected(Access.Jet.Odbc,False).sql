@@ -1,0 +1,30 @@
+﻿-- Access.Jet.Odbc AccessODBC
+SELECT
+	[p].[ParentID]
+FROM
+	[Parent] [p]
+
+-- Access.Jet.Odbc AccessODBC
+SELECT
+	[m_1].[ChildID],
+	[d].[GrandChildID]
+FROM
+	(
+		SELECT DISTINCT
+			[c_1].[ChildID]
+		FROM
+			[Child] [c_1]
+		WHERE
+			[c_1].[ParentID] IN (1, 2, 3, 4, 5, 6, 7)
+	) [m_1]
+		INNER JOIN [GrandChild] [d] ON ([d].[ParentID] = [m_1].[ChildID] MOD 10)
+
+-- Access.Jet.Odbc AccessODBC
+SELECT
+	[x].[ParentID],
+	[x].[ChildID]
+FROM
+	[Child] [x]
+WHERE
+	[x].[ParentID] IN (1, 2, 3, 4, 5, 6, 7)
+
