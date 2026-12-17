@@ -16,8 +16,8 @@ WHERE
 
 -- Oracle.21.Managed Oracle.Managed Oracle12
 SELECT
-	t1."ParentId",
-	t1."Id"
+	x."ParentId",
+	x."Id"
 FROM
 	(
 		SELECT
@@ -28,7 +28,7 @@ FROM
 			"PkChild" c_1
 		WHERE
 			c_1."ParentId" IN (1, 2, 3, 4)
-	) t1
+	) x
 WHERE
-	t1."Rn" = 1
+	x."Rn" = 1
 

@@ -14,11 +14,11 @@ AS
 		"PkChild" t1
 )
 SELECT
-	c_1."ParentId",
+	x."ParentId",
 	g_1."Id"
 FROM
-	"PkChild" c_1
-		INNER JOIN CTE_1 g_1 ON c_1."Id" = g_1."Id"
+	"PkChild" x
+		INNER JOIN CTE_1 g_1 ON x."Id" = g_1."Id"
 WHERE
-	c_1."ParentId" IN (1, 2, 3, 4)
+	x."ParentId" IN (1, 2, 3, 4)
 
