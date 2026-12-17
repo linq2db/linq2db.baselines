@@ -10,25 +10,20 @@ FROM
 
 -- Command 2
 SELECT
-	t1."Item1_1",
 	CASE
-		WHEN t1."Item1" IS NOT NULL THEN 2
+		WHEN i."Id" IS NULL THEN NULL
+		ELSE 1
+	END,
+	CASE
+		WHEN i."Id" IS NOT NULL THEN 2
 		ELSE NULL
 	END
 FROM
 	(
 		SELECT
 			1 as c1
-	) t2
-		LEFT JOIN (
-			SELECT
-				2 as "Item1",
-				1 as "Item1_1"
-			FROM
-				"BatchItem" i
-			WHERE
-				i."Id" = 1
-		) t1 ON 1=1
+	) t1
+		LEFT JOIN "BatchItem" i ON i."Id" = 1
 -- PostgreSQL.11 PostgreSQL
 SELECT
 	1
