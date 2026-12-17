@@ -1,9 +1,10 @@
 ﻿-- Access.Jet.Odbc AccessODBC
 SELECT
 	[p].[ParentID],
-	[p].[Value1]
+	IIF([v].[PersonID] IS NOT NULL, [p].[Value1], NULL)
 FROM
 	[Parent] [p]
+		LEFT JOIN [Person] [v] ON ([v].[PersonID] = [p].[ParentID])
 WHERE
 	[p].[ParentID] <= 4
 
@@ -27,6 +28,7 @@ FROM
 -- Access.Jet.Odbc AccessODBC
 SELECT
 	[p].[ParentID],
+	IIF([v].[PersonID] IS NULL, NULL, 1),
 	[v].[MiddleName]
 FROM
 	[Parent] [p]
