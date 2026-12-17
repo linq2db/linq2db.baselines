@@ -6,13 +6,13 @@ FROM
 
 -- Firebird.4 Firebird4
 SELECT
-	"c_1"."ParentId",
-	"c_1"."Id",
-	Mod("c_1"."Id", 10) * 2
+	"x"."ParentId",
+	"x"."Id",
+	Mod("x"."Id", 10) * 2
 FROM
-	"PkChild" "c_1"
+	"PkChild" "x"
 WHERE
-	"c_1"."ParentId" IN (1, 2, 3, 4) AND Mod("c_1"."Id", 10) > 0
+	"x"."ParentId" IN (1, 2, 3, 4) AND Mod("x"."Id", 10) > 0
 ORDER BY
-	"c_1"."Id" DESC
+	"x"."Id" DESC
 
