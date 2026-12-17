@@ -6,7 +6,7 @@ FROM
 	(
 		SELECT
 			CASE
-				WHEN [v_1].[v] IS NOT NULL THEN [sub].[ParentID]
+				WHEN [v].[ChildID] IS NOT NULL THEN [sub].[ParentID]
 				ELSE NULL
 			END as [Key_1]
 		FROM
@@ -19,13 +19,7 @@ FROM
 					[Parent] [gr],
 					[Child] [c_1]
 			) [sub]
-				LEFT JOIN (
-					SELECT
-						1 as [v],
-						[v].[ChildID]
-					FROM
-						[GrandChild] [v]
-				) [v_1] ON ([v_1].[ChildID] = [sub].[ChildID])
+				LEFT JOIN [GrandChild] [v] ON ([v].[ChildID] = [sub].[ChildID])
 		WHERE
 			[sub].[ParentID_1] = [sub].[ParentID]
 	) [gr_1]

@@ -1,7 +1,10 @@
 ﻿-- Access.LibRed.Accdb Access.LibRed AccessLibRed
 SELECT
 	[sub].[ChildID],
-	[v_1].[not_null],
+	CASE
+		WHEN [v].[ChildID] IS NULL THEN NULL
+		ELSE 1
+	END,
 	[sub].[ParentID],
 	[sub].[Value1]
 FROM
@@ -15,13 +18,7 @@ FROM
 			[Parent] [p],
 			[Child] [c_1]
 	) [sub]
-		LEFT JOIN (
-			SELECT
-				1 as [not_null],
-				[v].[ChildID]
-			FROM
-				[GrandChild] [v]
-		) [v_1] ON ([v_1].[ChildID] = [sub].[ChildID])
+		LEFT JOIN [GrandChild] [v] ON ([v].[ChildID] = [sub].[ChildID])
 WHERE
 	[sub].[ParentID_1] = [sub].[ParentID]
 

@@ -12,15 +12,9 @@ FROM
 			[Parent] [p],
 			[Child] [c_1]
 	) [sub]
-		LEFT JOIN (
-			SELECT
-				1 as [not_null],
-				[v].[ChildID]
-			FROM
-				[GrandChild] [v]
-		) [v_1] ON ([v_1].[ChildID] = [sub].[ChildID])
+		LEFT JOIN [GrandChild] [v] ON ([v].[ChildID] = [sub].[ChildID])
 WHERE
-	[sub].[ParentID] = [sub].[ParentID_1] AND ([sub].[Value1] IS NULL OR [v_1].[not_null] IS NULL)
+	[sub].[ParentID] = [sub].[ParentID_1] AND ([sub].[Value1] IS NULL OR [v].[ChildID] IS NULL)
 
 -- Access.LibRed.Accdb Access.LibRed AccessLibRed
 SELECT
