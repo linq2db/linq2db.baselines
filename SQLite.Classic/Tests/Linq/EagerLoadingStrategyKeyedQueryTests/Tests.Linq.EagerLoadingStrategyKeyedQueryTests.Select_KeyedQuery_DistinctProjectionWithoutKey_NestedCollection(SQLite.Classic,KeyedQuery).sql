@@ -6,11 +6,11 @@ FROM
 
 -- SQLite.Classic SQLite
 SELECT DISTINCT
-	[c_1].[ParentId]
+	[x].[ParentId]
 FROM
-	[PkChild] [c_1]
+	[PkChild] [x]
 WHERE
-	[c_1].[ParentId] IN (1, 2, 3, 4)
+	[x].[ParentId] IN (1, 2, 3, 4)
 
 -- SQLite.Classic SQLite
 SELECT
