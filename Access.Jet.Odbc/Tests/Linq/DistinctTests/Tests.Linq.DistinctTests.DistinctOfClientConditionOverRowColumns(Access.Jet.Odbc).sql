@@ -1,8 +1,6 @@
 ﻿-- Access.Jet.Odbc AccessODBC
 SELECT DISTINCT
-	[c_1].[ParentID],
-	1,
-	2
+	[c_1].[ParentID]
 FROM
 	[Child] [c_1]
 
@@ -15,9 +13,7 @@ FROM
 
 -- Access.Jet.Odbc AccessODBC
 SELECT DISTINCT
-	[c_1].[ParentID],
-	1,
-	2
+	[c_1].[ParentID]
 FROM
 	[Child] [c_1]
 
@@ -30,10 +26,7 @@ FROM
 
 -- Access.Jet.Odbc AccessODBC
 SELECT DISTINCT
-	[c_1].[ParentID],
-	4,
-	1,
-	2
+	[c_1].[ParentID]
 FROM
 	[Child] [c_1]
 
@@ -46,9 +39,7 @@ FROM
 
 -- Access.Jet.Odbc AccessODBC
 SELECT DISTINCT
-	[c_1].[ParentID],
-	1,
-	2
+	[c_1].[ParentID]
 FROM
 	[Child] [c_1]
 
@@ -60,12 +51,8 @@ FROM
 	[Child] [t1]
 
 -- Access.Jet.Odbc AccessODBC
-DECLARE @Name NVarChar(2) -- String
-SET     @Name = '#5'
-
 SELECT DISTINCT
-	[c_1].[ParentID],
-	CVar(?)
+	[c_1].[ParentID]
 FROM
 	[Child] [c_1]
 
