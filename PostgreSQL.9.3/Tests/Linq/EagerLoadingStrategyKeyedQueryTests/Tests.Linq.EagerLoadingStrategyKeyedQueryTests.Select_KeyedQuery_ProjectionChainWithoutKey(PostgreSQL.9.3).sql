@@ -6,13 +6,13 @@ FROM
 
 -- PostgreSQL.9.3 PostgreSQL
 SELECT
-	c_1."ParentId",
-	c_1."Id",
-	Floor(c_1."Id"::decimal % 10)::Int * 2
+	x."ParentId",
+	x."Id",
+	Floor(x."Id"::decimal % 10)::Int * 2
 FROM
-	"PkChild" c_1
+	"PkChild" x
 WHERE
-	c_1."ParentId" IN (1, 2, 3, 4) AND Floor(c_1."Id"::decimal % 10)::Int > 0
+	x."ParentId" IN (1, 2, 3, 4) AND Floor(x."Id"::decimal % 10)::Int > 0
 ORDER BY
-	c_1."Id" DESC
+	x."Id" DESC
 

@@ -5,19 +5,12 @@ FROM
 	"PkParent" p
 
 -- PostgreSQL.9.2 PostgreSQL
-SELECT
-	k_1.item,
-	d_1."ParentId"
+SELECT DISTINCT
+	x."ParentId"
 FROM
-	(VALUES
-		(1), (2), (3), (4)
-	) k_1(item)
-		INNER JOIN (
-			SELECT DISTINCT
-				d."ParentId"
-			FROM
-				"PkChild" d
-		) d_1 ON d_1."ParentId" = k_1.item
+	"PkChild" x
+WHERE
+	x."ParentId" IN (1, 2, 3, 4)
 
 -- PostgreSQL.9.2 PostgreSQL
 SELECT
