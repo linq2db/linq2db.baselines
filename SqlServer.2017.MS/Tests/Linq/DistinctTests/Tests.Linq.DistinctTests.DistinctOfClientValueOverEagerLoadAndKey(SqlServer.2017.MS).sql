@@ -56,8 +56,7 @@ FROM
 -- SqlServer.2017.MS SqlServer.2017
 SELECT DISTINCT
 	[p].[ParentID],
-	IIF([p].[ParentID] = 1, 1, 0),
-	0
+	IIF([p].[ParentID] = 1, 1, 0)
 FROM
 	[Parent] [p]
 

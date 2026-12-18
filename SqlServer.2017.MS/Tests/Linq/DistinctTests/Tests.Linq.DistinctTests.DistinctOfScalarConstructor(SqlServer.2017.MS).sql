@@ -1,7 +1,6 @@
 ﻿-- SqlServer.2017.MS SqlServer.2017
 SELECT DISTINCT
-	[c_1].[ChildID],
-	0
+	[c_1].[ChildID]
 FROM
 	[Child] [c_1]
 
