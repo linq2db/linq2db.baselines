@@ -22,17 +22,23 @@ WHERE
 
 -- Access.LibRed.Accdb Access.LibRed AccessLibRed
 SELECT
-	[t1].[Key_1]
+	[t2].[Key_1]
 FROM
 	(
 		SELECT
-			COUNT(*) as [Count_1],
-			[g_1].[CategoryId] as [Key_1]
+			ROW_NUMBER() OVER (ORDER BY [t1].[Count_1], [t1].[Key_1]) as [c1],
+			[t1].[Key_1]
 		FROM
-			[WindowFunctionTestEntity] [g_1]
-		GROUP BY
-			[g_1].[CategoryId]
-	) [t1]
+			(
+				SELECT
+					COUNT(*) as [Count_1],
+					[g_1].[CategoryId] as [Key_1]
+				FROM
+					[WindowFunctionTestEntity] [g_1]
+				GROUP BY
+					[g_1].[CategoryId]
+			) [t1]
+	) [t2]
 ORDER BY
-	ROW_NUMBER() OVER (ORDER BY [t1].[Count_1], [t1].[Key_1])
+	[t2].[c1]
 
