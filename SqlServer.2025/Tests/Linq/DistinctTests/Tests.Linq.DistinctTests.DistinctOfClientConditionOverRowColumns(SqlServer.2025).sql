@@ -1,8 +1,6 @@
 ﻿-- SqlServer.2025
 SELECT DISTINCT
-	[c_1].[ParentID],
-	1,
-	2
+	[c_1].[ParentID]
 FROM
 	[Child] [c_1]
 
@@ -15,9 +13,7 @@ FROM
 
 -- SqlServer.2025
 SELECT DISTINCT
-	[c_1].[ParentID],
-	1,
-	2
+	[c_1].[ParentID]
 FROM
 	[Child] [c_1]
 
@@ -30,10 +26,7 @@ FROM
 
 -- SqlServer.2025
 SELECT DISTINCT
-	[c_1].[ParentID],
-	4,
-	1,
-	2
+	[c_1].[ParentID]
 FROM
 	[Child] [c_1]
 
@@ -46,9 +39,7 @@ FROM
 
 -- SqlServer.2025
 SELECT DISTINCT
-	[c_1].[ParentID],
-	1,
-	2
+	[c_1].[ParentID]
 FROM
 	[Child] [c_1]
 
@@ -60,12 +51,8 @@ FROM
 	[Child] [t1]
 
 -- SqlServer.2025
-DECLARE @Name NVarChar(4000) -- String
-SET     @Name = N'#5'
-
 SELECT DISTINCT
-	[c_1].[ParentID],
-	@Name
+	[c_1].[ParentID]
 FROM
 	[Child] [c_1]
 
