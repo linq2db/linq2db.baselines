@@ -51,8 +51,7 @@ FROM
 -- DB2 DB2.LUW DB2LUW
 SELECT DISTINCT
 	"c_1"."ParentID",
-	"c_1"."ChildID",
-	-1
+	"c_1"."ChildID"
 FROM
 	"Parent" "t1"
 		LEFT JOIN "Child" "c_1" ON "c_1"."ParentID" = "t1"."ParentID" AND "c_1"."ChildID" > 20

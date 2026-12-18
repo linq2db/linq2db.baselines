@@ -56,8 +56,7 @@ FROM
 -- DB2 DB2.LUW DB2LUW
 SELECT DISTINCT
 	"p"."ParentID",
-	CAST("p"."ParentID" = 1 AS smallint),
-	0
+	CAST("p"."ParentID" = 1 AS smallint)
 FROM
 	"Parent" "p"
 
