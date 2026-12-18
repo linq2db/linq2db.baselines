@@ -1,8 +1,6 @@
 ﻿-- ClickHouse.MySql ClickHouse
 SELECT DISTINCT
-	c_1.ParentID,
-	1,
-	2
+	c_1.ParentID
 FROM
 	Child c_1
 
@@ -15,9 +13,7 @@ FROM
 
 -- ClickHouse.MySql ClickHouse
 SELECT DISTINCT
-	c_1.ParentID,
-	1,
-	2
+	c_1.ParentID
 FROM
 	Child c_1
 
@@ -30,10 +26,7 @@ FROM
 
 -- ClickHouse.MySql ClickHouse
 SELECT DISTINCT
-	c_1.ParentID,
-	4,
-	1,
-	2
+	c_1.ParentID
 FROM
 	Child c_1
 
@@ -46,9 +39,7 @@ FROM
 
 -- ClickHouse.MySql ClickHouse
 SELECT DISTINCT
-	c_1.ParentID,
-	1,
-	2
+	c_1.ParentID
 FROM
 	Child c_1
 
@@ -61,8 +52,7 @@ FROM
 
 -- ClickHouse.MySql ClickHouse
 SELECT DISTINCT
-	c_1.ParentID,
-	'#5'
+	c_1.ParentID
 FROM
 	Child c_1
 
