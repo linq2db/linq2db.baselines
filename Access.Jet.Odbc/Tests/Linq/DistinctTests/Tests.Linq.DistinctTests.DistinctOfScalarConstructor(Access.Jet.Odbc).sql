@@ -1,7 +1,6 @@
 ﻿-- Access.Jet.Odbc AccessODBC
 SELECT DISTINCT
-	[c_1].[ChildID],
-	0
+	[c_1].[ChildID]
 FROM
 	[Child] [c_1]
 
