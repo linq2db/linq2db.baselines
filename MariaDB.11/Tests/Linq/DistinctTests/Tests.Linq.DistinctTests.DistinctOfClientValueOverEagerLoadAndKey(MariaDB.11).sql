@@ -56,8 +56,7 @@ FROM
 -- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
 SELECT DISTINCT
 	`p`.`ParentID`,
-	`p`.`ParentID` = 1,
-	0
+	`p`.`ParentID` = 1
 FROM
 	`Parent` `p`
 
