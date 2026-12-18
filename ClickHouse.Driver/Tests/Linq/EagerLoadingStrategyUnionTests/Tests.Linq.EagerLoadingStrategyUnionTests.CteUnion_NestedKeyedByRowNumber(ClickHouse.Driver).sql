@@ -14,19 +14,19 @@ WITH CTE_1 AS MATERIALIZED
 	SELECT
 		x.Rn as Rn,
 		toInt64(ROW_NUMBER() OVER (ORDER BY x.Rn)) as field,
-		x.ParentID as ParentID,
+		x.Key_1 as ParentID,
 		x.ChildID as ChildID
 	FROM
 		(
 			SELECT
-				c_1.ParentID as ParentID,
-				c_1.ChildID as ChildID,
-				toInt64(ROW_NUMBER() OVER (ORDER BY c_1.ChildID)) as Rn
+				c_1.ParentID as Key_1,
+				toInt64(ROW_NUMBER() OVER (ORDER BY c_1.ChildID)) as Rn,
+				c_1.ChildID as ChildID
 			FROM
 				Child c_1
 		) x
 	WHERE
-		x.ParentID IN (1, 2, 3)
+		x.Key_1 IN (1, 2, 3)
 ),
 CTE_2 AS
 (
