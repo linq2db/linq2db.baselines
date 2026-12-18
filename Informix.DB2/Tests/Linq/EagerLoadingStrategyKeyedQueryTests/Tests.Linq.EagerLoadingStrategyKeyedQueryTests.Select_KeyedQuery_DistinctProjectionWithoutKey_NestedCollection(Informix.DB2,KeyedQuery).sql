@@ -5,24 +5,12 @@ FROM
 	PkParent p
 
 -- Informix.DB2 Informix
-SELECT
-	k_1."item",
-	d_1.ParentId
+SELECT DISTINCT
+	x.ParentId
 FROM
-	(
-		SELECT 1::Int AS "item" FROM table(set{1})
-		UNION ALL
-		SELECT 2::Int FROM table(set{1})
-		UNION ALL
-		SELECT 3::Int FROM table(set{1})
-		UNION ALL
-		SELECT 4::Int FROM table(set{1})) k_1
-		INNER JOIN (
-			SELECT DISTINCT
-				d.ParentId
-			FROM
-				PkChild d
-		) d_1 ON d_1.ParentId = k_1."item"
+	PkChild x
+WHERE
+	x.ParentId IN (1, 2, 3, 4)
 
 -- Informix.DB2 Informix
 SELECT
