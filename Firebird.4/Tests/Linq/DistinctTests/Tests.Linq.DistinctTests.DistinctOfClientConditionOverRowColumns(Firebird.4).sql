@@ -1,8 +1,6 @@
 ﻿-- Firebird.4 Firebird4
 SELECT DISTINCT
-	"c_1"."ParentID",
-	1,
-	2
+	"c_1"."ParentID"
 FROM
 	"Child" "c_1"
 
@@ -15,9 +13,7 @@ FROM
 
 -- Firebird.4 Firebird4
 SELECT DISTINCT
-	"c_1"."ParentID",
-	1,
-	2
+	"c_1"."ParentID"
 FROM
 	"Child" "c_1"
 
@@ -30,10 +26,7 @@ FROM
 
 -- Firebird.4 Firebird4
 SELECT DISTINCT
-	"c_1"."ParentID",
-	4,
-	1,
-	2
+	"c_1"."ParentID"
 FROM
 	"Child" "c_1"
 
@@ -46,9 +39,7 @@ FROM
 
 -- Firebird.4 Firebird4
 SELECT DISTINCT
-	"c_1"."ParentID",
-	1,
-	2
+	"c_1"."ParentID"
 FROM
 	"Child" "c_1"
 
@@ -60,12 +51,8 @@ FROM
 	"Child" "t1"
 
 -- Firebird.4 Firebird4
-DECLARE @Name VarChar(2) -- String
-SET     @Name = '#5'
-
 SELECT DISTINCT
-	"c_1"."ParentID",
-	CAST(@Name AS VARCHAR(2))
+	"c_1"."ParentID"
 FROM
 	"Child" "c_1"
 

@@ -56,8 +56,7 @@ FROM
 -- Firebird.3 Firebird3
 SELECT DISTINCT
 	"p"."ParentID",
-	"p"."ParentID" = 1,
-	0
+	"p"."ParentID" = 1
 FROM
 	"Parent" "p"
 
