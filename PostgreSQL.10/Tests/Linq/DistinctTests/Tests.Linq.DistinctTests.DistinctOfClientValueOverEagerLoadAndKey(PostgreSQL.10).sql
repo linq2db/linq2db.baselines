@@ -56,8 +56,7 @@ FROM
 -- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
 SELECT DISTINCT
 	p."ParentID",
-	p."ParentID" = 1,
-	0
+	p."ParentID" = 1
 FROM
 	"Parent" p
 
