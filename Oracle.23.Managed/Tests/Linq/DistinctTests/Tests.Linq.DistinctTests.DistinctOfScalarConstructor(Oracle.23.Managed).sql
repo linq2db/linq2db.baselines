@@ -1,7 +1,6 @@
 ﻿-- Oracle.23.Managed Oracle.Managed Oracle12
 SELECT DISTINCT
-	c_1."ChildID",
-	0
+	c_1."ChildID"
 FROM
 	"Child" c_1
 
