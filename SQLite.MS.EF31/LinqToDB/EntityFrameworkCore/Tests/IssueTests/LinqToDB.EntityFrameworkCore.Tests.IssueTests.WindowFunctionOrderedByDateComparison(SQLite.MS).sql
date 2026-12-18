@@ -41,16 +41,14 @@ SELECT
 FROM
 	(
 		SELECT
-			ROW_NUMBER() OVER (PARTITION BY [q].[Code] ORDER BY [t1_1].[Name], strftime('%Y-%m-%d %H:%M:%f', [t1].[CreatedOn]) > strftime('%Y-%m-%d %H:%M:%f', [q].[ToDate]) OR [t1].[CreatedOn] IS NULL OR [q].[ToDate] IS NULL, [t1_1].[FromDate] DESC) as [RowNumValidity],
+			ROW_NUMBER() OVER (PARTITION BY [q].[Code] ORDER BY [t1].[Name], strftime('%Y-%m-%d %H:%M:%f', [t1].[CreatedOn]) > strftime('%Y-%m-%d %H:%M:%f', [q].[ToDate]) OR [q].[ToDate] IS NULL, [t1].[FromDate] DESC) as [RowNumValidity],
 			[q].[TableOneId],
 			[q].[Code]
 		FROM
 			[Issue6181TableTwos] [q]
-				LEFT JOIN [Issue6181TableOnes] [t1] ON [q].[TableOneId] = [t1].[Id]
-				LEFT JOIN [Issue6181TableOnes] [t1_1] ON [q].[TableOneId] = [t1_1].[Id]
+				INNER JOIN [Issue6181TableOnes] [t1] ON [q].[TableOneId] = [t1].[Id]
 		WHERE
-			[t1].[Name] = 'ONE' AND strftime('%Y-%m-%d %H:%M:%f', [t1].[CreatedOn]) >= strftime('%Y-%m-%d %H:%M:%f', @since) AND
-			strftime('%Y-%m-%d %H:%M:%f', [t1].[CreatedOn]) >= strftime('%Y-%m-%d %H:%M:%f', [t1_1].[CreatedOn])
+			[t1].[Name] = 'ONE' AND strftime('%Y-%m-%d %H:%M:%f', [t1].[CreatedOn]) >= strftime('%Y-%m-%d %H:%M:%f', @since)
 	) [g_1]
 WHERE
 	[g_1].[RowNumValidity] = 1
