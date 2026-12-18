@@ -56,8 +56,7 @@ FROM
 -- MySql.5.7 MySql.5.7.MySql.Data MySql57
 SELECT DISTINCT
 	`p`.`ParentID`,
-	`p`.`ParentID` = 1,
-	0
+	`p`.`ParentID` = 1
 FROM
 	`Parent` `p`
 
