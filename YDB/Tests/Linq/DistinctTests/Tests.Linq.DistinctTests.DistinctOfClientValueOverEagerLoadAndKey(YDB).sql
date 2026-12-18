@@ -41,8 +41,7 @@ FROM
 -- YDB Ydb
 SELECT DISTINCT
 	p.ParentID as ParentID,
-	p.ParentID = 1 as N,
-	0 as N_1
+	p.ParentID = 1 as N
 FROM
 	Parent p
 

@@ -1,7 +1,6 @@
 ﻿-- YDB Ydb
 SELECT DISTINCT
-	c_1.ChildID as ChildID,
-	0 as Time_1
+	c_1.ChildID as ChildID
 FROM
 	Child c_1
 

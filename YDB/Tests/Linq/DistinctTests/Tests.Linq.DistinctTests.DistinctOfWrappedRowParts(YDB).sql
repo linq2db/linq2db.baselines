@@ -51,8 +51,7 @@ FROM
 -- YDB Ydb
 SELECT DISTINCT
 	c_2.ParentID as ParentID,
-	c_2.ChildID as ChildID,
-	-1 as ChildID_1
+	c_2.ChildID as ChildID
 FROM
 	Parent t1
 		LEFT JOIN (
