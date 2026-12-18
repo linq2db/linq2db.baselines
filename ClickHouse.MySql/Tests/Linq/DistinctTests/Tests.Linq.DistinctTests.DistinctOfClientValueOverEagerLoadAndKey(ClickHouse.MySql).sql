@@ -56,8 +56,7 @@ FROM
 -- ClickHouse.MySql ClickHouse
 SELECT DISTINCT
 	p.ParentID,
-	p.ParentID = 1,
-	0
+	p.ParentID = 1
 FROM
 	Parent p
 

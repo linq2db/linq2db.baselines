@@ -23,8 +23,8 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			1 as Value_1,
-			r.ParentID as ParentID
+			r.ParentID as ParentID,
+			1 as Value_1
 		FROM
 			(
 				SELECT DISTINCT
