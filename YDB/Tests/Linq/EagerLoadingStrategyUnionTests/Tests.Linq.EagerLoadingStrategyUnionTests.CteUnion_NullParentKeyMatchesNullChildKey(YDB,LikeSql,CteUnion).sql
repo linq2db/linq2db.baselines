@@ -1,23 +1,23 @@
 ﻿-- YDB Ydb
 $CTE_1 = 	SELECT
-		p.`Key` as Key_1,
-		ROW_NUMBER() OVER (ORDER BY p.`Key`) as field,
-		p.Id as Id
+		p.Value1 as Value1,
+		ROW_NUMBER() OVER (ORDER BY p.Value1) as field,
+		p.ParentID as ParentID
 	FROM
-		NullKeyParent p
+		Parent p
 ;
 $CTE_2 = 	SELECT
 		d.Id as Detail,
 		0l as field,
-		kd.v0Key as Key_1
+		kd.v0Value1 as Key_1
 	FROM
 		(
 			SELECT DISTINCT
-				t1.Key_1 as v0Key
+				t1.Value1 as v0Value1
 			FROM
 				$CTE_1 t1
 		) kd
-			INNER JOIN NullKeyChild d ON d.ParentKey = kd.v0Key
+			INNER JOIN NullKeyChild d ON d.ParentKey = kd.v0Value1
 ;
 
 SELECT
@@ -40,9 +40,9 @@ FROM
 		SELECT
 			Unwrap(CAST(1 AS Int32)) as Item1,
 			t3.field as Item3,
-			t3.Key_1 as Item2,
-			t3.Id as Item4,
-			t3.Key_1 as Item5
+			t3.Value1 as Item2,
+			t3.ParentID as Item4,
+			t3.Value1 as Item5
 		FROM
 			$CTE_1 t3
 	) t4
