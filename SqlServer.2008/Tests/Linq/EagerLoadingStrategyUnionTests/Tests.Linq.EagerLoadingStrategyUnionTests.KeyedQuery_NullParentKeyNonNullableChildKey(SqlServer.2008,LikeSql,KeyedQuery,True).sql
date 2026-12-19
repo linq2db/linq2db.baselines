@@ -1,17 +1,17 @@
 ﻿-- SqlServer.2008
 SELECT
-	[p].[Id],
-	[p].[Key]
+	[p].[ParentID],
+	[p].[Value1]
 FROM
-	[NullKeyParent] [p]
+	[Parent] [p]
 
 -- SqlServer.2008
 SELECT
 	[k_1].[item],
-	[d].[Id]
+	[d].[ChildID]
 FROM
 	(VALUES
-		(CAST(NULL AS Int)), (1), (3)
+		(CAST(NULL AS Int)), (1), (3), (5), (6)
 	) [k_1]([item])
-		INNER JOIN [NullKeyIntChild] [d] ON [d].[ParentKey] = [k_1].[item] OR [k_1].[item] IS NULL
+		INNER JOIN [Child] [d] ON [d].[ParentID] = [k_1].[item] OR [k_1].[item] IS NULL
 
