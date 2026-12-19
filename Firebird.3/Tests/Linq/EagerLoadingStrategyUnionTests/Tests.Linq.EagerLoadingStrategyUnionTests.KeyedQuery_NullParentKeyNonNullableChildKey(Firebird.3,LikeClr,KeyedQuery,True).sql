@@ -1,20 +1,24 @@
 ﻿-- Firebird.3 Firebird3
 SELECT
-	"p"."Id",
-	"p"."Key"
+	"p"."ParentID",
+	"p"."Value1"
 FROM
-	"NullKeyParent" "p"
+	"Parent" "p"
 
 -- Firebird.3 Firebird3
 SELECT
 	"k_1"."item",
-	"d"."Id"
+	"d"."ChildID"
 FROM
 	(
 		SELECT CAST(NULL AS Int) AS "item" FROM rdb$database
 		UNION ALL
 		SELECT 1 FROM rdb$database
 		UNION ALL
-		SELECT 3 FROM rdb$database) "k_1"
-		INNER JOIN "NullKeyIntChild" "d" ON "d"."ParentKey" = "k_1"."item" OR "k_1"."item" IS NULL
+		SELECT 3 FROM rdb$database
+		UNION ALL
+		SELECT 5 FROM rdb$database
+		UNION ALL
+		SELECT 6 FROM rdb$database) "k_1"
+		INNER JOIN "Child" "d" ON "d"."ParentID" = "k_1"."item" OR "k_1"."item" IS NULL
 
