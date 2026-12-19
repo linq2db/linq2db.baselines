@@ -1,0 +1,15 @@
+﻿-- DuckDB
+DECLARE $tieA INTEGER -- Int32
+SET     $tieA = 1
+DECLARE $tieB INTEGER -- Int32
+SET     $tieB = 2
+
+SELECT
+	t.Id,
+	SUM(t.IntValue) OVER (ORDER BY t.CategoryId, t.BoolValue GROUPS BETWEEN 1 PRECEDING AND CURRENT ROW),
+	SUM(t.IntValue) OVER (ORDER BY t.CategoryId, t.BoolValue GROUPS BETWEEN 1 PRECEDING AND 1 FOLLOWING),
+	SUM(t.IntValue) OVER (ORDER BY t.CategoryId, t.BoolValue GROUPS BETWEEN 1 PRECEDING AND CURRENT ROW),
+	SUM(t.IntValue) OVER (ORDER BY $tieA, $tieB GROUPS BETWEEN 1 PRECEDING AND CURRENT ROW)
+FROM
+	WindowFunctionTestEntity t
+
