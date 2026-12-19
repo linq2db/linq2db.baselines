@@ -322,3 +322,93 @@ FROM
 			[Parent] [g_1]
 	) [g_2]
 
+-- SQLite.Classic.MPU SQLite.Classic SQLite
+SELECT
+	[g_2].[PersonID],
+	(
+		SELECT
+			COUNT(*)
+		FROM
+			[Person] [p]
+				LEFT JOIN [Patient] [pt_1] ON [pt_1].[PersonID] = [p].[PersonID]
+		WHERE
+			([g_2].[PersonID] = [pt_1].[PersonID] OR [g_2].[PersonID] IS NULL AND [pt_1].[PersonID] IS NULL) AND
+			CAST([p].[PersonID] AS Float) >= (
+				SELECT
+					AVG([p_1].[PersonID])
+				FROM
+					[Person] [p_1]
+						LEFT JOIN [Patient] [pt_2] ON [pt_2].[PersonID] = [p_1].[PersonID]
+				WHERE
+					[g_2].[PersonID] = [pt_2].[PersonID] OR [g_2].[PersonID] IS NULL AND [pt_2].[PersonID] IS NULL
+			)
+	)
+FROM
+	(
+		SELECT DISTINCT
+			[pt].[PersonID]
+		FROM
+			[Person] [g_1]
+				LEFT JOIN [Patient] [pt] ON [pt].[PersonID] = [g_1].[PersonID]
+	) [g_2]
+
+-- SQLite.Classic.MPU SQLite.Classic SQLite
+SELECT
+	[g_2].[PersonID],
+	(
+		SELECT
+			COUNT(*)
+		FROM
+			[Person] [p]
+				LEFT JOIN [Patient] [pt_1] ON [p].[PersonID] = [pt_1].[PersonID]
+		WHERE
+			([g_2].[PersonID] = [pt_1].[PersonID] OR [g_2].[PersonID] IS NULL AND [pt_1].[PersonID] IS NULL) AND
+			CAST([p].[PersonID] AS Float) >= (
+				SELECT
+					AVG([p_1].[PersonID])
+				FROM
+					[Person] [p_1]
+						LEFT JOIN [Patient] [pt_2] ON [p_1].[PersonID] = [pt_2].[PersonID]
+				WHERE
+					[g_2].[PersonID] = [pt_2].[PersonID] OR [g_2].[PersonID] IS NULL AND [pt_2].[PersonID] IS NULL
+			)
+	)
+FROM
+	(
+		SELECT DISTINCT
+			[pt].[PersonID]
+		FROM
+			[Person] [g_1]
+				LEFT JOIN [Patient] [pt] ON [g_1].[PersonID] = [pt].[PersonID]
+	) [g_2]
+
+-- SQLite.Classic.MPU SQLite.Classic SQLite
+SELECT
+	[g_2].[PersonID],
+	(
+		SELECT
+			COUNT(*)
+		FROM
+			[Person] [p]
+				LEFT JOIN [Patient] [pt_1] ON [pt_1].[PersonID] = [p].[PersonID]
+		WHERE
+			([g_2].[PersonID] = [pt_1].[PersonID] OR [g_2].[PersonID] IS NULL AND [pt_1].[PersonID] IS NULL) AND
+			CAST([p].[PersonID] AS Float) >= (
+				SELECT
+					AVG([p_1].[PersonID])
+				FROM
+					[Person] [p_1]
+						LEFT JOIN [Patient] [pt_2] ON [pt_2].[PersonID] = [p_1].[PersonID]
+				WHERE
+					[g_2].[PersonID] = [pt_2].[PersonID] OR [g_2].[PersonID] IS NULL AND [pt_2].[PersonID] IS NULL
+			)
+	)
+FROM
+	(
+		SELECT DISTINCT
+			[pt].[PersonID]
+		FROM
+			[Person] [g_1]
+				LEFT JOIN [Patient] [pt] ON [pt].[PersonID] = [g_1].[PersonID]
+	) [g_2]
+
