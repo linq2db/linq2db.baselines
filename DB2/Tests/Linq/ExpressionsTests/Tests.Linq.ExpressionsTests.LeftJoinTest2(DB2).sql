@@ -11,7 +11,6 @@ WHERE
 			*
 		FROM
 			"Child" "t"
-				LEFT JOIN "Parent" "i" ON "t"."ParentID" = "i"."ParentID"
 		WHERE
 			"t"."ChildID" = "g_1"."ChildID"
 	)
