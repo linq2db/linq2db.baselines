@@ -6,13 +6,13 @@ FROM
 
 -- SqlServer.2016.MS SqlServer.2016
 SELECT
-	[c_1].[ParentId],
-	[c_1].[Id],
-	([c_1].[Id] % 10) * 2
+	[x].[ParentId],
+	[x].[Id],
+	([x].[Id] % 10) * 2
 FROM
-	[PkChild] [c_1]
+	[PkChild] [x]
 WHERE
-	[c_1].[ParentId] IN (1, 2, 3, 4) AND [c_1].[Id] % 10 > 0
+	[x].[ParentId] IN (1, 2, 3, 4) AND [x].[Id] % 10 > 0
 ORDER BY
-	[c_1].[Id] DESC
+	[x].[Id] DESC
 

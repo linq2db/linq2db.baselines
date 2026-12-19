@@ -19,19 +19,19 @@ SET     Ids0_3 = 3
 $CTE_1 = 	SELECT
 		x.Rn as Rn,
 		ROW_NUMBER() OVER (ORDER BY x.Rn) as field,
-		x.ParentID as ParentID,
+		x.Key_1 as ParentID,
 		x.ChildID as ChildID
 	FROM
 		(
 			SELECT
-				c_1.ParentID as ParentID,
-				c_1.ChildID as ChildID,
-				ROW_NUMBER() OVER (ORDER BY c_1.ChildID) as Rn
+				c_1.ParentID as Key_1,
+				ROW_NUMBER() OVER (ORDER BY c_1.ChildID) as Rn,
+				c_1.ChildID as ChildID
 			FROM
 				Child c_1
 		) x
 	WHERE
-		x.ParentID IN ($Ids0_1, $Ids0_2, $Ids0_3)
+		x.Key_1 IN ($Ids0_1, $Ids0_2, $Ids0_3)
 ;
 $CTE_2 = 	SELECT
 		d.GrandChildID as Detail,

@@ -5,22 +5,12 @@ FROM
 	[PkParent] [p]
 
 -- SQLite.Classic.MPM SQLite.Classic SQLite
-SELECT
-	[k_1].[item],
-	[d_1].[ParentId]
+SELECT DISTINCT
+	[x].[ParentId]
 FROM
-	(
-		SELECT NULL [item] WHERE 1 = 0
-		UNION ALL
-		VALUES
-			(1), (2), (3), (4)
-		) [k_1]
-		INNER JOIN (
-			SELECT DISTINCT
-				[d].[ParentId]
-			FROM
-				[PkChild] [d]
-		) [d_1] ON [d_1].[ParentId] = [k_1].[item]
+	[PkChild] [x]
+WHERE
+	[x].[ParentId] IN (1, 2, 3, 4)
 
 -- SQLite.Classic.MPM SQLite.Classic SQLite
 SELECT

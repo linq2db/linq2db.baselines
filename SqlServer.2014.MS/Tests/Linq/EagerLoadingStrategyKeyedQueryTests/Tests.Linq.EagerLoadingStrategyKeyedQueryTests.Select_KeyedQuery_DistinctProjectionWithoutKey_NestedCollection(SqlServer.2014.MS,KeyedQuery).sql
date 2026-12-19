@@ -5,21 +5,12 @@ FROM
 	[PkParent] [p]
 
 -- SqlServer.2014.MS SqlServer.2014
-SELECT
-	[k_1].[item],
-	[d_1].[ParentId]
+SELECT DISTINCT
+	[x].[ParentId]
 FROM
-	(VALUES
-		(1), (2), (3), (4)
-	) [k_1]([item])
-		CROSS APPLY (
-			SELECT DISTINCT
-				[d].[ParentId]
-			FROM
-				[PkChild] [d]
-			WHERE
-				[d].[ParentId] = [k_1].[item]
-		) [d_1]
+	[PkChild] [x]
+WHERE
+	[x].[ParentId] IN (1, 2, 3, 4)
 
 -- SqlServer.2014.MS SqlServer.2014
 SELECT

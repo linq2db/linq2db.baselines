@@ -17,13 +17,13 @@ FROM
 		FROM
 			(
 				SELECT
-					[c_1].[ParentID],
+					[c_1].[ParentID] as [Key_1],
 					ROW_NUMBER() OVER (ORDER BY [c_1].[ChildID]) as [Rn]
 				FROM
 					[Child] [c_1]
 			) [t1]
 		WHERE
-			[t1].[ParentID] IN (1, 2, 3)
+			[t1].[Key_1] IN (1, 2, 3)
 	) [m_1]
 		INNER JOIN [GrandChild] [d] ON ([d].[ParentID] = [m_1].[Rn])
 ORDER BY
@@ -31,18 +31,18 @@ ORDER BY
 
 -- Access.LibRed.Accdb Access.LibRed AccessLibRed
 SELECT
-	[x].[ParentID],
+	[x].[Key_1],
 	[x].[ChildID],
 	[x].[Rn]
 FROM
 	(
 		SELECT
-			[c_1].[ParentID],
-			[c_1].[ChildID],
-			ROW_NUMBER() OVER (ORDER BY [c_1].[ChildID]) as [Rn]
+			[c_1].[ParentID] as [Key_1],
+			ROW_NUMBER() OVER (ORDER BY [c_1].[ChildID]) as [Rn],
+			[c_1].[ChildID]
 		FROM
 			[Child] [c_1]
 	) [x]
 WHERE
-	[x].[ParentID] IN (1, 2, 3)
+	[x].[Key_1] IN (1, 2, 3)
 
