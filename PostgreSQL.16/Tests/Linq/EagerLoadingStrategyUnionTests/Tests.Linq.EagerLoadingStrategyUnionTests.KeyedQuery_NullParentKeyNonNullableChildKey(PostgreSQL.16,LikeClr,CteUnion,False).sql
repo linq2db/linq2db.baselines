@@ -1,29 +1,29 @@
 ﻿-- PostgreSQL.16 PostgreSQL.15 PostgreSQL12
-WITH "CTE_1" ("Key_1", field, "Id")
+WITH "CTE_1" ("Value1", field, "ParentID")
 AS MATERIALIZED
 (
 	SELECT
-		p."Key",
-		ROW_NUMBER() OVER (ORDER BY p."Key"),
-		p."Id"
+		p."Value1",
+		ROW_NUMBER() OVER (ORDER BY p."Value1"),
+		p."ParentID"
 	FROM
-		"NullKeyParent" p
+		"Parent" p
 ),
 "CTE_2" ("Detail", field, "Key_1")
 AS
 (
 	SELECT
-		d."Id",
+		d."ChildID",
 		0::BigInt,
-		kd."v0Key"
+		kd."v0Value1"
 	FROM
 		(
 			SELECT DISTINCT
-				t1."Key_1" as "v0Key"
+				t1."Value1" as "v0Value1"
 			FROM
 				"CTE_1" t1
 		) kd
-			INNER JOIN "NullKeyIntChild" d ON d."ParentKey" = kd."v0Key"
+			INNER JOIN "Child" d ON d."ParentID" = kd."v0Value1"
 )
 SELECT
 	t4."Item1",
@@ -45,9 +45,9 @@ FROM
 		SELECT
 			1::Int as "Item1",
 			t3.field as "Item3",
-			t3."Key_1" as "Item2",
-			t3."Id" as "Item4",
-			t3."Key_1" as "Item5"
+			t3."Value1" as "Item2",
+			t3."ParentID" as "Item4",
+			t3."Value1" as "Item5"
 		FROM
 			"CTE_1" t3
 	) t4
