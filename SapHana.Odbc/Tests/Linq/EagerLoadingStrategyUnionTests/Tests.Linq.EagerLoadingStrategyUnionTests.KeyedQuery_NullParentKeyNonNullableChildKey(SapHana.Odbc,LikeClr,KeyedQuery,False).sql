@@ -1,20 +1,24 @@
 ﻿-- SapHana.Odbc SapHanaOdbc
 SELECT
-	"p"."Id",
-	"p"."Key"
+	"p"."ParentID",
+	"p"."Value1"
 FROM
-	"NullKeyParent" "p"
+	"Parent" "p"
 
 -- SapHana.Odbc SapHanaOdbc
 SELECT
 	"k_1"."item",
-	"d"."Id"
+	"d"."ChildID"
 FROM
 	(
 		SELECT NULL AS "item" FROM DUMMY
 		UNION ALL
 		SELECT 1 FROM DUMMY
 		UNION ALL
-		SELECT 3 FROM DUMMY) "k_1"
-		INNER JOIN "NullKeyIntChild" "d" ON "d"."ParentKey" = "k_1"."item"
+		SELECT 3 FROM DUMMY
+		UNION ALL
+		SELECT 5 FROM DUMMY
+		UNION ALL
+		SELECT 6 FROM DUMMY) "k_1"
+		INNER JOIN "Child" "d" ON "d"."ParentID" = "k_1"."item"
 
