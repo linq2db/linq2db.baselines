@@ -28,5 +28,21 @@ SELECT
 FROM
 	NumberWideningTable x
 WHERE
+	toFloat64(3.5) > toFloat64(x.Value)
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	COUNT(*)
+FROM
+	NumberWideningTable x
+WHERE
+	toFloat64(3.5) > toFloat64(x.Value)
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	COUNT(*)
+FROM
+	NumberWideningTable x
+WHERE
 	toFloat64(x.Value) = toFloat64(3.5)
 
