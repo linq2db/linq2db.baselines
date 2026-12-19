@@ -15,7 +15,6 @@ WHERE
 			*
 		FROM
 			[AnyJoinInventory] [y]
-				LEFT JOIN [AnyJoinBatch] [batch] ON [y].[MaterialID] = [batch].[MaterialID] AND ([y].[BatchNumber] = [batch].[BatchNumber] OR [y].[BatchNumber] IS NULL AND [batch].[BatchNumber] IS NULL)
 		WHERE
 			[y].[Status] = 1 AND [y].[Id] = [x].[Id]
 	)
