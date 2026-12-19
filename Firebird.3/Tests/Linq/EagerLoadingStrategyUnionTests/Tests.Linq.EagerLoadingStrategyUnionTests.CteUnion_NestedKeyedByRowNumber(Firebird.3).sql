@@ -21,19 +21,19 @@ AS
 	SELECT
 		"x"."Rn",
 		ROW_NUMBER() OVER (ORDER BY "x"."Rn"),
-		"x"."Key_1",
+		"x"."ParentID",
 		"x"."ChildID"
 	FROM
 		(
 			SELECT
-				"c_1"."ParentID" as "Key_1",
-				ROW_NUMBER() OVER (ORDER BY "c_1"."ChildID") as "Rn",
-				"c_1"."ChildID"
+				"c_1"."ParentID",
+				"c_1"."ChildID",
+				ROW_NUMBER() OVER (ORDER BY "c_1"."ChildID") as "Rn"
 			FROM
 				"Child" "c_1"
 		) "x"
 	WHERE
-		"x"."Key_1" IN (1, 2, 3)
+		"x"."ParentID" IN (1, 2, 3)
 ),
 CTE_2 ("Detail", "field", "Key_1")
 AS
