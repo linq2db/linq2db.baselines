@@ -2,20 +2,20 @@
 SELECT
 	c_1."ChildID",
 	CASE
-		WHEN error.c1 OR error.c2 THEN 5
+		WHEN error.c1 IS NOT NULL THEN 5
 		ELSE 3
 	END,
-	CASE
-		WHEN error.c1 OR error.c2 THEN 'bad'
-		ELSE NULL
-	END
+	error.c1
 FROM
 	"Parent" p
 		CROSS JOIN "Child" c_1
 		LEFT JOIN LATERAL (
 			SELECT
-				c_1."ChildID" <> p."ParentID" * 10 + 1 as c1,
-				p."Value1" IS DISTINCT FROM c_1."ParentID" as c2
+				CASE
+					WHEN c_1."ChildID" <> p."ParentID" * 10 + 1 OR p."Value1" IS DISTINCT FROM c_1."ParentID"
+						THEN 'bad'
+					ELSE NULL
+				END as c1
 		) error ON 1=1
 WHERE
 	c_1."ParentID" = p."ParentID"
