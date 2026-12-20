@@ -1,0 +1,8 @@
+﻿-- SqlServer.2005.MS SqlServer.2005
+SELECT
+	[x].[Id]
+FROM
+	[NestedExchangeRate] [x]
+WHERE
+	[x].[ValueUsd] > 20
+
