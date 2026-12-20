@@ -1,11 +1,11 @@
 ﻿-- Oracle.21.Managed Oracle.Managed Oracle12
-DECLARE @id Int32
-SET     @id = 2
+DECLARE @kind Int32
+SET     @kind = 2
 
 SELECT
-	p."ParentID"
+	r."Id"
 FROM
-	"Parent" p
+	"SourceSchemaShape" r
 WHERE
-	CAST(p."ParentID" AS Number(19)) = :id
+	r."Kind" = :kind
 
