@@ -1,11 +1,11 @@
 ﻿-- Informix.DB2 Informix
-DECLARE @id Integer(4) -- Int32
-SET     @id = 2
+DECLARE @kind Integer(4) -- Int32
+SET     @kind = 2
 
 SELECT
-	p.ParentID
+	r.Id
 FROM
-	Parent p
+	SourceSchemaShape r
 WHERE
-	p.ParentID::BigInt = @id
+	r.Kind = @kind
 
