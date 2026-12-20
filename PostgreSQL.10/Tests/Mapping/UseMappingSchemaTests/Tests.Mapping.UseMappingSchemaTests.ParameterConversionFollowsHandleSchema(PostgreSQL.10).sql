@@ -1,11 +1,11 @@
 ﻿-- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
-DECLARE @id Integer -- Int32
-SET     @id = 2
+DECLARE @kind Integer -- Int32
+SET     @kind = 2
 
 SELECT
-	p."ParentID"
+	r."Id"
 FROM
-	"Parent" p
+	"SourceSchemaShape" r
 WHERE
-	p."ParentID"::BigInt = :id
+	r."Kind" = :kind
 
