@@ -1,11 +1,11 @@
 ﻿-- MySql.8.0 MySql.8.0.MySql.Data MySql80
-DECLARE @id Int32
-SET     @id = 2
+DECLARE @kind Int32
+SET     @kind = 2
 
 SELECT
-	`p`.`ParentID`
+	`r`.`Id`
 FROM
-	`Parent` `p`
+	`SourceSchemaShape` `r`
 WHERE
-	CAST(`p`.`ParentID` AS SIGNED) = @id
+	`r`.`Kind` = @kind
 
