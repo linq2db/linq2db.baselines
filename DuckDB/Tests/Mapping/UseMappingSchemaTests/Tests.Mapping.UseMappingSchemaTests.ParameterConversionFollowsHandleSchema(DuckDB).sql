@@ -1,11 +1,11 @@
 ﻿-- DuckDB
-DECLARE $id INTEGER -- Int32
-SET     $id = 2
+DECLARE $kind INTEGER -- Int32
+SET     $kind = 2
 
 SELECT
-	p.ParentID
+	r.Id
 FROM
-	Parent p
+	SourceSchemaShape r
 WHERE
-	CAST(p.ParentID AS BIGINT) = $id
+	r.Kind = $kind
 
