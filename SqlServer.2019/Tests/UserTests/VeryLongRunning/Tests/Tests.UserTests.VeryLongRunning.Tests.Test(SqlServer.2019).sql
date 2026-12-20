@@ -386,6 +386,7 @@ SELECT
 	[mp].[Column4]
 FROM
 	[tempdb]..[#tbl7777] [pc]
+		INNER JOIN [tempdb]..[#tbl7777] [tmpc] ON [pc].[Column1] = [tmpc].[Column1] AND [pc].[Column2] = [tmpc].[Column2]
 		INNER JOIN [tempdb]..[#tbl4444] [p] ON [pc].[Column1] = [p].[Column1] AND [pc].[Column3] = [p].[Column2]
 		INNER JOIN (
 			SELECT
@@ -593,6 +594,7 @@ SELECT
 	[mp].[Column4]
 FROM
 	[tempdb]..[#tbl7777] [pc]
+		INNER JOIN [tempdb]..[#tbl7777] [tmpc] ON [pc].[Column1] = [tmpc].[Column1] AND [pc].[Column2] = [tmpc].[Column2]
 		INNER JOIN [tempdb]..[#tbl4444] [p] ON [pc].[Column1] = [p].[Column1] AND [pc].[Column3] = [p].[Column2]
 		INNER JOIN (
 			SELECT
@@ -780,6 +782,7 @@ SELECT
 	[mp].[Column8]
 FROM
 	[tempdb]..[#tbl7777] [r]
+		INNER JOIN [tempdb]..[#tbl7777] [tmpc] ON [r].[Column1] = [tmpc].[Column1] AND [r].[Column2] = [tmpc].[Column2]
 		INNER JOIN [tempdb]..[#tbl4444] [p] ON [r].[Column1] = [p].[Column1] AND [r].[Column3] = [p].[Column2]
 		INNER JOIN (
 			SELECT
@@ -985,6 +988,7 @@ SELECT
 	[mp].[Column8]
 FROM
 	[tempdb]..[#tbl7777] [r]
+		INNER JOIN [tempdb]..[#tbl7777] [tmpc] ON [r].[Column1] = [tmpc].[Column1] AND [r].[Column2] = [tmpc].[Column2]
 		INNER JOIN [tempdb]..[#tbl4444] [p] ON [r].[Column1] = [p].[Column1] AND [r].[Column3] = [p].[Column2]
 		INNER JOIN (
 			SELECT
@@ -1195,6 +1199,7 @@ SELECT
 	[mp].[Column8]
 FROM
 	[tempdb]..[#tbl7777] [r]
+		INNER JOIN [tempdb]..[#tbl7777] [tmpc] ON [r].[Column1] = [tmpc].[Column1] AND [r].[Column2] = [tmpc].[Column2]
 		INNER JOIN [tempdb]..[#tbl4444] [p] ON [r].[Column1] = [p].[Column1] AND [r].[Column3] = [p].[Column2]
 		INNER JOIN (
 			SELECT
@@ -1503,6 +1508,7 @@ SELECT
 	[mp].[Column4]
 FROM
 	[tempdb]..[#tbl7777] [pc]
+		INNER JOIN [tempdb]..[#tbl7777] [tmpc] ON [pc].[Column1] = [tmpc].[Column1] AND [pc].[Column2] = [tmpc].[Column2]
 		INNER JOIN [tempdb]..[#tbl4444] [p] ON [pc].[Column1] = [p].[Column1] AND [pc].[Column3] = [p].[Column2]
 		INNER JOIN (
 			SELECT
@@ -1710,6 +1716,7 @@ SELECT
 	[mp].[Column4]
 FROM
 	[tempdb]..[#tbl7777] [pc]
+		INNER JOIN [tempdb]..[#tbl7777] [tmpc] ON [pc].[Column1] = [tmpc].[Column1] AND [pc].[Column2] = [tmpc].[Column2]
 		INNER JOIN [tempdb]..[#tbl4444] [p] ON [pc].[Column1] = [p].[Column1] AND [pc].[Column3] = [p].[Column2]
 		INNER JOIN (
 			SELECT
@@ -1897,6 +1904,7 @@ SELECT
 	[mp].[Column8]
 FROM
 	[tempdb]..[#tbl7777] [r]
+		INNER JOIN [tempdb]..[#tbl7777] [tmpc] ON [r].[Column1] = [tmpc].[Column1] AND [r].[Column2] = [tmpc].[Column2]
 		INNER JOIN [tempdb]..[#tbl4444] [p] ON [r].[Column1] = [p].[Column1] AND [r].[Column3] = [p].[Column2]
 		INNER JOIN (
 			SELECT
@@ -2102,6 +2110,7 @@ SELECT
 	[mp].[Column8]
 FROM
 	[tempdb]..[#tbl7777] [r]
+		INNER JOIN [tempdb]..[#tbl7777] [tmpc] ON [r].[Column1] = [tmpc].[Column1] AND [r].[Column2] = [tmpc].[Column2]
 		INNER JOIN [tempdb]..[#tbl4444] [p] ON [r].[Column1] = [p].[Column1] AND [r].[Column3] = [p].[Column2]
 		INNER JOIN (
 			SELECT
@@ -2312,6 +2321,7 @@ SELECT
 	[mp].[Column8]
 FROM
 	[tempdb]..[#tbl7777] [r]
+		INNER JOIN [tempdb]..[#tbl7777] [tmpc] ON [r].[Column1] = [tmpc].[Column1] AND [r].[Column2] = [tmpc].[Column2]
 		INNER JOIN [tempdb]..[#tbl4444] [p] ON [r].[Column1] = [p].[Column1] AND [r].[Column3] = [p].[Column2]
 		INNER JOIN (
 			SELECT
