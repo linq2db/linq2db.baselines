@@ -1,0 +1,23 @@
+﻿-- SQLite.Classic.MPU SQLite.Classic SQLite
+SELECT
+	[g_1].[Category],
+	SUM(CASE
+		WHEN [g_1].[Year] = 2000 THEN [g_1].[Year]
+		ELSE NULL
+	END)
+FROM
+	[Sales] [g_1]
+GROUP BY
+	[g_1].[Category]
+EXCEPT
+SELECT
+	[g_2].[Category],
+	SUM(CASE
+		WHEN [g_2].[Year] = 2000 THEN [g_2].[Amount]
+		ELSE NULL
+	END)
+FROM
+	[Sales] [g_2]
+GROUP BY
+	[g_2].[Category]
+
