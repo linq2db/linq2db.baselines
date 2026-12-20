@@ -1,4 +1,11 @@
 ﻿-- Access.LibRed.Mdb Access.LibRed AccessLibRed
+DECLARE @City NVarChar(10) -- String
+SET     @City = 'Springwood'
+DECLARE @Street NVarChar(10) -- String
+SET     @Street = 'Elm Street'
+DECLARE @Building  -- Int32
+SET     @Building = 13
+
 SELECT TOP 2
 	[u].[Id],
 	[u].[user_name],
@@ -8,6 +15,5 @@ SELECT TOP 2
 FROM
 	[User] [u]
 WHERE
-	[u].[city] = 'Springwood' AND [u].[street] = 'Elm Street' AND
-	[u].[building_number] = 13
+	[u].[city] = @City AND [u].[street] = @Street AND [u].[building_number] = @Building
 
