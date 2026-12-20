@@ -1,11 +1,11 @@
 ﻿-- YDB Ydb
-DECLARE id Int32
-SET     id = 2
+DECLARE kind Int32
+SET     kind = 2
 
 SELECT
-	p.ParentID as ParentID
+	r.Id as Id
 FROM
-	Parent p
+	SourceSchemaShape r
 WHERE
-	Unwrap(CAST(p.ParentID AS Int64)) = $id
+	r.Kind = $kind
 
