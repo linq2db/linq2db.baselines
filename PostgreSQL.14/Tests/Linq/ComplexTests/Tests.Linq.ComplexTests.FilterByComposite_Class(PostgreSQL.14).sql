@@ -1,4 +1,11 @@
 ﻿-- PostgreSQL.14 PostgreSQL.13 PostgreSQL12
+DECLARE @City Text(10) -- String
+SET     @City = 'Springwood'
+DECLARE @Street Text(10) -- String
+SET     @Street = 'Elm Street'
+DECLARE @Building Integer -- Int32
+SET     @Building = 13
+
 SELECT
 	u."Id",
 	u.user_name,
@@ -8,7 +15,6 @@ SELECT
 FROM
 	"User" u
 WHERE
-	u.city = 'Springwood' AND u.street = 'Elm Street' AND
-	u.building_number = 13
+	u.city = :City AND u.street = :Street AND u.building_number = :Building
 LIMIT 2
 
