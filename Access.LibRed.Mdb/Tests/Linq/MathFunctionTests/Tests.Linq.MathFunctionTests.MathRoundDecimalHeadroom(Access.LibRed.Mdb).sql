@@ -9,10 +9,3 @@ FROM
 ORDER BY
 	[r].[Id]
 
--- Access.LibRed.Mdb Access.LibRed AccessLibRed
-SELECT
-	[t1].[Id],
-	[t1].[D]
-FROM
-	[HeadroomValues] [t1]
-
