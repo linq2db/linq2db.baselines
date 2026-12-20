@@ -1,4 +1,11 @@
 ﻿-- Informix.DB2 Informix
+DECLARE @City VarChar(10) -- String
+SET     @City = 'Springwood'
+DECLARE @Street VarChar(10) -- String
+SET     @Street = 'Elm Street'
+DECLARE @Building Integer(4) -- Int32
+SET     @Building = 13
+
 SELECT FIRST 2
 	u.Id,
 	u.user_name,
@@ -8,6 +15,5 @@ SELECT FIRST 2
 FROM
 	"User" u
 WHERE
-	u.city = 'Springwood' AND u.street = 'Elm Street' AND
-	u.building_number = 13
+	u.city = @City AND u.street = @Street AND u.building_number = @Building
 
