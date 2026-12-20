@@ -1,11 +1,11 @@
 ﻿-- Access.Ace.Odbc AccessODBC
-DECLARE @id Int -- Int32
-SET     @id = 2
+DECLARE @kind Int -- Int32
+SET     @kind = 2
 
 SELECT
-	[p].[ParentID]
+	[r].[Id]
 FROM
-	[Parent] [p]
+	[SourceSchemaShape] [r]
 WHERE
-	[p].[ParentID] = ?
+	[r].[Kind] = ?
 
