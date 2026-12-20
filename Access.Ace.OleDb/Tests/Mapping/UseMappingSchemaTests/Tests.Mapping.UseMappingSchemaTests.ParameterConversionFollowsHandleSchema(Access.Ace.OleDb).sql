@@ -1,11 +1,11 @@
 ﻿-- Access.Ace.OleDb AccessOleDb
-DECLARE @id Integer -- Int32
-SET     @id = 2
+DECLARE @kind Integer -- Int32
+SET     @kind = 2
 
 SELECT
-	[p].[ParentID]
+	[r].[Id]
 FROM
-	[Parent] [p]
+	[SourceSchemaShape] [r]
 WHERE
-	[p].[ParentID] = @id
+	[r].[Kind] = @kind
 
