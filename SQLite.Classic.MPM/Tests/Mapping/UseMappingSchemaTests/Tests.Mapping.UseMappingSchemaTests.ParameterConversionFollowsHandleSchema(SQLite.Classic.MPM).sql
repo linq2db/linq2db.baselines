@@ -1,11 +1,11 @@
 ﻿-- SQLite.Classic.MPM SQLite.Classic SQLite
-DECLARE @id Integer -- Int32
-SET     @id = 2
+DECLARE @kind Integer -- Int32
+SET     @kind = 2
 
 SELECT
-	[p].[ParentID]
+	[r].[Id]
 FROM
-	[Parent] [p]
+	[SourceSchemaShape] [r]
 WHERE
-	CAST([p].[ParentID] AS INTEGER) = @id
+	[r].[Kind] = @kind
 
