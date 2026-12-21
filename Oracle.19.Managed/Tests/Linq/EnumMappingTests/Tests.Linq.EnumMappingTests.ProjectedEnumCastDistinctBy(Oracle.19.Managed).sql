@@ -5,8 +5,8 @@ FROM
 	(
 		SELECT
 			ROW_NUMBER() OVER (PARTITION BY e."Gender" ORDER BY e."PersonID") as "RowNumber",
-			e."PersonID" as ID,
-			e."Gender"
+			e."Gender",
+			e."PersonID" as ID
 		FROM
 			"Person" e
 	) p
