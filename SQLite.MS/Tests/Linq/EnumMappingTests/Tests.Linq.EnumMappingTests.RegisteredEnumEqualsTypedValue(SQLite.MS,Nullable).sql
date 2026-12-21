@@ -1,0 +1,21 @@
+﻿-- SQLite.MS SQLite
+DECLARE @nullable Char(1) -- AnsiStringFixedLength
+SET     @nullable = 'F'
+
+SELECT
+	[p].[PersonID]
+FROM
+	[Person] [p]
+WHERE
+	[p].[Gender] = @nullable
+
+-- SQLite.MS SQLite
+SELECT
+	[t1].[FirstName],
+	[t1].[PersonID],
+	[t1].[LastName],
+	[t1].[MiddleName],
+	[t1].[Gender]
+FROM
+	[Person] [t1]
+
