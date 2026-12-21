@@ -1,0 +1,18 @@
+﻿-- PostgreSQL.12 PostgreSQL12
+DECLARE @api Char(1) -- String
+SET     @api = 'F'
+
+SELECT
+	r."Id"
+FROM
+	"NullableGenderRow" r
+WHERE
+	:api = r."Gender"
+
+-- PostgreSQL.12 PostgreSQL12
+SELECT
+	t1."Id",
+	t1."Gender"
+FROM
+	"NullableGenderRow" t1
+
