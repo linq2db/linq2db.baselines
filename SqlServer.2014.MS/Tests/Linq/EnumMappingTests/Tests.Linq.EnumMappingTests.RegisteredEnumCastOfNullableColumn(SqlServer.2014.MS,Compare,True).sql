@@ -1,0 +1,18 @@
+﻿-- SqlServer.2014.MS SqlServer.2014
+DECLARE @api Char(1) -- AnsiStringFixedLength
+SET     @api = N'F'
+
+SELECT
+	[r].[Id]
+FROM
+	[NullableGenderRow] [r]
+WHERE
+	[r].[Gender] = @api
+
+-- SqlServer.2014.MS SqlServer.2014
+SELECT
+	[t1].[Id],
+	[t1].[Gender]
+FROM
+	[NullableGenderRow] [t1]
+
