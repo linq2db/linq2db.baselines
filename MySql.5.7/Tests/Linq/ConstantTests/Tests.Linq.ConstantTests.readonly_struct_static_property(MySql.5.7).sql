@@ -1,0 +1,28 @@
+﻿-- MySql.5.7 MySql.5.7.MySql.Data MySql57
+DECLARE @Current Int32
+SET     @Current = 1
+
+SELECT
+	`e`.`Id`,
+	`e`.`GuidValue`,
+	`e`.`GuidNullableValue`,
+	`e`.`StringValue`
+FROM
+	`TestConstantsData` `e`
+WHERE
+	`e`.`Id` = @Current
+
+-- MySql.5.7 MySql.5.7.MySql.Data MySql57
+DECLARE @Current Int32
+SET     @Current = 2
+
+SELECT
+	`e`.`Id`,
+	`e`.`GuidValue`,
+	`e`.`GuidNullableValue`,
+	`e`.`StringValue`
+FROM
+	`TestConstantsData` `e`
+WHERE
+	`e`.`Id` = @Current
+
