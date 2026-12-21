@@ -4,6 +4,7 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT ON (p."Gender")
+			p."PersonID" as "ID",
 			p."Gender"
 		FROM
 			"Person" p
@@ -11,6 +12,8 @@ FROM
 			p."Gender",
 			p."PersonID"
 	) p_1
+ORDER BY
+	p_1."ID"
 
 -- PostgreSQL.17 PostgreSQL.15 PostgreSQL12
 SELECT
