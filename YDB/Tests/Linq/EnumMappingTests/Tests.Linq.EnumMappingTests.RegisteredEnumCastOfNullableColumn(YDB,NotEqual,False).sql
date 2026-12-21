@@ -1,0 +1,18 @@
+﻿-- YDB Ydb
+DECLARE api Text(1) -- AnsiStringFixedLength
+SET     api = 'F'u
+
+SELECT
+	r.Id as Id
+FROM
+	NullableGenderRow r
+WHERE
+	$api <> r.Gender OR r.Gender IS NULL
+
+-- YDB Ydb
+SELECT
+	t1.Id as Id,
+	t1.Gender as Gender
+FROM
+	NullableGenderRow t1
+
