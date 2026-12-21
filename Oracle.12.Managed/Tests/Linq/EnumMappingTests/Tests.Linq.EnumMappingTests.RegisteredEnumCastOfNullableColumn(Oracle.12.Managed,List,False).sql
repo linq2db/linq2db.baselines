@@ -1,0 +1,15 @@
+﻿-- Oracle.12.Managed Oracle.Managed Oracle12
+SELECT
+	r."Id"
+FROM
+	"NullableGenderRow" r
+WHERE
+	r."Gender" IN ('F')
+
+-- Oracle.12.Managed Oracle.Managed Oracle12
+SELECT
+	t1."Id",
+	t1."Gender"
+FROM
+	"NullableGenderRow" t1
+
