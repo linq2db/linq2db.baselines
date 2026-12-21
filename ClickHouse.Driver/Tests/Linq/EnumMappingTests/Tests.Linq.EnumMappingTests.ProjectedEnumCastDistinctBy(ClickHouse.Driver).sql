@@ -5,8 +5,8 @@ FROM
 	(
 		SELECT
 			toInt64(ROW_NUMBER() OVER (PARTITION BY e.Gender ORDER BY e.PersonID)) as RowNumber,
-			e.PersonID as ID,
-			e.Gender as Gender
+			e.Gender as Gender,
+			e.PersonID as ID
 		FROM
 			Person e
 	) p
