@@ -1,15 +1,18 @@
 ﻿-- PostgreSQL.17 PostgreSQL.15 PostgreSQL12
 SELECT
-	m_2."Value_1",
+	m_2.c1,
 	d."Id"
 FROM
 	(
 		SELECT DISTINCT
-			m_1."Value" as "Value_1"
+			CASE
+				WHEN Lower(m_1."Value"::text) LIKE '%' || 'amp' || '%' THEN True
+				ELSE False
+			END as c1
 		FROM
 			"JsonbContainsEntity" m_1
 	) m_2
-		INNER JOIN "JsonbContainsEntity" d ON Lower(m_2."Value_1"::text) LIKE '%' || 'amp' || '%'
+		INNER JOIN "JsonbContainsEntity" d ON m_2.c1
 
 -- PostgreSQL.17 PostgreSQL.15 PostgreSQL12
 SELECT
@@ -22,7 +25,10 @@ WHERE
 -- PostgreSQL.17 PostgreSQL.15 PostgreSQL12
 SELECT
 	m_1."Id",
-	m_1."Value"
+	CASE
+		WHEN Lower(m_1."Value"::text) LIKE '%' || 'amp' || '%' THEN True
+		ELSE False
+	END
 FROM
 	"JsonbContainsEntity" m_1
 
