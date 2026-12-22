@@ -15,3 +15,33 @@ SELECT
 FROM
 	"Child" t1
 
+-- Oracle.21.Managed Oracle.Managed Oracle12
+SELECT DISTINCT
+	c_1."ParentID"
+FROM
+	"Child" c_1
+
+-- Oracle.21.Managed Oracle.Managed Oracle12
+SELECT
+	t1."ParentID",
+	t1."ChildID"
+FROM
+	"Child" t1
+
+-- Oracle.21.Managed Oracle.Managed Oracle12
+SELECT DISTINCT
+	c_1."ParentID",
+	CASE
+		WHEN c_1."ParentID" > 2 THEN 0
+		ELSE c_1."ChildID"
+	END
+FROM
+	"Child" c_1
+
+-- Oracle.21.Managed Oracle.Managed Oracle12
+SELECT
+	t1."ParentID",
+	t1."ChildID"
+FROM
+	"Child" t1
+
