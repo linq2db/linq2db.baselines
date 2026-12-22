@@ -7,7 +7,5 @@ SELECT
 	[a_PersonData].[Age]
 FROM
 	[Chipcard] [ka]
-		LEFT JOIN [ChipcardPerson] [a_PersonData] ON [a_PersonData].[Id] = [ka].[PersonId]
-WHERE
-	[a_PersonData].[Id] IS NOT NULL
+		INNER JOIN [ChipcardPerson] [a_PersonData] ON [a_PersonData].[Id] = [ka].[PersonId]
 
