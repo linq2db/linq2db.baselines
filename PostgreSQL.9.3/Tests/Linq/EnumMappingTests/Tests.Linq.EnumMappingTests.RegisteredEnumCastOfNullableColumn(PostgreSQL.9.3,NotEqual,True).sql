@@ -1,0 +1,18 @@
+﻿-- PostgreSQL.9.3 PostgreSQL
+DECLARE @api Char(1) -- String
+SET     @api = 'F'
+
+SELECT
+	r."Id"
+FROM
+	"NullableGenderRow" r
+WHERE
+	r."Gender" <> :api OR r."Gender" IS NULL
+
+-- PostgreSQL.9.3 PostgreSQL
+SELECT
+	t1."Id",
+	t1."Gender"
+FROM
+	"NullableGenderRow" t1
+
