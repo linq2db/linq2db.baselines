@@ -2,23 +2,20 @@
 UPDATE
 	[RowUpdateDiagnostic]
 SET
-	([Status], [ErrorMessage]) = (
-		SELECT
-			CASE
-				WHEN [t1].[Field1] IS NOT [RowUpdateDiagnostic].[Field1] OR [t1].[Field2] IS NOT [RowUpdateDiagnostic].[Field2]
-					THEN 1
-				ELSE 2
-			END,
-			CASE
-				WHEN [t1].[Field1] IS NOT [RowUpdateDiagnostic].[Field1] OR [t1].[Field2] IS NOT [RowUpdateDiagnostic].[Field2]
-					THEN 'bad'
-				ELSE NULL
-			END
-		FROM
-			[RowUpdateCheck] [t1]
-	)
+	([Status], [ErrorMessage]) = (CASE
+		WHEN [t1].[Field1] IS NOT [d].[Field1] OR [t1].[Field2] IS NOT [d].[Field2]
+			THEN 1
+		ELSE 2
+	END, CASE
+		WHEN [t1].[Field1] IS NOT [d].[Field1] OR [t1].[Field2] IS NOT [d].[Field2]
+			THEN 'bad'
+		ELSE NULL
+	END)
+FROM
+	[RowUpdateDiagnostic] [d]
+		LEFT JOIN [RowUpdateCheck] [t1] ON 1=1
 WHERE
-	[RowUpdateDiagnostic].[Status] = 0
+	[d].[Status] = 0 AND [RowUpdateDiagnostic].[Id] = [d].[Id]
 
 -- SQLite.Classic SQLite
 SELECT
