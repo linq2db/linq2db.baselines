@@ -73,10 +73,13 @@ SELECT
 FROM
 	(
 		SELECT
-			SUM(g_1.H) as Sum_1
+			SUM(g_1.H) as Sum_1,
+			g_1.G as G_1
 		FROM
 			RoundComputedScale g_1
 		GROUP BY
 			g_1.G
 	) g_2
+ORDER BY
+	g_2.G_1
 

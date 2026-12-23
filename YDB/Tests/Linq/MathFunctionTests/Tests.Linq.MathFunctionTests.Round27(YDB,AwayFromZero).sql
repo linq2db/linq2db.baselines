@@ -18,12 +18,15 @@ FROM
 	(
 		SELECT
 			SUM(g_1.D) as Sum_1,
-			AVG(g_1.D) as Average
+			AVG(g_1.D) as Average,
+			g_1.G as G_1
 		FROM
 			RoundComputed g_1
 		GROUP BY
 			g_1.G
 	) g_2
+ORDER BY
+	g_2.G_1
 
 -- YDB Ydb
 SELECT
