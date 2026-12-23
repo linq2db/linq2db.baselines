@@ -2,10 +2,13 @@
 SELECT
 	[sub].[ChildID],
 	CASE
-		WHEN [error].[c1] IS NOT NULL THEN 5
+		WHEN [error].[c1] OR [error].[c2] THEN 5
 		ELSE 3
 	END,
-	[error].[c1]
+	CASE
+		WHEN [error].[c1] OR [error].[c2] THEN 'bad'
+		ELSE NULL
+	END
 FROM
 	(
 		SELECT
@@ -19,11 +22,8 @@ FROM
 	) [sub]
 		OUTER APPLY (
 			SELECT
-				CASE
-					WHEN [sub].[ChildID] <> [sub].[ParentID] * 10 + 1 OR [sub].[Value1] IS DISTINCT FROM [sub].[ParentID_1]
-						THEN 'bad'
-					ELSE NULL
-				END as [c1]
+				[sub].[ChildID] <> [sub].[ParentID] * 10 + 1 as [c1],
+				[sub].[Value1] IS DISTINCT FROM [sub].[ParentID_1] as [c2]
 		) [error]
 WHERE
 	[sub].[ParentID_1] = [sub].[ParentID]
