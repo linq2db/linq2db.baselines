@@ -1,20 +1,22 @@
 ﻿-- SQLite.Classic.MPU SQLite.Classic SQLite
 SELECT
-	[r_1].[Id],
-	[r_1].[Ranking],
-	[r_1].[RowNumber]
+	[r].[Id],
+	CASE
+		WHEN [r].[Id] IS NULL THEN NULL
+		ELSE [r].[Id] > 0
+	END,
+	[r].[RowNumber]
 FROM
-	[WindowFunctionTestEntity] [t]
+	[WindowFunctionTestEntity] [t_1]
 		LEFT JOIN (
 			SELECT
-				[r].[Id] > 0 as [Ranking],
-				ROW_NUMBER() OVER (ORDER BY [r].[Id] DESC) as [RowNumber],
-				[r].[Id]
+				[t].[Id],
+				ROW_NUMBER() OVER (ORDER BY [t].[Id] DESC) as [RowNumber]
 			FROM
-				[WindowFunctionTestEntity] [r]
-		) [r_1] ON [r_1].[Id] = [t].[Id]
+				[WindowFunctionTestEntity] [t]
+		) [r] ON [r].[Id] = [t_1].[Id]
 WHERE
-	[t].[Id] % 2 = 0
+	[t_1].[Id] % 2 = 0
 
 -- SQLite.Classic.MPU SQLite.Classic SQLite
 SELECT
