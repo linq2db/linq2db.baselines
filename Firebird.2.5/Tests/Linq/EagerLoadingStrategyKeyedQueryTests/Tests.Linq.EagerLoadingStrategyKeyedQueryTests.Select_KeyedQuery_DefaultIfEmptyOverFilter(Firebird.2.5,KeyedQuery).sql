@@ -6,16 +6,10 @@ FROM
 
 -- Firebird.2.5 Firebird
 SELECT
-	"k_1"."item",
-	"d"."Id"
+	"c_1"."ParentId",
+	"c_1"."Id"
 FROM
-	(
-		SELECT 1 AS "item" FROM rdb$database
-		UNION ALL
-		SELECT 2 FROM rdb$database
-		UNION ALL
-		SELECT 3 FROM rdb$database
-		UNION ALL
-		SELECT 4 FROM rdb$database) "k_1"
-		LEFT JOIN "PkChild" "d" ON "d"."ParentId" = "k_1"."item" AND "d"."Id" > 25
+	"PkChild" "c_1"
+WHERE
+	"c_1"."ParentId" IN (1, 2, 3, 4) AND "c_1"."Id" > 25
 
