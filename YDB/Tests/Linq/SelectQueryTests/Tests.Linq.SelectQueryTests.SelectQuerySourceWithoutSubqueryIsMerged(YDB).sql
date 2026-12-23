@@ -1,8 +1,8 @@
 ﻿-- YDB Ydb
 SELECT
 	p.ParentID as ParentID,
-	p.Value1 + 1 as B,
-	(p.Value1 + 1) * 2 as B_1
+	p.Value1 + 1 as A,
+	(p.Value1 + 1) * 2 as B
 FROM
 	Parent p
 

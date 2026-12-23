@@ -94,12 +94,12 @@ FROM
 	Parent p
 		LEFT JOIN (
 			SELECT
-				t1.x as x,
+				t1.ChildID as ChildID,
 				t1.ParentID as ParentID
 			FROM
 				(
 					SELECT
-						c_1.ChildID as x,
+						c_1.ChildID as ChildID,
 						ROW_NUMBER() OVER (PARTITION BY c_1.ParentID ORDER BY c_1.ParentID) as rn,
 						c_1.ParentID as ParentID
 					FROM
@@ -109,7 +109,7 @@ FROM
 				t1.rn = 1
 		) t2 ON t2.ParentID = p.ParentID
 ORDER BY
-	t2.x,
+	t2.ChildID,
 	p.ParentID
 
 -- YDB Ydb
@@ -182,12 +182,12 @@ FROM
 	Parent p
 		LEFT JOIN (
 			SELECT
-				t1.x as x,
+				t1.ChildID as ChildID,
 				t1.ParentID as ParentID
 			FROM
 				(
 					SELECT
-						c_1.ChildID as x,
+						c_1.ChildID as ChildID,
 						ROW_NUMBER() OVER (PARTITION BY c_1.ParentID ORDER BY c_1.ParentID) as rn,
 						c_1.ParentID as ParentID
 					FROM
@@ -197,7 +197,7 @@ FROM
 				t1.rn = 1
 		) t2 ON t2.ParentID = p.ParentID
 WHERE
-	t2.x IS NULL
+	t2.ChildID IS NULL
 
 -- YDB Ydb
 SELECT
@@ -266,19 +266,19 @@ SELECT
 SELECT
 	p.ParentID as ParentID,
 	CASE
-		WHEN t2.x IS NOT NULL THEN 'a'u
+		WHEN t2.ChildID IS NOT NULL THEN 'a'u
 		ELSE 'b'u
 	END as A
 FROM
 	Parent p
 		LEFT JOIN (
 			SELECT
-				t1.x as x,
+				t1.ChildID as ChildID,
 				t1.ParentID as ParentID
 			FROM
 				(
 					SELECT
-						c_1.ChildID as x,
+						c_1.ChildID as ChildID,
 						ROW_NUMBER() OVER (PARTITION BY c_1.ParentID ORDER BY c_1.ParentID) as rn,
 						c_1.ParentID as ParentID
 					FROM

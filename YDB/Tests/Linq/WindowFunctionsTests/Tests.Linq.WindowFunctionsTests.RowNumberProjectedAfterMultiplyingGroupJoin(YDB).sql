@@ -2,7 +2,7 @@
 SELECT
 	t1.Id as Id,
 	t1.Rank as Rank,
-	o.Id as OtherId_1
+	o.Id as Id_1
 FROM
 	(
 		SELECT

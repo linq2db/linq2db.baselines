@@ -2,7 +2,7 @@
 SELECT
 	c_1.Id as Id,
 	c_1.LocationId as LocationId,
-	subcc.CountCondoCategories as CategoriesCount,
+	subcc.CountCondoCategories as CountCondoCategories,
 	subct.TagsCount as TagsCount,
 	l.LocationName as LocationName,
 	l.Id as LocationId_1
