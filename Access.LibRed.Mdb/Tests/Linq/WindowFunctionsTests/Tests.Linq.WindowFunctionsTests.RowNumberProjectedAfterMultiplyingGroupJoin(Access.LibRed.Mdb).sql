@@ -2,7 +2,7 @@
 SELECT
 	[t1].[Id],
 	[t1].[Rank],
-	[o].[Id] as [OtherId_1]
+	[o].[Id] as [Id_1]
 FROM
 	(
 		SELECT

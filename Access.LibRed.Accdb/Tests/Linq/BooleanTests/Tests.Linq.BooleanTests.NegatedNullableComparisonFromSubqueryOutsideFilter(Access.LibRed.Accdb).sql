@@ -2,7 +2,7 @@
 SELECT
 	[c_1].[ChildID],
 	CASE
-		WHEN [x_1].[c1] IS NULL THEN NULL
+		WHEN [x_1].[IsOne] IS NULL THEN NULL
 		ELSE [x_1].[ParentID]
 	END
 FROM
@@ -12,7 +12,7 @@ FROM
 				CASE
 					WHEN [x].[Value1] = 1 THEN True
 					ELSE False
-				END as [c1],
+				END as [IsOne],
 				[x].[ParentID]
 			FROM
 				[Parent] [x]
