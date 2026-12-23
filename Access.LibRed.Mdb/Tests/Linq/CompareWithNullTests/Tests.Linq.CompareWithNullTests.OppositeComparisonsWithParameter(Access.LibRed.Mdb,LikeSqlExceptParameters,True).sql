@@ -1,0 +1,29 @@
+﻿-- Access.LibRed.Mdb Access.LibRed AccessLibRed
+SELECT
+	[r].[Id]
+FROM
+	[OppositeRow] [r]
+ORDER BY
+	[r].[Id]
+
+-- Access.LibRed.Mdb Access.LibRed AccessLibRed
+DECLARE @value  -- Int32
+SET     @value = 3
+
+SELECT
+	[r].[Id]
+FROM
+	[OppositeRow] [r]
+WHERE
+	[r].[A] = @value OR [r].[A] <> @value
+ORDER BY
+	[r].[Id]
+
+-- Access.LibRed.Mdb Access.LibRed AccessLibRed
+SELECT
+	[r].[Id]
+FROM
+	[OppositeRow] [r]
+ORDER BY
+	[r].[Id]
+
