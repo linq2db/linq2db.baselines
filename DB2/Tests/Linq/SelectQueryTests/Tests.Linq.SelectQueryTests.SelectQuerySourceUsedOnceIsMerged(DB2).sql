@@ -101,13 +101,13 @@ FROM
 				WHERE
 					"c_1"."ParentID" = "p"."ParentID"
 				FETCH NEXT 1 ROWS ONLY
-			) as "x",
+			) as "ChildID",
 			"p"."ParentID"
 		FROM
 			"Parent" "p"
 	) "t1"
 ORDER BY
-	"t1"."x",
+	"t1"."ChildID",
 	"t1"."ParentID"
 
 -- DB2 DB2.LUW DB2LUW

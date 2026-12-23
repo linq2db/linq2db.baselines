@@ -11,7 +11,7 @@ FROM
 			SELECT
 				t.Value1 as S,
 				j.Value1 as S_1,
-				t.Value1 + j.Value1 as S_2
+				t.Value1 + Coalesce(j.Value1, 0) as S_2
 			FROM
 				ClientCalcEntity t
 			WHERE
