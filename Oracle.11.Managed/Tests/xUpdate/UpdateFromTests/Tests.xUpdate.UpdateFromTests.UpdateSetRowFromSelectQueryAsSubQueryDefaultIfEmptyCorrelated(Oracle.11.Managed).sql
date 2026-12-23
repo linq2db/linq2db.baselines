@@ -1,16 +1,16 @@
 ﻿-- Oracle.11.Managed Oracle11
 UPDATE
-	"RowUpdateDiagnostic" d
+	"RowUpdateDiagnostic"
 SET
 	("Status", "ErrorMessage") = (
 		SELECT
 			CASE
-				WHEN DECODE(t1."Field1", d."Field1", 0, 1) = 1 OR DECODE(t1."Field2", d."Field2", 0, 1) = 1
+				WHEN DECODE(t1."Field1", "RowUpdateDiagnostic"."Field1", 0, 1) = 1 OR DECODE(t1."Field2", "RowUpdateDiagnostic"."Field2", 0, 1) = 1
 					THEN 1
 				ELSE 2
 			END,
 			CASE
-				WHEN DECODE(t1."Field1", d."Field1", 0, 1) = 1 OR DECODE(t1."Field2", d."Field2", 0, 1) = 1
+				WHEN DECODE(t1."Field1", "RowUpdateDiagnostic"."Field1", 0, 1) = 1 OR DECODE(t1."Field2", "RowUpdateDiagnostic"."Field2", 0, 1) = 1
 					THEN 'bad'
 				ELSE NULL
 			END
@@ -18,7 +18,7 @@ SET
 			"RowUpdateCheck" t1
 	)
 WHERE
-	d."Status" = 0
+	"RowUpdateDiagnostic"."Status" = 0
 
 -- Oracle.11.Managed Oracle11
 SELECT
