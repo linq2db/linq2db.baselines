@@ -1,0 +1,91 @@
+﻿-- Informix.DB2 Informix
+DECLARE @Name VarChar(3) -- String
+SET     @Name = 'new'
+DECLARE @CreatedBy VarChar -- String
+SET     @CreatedBy = NULL
+DECLARE @UpdatedAt Timestamp -- DateTime
+SET     @UpdatedAt = NULL
+DECLARE @UpdatedBy VarChar -- String
+SET     @UpdatedBy = NULL
+DECLARE @Id Integer(4) -- Int32
+SET     @Id = 1
+
+UPDATE
+	UpsertTest t1
+SET
+	Name = @Name,
+	Version = 5,
+	CreatedBy = @CreatedBy,
+	UpdatedAt = @UpdatedAt,
+	UpdatedBy = @UpdatedBy
+WHERE
+	t1.Id = @Id
+
+-- Informix.DB2 Informix
+DECLARE @Name VarChar(3) -- String
+SET     @Name = 'new'
+DECLARE @CreatedBy VarChar -- String
+SET     @CreatedBy = NULL
+DECLARE @UpdatedAt Timestamp -- DateTime
+SET     @UpdatedAt = NULL
+DECLARE @UpdatedBy VarChar -- String
+SET     @UpdatedBy = NULL
+DECLARE @Id Integer(4) -- Int32
+SET     @Id = 2
+
+UPDATE
+	UpsertTest t1
+SET
+	Name = @Name,
+	Version = 5,
+	CreatedBy = @CreatedBy,
+	UpdatedAt = @UpdatedAt,
+	UpdatedBy = @UpdatedBy
+WHERE
+	t1.Id = @Id
+
+-- Informix.DB2 Informix
+DECLARE @Id Integer(4) -- Int32
+SET     @Id = 2
+DECLARE @Name VarChar(3) -- String
+SET     @Name = 'new'
+DECLARE @CreatedBy VarChar -- String
+SET     @CreatedBy = NULL
+DECLARE @UpdatedAt Timestamp -- DateTime
+SET     @UpdatedAt = NULL
+DECLARE @UpdatedBy VarChar -- String
+SET     @UpdatedBy = NULL
+
+INSERT INTO UpsertTest
+(
+	Id,
+	Name,
+	Version,
+	CreatedBy,
+	UpdatedAt,
+	UpdatedBy
+)
+VALUES
+(
+	@Id,
+	@Name,
+	5,
+	@CreatedBy,
+	@UpdatedAt,
+	@UpdatedBy
+)
+
+-- Informix.DB2 Informix
+SELECT
+	t1.Id,
+	t1.Name,
+	t1.Version,
+	t1.CreatedAt,
+	t1.CreatedBy,
+	t1.UpdatedAt,
+	t1.UpdatedBy
+FROM
+	UpsertTest t1
+ORDER BY
+	t1.Id
+
