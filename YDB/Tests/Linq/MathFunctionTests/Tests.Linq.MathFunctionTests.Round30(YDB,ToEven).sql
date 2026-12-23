@@ -21,9 +21,17 @@ ORDER BY
 
 -- YDB Ydb
 SELECT
-	Unwrap(CAST(Unwrap(CAST(Unwrap(CAST(Unwrap(CAST(SUM(g_1.H) AS Decimal(35,22))) AS Decimal(35,0))) AS Decimal(35,22))) AS Decimal(22,9))) as c1
+	t1.c1 as c1
 FROM
-	RoundComputedScale g_1
-GROUP BY
-	g_1.G
+	(
+		SELECT
+			Unwrap(CAST(Unwrap(CAST(Unwrap(CAST(Unwrap(CAST(SUM(g_1.H) AS Decimal(35,22))) AS Decimal(35,0))) AS Decimal(35,22))) AS Decimal(22,9))) as c1,
+			g_1.G as G_1
+		FROM
+			RoundComputedScale g_1
+		GROUP BY
+			g_1.G
+	) t1
+ORDER BY
+	t1.G_1
 
