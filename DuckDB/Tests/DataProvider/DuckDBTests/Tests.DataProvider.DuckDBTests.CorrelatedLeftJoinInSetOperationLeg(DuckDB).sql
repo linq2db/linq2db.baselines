@@ -100,8 +100,8 @@ FROM
 			) t2
 				LEFT JOIN (
 					SELECT
-						1 as not_null,
-						g_1.GrandChildID
+						g_1.GrandChildID,
+						1 as not_null
 					FROM
 						(VALUES
 							(1,11,111), (2,21,211), (2,21,212), (2,22,221), (2,22,222),
@@ -151,8 +151,8 @@ FROM
 			) t2
 				LEFT JOIN (
 					SELECT
-						1 as not_null,
-						g_1.GrandChildID
+						g_1.GrandChildID,
+						1 as not_null
 					FROM
 						(VALUES
 							(1,11,111), (2,21,211), (2,21,212), (2,22,221), (2,22,222),
@@ -202,8 +202,8 @@ FROM
 			) t2
 				LEFT JOIN (
 					SELECT
-						1 as not_null,
-						g_1.GrandChildID
+						g_1.GrandChildID,
+						1 as not_null
 					FROM
 						(VALUES
 							(1,11,111), (2,21,211), (2,21,212), (2,22,221), (2,22,222),
@@ -253,8 +253,8 @@ FROM
 			) t2
 				LEFT JOIN (
 					SELECT
-						1 as not_null,
-						g_1.GrandChildID
+						g_1.GrandChildID,
+						1 as not_null
 					FROM
 						(VALUES
 							(1,11,111), (2,21,211), (2,21,212), (2,22,221), (2,22,222),
@@ -304,8 +304,8 @@ FROM
 			) t2
 				LEFT JOIN (
 					SELECT
-						1 as not_null,
-						g_1.GrandChildID
+						g_1.GrandChildID,
+						1 as not_null
 					FROM
 						(VALUES
 							(1,11,111), (2,21,211), (2,21,212), (2,22,221), (2,22,222),
@@ -355,8 +355,8 @@ FROM
 			) t2
 				LEFT JOIN (
 					SELECT
-						1 as not_null,
-						g_1.GrandChildID
+						g_1.GrandChildID,
+						1 as not_null
 					FROM
 						(VALUES
 							(1,11,111), (2,21,211), (2,21,212), (2,22,221), (2,22,222),
@@ -406,8 +406,8 @@ FROM
 			) t2
 				LEFT JOIN (
 					SELECT
-						1 as not_null,
-						g_1.GrandChildID
+						g_1.GrandChildID,
+						1 as not_null
 					FROM
 						(VALUES
 							(1,11,111), (2,21,211), (2,21,212), (2,22,221), (2,22,222),
