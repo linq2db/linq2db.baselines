@@ -2,27 +2,20 @@
 SELECT
 	[c_1].[ChildID],
 	CASE
-		WHEN [error].[c1] = 1 OR [error].[c2] = 1 THEN 5
+		WHEN [error].[c1] IS NOT NULL THEN 5
 		ELSE 3
 	END,
-	CASE
-		WHEN [error].[c1] = 1 OR [error].[c2] = 1 THEN 'bad'
-		ELSE NULL
-	END
+	[error].[c1]
 FROM
 	[Parent] [p]
 		CROSS JOIN [Child] [c_1]
 		OUTER APPLY (
 			SELECT
 				CASE
-					WHEN [c_1].[ChildID] <> [p].[ParentID] * 10 + 1 THEN 1
-					ELSE 0
-				END as [c1],
-				CASE
-					WHEN [p].[Value1] IS NULL OR [p].[Value1] <> [c_1].[ParentID]
-						THEN 1
-					ELSE 0
-				END as [c2]
+					WHEN [c_1].[ChildID] <> [p].[ParentID] * 10 + 1 OR [p].[Value1] IS NULL OR [p].[Value1] <> [c_1].[ParentID]
+						THEN 'bad'
+					ELSE NULL
+				END as [c1]
 		) [error]
 WHERE
 	[c_1].[ParentID] = [p].[ParentID]
