@@ -1,0 +1,15 @@
+﻿-- DB2 DB2.LUW DB2LUW
+SELECT
+	"t"."Id",
+	ROW_NUMBER() OVER (),
+	ROW_NUMBER() OVER (),
+	ROW_NUMBER() OVER (),
+	ROW_NUMBER() OVER (),
+	RANK() OVER (ORDER BY (
+		SELECT
+			0
+		FROM SYSIBM.SYSDUMMY1
+	))
+FROM
+	"WindowFunctionTestEntity" "t"
+
