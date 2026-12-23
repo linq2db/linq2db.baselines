@@ -19,8 +19,8 @@ FROM
 	[CteNullTestA] [o]
 		LEFT JOIN (
 			SELECT
-				1 as [not_null],
-				[k_1].[Id]
+				[k_1].[Id],
+				1 as [not_null]
 			FROM
 				[tier] [k_1]
 		) [k_2] ON [k_2].[Id] = [o].[Id]
