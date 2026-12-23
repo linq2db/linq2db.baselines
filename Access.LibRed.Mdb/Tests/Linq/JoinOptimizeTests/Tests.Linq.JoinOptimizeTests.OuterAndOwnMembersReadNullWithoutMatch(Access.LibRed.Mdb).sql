@@ -5,7 +5,7 @@ SELECT
 		WHEN [v_1].[not_null] IS NOT NULL THEN [sub].[Value1]
 		ELSE NULL
 	END,
-	[v_1].[G_1]
+	[v_1].[GrandChildID]
 FROM
 	(
 		SELECT
@@ -20,7 +20,7 @@ FROM
 		LEFT JOIN (
 			SELECT
 				1 as [not_null],
-				[v].[GrandChildID] as [G_1],
+				[v].[GrandChildID],
 				[v].[ChildID]
 			FROM
 				[GrandChild] [v]

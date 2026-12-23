@@ -88,13 +88,13 @@ FROM
 					[Child] [c_1]
 				WHERE
 					[c_1].[ParentID] = [p].[ParentID]
-			) as [x],
+			) as [ChildID],
 			[p].[ParentID]
 		FROM
 			[Parent] [p]
 	) [t1]
 ORDER BY
-	[t1].[x],
+	[t1].[ChildID],
 	[t1].[ParentID]
 
 -- Access.Jet.Odbc AccessODBC
@@ -173,13 +173,13 @@ FROM
 					[Child] [c_1]
 				WHERE
 					[c_1].[ParentID] = [p].[ParentID]
-			) as [x],
+			) as [ChildID],
 			[p].[ParentID]
 		FROM
 			[Parent] [p]
 	) [t1]
 WHERE
-	[t1].[x] IS NULL
+	[t1].[ChildID] IS NULL
 
 -- Access.Jet.Odbc AccessODBC
 SELECT
@@ -247,7 +247,7 @@ SELECT
 -- Access.Jet.Odbc AccessODBC
 SELECT
 	[t1].[ParentID],
-	IIF([t1].[x] IS NOT NULL, 'a', 'b')
+	IIF([t1].[ChildID] IS NOT NULL, 'a', 'b')
 FROM
 	(
 		SELECT
@@ -258,7 +258,7 @@ FROM
 					[Child] [c_1]
 				WHERE
 					[c_1].[ParentID] = [p].[ParentID]
-			) as [x],
+			) as [ChildID],
 			[p].[ParentID]
 		FROM
 			[Parent] [p]

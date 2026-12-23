@@ -3,7 +3,7 @@ SELECT
 	t1.Id,
 	(
 		SELECT
-			t.Value1 + j.Value1
+			t.Value1 + Coalesce(j.Value1, 0)
 		FROM
 			ClientCalcEntity t
 		WHERE

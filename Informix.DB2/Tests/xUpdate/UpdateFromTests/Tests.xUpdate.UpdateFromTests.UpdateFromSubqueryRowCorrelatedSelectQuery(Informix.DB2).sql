@@ -1,6 +1,6 @@
 ﻿-- Informix.DB2 Informix
 UPDATE
-	UpdateRowDiagnostic d
+	UpdateRowDiagnostic
 SET
 	Status = (
 		SELECT
@@ -11,7 +11,7 @@ SET
 					FROM table(set{1})
 					INTERSECT
 					SELECT
-						d.Field1
+						UpdateRowDiagnostic.Field1
 					FROM table(set{1})
 				) OR NOT EXISTS(
 					SELECT
@@ -19,7 +19,7 @@ SET
 					FROM table(set{1})
 					INTERSECT
 					SELECT
-						d.Field2
+						UpdateRowDiagnostic.Field2
 					FROM table(set{1})
 				)
 					THEN 5
@@ -37,7 +37,7 @@ SET
 					FROM table(set{1})
 					INTERSECT
 					SELECT
-						d.Field1
+						UpdateRowDiagnostic.Field1
 					FROM table(set{1})
 				) OR NOT EXISTS(
 					SELECT
@@ -45,7 +45,7 @@ SET
 					FROM table(set{1})
 					INTERSECT
 					SELECT
-						d.Field2
+						UpdateRowDiagnostic.Field2
 					FROM table(set{1})
 				)
 					THEN 'bad'
@@ -55,7 +55,7 @@ SET
 			UpdateRowCheck t2
 	)
 WHERE
-	d.Status = 0
+	UpdateRowDiagnostic.Status = 0
 
 -- Informix.DB2 Informix
 SELECT

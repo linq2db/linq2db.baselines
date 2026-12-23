@@ -92,13 +92,13 @@ FROM
 					[Child] [c_1]
 				WHERE
 					[c_1].[ParentID] = [p].[ParentID]
-			) as [x],
+			) as [ChildID],
 			[p].[ParentID]
 		FROM
 			[Parent] [p]
 	) [t1]
 ORDER BY
-	[t1].[x],
+	[t1].[ChildID],
 	[t1].[ParentID]
 
 -- Access.LibRed.Accdb Access.LibRed AccessLibRed
@@ -177,13 +177,13 @@ FROM
 					[Child] [c_1]
 				WHERE
 					[c_1].[ParentID] = [p].[ParentID]
-			) as [x],
+			) as [ChildID],
 			[p].[ParentID]
 		FROM
 			[Parent] [p]
 	) [t1]
 WHERE
-	[t1].[x] IS NULL
+	[t1].[ChildID] IS NULL
 
 -- Access.LibRed.Accdb Access.LibRed AccessLibRed
 SELECT
@@ -252,7 +252,7 @@ SELECT
 SELECT
 	[t1].[ParentID],
 	CASE
-		WHEN [t1].[x] IS NOT NULL THEN 'a'
+		WHEN [t1].[ChildID] IS NOT NULL THEN 'a'
 		ELSE 'b'
 	END
 FROM
@@ -265,7 +265,7 @@ FROM
 					[Child] [c_1]
 				WHERE
 					[c_1].[ParentID] = [p].[ParentID]
-			) as [x],
+			) as [ChildID],
 			[p].[ParentID]
 		FROM
 			[Parent] [p]

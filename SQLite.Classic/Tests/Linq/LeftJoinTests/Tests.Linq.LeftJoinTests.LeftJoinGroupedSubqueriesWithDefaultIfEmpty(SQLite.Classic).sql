@@ -13,7 +13,7 @@ SELECT
 			[supplementTotal].[ContractNumber]
 	), 0),
 	[t2].[amount1],
-	[t2].[Amount2]
+	[t2].[amount2]
 FROM
 	(
 		SELECT
@@ -44,7 +44,7 @@ FROM
 					[transactionsTotals_1].[LinkedId] = [t1].[Id]
 				GROUP BY
 					[transactionsTotals_1].[ContractNumber]
-			) as [Amount2]
+			) as [amount2]
 		FROM
 			[LeftJoinContract] [t1]
 	) [t2]

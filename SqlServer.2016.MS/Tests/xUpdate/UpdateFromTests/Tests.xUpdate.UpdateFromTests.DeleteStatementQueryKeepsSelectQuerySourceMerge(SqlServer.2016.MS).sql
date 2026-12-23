@@ -10,12 +10,12 @@ FROM
 					[UpdateRowDupSearch] [d]
 				WHERE
 					[d].[Code] = [t].[Code]
-			) as [x]
+			) as [Id]
 		FROM
 			[UpdateRowDupTarget] [t]
 	) [t1]
 WHERE
-	[t1].[x] IS NOT NULL AND [t1].[x] > 9
+	[t1].[Id] IS NOT NULL AND [t1].[Id] > 9
 
 -- SqlServer.2016.MS SqlServer.2016
 SELECT

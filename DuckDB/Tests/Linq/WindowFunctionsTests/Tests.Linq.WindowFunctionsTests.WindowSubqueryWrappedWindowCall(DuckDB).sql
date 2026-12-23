@@ -2,7 +2,7 @@
 SELECT
 	r_1.Id,
 	r_1.RowNumber,
-	r_1.NullableRowNumber,
+	r_1.RowNumber_1,
 	r_1.Shifted,
 	r_1.IsHighestId,
 	r_1.LegacyRowNumber
@@ -12,7 +12,7 @@ FROM
 			SELECT
 				r.Id,
 				CAST(r.RowNumber AS INTEGER) as RowNumber,
-				r.RowNumber as NullableRowNumber,
+				r.RowNumber as RowNumber_1,
 				r.RowNumber + 100 as Shifted,
 				r.RowNumber = 1 as IsHighestId,
 				CAST(r.LegacyRowNumber AS INTEGER) as LegacyRowNumber
