@@ -8,21 +8,17 @@ SELECT
 			[Parent] [p]
 		WHERE
 			([g_2].[Key_1] = [p].[Value1] OR [g_2].[Key_1] IS NULL AND [p].[Value1] IS NULL) AND
-			CAST([p].[ParentID] AS Float) >= (
-				SELECT
-					AVG([p_1].[ParentID])
-				FROM
-					[Parent] [p_1]
-				WHERE
-					[g_2].[Key_1] = [p_1].[Value1] OR [g_2].[Key_1] IS NULL AND [p_1].[Value1] IS NULL
-			)
+			CAST([p].[ParentID] AS Float) >= [g_2].[Average]
 	)
 FROM
 	(
-		SELECT DISTINCT
-			[g_1].[Value1] as [Key_1]
+		SELECT
+			[g_1].[Value1] as [Key_1],
+			AVG([g_1].[ParentID]) as [Average]
 		FROM
 			[Parent] [g_1]
+		GROUP BY
+			[g_1].[Value1]
 	) [g_2]
 
 -- SQLite.Classic SQLite
@@ -34,33 +30,26 @@ FROM
 
 -- SQLite.Classic SQLite
 SELECT
-	[g_2].[Value1],
-	[g_2].[Odd],
+	[t1].[Key_1],
 	(
 		SELECT
 			COUNT(*)
 		FROM
 			[Parent] [p]
 		WHERE
-			([g_2].[Value1] = [p].[Value1] OR [g_2].[Value1] IS NULL AND [p].[Value1] IS NULL) AND
-			[g_2].[Odd] = [p].[ParentID] % 2 AND CAST([p].[ParentID] AS Float) >= (
-				SELECT
-					AVG([p_1].[ParentID])
-				FROM
-					[Parent] [p_1]
-				WHERE
-					([g_2].[Value1] = [p_1].[Value1] OR [g_2].[Value1] IS NULL AND [p_1].[Value1] IS NULL) AND
-					[g_2].[Odd] = [p_1].[ParentID] % 2
-			)
+			([t1].[Key_1] = [p].[Value1] OR [t1].[Key_1] IS NULL AND [p].[Value1] IS NULL) AND
+			[p].[ParentID] > 1 AND CAST([p].[ParentID] AS Float) >= [t1].[Average]
 	)
 FROM
 	(
-		SELECT DISTINCT
-			[g_1].[Value1],
-			[g_1].[ParentID] % 2 as [Odd]
+		SELECT
+			[g_1].[Value1] as [Key_1],
+			AVG([g_1].[ParentID]) as [Average]
 		FROM
 			[Parent] [g_1]
-	) [g_2]
+		GROUP BY
+			[g_1].[Value1]
+	) [t1]
 
 -- SQLite.Classic SQLite
 SELECT
@@ -71,33 +60,36 @@ FROM
 
 -- SQLite.Classic SQLite
 SELECT
-	[g_2].[Value1],
-	[g_2].[Odd],
+	[g_3].[Value1],
+	[g_3].[Odd],
 	(
 		SELECT
 			COUNT(*)
 		FROM
 			[Parent] [p]
 		WHERE
-			([g_2].[Value1] = [p].[Value1] OR [g_2].[Value1] IS NULL AND [p].[Value1] IS NULL) AND
-			[g_2].[Odd] = [p].[ParentID] % 2 AND CAST([p].[ParentID] AS Float) >= (
-				SELECT
-					AVG([p_1].[ParentID])
-				FROM
-					[Parent] [p_1]
-				WHERE
-					([g_2].[Value1] = [p_1].[Value1] OR [g_2].[Value1] IS NULL AND [p_1].[Value1] IS NULL) AND
-					[g_2].[Odd] = [p_1].[ParentID] % 2
-			)
+			([g_3].[Value1] = [p].[Value1] OR [g_3].[Value1] IS NULL AND [p].[Value1] IS NULL) AND
+			[g_3].[Odd] = [p].[ParentID] % 2 AND CAST([p].[ParentID] AS Float) >= [g_3].[Average]
 	)
 FROM
 	(
-		SELECT DISTINCT
-			[g_1].[Value1],
-			[g_1].[ParentID] % 2 as [Odd]
+		SELECT
+			[g_2].[Value1],
+			[g_2].[Odd],
+			AVG([g_2].[ParentID]) as [Average]
 		FROM
-			[Parent] [g_1]
-	) [g_2]
+			(
+				SELECT
+					[g_1].[Value1],
+					[g_1].[ParentID] % 2 as [Odd],
+					[g_1].[ParentID]
+				FROM
+					[Parent] [g_1]
+			) [g_2]
+		GROUP BY
+			[g_2].[Value1],
+			[g_2].[Odd]
+	) [g_3]
 
 -- SQLite.Classic SQLite
 SELECT
@@ -108,33 +100,36 @@ FROM
 
 -- SQLite.Classic SQLite
 SELECT
-	[g_2].[Value1],
-	[g_2].[Odd],
+	[g_3].[Value1],
+	[g_3].[Odd],
 	(
 		SELECT
 			COUNT(*)
 		FROM
 			[Parent] [p]
 		WHERE
-			([g_2].[Value1] = [p].[Value1] OR [g_2].[Value1] IS NULL AND [p].[Value1] IS NULL) AND
-			[g_2].[Odd] = [p].[ParentID] % 2 AND CAST([p].[ParentID] AS Float) >= (
-				SELECT
-					AVG([p_1].[ParentID])
-				FROM
-					[Parent] [p_1]
-				WHERE
-					([g_2].[Value1] = [p_1].[Value1] OR [g_2].[Value1] IS NULL AND [p_1].[Value1] IS NULL) AND
-					[g_2].[Odd] = [p_1].[ParentID] % 2
-			)
+			([g_3].[Value1] = [p].[Value1] OR [g_3].[Value1] IS NULL AND [p].[Value1] IS NULL) AND
+			[g_3].[Odd] = [p].[ParentID] % 2 AND CAST([p].[ParentID] AS Float) >= [g_3].[Average]
 	)
 FROM
 	(
-		SELECT DISTINCT
-			[g_1].[Value1],
-			[g_1].[ParentID] % 2 as [Odd]
+		SELECT
+			[g_2].[Value1],
+			[g_2].[Odd],
+			AVG([g_2].[ParentID]) as [Average]
 		FROM
-			[Parent] [g_1]
-	) [g_2]
+			(
+				SELECT
+					[g_1].[Value1],
+					[g_1].[ParentID] % 2 as [Odd],
+					[g_1].[ParentID]
+				FROM
+					[Parent] [g_1]
+			) [g_2]
+		GROUP BY
+			[g_2].[Value1],
+			[g_2].[Odd]
+	) [g_3]
 
 -- SQLite.Classic SQLite
 SELECT
@@ -145,33 +140,76 @@ FROM
 
 -- SQLite.Classic SQLite
 SELECT
-	[g_2].[Value1],
-	[g_2].[Item2],
+	[g_3].[Value1],
+	[g_3].[Odd],
 	(
 		SELECT
 			COUNT(*)
 		FROM
 			[Parent] [p]
 		WHERE
-			([g_2].[Value1] = [p].[Value1] OR [g_2].[Value1] IS NULL AND [p].[Value1] IS NULL) AND
-			[g_2].[Item2] = [p].[ParentID] % 2 AND CAST([p].[ParentID] AS Float) >= (
-				SELECT
-					AVG([p_1].[ParentID])
-				FROM
-					[Parent] [p_1]
-				WHERE
-					([g_2].[Value1] = [p_1].[Value1] OR [g_2].[Value1] IS NULL AND [p_1].[Value1] IS NULL) AND
-					[g_2].[Item2] = [p_1].[ParentID] % 2
-			)
+			([g_3].[Value1] = [p].[Value1] OR [g_3].[Value1] IS NULL AND [p].[Value1] IS NULL) AND
+			[g_3].[Odd] = [p].[ParentID] % 2 AND CAST([p].[ParentID] AS Float) >= [g_3].[Average]
 	)
 FROM
 	(
-		SELECT DISTINCT
-			[g_1].[Value1],
-			[g_1].[ParentID] % 2 as [Item2]
+		SELECT
+			[g_2].[Value1],
+			[g_2].[Odd],
+			AVG([g_2].[ParentID]) as [Average]
 		FROM
-			[Parent] [g_1]
-	) [g_2]
+			(
+				SELECT
+					[g_1].[Value1],
+					[g_1].[ParentID] % 2 as [Odd],
+					[g_1].[ParentID]
+				FROM
+					[Parent] [g_1]
+			) [g_2]
+		GROUP BY
+			[g_2].[Value1],
+			[g_2].[Odd]
+	) [g_3]
+
+-- SQLite.Classic SQLite
+SELECT
+	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
+
+-- SQLite.Classic SQLite
+SELECT
+	[g_3].[Value1],
+	[g_3].[Item2],
+	(
+		SELECT
+			COUNT(*)
+		FROM
+			[Parent] [p]
+		WHERE
+			([g_3].[Value1] = [p].[Value1] OR [g_3].[Value1] IS NULL AND [p].[Value1] IS NULL) AND
+			[g_3].[Item2] = [p].[ParentID] % 2 AND CAST([p].[ParentID] AS Float) >= [g_3].[Average]
+	)
+FROM
+	(
+		SELECT
+			[g_2].[Value1],
+			[g_2].[Item2],
+			AVG([g_2].[ParentID]) as [Average]
+		FROM
+			(
+				SELECT
+					[g_1].[Value1],
+					[g_1].[ParentID] % 2 as [Item2],
+					[g_1].[ParentID]
+				FROM
+					[Parent] [g_1]
+			) [g_2]
+		GROUP BY
+			[g_2].[Value1],
+			[g_2].[Item2]
+	) [g_3]
 
 -- SQLite.Classic SQLite
 SELECT
@@ -190,21 +228,17 @@ SELECT
 			[Person] [p]
 		WHERE
 			([g_2].[Key_1] = [p].[MiddleName] OR [g_2].[Key_1] IS NULL AND [p].[MiddleName] IS NULL) AND
-			CAST([p].[PersonID] AS Float) >= (
-				SELECT
-					AVG([p_1].[PersonID])
-				FROM
-					[Person] [p_1]
-				WHERE
-					[g_2].[Key_1] = [p_1].[MiddleName] OR [g_2].[Key_1] IS NULL AND [p_1].[MiddleName] IS NULL
-			)
+			CAST([p].[PersonID] AS Float) >= [g_2].[Average]
 	)
 FROM
 	(
-		SELECT DISTINCT
-			[g_1].[MiddleName] as [Key_1]
+		SELECT
+			[g_1].[MiddleName] as [Key_1],
+			AVG([g_1].[PersonID]) as [Average]
 		FROM
 			[Person] [g_1]
+		GROUP BY
+			[g_1].[MiddleName]
 	) [g_2]
 
 -- SQLite.Classic SQLite
@@ -228,23 +262,18 @@ SELECT
 				LEFT JOIN [Child] [c_2] ON [c_2].[ParentID] = [p].[ParentID]
 		WHERE
 			([g_2].[Key_1] = [c_2].[ChildID] OR [g_2].[Key_1] IS NULL AND [c_2].[ChildID] IS NULL) AND
-			CAST([p].[ParentID] AS Float) >= (
-				SELECT
-					AVG([p_1].[ParentID])
-				FROM
-					[Parent] [p_1]
-						LEFT JOIN [Child] [c_3] ON [c_3].[ParentID] = [p_1].[ParentID]
-				WHERE
-					[g_2].[Key_1] = [c_3].[ChildID] OR [g_2].[Key_1] IS NULL AND [c_3].[ChildID] IS NULL
-			)
+			CAST([p].[ParentID] AS Float) >= [g_2].[Average]
 	)
 FROM
 	(
-		SELECT DISTINCT
-			[c_1].[ChildID] as [Key_1]
+		SELECT
+			[c_1].[ChildID] as [Key_1],
+			AVG([g_1].[ParentID]) as [Average]
 		FROM
 			[Parent] [g_1]
 				LEFT JOIN [Child] [c_1] ON [c_1].[ParentID] = [g_1].[ParentID]
+		GROUP BY
+			[c_1].[ChildID]
 	) [g_2]
 
 -- SQLite.Classic SQLite
@@ -273,25 +302,20 @@ SELECT
 		WHERE
 			([g_2].[ParentID] = [a_Parent_1].[ParentID] OR [g_2].[ParentID] IS NULL AND [a_Parent_1].[ParentID] IS NULL) AND
 			([g_2].[Value1] = [a_Parent_1].[Value1] OR [g_2].[Value1] IS NULL AND [a_Parent_1].[Value1] IS NULL) AND
-			CAST([c_1].[ChildID] AS Float) >= (
-				SELECT
-					AVG([c_2].[ChildID])
-				FROM
-					[Child] [c_2]
-						LEFT JOIN [Parent] [a_Parent_2] ON [c_2].[ParentID] = [a_Parent_2].[ParentID]
-				WHERE
-					([g_2].[ParentID] = [a_Parent_2].[ParentID] OR [g_2].[ParentID] IS NULL AND [a_Parent_2].[ParentID] IS NULL) AND
-					([g_2].[Value1] = [a_Parent_2].[Value1] OR [g_2].[Value1] IS NULL AND [a_Parent_2].[Value1] IS NULL)
-			)
+			CAST([c_1].[ChildID] AS Float) >= [g_2].[Average]
 	)
 FROM
 	(
-		SELECT DISTINCT
+		SELECT
 			[a_Parent].[ParentID],
-			[a_Parent].[Value1]
+			[a_Parent].[Value1],
+			AVG([g_1].[ChildID]) as [Average]
 		FROM
 			[Child] [g_1]
 				LEFT JOIN [Parent] [a_Parent] ON [g_1].[ParentID] = [a_Parent].[ParentID]
+		GROUP BY
+			[a_Parent].[ParentID],
+			[a_Parent].[Value1]
 	) [g_2]
 
 -- SQLite.Classic SQLite
@@ -304,22 +328,19 @@ SELECT
 			[Parent] [p]
 		WHERE
 			[g_2].[ParentID] = [p].[ParentID] AND ([g_2].[Value1] = [p].[Value1] OR [g_2].[Value1] IS NULL AND [p].[Value1] IS NULL) AND
-			CAST([p].[ParentID] AS Float) >= (
-				SELECT
-					AVG([p_1].[ParentID])
-				FROM
-					[Parent] [p_1]
-				WHERE
-					[g_2].[ParentID] = [p_1].[ParentID] AND ([g_2].[Value1] = [p_1].[Value1] OR [g_2].[Value1] IS NULL AND [p_1].[Value1] IS NULL)
-			)
+			CAST([p].[ParentID] AS Float) >= [g_2].[Average]
 	)
 FROM
 	(
-		SELECT DISTINCT
+		SELECT
 			[g_1].[ParentID],
-			[g_1].[Value1]
+			[g_1].[Value1],
+			AVG([g_1].[ParentID]) as [Average]
 		FROM
 			[Parent] [g_1]
+		GROUP BY
+			[g_1].[ParentID],
+			[g_1].[Value1]
 	) [g_2]
 
 -- SQLite.Classic SQLite
@@ -333,23 +354,18 @@ SELECT
 				LEFT JOIN [Patient] [pt_1] ON [pt_1].[PersonID] = [p].[PersonID]
 		WHERE
 			([g_2].[PersonID] = [pt_1].[PersonID] OR [g_2].[PersonID] IS NULL AND [pt_1].[PersonID] IS NULL) AND
-			CAST([p].[PersonID] AS Float) >= (
-				SELECT
-					AVG([p_1].[PersonID])
-				FROM
-					[Person] [p_1]
-						LEFT JOIN [Patient] [pt_2] ON [pt_2].[PersonID] = [p_1].[PersonID]
-				WHERE
-					[g_2].[PersonID] = [pt_2].[PersonID] OR [g_2].[PersonID] IS NULL AND [pt_2].[PersonID] IS NULL
-			)
+			CAST([p].[PersonID] AS Float) >= [g_2].[Average]
 	)
 FROM
 	(
-		SELECT DISTINCT
-			[pt].[PersonID]
+		SELECT
+			[pt].[PersonID],
+			AVG([g_1].[PersonID]) as [Average]
 		FROM
 			[Person] [g_1]
 				LEFT JOIN [Patient] [pt] ON [pt].[PersonID] = [g_1].[PersonID]
+		GROUP BY
+			[pt].[PersonID]
 	) [g_2]
 
 -- SQLite.Classic SQLite
@@ -363,23 +379,18 @@ SELECT
 				LEFT JOIN [Patient] [pt_1] ON [p].[PersonID] = [pt_1].[PersonID]
 		WHERE
 			([g_2].[PersonID] = [pt_1].[PersonID] OR [g_2].[PersonID] IS NULL AND [pt_1].[PersonID] IS NULL) AND
-			CAST([p].[PersonID] AS Float) >= (
-				SELECT
-					AVG([p_1].[PersonID])
-				FROM
-					[Person] [p_1]
-						LEFT JOIN [Patient] [pt_2] ON [p_1].[PersonID] = [pt_2].[PersonID]
-				WHERE
-					[g_2].[PersonID] = [pt_2].[PersonID] OR [g_2].[PersonID] IS NULL AND [pt_2].[PersonID] IS NULL
-			)
+			CAST([p].[PersonID] AS Float) >= [g_2].[Average]
 	)
 FROM
 	(
-		SELECT DISTINCT
-			[pt].[PersonID]
+		SELECT
+			[pt].[PersonID],
+			AVG([g_1].[PersonID]) as [Average]
 		FROM
 			[Person] [g_1]
 				LEFT JOIN [Patient] [pt] ON [g_1].[PersonID] = [pt].[PersonID]
+		GROUP BY
+			[pt].[PersonID]
 	) [g_2]
 
 -- SQLite.Classic SQLite
@@ -393,22 +404,17 @@ SELECT
 				LEFT JOIN [Patient] [pt_1] ON [pt_1].[PersonID] = [p].[PersonID]
 		WHERE
 			([g_2].[PersonID] = [pt_1].[PersonID] OR [g_2].[PersonID] IS NULL AND [pt_1].[PersonID] IS NULL) AND
-			CAST([p].[PersonID] AS Float) >= (
-				SELECT
-					AVG([p_1].[PersonID])
-				FROM
-					[Person] [p_1]
-						LEFT JOIN [Patient] [pt_2] ON [pt_2].[PersonID] = [p_1].[PersonID]
-				WHERE
-					[g_2].[PersonID] = [pt_2].[PersonID] OR [g_2].[PersonID] IS NULL AND [pt_2].[PersonID] IS NULL
-			)
+			CAST([p].[PersonID] AS Float) >= [g_2].[Average]
 	)
 FROM
 	(
-		SELECT DISTINCT
-			[pt].[PersonID]
+		SELECT
+			[pt].[PersonID],
+			AVG([g_1].[PersonID]) as [Average]
 		FROM
 			[Person] [g_1]
 				LEFT JOIN [Patient] [pt] ON [pt].[PersonID] = [g_1].[PersonID]
+		GROUP BY
+			[pt].[PersonID]
 	) [g_2]
 
