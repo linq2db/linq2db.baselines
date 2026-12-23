@@ -1,31 +1,27 @@
 ﻿-- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
 SELECT
-	r_1."Id",
-	r_1."RowNumber",
-	r_1."NullableRowNumber",
-	r_1."Shifted",
-	r_1."IsHighestId",
-	r_1."LegacyRowNumber"
+	r."Id",
+	r."RowNumber"::Int,
+	r."RowNumber",
+	CASE
+		WHEN r."Id" IS NULL THEN NULL
+		ELSE r."RowNumber" + 100
+	END,
+	CASE
+		WHEN r."Id" IS NULL THEN NULL
+		ELSE r."RowNumber" = 1
+	END,
+	r."LegacyRowNumber"::Int
 FROM
 	"WindowFunctionTestEntity" t_1
 		LEFT JOIN (
 			SELECT
-				r."Id",
-				r."RowNumber"::Int as "RowNumber",
-				r."RowNumber" as "NullableRowNumber",
-				r."RowNumber" + 100 as "Shifted",
-				r."RowNumber" = 1 as "IsHighestId",
-				r."LegacyRowNumber"::Int as "LegacyRowNumber"
+				t."Id",
+				ROW_NUMBER() OVER (ORDER BY t."Id" DESC) as "RowNumber",
+				ROW_NUMBER() OVER (ORDER BY t."Id" DESC) as "LegacyRowNumber"
 			FROM
-				(
-					SELECT
-						t."Id",
-						ROW_NUMBER() OVER (ORDER BY t."Id" DESC) as "RowNumber",
-						ROW_NUMBER() OVER (ORDER BY t."Id" DESC) as "LegacyRowNumber"
-					FROM
-						"WindowFunctionTestEntity" t
-				) r
-		) r_1 ON r_1."Id" = t_1."Id"
+				"WindowFunctionTestEntity" t
+		) r ON r."Id" = t_1."Id"
 WHERE
 	Floor(t_1."Id"::decimal % 2)::Int = 0
 
