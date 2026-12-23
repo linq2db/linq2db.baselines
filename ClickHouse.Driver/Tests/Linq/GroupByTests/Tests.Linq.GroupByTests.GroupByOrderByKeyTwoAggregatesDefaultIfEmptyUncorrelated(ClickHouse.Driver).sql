@@ -1,0 +1,37 @@
+﻿-- ClickHouse.Driver ClickHouse
+SELECT
+	p.ParentID,
+	g_2.Min_1,
+	g_2.Max_1
+FROM
+	Parent p
+		LEFT JOIN (
+			SELECT
+				minOrNull(g_1.GrandChildID) as Min_1,
+				maxOrNull(g_1.GrandChildID) as Max_1,
+				g_1.ChildID as ChildID
+			FROM
+				GrandChild g_1
+			WHERE
+				g_1.ChildID = 21
+			GROUP BY
+				g_1.ChildID
+		) g_2 ON 1=1
+ORDER BY
+	g_2.ChildID DESC
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	t1.ParentID,
+	t1.Value1
+FROM
+	Parent t1
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	t1.ParentID,
+	t1.ChildID,
+	t1.GrandChildID
+FROM
+	GrandChild t1
+
