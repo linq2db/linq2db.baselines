@@ -11,7 +11,7 @@ FROM
 		WHERE
 			x.ParentID IN (2)
 	) m_1
-		INNER JOIN GrandChild d ON m_1.Key_1 = d.ChildID OR m_1.Key_1 IS NULL AND d.ChildID IS NULL
+		INNER JOIN GrandChild d ON m_1.Key_1 = d.ChildID
 WHERE
 	d.ParentID IN (2)
 
@@ -36,7 +36,7 @@ FROM
 		WHERE
 			x.ParentID IN (3)
 	) m_1
-		INNER JOIN GrandChild d ON m_1.Key_1 = d.ChildID OR m_1.Key_1 IS NULL AND d.ChildID IS NULL
+		INNER JOIN GrandChild d ON m_1.Key_1 = d.ChildID
 WHERE
 	d.ParentID IN (3)
 
