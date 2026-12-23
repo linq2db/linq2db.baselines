@@ -2,20 +2,26 @@
 SELECT
 	c_1."ChildID",
 	CASE
-		WHEN error."c1" IS NOT NULL THEN 5
+		WHEN error."c1" = 1 OR error."c2" = 1 THEN 5
 		ELSE 3
 	END,
-	error."c1"
+	CASE
+		WHEN error."c1" = 1 OR error."c2" = 1 THEN 'bad'
+		ELSE NULL
+	END
 FROM
 	"Parent" p
 		CROSS JOIN "Child" c_1
 		OUTER APPLY (
 			SELECT
 				CASE
-					WHEN c_1."ChildID" <> p."ParentID" * 10 + 1 OR DECODE(p."Value1", c_1."ParentID", 0, 1) = 1
-						THEN 'bad'
-					ELSE NULL
-				END as "c1"
+					WHEN c_1."ChildID" <> p."ParentID" * 10 + 1 THEN 1
+					ELSE 0
+				END as "c1",
+				CASE
+					WHEN DECODE(p."Value1", c_1."ParentID", 0, 1) = 1 THEN 1
+					ELSE 0
+				END as "c2"
 			FROM SYS.DUAL
 		) error
 WHERE
