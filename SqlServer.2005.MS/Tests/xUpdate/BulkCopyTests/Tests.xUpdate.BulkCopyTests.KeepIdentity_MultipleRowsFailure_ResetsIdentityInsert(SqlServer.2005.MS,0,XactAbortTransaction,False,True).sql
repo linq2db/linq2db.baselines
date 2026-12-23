@@ -8,16 +8,16 @@ INSERT INTO [BulkCopyIdentityInsertLeak]
 	[Id],
 	[Value]
 )
-SELECT 1,N''first'' UNION ALL
-SELECT 2,N''first'' UNION ALL
-SELECT 3,N''first'' UNION ALL
-SELECT 4,N''first'' UNION ALL
-SELECT 5,N''first'' UNION ALL
-SELECT 6,N''first'' UNION ALL
-SELECT 7,N''first'' UNION ALL
-SELECT 8,N''first'' UNION ALL
-SELECT 9,N''first'' UNION ALL
-SELECT 10,N''first'';
+SELECT 101,N''first'' UNION ALL
+SELECT 102,N''first'' UNION ALL
+SELECT 103,N''first'' UNION ALL
+SELECT 104,N''first'' UNION ALL
+SELECT 105,N''first'' UNION ALL
+SELECT 106,N''first'' UNION ALL
+SELECT 107,N''first'' UNION ALL
+SELECT 108,N''first'' UNION ALL
+SELECT 109,N''first'' UNION ALL
+SELECT 110,N''first'';
 SET IDENTITY_INSERT [BulkCopyIdentityInsertLeak] OFF'
 
 -- SqlServer.2005.MS SqlServer.2005
