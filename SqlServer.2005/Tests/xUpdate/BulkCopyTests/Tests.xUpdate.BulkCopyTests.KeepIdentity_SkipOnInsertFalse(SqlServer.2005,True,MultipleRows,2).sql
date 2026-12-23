@@ -14,19 +14,15 @@ VALUES
 SELECT SCOPE_IDENTITY()
 
 -- SqlServer.2005
-SET IDENTITY_INSERT [AllTypes] ON
-
--- SqlServer.2005
+EXEC sp_executesql N'SET IDENTITY_INSERT [AllTypes] ON;
 INSERT INTO [AllTypes]
 (
 	[ID],
 	[intDataType]
 )
 SELECT 13,200 UNION ALL
-SELECT 23,300
-
--- SqlServer.2005
-SET IDENTITY_INSERT [AllTypes] OFF
+SELECT 23,300;
+SET IDENTITY_INSERT [AllTypes] OFF'
 
 -- SqlServer.2005
 DECLARE @lastId Int -- Int32

@@ -1,0 +1,45 @@
+﻿-- SqlServer.2019
+INSERT INTO [KeepIdentityTarget]
+(
+	[Value]
+)
+VALUES
+(
+	1
+)
+
+-- SqlServer.2019
+SELECT TOP (2)
+	[t1].[Id],
+	[t1].[Value]
+FROM
+	[KeepIdentityTarget] [t1]
+
+-- SqlServer.2019
+EXEC sp_executesql N'SET IDENTITY_INSERT [KeepIdentityTarget] ON;
+MERGE INTO [KeepIdentityTarget] [Target]
+USING (VALUES
+	(1,20), (101,100), (201,200)
+) [Source]
+(
+	[Id],
+	[Value_1]
+)
+ON ([Target].[Id] = [Source].[Id])
+
+WHEN NOT MATCHED THEN
+INSERT
+(
+	[Id],
+	[Value]
+)
+VALUES
+(
+	[Source].[Id],
+	[Source].[Value_1]
+)
+OUTPUT
+	INSERTED.[Id]
+;
+SET IDENTITY_INSERT [KeepIdentityTarget] OFF'
+

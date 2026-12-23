@@ -1,0 +1,52 @@
+﻿-- SqlServer.2016
+INSERT INTO [KeepIdentityTarget]
+(
+	[Value]
+)
+VALUES
+(
+	1
+)
+
+-- SqlServer.2016
+SELECT TOP (2)
+	[t1].[Id],
+	[t1].[Value]
+FROM
+	[KeepIdentityTarget] [t1]
+
+-- SqlServer.2016
+EXEC sp_executesql N'SET IDENTITY_INSERT [KeepIdentityTarget] ON;
+MERGE INTO [KeepIdentityTarget] [Target]
+USING (VALUES
+	(1,20), (101,100), (201,200)
+) [Source]
+(
+	[Id],
+	[Value_1]
+)
+ON ([Target].[Id] = [Source].[Id])
+
+WHEN NOT MATCHED AND [Source].[Value_1] = 200 THEN
+INSERT
+(
+	[Id],
+	[Value]
+)
+VALUES
+(
+	[Source].[Id],
+	[Source].[Value_1]
+)
+;
+SET IDENTITY_INSERT [KeepIdentityTarget] OFF'
+
+-- SqlServer.2016
+SELECT
+	[t1].[Id],
+	[t1].[Value]
+FROM
+	[KeepIdentityTarget] [t1]
+ORDER BY
+	[t1].[Id]
+
