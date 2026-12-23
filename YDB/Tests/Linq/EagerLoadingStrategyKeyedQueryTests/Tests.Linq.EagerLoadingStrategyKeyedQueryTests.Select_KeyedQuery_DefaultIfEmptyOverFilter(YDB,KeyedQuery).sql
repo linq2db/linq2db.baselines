@@ -5,20 +5,21 @@ FROM
 	PkParent p
 
 -- YDB Ydb
+DECLARE Ids0_1 Int32
+SET     Ids0_1 = 1
+DECLARE Ids0_2 Int32
+SET     Ids0_2 = 2
+DECLARE Ids0_3 Int32
+SET     Ids0_3 = 3
+DECLARE Ids0_4 Int32
+SET     Ids0_4 = 4
+
 SELECT
-	k_1.item as item_1,
-	d.Id as Id
+	c_1.ParentId as ParentId,
+	c_1.Id as Id
 FROM
-	(VALUES
-		(1), (2), (3), (4)
-	) k_1(item)
-		LEFT JOIN (
-			SELECT
-				c_1.ParentId as ParentId,
-				c_1.Id as Id
-			FROM
-				PkChild c_1
-			WHERE
-				c_1.Id > 25
-		) d ON d.ParentId = k_1.item
+	PkChild c_1
+WHERE
+	c_1.ParentId IN ($Ids0_1, $Ids0_2, $Ids0_3, $Ids0_4) AND
+	c_1.Id > 25
 
