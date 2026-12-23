@@ -1,29 +1,25 @@
 ﻿-- ClickHouse.Octonica ClickHouse
 SELECT
-	r_1.Id,
-	r_1.c1,
-	r_1.c2,
-	r_1.Position_1
+	r.Id,
+	r.c1,
+	CASE
+		WHEN r.Id IS NULL THEN NULL
+		ELSE r.c1 = toInt64(1)
+	END,
+	CASE
+		WHEN r.Id IS NULL THEN NULL
+		WHEN r.c1 = toInt64(1) THEN 'top'
+		ELSE 'other'
+	END
 FROM
 	WindowFunctionTestEntity t_1
 		LEFT JOIN (
 			SELECT
-				r.Id as Id,
-				r.c1 as c1,
-				r.c1 = toInt64(1) as c2,
-				CASE
-					WHEN r.c1 = toInt64(1) THEN 'top'
-					ELSE 'other'
-				END as Position_1
+				t.Id as Id,
+				toInt64(ROW_NUMBER() OVER (ORDER BY t.Id DESC)) as c1
 			FROM
-				(
-					SELECT
-						t.Id as Id,
-						toInt64(ROW_NUMBER() OVER (ORDER BY t.Id DESC)) as c1
-					FROM
-						WindowFunctionTestEntity t
-				) r
-		) r_1 ON r_1.Id = t_1.Id
+				WindowFunctionTestEntity t
+		) r ON r.Id = t_1.Id
 WHERE
 	t_1.Id % 2 = 0
 
