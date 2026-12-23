@@ -29,7 +29,7 @@ FROM
 SELECT
 	(
 		SELECT TOP 1
-			IIF([a_EmailAdminAssociations].[EmailId] IS NULL, NULL, 1)
+			1
 		FROM
 			[NestedAssocEmailAdmin] [a_EmailAdminAssociations]
 		WHERE
