@@ -5,19 +5,25 @@ SET
 	("Status", "ErrorMessage") = (
 		SELECT
 			CASE
-				WHEN error."c1" IS NOT NULL THEN 1
+				WHEN error."c1" = 1 OR error."c2" = 1 THEN 1
 				ELSE 2
 			END,
-			error."c1"
+			CASE
+				WHEN error."c1" = 1 OR error."c2" = 1 THEN 'bad'
+				ELSE NULL
+			END
 		FROM
 			"RowUpdateCheck" t1
 				OUTER APPLY (
 					SELECT
 						CASE
-							WHEN DECODE(t1."Field1", d."Field1", 0, 1) = 1 OR DECODE(t1."Field2", d."Field2", 0, 1) = 1
-								THEN 'bad'
-							ELSE NULL
-						END as "c1"
+							WHEN DECODE(t1."Field1", d."Field1", 0, 1) = 1 THEN 1
+							ELSE 0
+						END as "c1",
+						CASE
+							WHEN DECODE(t1."Field2", d."Field2", 0, 1) = 1 THEN 1
+							ELSE 0
+						END as "c2"
 					FROM SYS.DUAL
 				) error
 	)
