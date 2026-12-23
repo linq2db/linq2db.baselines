@@ -95,7 +95,7 @@ FROM
 	[Parent] [p]
 		OUTER APPLY (
 			SELECT
-				[t1].[ChildID] as [x]
+				[t1].[ChildID]
 			FROM
 				(
 					SELECT
@@ -111,7 +111,7 @@ FROM
 					) [t1]
 		) [x_1]
 ORDER BY
-	[x_1].[x],
+	[x_1].[ChildID],
 	[p].[ParentID]
 
 -- SqlCe
@@ -184,7 +184,7 @@ FROM
 	[Parent] [p]
 		OUTER APPLY (
 			SELECT
-				[t1].[ChildID] as [x]
+				[t1].[ChildID]
 			FROM
 				(
 					SELECT
@@ -200,7 +200,7 @@ FROM
 					) [t1]
 		) [x_1]
 WHERE
-	[x_1].[x] IS NULL
+	[x_1].[ChildID] IS NULL
 
 -- SqlCe
 SELECT
@@ -269,14 +269,14 @@ SELECT
 SELECT
 	[p].[ParentID],
 	CASE
-		WHEN [x_1].[x] IS NOT NULL THEN 'a'
+		WHEN [x_1].[ChildID] IS NOT NULL THEN 'a'
 		ELSE 'b'
 	END
 FROM
 	[Parent] [p]
 		OUTER APPLY (
 			SELECT
-				[t1].[ChildID] as [x]
+				[t1].[ChildID]
 			FROM
 				(
 					SELECT
