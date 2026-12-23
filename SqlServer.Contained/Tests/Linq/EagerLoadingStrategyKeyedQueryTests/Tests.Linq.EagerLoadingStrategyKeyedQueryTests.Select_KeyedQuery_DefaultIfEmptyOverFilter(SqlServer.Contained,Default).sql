@@ -4,7 +4,9 @@ SELECT
 	[d].[Id]
 FROM
 	[PkParent] [m_1]
-		LEFT JOIN [PkChild] [d] ON [d].[ParentId] = [m_1].[Id] AND [d].[Id] > 25
+		INNER JOIN [PkChild] [d] ON [d].[ParentId] = [m_1].[Id]
+WHERE
+	[d].[Id] > 25
 
 -- SqlServer.Contained SqlServer.2025
 SELECT
