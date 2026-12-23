@@ -1,12 +1,12 @@
 ﻿-- SqlServer.2022.MS SqlServer.2022
 SELECT
 	[c_1].[ChildID],
-	IIF([x_1].[c1] IS NULL, NULL, [x_1].[ParentID])
+	IIF([x_1].[IsOne] IS NULL, NULL, [x_1].[ParentID])
 FROM
 	[Child] [c_1]
 		LEFT JOIN (
 			SELECT
-				IIF([x].[Value1] = 1, 1, 0) as [c1],
+				IIF([x].[Value1] = 1, 1, 0) as [IsOne],
 				[x].[ParentID]
 			FROM
 				[Parent] [x]
