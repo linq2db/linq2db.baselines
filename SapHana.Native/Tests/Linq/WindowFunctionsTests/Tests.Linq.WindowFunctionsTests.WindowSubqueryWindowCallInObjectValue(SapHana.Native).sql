@@ -7,12 +7,12 @@ FROM
 	"WindowFunctionTestEntity" "t"
 		LEFT JOIN (
 			SELECT
+				"r"."Id",
 				CASE
 					WHEN "r"."Id" > 0 THEN 1
 					ELSE 0
 				END as "Ranking",
-				ROW_NUMBER() OVER (ORDER BY "r"."Id" DESC) as "RowNumber",
-				"r"."Id"
+				ROW_NUMBER() OVER (ORDER BY "r"."Id" DESC) as "RowNumber"
 			FROM
 				"WindowFunctionTestEntity" "r"
 		) "r_1" ON "r_1"."Id" = "t"."Id"
