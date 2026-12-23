@@ -18,5 +18,7 @@ FROM
 		SELECT 3
 		UNION ALL
 		SELECT 4) `k_1`
-		LEFT JOIN `PkChild` `d` ON `d`.`ParentId` = `k_1`.`item` AND `d`.`Id` > 25
+		INNER JOIN `PkChild` `d` ON `d`.`ParentId` = `k_1`.`item`
+WHERE
+	`d`.`Id` > 25
 
