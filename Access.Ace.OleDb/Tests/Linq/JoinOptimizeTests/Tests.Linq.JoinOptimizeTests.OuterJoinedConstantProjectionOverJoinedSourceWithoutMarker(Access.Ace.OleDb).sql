@@ -36,11 +36,24 @@ FROM
 	[Child] [c_1]
 		LEFT JOIN (
 			SELECT
-				IIF([v].[ChildID] IS NULL, NULL, 5) as [V],
-				[v].[ChildID]
+				IIF([sub].[c1] IS NULL, NULL, 5) as [V],
+				[sub].[ChildID]
 			FROM
-				[GrandChild] [v]
-					INNER JOIN [Parent] [p] ON ([v].[ParentID] = [p].[ParentID])
+				(
+					SELECT
+						[v].[ParentID],
+						[m_1].[c1],
+						[v].[ChildID]
+					FROM
+						[GrandChild] [v],
+						(
+							SELECT DISTINCT
+								1 as [c1]
+							FROM
+								[GrandChild] [g_1]
+						) [m_1]
+				) [sub]
+					INNER JOIN [Parent] [p] ON ([sub].[ParentID] = [p].[ParentID])
 		) [v_1] ON ([v_1].[ChildID] = [c_1].[ChildID] OR [v_1].[ChildID] = -1)
 
 -- Access.Ace.OleDb AccessOleDb

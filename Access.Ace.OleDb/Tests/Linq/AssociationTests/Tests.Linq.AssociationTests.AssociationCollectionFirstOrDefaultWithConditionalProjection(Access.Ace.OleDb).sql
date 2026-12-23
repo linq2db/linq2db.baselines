@@ -2,7 +2,7 @@
 SELECT
 	(
 		SELECT TOP 1
-			IIF([a_Metrics].[RequestId] IS NULL, NULL, [a_Metrics].[Value] IS NOT NULL)
+			[a_Metrics].[Value] IS NOT NULL
 		FROM
 			[RequestMetricRow] [a_Metrics]
 		WHERE
