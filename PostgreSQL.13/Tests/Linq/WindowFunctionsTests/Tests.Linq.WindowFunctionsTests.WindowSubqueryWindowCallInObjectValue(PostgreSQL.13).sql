@@ -1,20 +1,22 @@
 ﻿-- PostgreSQL.13 PostgreSQL12
 SELECT
-	r_1."Id",
-	r_1."Ranking",
-	r_1."RowNumber"
+	r."Id",
+	CASE
+		WHEN r."Id" IS NULL THEN NULL
+		ELSE r."Id" > 0
+	END,
+	r."RowNumber"
 FROM
-	"WindowFunctionTestEntity" t
+	"WindowFunctionTestEntity" t_1
 		LEFT JOIN (
 			SELECT
-				r."Id" > 0 as "Ranking",
-				ROW_NUMBER() OVER (ORDER BY r."Id" DESC) as "RowNumber",
-				r."Id"
+				t."Id",
+				ROW_NUMBER() OVER (ORDER BY t."Id" DESC) as "RowNumber"
 			FROM
-				"WindowFunctionTestEntity" r
-		) r_1 ON r_1."Id" = t."Id"
+				"WindowFunctionTestEntity" t
+		) r ON r."Id" = t_1."Id"
 WHERE
-	Floor(t."Id"::decimal % 2)::Int = 0
+	Floor(t_1."Id"::decimal % 2)::Int = 0
 
 -- PostgreSQL.13 PostgreSQL12
 SELECT
