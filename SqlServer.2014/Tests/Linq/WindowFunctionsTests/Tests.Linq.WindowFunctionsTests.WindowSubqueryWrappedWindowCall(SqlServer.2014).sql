@@ -1,31 +1,26 @@
 ﻿-- SqlServer.2014
 SELECT
-	[r_1].[Id],
-	[r_1].[RowNumber],
-	[r_1].[NullableRowNumber],
-	[r_1].[Shifted],
-	[r_1].[IsHighestId],
-	[r_1].[LegacyRowNumber]
+	[r].[Id],
+	CAST([r].[RowNumber] AS Int),
+	[r].[RowNumber],
+	IIF([r].[Id] IS NULL, NULL, [r].[RowNumber] + 100),
+	CASE
+		WHEN [r].[Id] IS NULL THEN NULL
+		WHEN [r].[RowNumber] = 1 THEN 1
+		WHEN [r].[RowNumber] <> 1 THEN 0
+		ELSE NULL
+	END,
+	CAST([r].[LegacyRowNumber] AS Int)
 FROM
 	[WindowFunctionTestEntity] [t_1]
 		LEFT JOIN (
 			SELECT
-				[r].[Id],
-				CAST([r].[RowNumber] AS Int) as [RowNumber],
-				[r].[RowNumber] as [NullableRowNumber],
-				[r].[RowNumber] + 100 as [Shifted],
-				IIF([r].[RowNumber] = 1, 1, 0) as [IsHighestId],
-				CAST([r].[LegacyRowNumber] AS Int) as [LegacyRowNumber]
+				[t].[Id],
+				ROW_NUMBER() OVER (ORDER BY [t].[Id] DESC) as [RowNumber],
+				ROW_NUMBER() OVER (ORDER BY [t].[Id] DESC) as [LegacyRowNumber]
 			FROM
-				(
-					SELECT
-						[t].[Id],
-						ROW_NUMBER() OVER (ORDER BY [t].[Id] DESC) as [RowNumber],
-						ROW_NUMBER() OVER (ORDER BY [t].[Id] DESC) as [LegacyRowNumber]
-					FROM
-						[WindowFunctionTestEntity] [t]
-				) [r]
-		) [r_1] ON [r_1].[Id] = [t_1].[Id]
+				[WindowFunctionTestEntity] [t]
+		) [r] ON [r].[Id] = [t_1].[Id]
 WHERE
 	[t_1].[Id] % 2 = 0
 
