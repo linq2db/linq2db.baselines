@@ -6,16 +6,16 @@ INSERT INTO [BulkCopyIdentityInsertLeak]
 	[Value]
 )
 VALUES
-(1,N''first''),
-(2,N''first''),
-(3,N''first''),
-(4,N''first''),
-(5,N''first''),
-(6,N''first''),
-(7,N''first''),
-(8,N''first''),
-(9,N''first''),
-(10,N''first'');
+(101,N''first''),
+(102,N''first''),
+(103,N''first''),
+(104,N''first''),
+(105,N''first''),
+(106,N''first''),
+(107,N''first''),
+(108,N''first''),
+(109,N''first''),
+(110,N''first'');
 SET IDENTITY_INSERT [BulkCopyIdentityInsertLeak] OFF'
 
 -- SqlServer.CS SqlServer.2025
