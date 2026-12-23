@@ -2,7 +2,7 @@
 SELECT
 	[c_1].[Id],
 	[c_1].[LocationId],
-	[subcc].[CountCondoCategories] as [CategoriesCount],
+	[subcc].[CountCondoCategories],
 	[subct].[TagsCount],
 	[l].[LocationName],
 	[l].[Id] as [LocationId_1]
