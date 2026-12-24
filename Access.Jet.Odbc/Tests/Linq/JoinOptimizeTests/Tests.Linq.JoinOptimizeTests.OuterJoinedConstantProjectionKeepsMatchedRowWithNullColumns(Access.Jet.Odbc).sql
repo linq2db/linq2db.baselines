@@ -6,24 +6,11 @@ FROM
 	[Parent] [p]
 		LEFT JOIN (
 			SELECT
-				IIF([sub].[c1] IS NULL, NULL, 5) as [V],
-				[sub].[B]
+				IIF([ch].[ParentID] IS NULL, NULL, 5) as [V],
+				[v].[B]
 			FROM
-				(
-					SELECT
-						[v].[A],
-						[m_1].[c1],
-						[v].[B]
-					FROM
-						[NullableOnlyRow] [v],
-						(
-							SELECT DISTINCT
-								1 as [c1]
-							FROM
-								[NullableOnlyRow] [n]
-						) [m_1]
-				) [sub]
-					INNER JOIN [Child] [ch] ON ([sub].[A] = [ch].[ChildID])
+				[NullableOnlyRow] [v]
+					INNER JOIN [Child] [ch] ON ([v].[A] = [ch].[ChildID])
 		) [v_1] ON ([v_1].[B] = [p].[ParentID] OR [p].[ParentID] = 1)
 
 -- Access.Jet.Odbc AccessODBC
