@@ -14,9 +14,9 @@ FROM
 				1 as "not_null"
 			FROM
 				(
-					SELECT a_Color."Name" AS "ColorName", a_Color."Name" AS "ColorName0", a_Style."Name" AS "StyleName" FROM sys.dual
+					SELECT a_Color."Name" AS "ColorName", a_Style."Name" AS "StyleName" FROM sys.dual
 					UNION ALL
-					SELECT NULL, NULL, a_Style."Name" FROM sys.dual) it
+					SELECT NULL, a_Style."Name" FROM sys.dual) it
 		) it_1
 WHERE
 	it_1."ColorName" = 'Red'
