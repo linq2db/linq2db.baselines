@@ -1,0 +1,23 @@
+﻿-- SqlServer.2014.MS SqlServer.2014
+UPDATE
+	[d]
+SET
+	[d].[V] = [v_1].[v]
+FROM
+	[OuterJoinedConstantTarget] [d]
+		LEFT JOIN (
+			SELECT
+				5 as [v],
+				[v].[B]
+			FROM
+				[NullableOnlyRow] [v]
+		) [v_1] ON [v_1].[B] = [d].[Id] OR [v_1].[B] IS NULL AND [d].[Id] = 1
+
+-- SqlServer.2014.MS SqlServer.2014
+SELECT
+	[d].[V]
+FROM
+	[OuterJoinedConstantTarget] [d]
+ORDER BY
+	[d].[Id]
+
