@@ -1,14 +1,31 @@
 ﻿-- SQLite.Classic.MPM SQLite.Classic SQLite
 SELECT
-	[g_2].[Key_1],
-	[g_2].[Key_1]
+	[g_1].[Value1],
+	[g_1].[Value1]
+FROM
+	[Parent] [g_1]
+GROUP BY
+	[g_1].[Value1]
+
+-- SQLite.Classic.MPM SQLite.Classic SQLite
+SELECT
+	[k_1].[item],
+	[d].[ParentID],
+	[d].[Value1]
 FROM
 	(
-		SELECT DISTINCT
-			[g_1].[Value1] as [Key_1]
-		FROM
-			[Parent] [g_1]
-	) [g_2]
+		SELECT NULL [item] WHERE 1 = 0
+		UNION ALL
+		VALUES
+			(NULL), (1), (3), (5), (6)
+		) [k_1]
+		INNER JOIN [Parent] [d] ON [k_1].[item] = [d].[Value1] OR [k_1].[item] IS NULL AND [d].[Value1] IS NULL
+
+-- SQLite.Classic.MPM SQLite.Classic SQLite
+SELECT DISTINCT
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
 
 -- SQLite.Classic.MPM SQLite.Classic SQLite
 SELECT

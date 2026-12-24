@@ -7,20 +7,18 @@ FROM
 -- SqlServer.2025.MS SqlServer.2025
 SELECT
 	[k_1].[item],
-	[d_1].[Key_1],
-	[d_1].[Key_1]
+	[d].[Key_1],
+	[d].[Key_1]
 FROM
 	(VALUES
 		(1), (2), (3), (4), (5), (6), (7)
 	) [k_1]([item])
-		CROSS APPLY (
+		INNER JOIN (
 			SELECT DISTINCT
-				[d].[ParentID] as [Key_1]
+				[g_1].[ParentID] as [Key_1]
 			FROM
-				[Child] [d]
-			WHERE
-				[d].[ParentID] = [k_1].[item]
-		) [d_1]
+				[Child] [g_1]
+		) [d] ON [d].[Key_1] = [k_1].[item]
 
 -- SqlServer.2025.MS SqlServer.2025
 SELECT
