@@ -1,0 +1,29 @@
+﻿-- PostgreSQL.9.2 PostgreSQL
+SELECT
+	m_1."Code",
+	d_1."Id"
+FROM
+	(
+		SELECT DISTINCT
+			p."Code"
+		FROM
+			"NullKeyStringParent" p
+	) m_1
+		INNER JOIN (
+			SELECT
+				d."Id",
+				ROW_NUMBER() OVER (PARTITION BY d."ParentCode" ORDER BY d."Id") as rn,
+				d."ParentCode"
+			FROM
+				"NullKeyStringChild" d
+		) d_1 ON d_1."ParentCode" = m_1."Code" AND d_1.rn <= 2
+ORDER BY
+	d_1."Id"
+
+-- PostgreSQL.9.2 PostgreSQL
+SELECT
+	p."Id",
+	p."Code"
+FROM
+	"NullKeyStringParent" p
+

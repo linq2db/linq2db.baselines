@@ -31,3 +31,36 @@ FROM
 WHERE
 	[x].[Nullable] < @big
 
+-- Access.LibRed.Mdb Access.LibRed AccessLibRed
+DECLARE @limit  -- Double
+SET     @limit = 3.5
+
+SELECT
+	COUNT(*)
+FROM
+	[NumberWideningTable] [x]
+WHERE
+	@limit > [x].[Nullable]
+
+-- Access.LibRed.Mdb Access.LibRed AccessLibRed
+DECLARE @dlimit Decimal(2, 1)
+SET     @dlimit = 3.5
+
+SELECT
+	COUNT(*)
+FROM
+	[NumberWideningTable] [x]
+WHERE
+	@dlimit > [x].[Nullable]
+
+-- Access.LibRed.Mdb Access.LibRed AccessLibRed
+DECLARE @big  -- Int64
+SET     @big = 5000000000
+
+SELECT
+	COUNT(*)
+FROM
+	[NumberWideningTable] [x]
+WHERE
+	@big > [x].[Nullable]
+

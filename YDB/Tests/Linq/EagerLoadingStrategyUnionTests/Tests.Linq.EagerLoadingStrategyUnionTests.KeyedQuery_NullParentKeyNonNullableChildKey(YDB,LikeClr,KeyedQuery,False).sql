@@ -1,19 +1,19 @@
 ﻿-- YDB Ydb
 SELECT
-	p.Id as Id,
-	p.`Key` as Key_1
+	p.ParentID as ParentID,
+	p.Value1 as Value1
 FROM
-	NullKeyParent p
+	Parent p
 
 -- YDB Ydb
 SELECT
 	k_1.item as item_1,
-	d.Id as Id
+	d.ChildID as ChildID
 FROM
 	(VALUES
-		(NULL), (1), (3)
+		(NULL), (1), (3), (5), (6)
 	) k_1(item)
-		CROSS JOIN NullKeyIntChild d
+		CROSS JOIN Child d
 WHERE
-	d.ParentKey = k_1.item
+	d.ParentID = k_1.item
 

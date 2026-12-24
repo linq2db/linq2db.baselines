@@ -1,9 +1,9 @@
 ﻿-- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
 SELECT
-	p."Id",
-	p."Key"
+	p."ParentID",
+	p."Value1"
 FROM
-	"NullKeyParent" p
+	"Parent" p
 
 -- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
 SELECT
@@ -12,5 +12,5 @@ SELECT
 FROM
 	"NullKeyChild" c_1
 WHERE
-	c_1."ParentKey" IN (NULL, 1, 3)
+	c_1."ParentKey" IN (NULL, 1, 3, 5, 6)
 

@@ -1,0 +1,20 @@
+﻿-- Firebird.4 Firebird4
+SELECT
+	"m_1"."Value1",
+	"d"."ChildID"
+FROM
+	(
+		SELECT DISTINCT
+			"p"."Value1"
+		FROM
+			"Parent" "p"
+	) "m_1"
+		INNER JOIN "Child" "d" ON "d"."ParentID" = "m_1"."Value1"
+
+-- Firebird.4 Firebird4
+SELECT
+	"p"."ParentID",
+	"p"."Value1"
+FROM
+	"Parent" "p"
+

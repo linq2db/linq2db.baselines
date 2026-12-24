@@ -1,9 +1,9 @@
 ﻿-- SQLite.Classic SQLite
 SELECT
-	[p].[Id],
-	[p].[Key]
+	[p].[ParentID],
+	[p].[Value1]
 FROM
-	[NullKeyParent] [p]
+	[Parent] [p]
 
 -- SQLite.Classic SQLite
 SELECT
@@ -12,5 +12,5 @@ SELECT
 FROM
 	[NullKeyChild] [c_1]
 WHERE
-	([c_1].[ParentKey] IN (1, 3) OR [c_1].[ParentKey] IS NULL)
+	([c_1].[ParentKey] IN (1, 3, 5, 6) OR [c_1].[ParentKey] IS NULL)
 
