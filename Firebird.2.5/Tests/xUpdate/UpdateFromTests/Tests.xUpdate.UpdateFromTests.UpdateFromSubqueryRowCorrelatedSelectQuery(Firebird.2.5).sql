@@ -10,10 +10,7 @@ SET
 				ELSE 3
 			END
 		FROM
-			"UpdateRowDiagnostic" "d_1"
-				LEFT JOIN "UpdateRowCheck" "t2" ON 1=1
-		WHERE
-			"d_1"."Status" = 0 AND "UpdateRowDiagnostic"."Id" = "d_1"."Id"
+			"UpdateRowCheck" "t1"
 	),
 	"ErrorMessage" = (
 		SELECT
@@ -23,10 +20,7 @@ SET
 				ELSE NULL
 			END
 		FROM
-			"UpdateRowDiagnostic" "d_2"
-				LEFT JOIN "UpdateRowCheck" "t3" ON 1=1
-		WHERE
-			"d_2"."Status" = 0 AND "UpdateRowDiagnostic"."Id" = "d_2"."Id"
+			"UpdateRowCheck" "t2"
 	)
 WHERE
 	"d"."Status" = 0
