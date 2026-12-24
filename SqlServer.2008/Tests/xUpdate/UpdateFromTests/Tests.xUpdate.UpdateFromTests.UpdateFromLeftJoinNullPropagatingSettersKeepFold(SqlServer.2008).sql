@@ -1,0 +1,22 @@
+﻿-- SqlServer.2008
+UPDATE
+	[x]
+SET
+	[x].[FirstName] = [a].[FirstName],
+	[x].[LastName] = Upper([a].[FirstName])
+FROM
+	[UpdateSubquerySourceTable] [x]
+		LEFT JOIN [UpdateSubquerySourceTable] [a] ON [a].[Id] = [x].[Id] + 1
+WHERE
+	[x].[Id] = 1 OR [x].[Id] = 3
+
+-- SqlServer.2008
+SELECT
+	[t1].[Id],
+	[t1].[FirstName],
+	[t1].[LastName]
+FROM
+	[UpdateSubquerySourceTable] [t1]
+ORDER BY
+	[t1].[Id]
+
