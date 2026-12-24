@@ -1,0 +1,18 @@
+﻿-- Oracle.11.Managed Oracle11
+DECLARE @ChildID Int32
+SET     @ChildID = 10
+
+SELECT DISTINCT
+	MOD(c_1."ChildID", :ChildID)
+FROM
+	"Child" c_1
+
+-- Oracle.11.Managed Oracle11
+DECLARE @K Int32
+SET     @K = 10
+
+SELECT DISTINCT
+	MOD(c_1."ChildID", :K)
+FROM
+	"Child" c_1
+
