@@ -5,31 +5,21 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			[t2].[Key_1]
+			[t1].[Key_1]
 		FROM
 			(
-				SELECT
-					[r].[Key_1]
+				SELECT DISTINCT
+					[r].[ParentID] as [Key_1]
 				FROM
-					(
-						SELECT DISTINCT
-							[g_1].[ParentID] as [Key_1]
-						FROM
-							[Child] [g_1]
-					) [r]
+					[Child] [r]
 				UNION ALL
-				SELECT
-					[t1].[Key_1]
+				SELECT DISTINCT
+					[g_1].[ParentID] as [Key_1]
 				FROM
-					(
-						SELECT DISTINCT
-							[g_2].[ParentID] as [Key_1]
-						FROM
-							[Child] [g_2]
-					) [t1]
-			) [t2]
+					[Child] [g_1]
+			) [t1]
 		WHERE
-			Abs([t2].[Key_1]) < 3
+			Abs([t1].[Key_1]) < 3
 	) [m_1]
 		INNER JOIN [Child] [d] ON (
 			SELECT
@@ -46,25 +36,15 @@ SELECT
 	[r_1].[Key_1]
 FROM
 	(
-		SELECT
-			[r].[Key_1]
+		SELECT DISTINCT
+			[r].[ParentID] as [Key_1]
 		FROM
-			(
-				SELECT DISTINCT
-					[g_1].[ParentID] as [Key_1]
-				FROM
-					[Child] [g_1]
-			) [r]
+			[Child] [r]
 		UNION ALL
-		SELECT
-			[t1].[Key_1]
+		SELECT DISTINCT
+			[g_1].[ParentID] as [Key_1]
 		FROM
-			(
-				SELECT DISTINCT
-					[g_2].[ParentID] as [Key_1]
-				FROM
-					[Child] [g_2]
-			) [t1]
+			[Child] [g_1]
 	) [r_1]
 WHERE
 	Abs([r_1].[Key_1]) < 3
