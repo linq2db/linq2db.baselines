@@ -1,0 +1,15 @@
+﻿-- PostgreSQL.9.3 PostgreSQL
+SELECT
+	1,
+	COUNT(*),
+	MAX(g_1."ChildID")
+FROM
+	"Child" g_1
+
+-- PostgreSQL.9.3 PostgreSQL
+SELECT
+	t1."ParentID",
+	t1."ChildID"
+FROM
+	"Child" t1
+
