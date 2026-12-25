@@ -1,0 +1,18 @@
+﻿-- DuckDB
+SELECT
+	x.Id
+FROM
+	FractionalRate x
+WHERE
+	CAST(CAST(Floor(x.Usd) AS INTEGER) AS DOUBLE) > 10.199999999999999
+
+-- DuckDB
+SELECT
+	CAST(CAST(Floor(x.Usd) AS INTEGER) AS DOUBLE) / 4,
+	CAST(CAST(Floor(x.Usd) AS INTEGER) AS VARCHAR)
+FROM
+	FractionalRate x
+WHERE
+	x.Id = 1
+LIMIT 2
+
