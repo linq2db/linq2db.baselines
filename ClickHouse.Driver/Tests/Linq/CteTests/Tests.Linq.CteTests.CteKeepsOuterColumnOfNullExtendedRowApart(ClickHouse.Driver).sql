@@ -1,0 +1,37 @@
+﻿-- ClickHouse.Driver ClickHouse
+WITH CTE_1 AS
+(
+	SELECT DISTINCT
+		t1.ParentID as ParentID,
+		CASE
+			WHEN c_1.ChildID IS NOT NULL THEN t1.ParentID
+			ELSE NULL
+		END as ChildParentID,
+		c_1.ChildID as ChildID
+	FROM
+		Parent t1
+			LEFT JOIN Child c_1 ON c_1.ParentID = t1.ParentID AND c_1.ChildID > 30
+)
+SELECT
+	r.ParentID,
+	r.ChildParentID,
+	r.ChildID
+FROM
+	CTE_1 r
+WHERE
+	r.ParentID > 0
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	t1.ParentID,
+	t1.Value1
+FROM
+	Parent t1
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	t1.ParentID,
+	t1.ChildID
+FROM
+	Child t1
+

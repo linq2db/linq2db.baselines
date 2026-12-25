@@ -1,0 +1,18 @@
+﻿-- SqlServer.2022.MS SqlServer.2022
+WITH [CTE_1] ([ParentID], [Value1])
+AS
+(
+	SELECT
+		[t1].[ParentID],
+		[t1].[Value1]
+	FROM
+		[Parent] [t1]
+)
+SELECT
+	[c_1].[ChildID],
+	[p].[ParentID],
+	[p].[Value1]
+FROM
+	[Child] [c_1]
+		INNER JOIN [CTE_1] [p] ON [c_1].[ParentID] = [p].[ParentID]
+
