@@ -27,11 +27,9 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			"c_1"."ParentID",
-			"a_Parent"."ParentID" as "ParentID_1"
+			"c_1"."ParentID"
 		FROM
 			"Child" "c_1"
-				LEFT JOIN "Parent" "a_Parent" ON "c_1"."ParentID" = "a_Parent"."ParentID"
 	) "t1"
 
 -- DB2 DB2.LUW DB2LUW
@@ -63,8 +61,7 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			"c_1"."ParentID",
-			"p"."ParentID" as "ParentID_1"
+			"p"."ParentID"
 		FROM
 			"Child" "c_1"
 				INNER JOIN "Parent" "p" ON "c_1"."ParentID" = "p"."ParentID"

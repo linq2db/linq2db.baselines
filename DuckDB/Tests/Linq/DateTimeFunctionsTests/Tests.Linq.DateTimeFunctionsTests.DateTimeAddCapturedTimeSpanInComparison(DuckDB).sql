@@ -1,6 +1,6 @@
 ﻿-- DuckDB
-DECLARE $lockout  -- Object
-SET     $lockout = '00:15:00'::INTERVAL
+DECLARE $Ticks BIGINT -- Int64
+SET     $Ticks = 9000000000
 DECLARE $now TIMESTAMP -- DateTime2
 SET     $now = '2026-05-04 12:10:00.000000'::TIMESTAMP
 
@@ -9,13 +9,13 @@ SELECT
 FROM
 	LockedUser u
 WHERE
-	u.LockedAt + CAST($lockout AS INTERVAL) <= $now
+	CAST(u.LockedAt AS TIMESTAMP) + To_Microseconds(CAST($Ticks AS BIGINT) // 10) <= $now
 ORDER BY
 	u.Id
 
 -- DuckDB
-DECLARE $p  -- Object
-SET     $p = '00:15:00'::INTERVAL
+DECLARE $Ticks BIGINT -- Int64
+SET     $Ticks = 9000000000
 DECLARE $now TIMESTAMP -- DateTime2
 SET     $now = '2026-05-04 12:10:00.000000'::TIMESTAMP
 
@@ -24,16 +24,16 @@ SELECT
 FROM
 	LockedUser u
 WHERE
-	u.LockedAt + CAST($p AS INTERVAL) <= $now
+	CAST(u.LockedAt AS TIMESTAMP) + To_Microseconds(CAST($Ticks AS BIGINT) // 10) <= $now
 ORDER BY
 	u.Id
 
 -- DuckDB
-DECLARE $lockout  -- Object
-SET     $lockout = '00:15:00'::INTERVAL
+DECLARE $Ticks BIGINT -- Int64
+SET     $Ticks = 9000000000
 
 SELECT
-	u.LockedAt + CAST($lockout AS INTERVAL)
+	CAST(u.LockedAt AS TIMESTAMP) + To_Microseconds(CAST($Ticks AS BIGINT) // 10)
 FROM
 	LockedUser u
 ORDER BY

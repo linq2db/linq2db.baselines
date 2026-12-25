@@ -20,9 +20,7 @@ FROM
 	(
 		SELECT DISTINCT
 			False as N,
-			Coalesce(p.Value1, -1) as N_1,
-			p.Value1,
-			0 as N_2
+			p.Value1
 		FROM
 			Parent p
 	) t1
@@ -55,10 +53,7 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			t1.ParentID,
-			c_1.ParentID IS NOT NULL as N,
-			1 as N_1,
-			2 as N_2
+			t1.ParentID
 		FROM
 			Parent t1
 				LEFT JOIN Child c_1 ON c_1.ParentID = t1.ParentID
@@ -92,8 +87,7 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			t1.ParentID,
-			c_1.ParentID IS NOT NULL as HasChild
+			t1.ParentID
 		FROM
 			Parent t1
 				LEFT JOIN Child c_1 ON c_1.ParentID = t1.ParentID

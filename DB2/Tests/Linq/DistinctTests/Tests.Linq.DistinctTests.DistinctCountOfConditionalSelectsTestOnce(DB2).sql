@@ -4,9 +4,8 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			"p"."ParentID",
 			CAST("p"."Value1" IS NULL AS smallint) as N,
-			0 as N_1
+			"p"."ParentID"
 		FROM
 			"Parent" "p"
 	) "t1"
