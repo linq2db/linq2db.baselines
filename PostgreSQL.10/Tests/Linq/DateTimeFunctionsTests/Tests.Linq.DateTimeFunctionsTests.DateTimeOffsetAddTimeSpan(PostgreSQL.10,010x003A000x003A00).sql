@@ -1,13 +1,15 @@
 ﻿-- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
+DECLARE @Ticks Bigint -- Int64
+SET     @Ticks = 36000000000
 DECLARE @ts Interval -- Object
 SET     @ts = 01:00:00
 
 SELECT
 	t."Id",
-	t."DateTimeOffset" + :ts,
-	t."DateTimeOffsetNullable" + :ts,
-	t."DateTimeOffset" - :ts,
-	t."DateTimeOffsetNullable" - :ts,
+	t."DateTimeOffset" + (:Ticks::BigInt / 10) * Interval '1 microsecond',
+	t."DateTimeOffsetNullable" + (:Ticks::BigInt / 10) * Interval '1 microsecond',
+	t."DateTimeOffset" - (:Ticks::BigInt / 10) * Interval '1 microsecond',
+	t."DateTimeOffsetNullable" - (:Ticks::BigInt / 10) * Interval '1 microsecond',
 	t."DateTimeOffset" + :ts,
 	t."DateTimeOffsetNullable" + :ts
 FROM
@@ -15,10 +17,10 @@ FROM
 UNION ALL
 SELECT
 	t_1."Id",
-	t_1."DateTimeOffset" + :ts,
-	t_1."DateTimeOffsetNullable" + :ts,
-	t_1."DateTimeOffset" - :ts,
-	t_1."DateTimeOffsetNullable" - :ts,
+	t_1."DateTimeOffset" + (:Ticks::BigInt / 10) * Interval '1 microsecond',
+	t_1."DateTimeOffsetNullable" + (:Ticks::BigInt / 10) * Interval '1 microsecond',
+	t_1."DateTimeOffset" - (:Ticks::BigInt / 10) * Interval '1 microsecond',
+	t_1."DateTimeOffsetNullable" - (:Ticks::BigInt / 10) * Interval '1 microsecond',
 	t_1."DateTimeOffset" + :ts,
 	t_1."DateTimeOffsetNullable" + :ts
 FROM

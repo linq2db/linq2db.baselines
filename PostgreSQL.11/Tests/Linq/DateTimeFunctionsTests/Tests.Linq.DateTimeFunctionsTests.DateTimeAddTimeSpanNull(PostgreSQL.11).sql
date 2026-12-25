@@ -1,17 +1,14 @@
 ﻿-- PostgreSQL.11 PostgreSQL
-DECLARE @ts Interval -- Object
-SET     @ts = NULL
-
 SELECT
 	t."Id",
-	t."DateTime" + :ts,
-	t."DateTimeNullable" + :ts,
-	t."DateTime2" + :ts,
-	t."DateTime2Nullable" + :ts,
-	t."DateTime" - :ts,
-	t."DateTimeNullable" - :ts,
-	t."DateTime2" - :ts,
-	t."DateTime2Nullable" - :ts,
+	t."DateTime" + (NULL::BigInt / 10) * Interval '1 microsecond',
+	t."DateTimeNullable" + (NULL::BigInt / 10) * Interval '1 microsecond',
+	t."DateTime2" + (NULL::BigInt / 10) * Interval '1 microsecond',
+	t."DateTime2Nullable" + (NULL::BigInt / 10) * Interval '1 microsecond',
+	t."DateTime" - (NULL::BigInt / 10) * Interval '1 microsecond',
+	t."DateTimeNullable" - (NULL::BigInt / 10) * Interval '1 microsecond',
+	t."DateTime2" - (NULL::BigInt / 10) * Interval '1 microsecond',
+	t."DateTime2Nullable" - (NULL::BigInt / 10) * Interval '1 microsecond',
 	NULL::TimeStamp,
 	NULL::TimeStamp,
 	NULL::TimeStamp,
@@ -21,14 +18,14 @@ FROM
 UNION ALL
 SELECT
 	t_1."Id",
-	t_1."DateTime" + :ts,
-	t_1."DateTimeNullable" + :ts,
-	t_1."DateTime2" + :ts,
-	t_1."DateTime2Nullable" + :ts,
-	t_1."DateTime" - :ts,
-	t_1."DateTimeNullable" - :ts,
-	t_1."DateTime2" - :ts,
-	t_1."DateTime2Nullable" - :ts,
+	t_1."DateTime" + (NULL::BigInt / 10) * Interval '1 microsecond',
+	t_1."DateTimeNullable" + (NULL::BigInt / 10) * Interval '1 microsecond',
+	t_1."DateTime2" + (NULL::BigInt / 10) * Interval '1 microsecond',
+	t_1."DateTime2Nullable" + (NULL::BigInt / 10) * Interval '1 microsecond',
+	t_1."DateTime" - (NULL::BigInt / 10) * Interval '1 microsecond',
+	t_1."DateTimeNullable" - (NULL::BigInt / 10) * Interval '1 microsecond',
+	t_1."DateTime2" - (NULL::BigInt / 10) * Interval '1 microsecond',
+	t_1."DateTime2Nullable" - (NULL::BigInt / 10) * Interval '1 microsecond',
 	NULL::TimeStamp,
 	NULL::TimeStamp,
 	NULL::TimeStamp,
