@@ -1,0 +1,30 @@
+﻿-- Access.LibRed.Mdb Access.LibRed AccessLibRed
+SELECT
+	[p].[ParentID],
+	[p].[Value1]
+FROM
+	[Parent] [p]
+
+-- Access.LibRed.Mdb Access.LibRed AccessLibRed
+SELECT
+	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
+
+-- Access.LibRed.Mdb Access.LibRed AccessLibRed
+SELECT
+	[p].[ParentID],
+	[p].[Value1]
+FROM
+	[Parent] [p]
+WHERE
+	1 = 0
+
+-- Access.LibRed.Mdb Access.LibRed AccessLibRed
+SELECT
+	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
+
