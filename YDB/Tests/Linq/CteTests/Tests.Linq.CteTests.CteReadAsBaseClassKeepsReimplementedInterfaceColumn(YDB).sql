@@ -1,0 +1,99 @@
+﻿-- YDB Ydb
+$CTE_1 = 	SELECT
+		p.ParentID as Id,
+		p.Value1 as Id_1
+	FROM
+		Parent p
+	WHERE
+		p.Value1 > 0
+;
+
+SELECT
+	p_1.Id as Id,
+	p_1.Id_1 as Id_1
+FROM
+	Child p_2
+		INNER JOIN $CTE_1 p_1 ON p_2.ParentID = p_1.Id
+
+-- YDB Ydb
+SELECT
+	t1.ParentID as ParentID,
+	t1.ChildID as ChildID
+FROM
+	Child t1
+
+-- YDB Ydb
+SELECT
+	t1.Value1 as Value1,
+	t1.ParentID as ParentID
+FROM
+	Parent t1
+
+-- YDB Ydb
+$CTE_1 = 	SELECT
+		p.ParentID as Id,
+		p.Value1 as Id_1
+	FROM
+		Parent p
+	WHERE
+		p.Value1 > 0
+;
+
+SELECT
+	p_1.Id as Id,
+	p_1.Id_1 as Id_1
+FROM
+	Child p_2
+		INNER JOIN $CTE_1 p_1 ON p_2.ParentID = p_1.Id
+
+-- YDB Ydb
+SELECT
+	t1.ParentID as ParentID,
+	t1.ChildID as ChildID
+FROM
+	Child t1
+
+-- YDB Ydb
+SELECT
+	t1.Value1 as Value1,
+	t1.ParentID as ParentID
+FROM
+	Parent t1
+
+-- YDB Ydb
+$CTE_1 = 	SELECT
+		p.ParentID as Id,
+		p.Value1 as Id_1
+	FROM
+		Parent p
+	WHERE
+		p.Value1 > 0
+;
+$CTE_2 = 	SELECT
+		t1.Id as Id,
+		t1.Id_1 as Id_1
+	FROM
+		$CTE_1 t1
+;
+
+SELECT
+	p_1.Id as Id,
+	p_1.Id_1 as Id_1
+FROM
+	Child p_2
+		INNER JOIN $CTE_2 p_1 ON p_2.ParentID = p_1.Id
+
+-- YDB Ydb
+SELECT
+	t1.ParentID as ParentID,
+	t1.ChildID as ChildID
+FROM
+	Child t1
+
+-- YDB Ydb
+SELECT
+	t1.Value1 as Value1,
+	t1.ParentID as ParentID
+FROM
+	Parent t1
+
