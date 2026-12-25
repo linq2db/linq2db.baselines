@@ -1,29 +1,25 @@
 ﻿-- YDB Ydb
 SELECT
-	r_1.Id as Id,
-	r_1.c1 as c1,
-	r_1.c2 as c2,
-	r_1.Position_1 as Position_1
+	r.Id as Id,
+	r.c1 as c1,
+	CASE
+		WHEN r.Id IS NULL THEN NULL
+		ELSE r.c1 = 1l
+	END as c2,
+	CASE
+		WHEN r.Id IS NULL THEN NULL
+		WHEN r.c1 = 1l THEN 'top'u
+		ELSE 'other'u
+	END as Position_1
 FROM
 	WindowFunctionTestEntity t_1
 		LEFT JOIN (
 			SELECT
-				r.Id as Id,
-				r.c1 as c1,
-				r.c1 = 1l as c2,
-				CASE
-					WHEN r.c1 = 1l THEN 'top'u
-					ELSE 'other'u
-				END as Position_1
+				t.Id as Id,
+				ROW_NUMBER() OVER (ORDER BY t.Id DESC) as c1
 			FROM
-				(
-					SELECT
-						t.Id as Id,
-						ROW_NUMBER() OVER (ORDER BY t.Id DESC) as c1
-					FROM
-						WindowFunctionTestEntity t
-				) r
-		) r_1 ON r_1.Id = t_1.Id
+				WindowFunctionTestEntity t
+		) r ON r.Id = t_1.Id
 WHERE
 	t_1.Id % 2 = 0
 
