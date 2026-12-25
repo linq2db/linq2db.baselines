@@ -11,9 +11,7 @@ FROM
 			[c_1].[Jan] as [Amount]
 		FROM
 			[OuterParent] [t1]
-				LEFT JOIN [OuterChild] [c_1] ON [c_1].[ParentId] = [t1].[Id]
-		WHERE
-			[c_1].[Jan] IS NOT NULL
+				INNER JOIN [OuterChild] [c_1] ON [c_1].[ParentId] = [t1].[Id]
 		UNION ALL
 		SELECT
 			CAST(N'Feb' AS NVarChar(4000)) as [Month_1],
@@ -21,9 +19,7 @@ FROM
 			[c_2].[Feb] as [Amount]
 		FROM
 			[OuterParent] [t2]
-				LEFT JOIN [OuterChild] [c_2] ON [c_2].[ParentId] = [t2].[Id]
-		WHERE
-			[c_2].[Feb] IS NOT NULL
+				INNER JOIN [OuterChild] [c_2] ON [c_2].[ParentId] = [t2].[Id]
 	) [t3]
 ORDER BY
 	[t3].[Month_1]
