@@ -1,0 +1,7 @@
+﻿-- Access.Ace.Odbc AccessODBC
+SELECT
+	1,
+	COUNT([g_1].[ChildID])
+FROM
+	[Child] [g_1]
+
