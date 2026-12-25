@@ -13,18 +13,18 @@ FROM
 		FROM
 			(
 				SELECT
-					e.Id,
 					e."Key" as Key_1,
+					0::Int as SourceIndex,
 					e.Priority,
-					0::Int as SourceIndex
+					e.Id
 				FROM
 					UnionByLeft e
 				UNION ALL
 				SELECT
-					e_1.Id,
 					e_1."Key" as Key_1,
+					1::Int as SourceIndex,
 					e_1.Priority,
-					1::Int as SourceIndex
+					e_1.Id
 				FROM
 					UnionByRight e_1
 			) e_2
@@ -49,18 +49,18 @@ FROM
 		FROM
 			(
 				SELECT
-					e.Id,
 					e."Key" as Key_1,
+					0::Int as SourceIndex,
 					e.Priority,
-					0::Int as SourceIndex
+					e.Id
 				FROM
 					UnionByLeft e
 				UNION ALL
 				SELECT
-					e_1.Id,
 					e_1."Key" as Key_1,
+					1::Int as SourceIndex,
 					e_1.Priority,
-					1::Int as SourceIndex
+					e_1.Id
 				FROM
 					UnionByRight e_1
 			) e_2
