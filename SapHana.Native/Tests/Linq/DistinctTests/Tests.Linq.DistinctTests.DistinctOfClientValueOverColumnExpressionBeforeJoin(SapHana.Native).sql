@@ -34,8 +34,7 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			"c_1"."ParentID",
-			"c_1"."ParentID" + 1 as "N"
+			"c_1"."ParentID"
 		FROM
 			"Child" "c_1"
 				LEFT JOIN "Parent" "p" ON "c_1"."ParentID" = "p"."ParentID"
