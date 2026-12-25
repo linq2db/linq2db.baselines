@@ -81,3 +81,43 @@ SELECT
 FROM
 	`UpdateRowDupTarget` `t1`
 
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+UPDATE
+	`UpdateRowNullableDupTarget` `t`
+SET
+	`t`.`Flag` = CASE
+		WHEN (
+			SELECT
+				`d`.`Id`
+			FROM
+				`UpdateRowDupSearch` `d`
+			WHERE
+				`d`.`Code` = `t`.`Code`
+			LIMIT 1
+		) IS NULL
+			THEN 1
+		ELSE 0
+	END,
+	`t`.`Message` = CASE
+		WHEN (
+			SELECT
+				`d`.`Id`
+			FROM
+				`UpdateRowDupSearch` `d`
+			WHERE
+				`d`.`Code` = `t`.`Code`
+			LIMIT 1
+		) IS NOT NULL
+			THEN NULL
+		ELSE 'Duplicate found'
+	END
+
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+SELECT
+	`t1`.`Id`,
+	`t1`.`Code`,
+	`t1`.`Flag`,
+	`t1`.`Message`
+FROM
+	`UpdateRowNullableDupTarget` `t1`
+

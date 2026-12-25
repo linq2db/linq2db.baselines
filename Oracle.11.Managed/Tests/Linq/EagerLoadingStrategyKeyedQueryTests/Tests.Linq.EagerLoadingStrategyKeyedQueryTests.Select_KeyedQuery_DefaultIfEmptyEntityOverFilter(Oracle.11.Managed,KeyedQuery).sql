@@ -18,7 +18,5 @@ FROM
 		SELECT 3 FROM sys.dual
 		UNION ALL
 		SELECT 4 FROM sys.dual) k_1
-		INNER JOIN "PkChild" d ON d."ParentId" = k_1."item"
-WHERE
-	d."Id" > 25
+		LEFT JOIN "PkChild" d ON d."ParentId" = k_1."item" AND d."Id" > 25
 

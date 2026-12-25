@@ -2,17 +2,14 @@
 UPDATE
 	[ConcatUpdateRow]
 SET
-	[LastName] = [t1].[c1]
+	[LastName] = CASE
+		WHEN [x].[Id] IS NULL THEN NULL
+		ELSE Coalesce([a].[FirstName], '') || '!'
+	END
 FROM
 	[ConcatUpdateRow] [r]
-		LEFT JOIN (
-			SELECT
-				Coalesce([a].[FirstName], '') || '!' as [c1],
-				[x].[Id]
-			FROM
-				[ConcatUpdateRow] [x]
-					LEFT JOIN [ConcatUpdateRow] [a] ON [a].[Id] = [x].[Id] + 1
-		) [t1] ON [t1].[Id] = [r].[Id]
+		LEFT JOIN [ConcatUpdateRow] [x] ON [x].[Id] = [r].[Id]
+		LEFT JOIN [ConcatUpdateRow] [a] ON [a].[Id] = [x].[Id] + 1
 WHERE
 	([r].[Id] = 1 OR [r].[Id] = 3) AND [ConcatUpdateRow].[Id] = [r].[Id]
 

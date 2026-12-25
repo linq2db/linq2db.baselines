@@ -4,15 +4,7 @@ SELECT
 	p.Value1
 FROM
 	Parent p
-		LEFT JOIN (
-			SELECT
-				1 + ch.ParentID as ParentID,
-				1 as not_null
-			FROM
-				GrandChild ch
-			WHERE
-				ch.ParentID > 0
-		) ch_1 ON p.ParentID = ch_1.ParentID
+		LEFT JOIN GrandChild ch ON p.ParentID = 1 + ch.ParentID AND ch.ParentID > 0
 WHERE
-	ch_1.not_null IS NULL
+	ch.ParentID IS NULL
 

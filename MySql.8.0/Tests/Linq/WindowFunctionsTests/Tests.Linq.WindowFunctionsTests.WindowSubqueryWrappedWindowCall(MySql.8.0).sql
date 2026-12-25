@@ -1,31 +1,27 @@
 ﻿-- MySql.8.0 MySql.8.0.MySql.Data MySql80
 SELECT
-	`r_1`.`Id`,
-	`r_1`.`RowNumber`,
-	`r_1`.`NullableRowNumber`,
-	`r_1`.`Shifted`,
-	`r_1`.`IsHighestId`,
-	`r_1`.`LegacyRowNumber`
+	`r`.`Id`,
+	CAST(`r`.`RowNumber` AS SIGNED),
+	`r`.`RowNumber`,
+	CASE
+		WHEN `r`.`Id` IS NULL THEN NULL
+		ELSE `r`.`RowNumber` + 100
+	END,
+	CASE
+		WHEN `r`.`Id` IS NULL THEN NULL
+		ELSE `r`.`RowNumber` = 1
+	END,
+	CAST(`r`.`LegacyRowNumber` AS SIGNED)
 FROM
 	`WindowFunctionTestEntity` `t_1`
 		LEFT JOIN (
 			SELECT
-				`r`.`Id`,
-				CAST(`r`.`RowNumber` AS SIGNED) as `RowNumber`,
-				`r`.`RowNumber` as `NullableRowNumber`,
-				`r`.`RowNumber` + 100 as `Shifted`,
-				`r`.`RowNumber` = 1 as `IsHighestId`,
-				CAST(`r`.`LegacyRowNumber` AS SIGNED) as `LegacyRowNumber`
+				`t`.`Id`,
+				ROW_NUMBER() OVER (ORDER BY `t`.`Id` DESC) as `RowNumber`,
+				ROW_NUMBER() OVER (ORDER BY `t`.`Id` DESC) as `LegacyRowNumber`
 			FROM
-				(
-					SELECT
-						`t`.`Id`,
-						ROW_NUMBER() OVER (ORDER BY `t`.`Id` DESC) as `RowNumber`,
-						ROW_NUMBER() OVER (ORDER BY `t`.`Id` DESC) as `LegacyRowNumber`
-					FROM
-						`WindowFunctionTestEntity` `t`
-				) `r`
-		) `r_1` ON `r_1`.`Id` = `t_1`.`Id`
+				`WindowFunctionTestEntity` `t`
+		) `r` ON `r`.`Id` = `t_1`.`Id`
 WHERE
 	`t_1`.`Id` % 2 = 0
 

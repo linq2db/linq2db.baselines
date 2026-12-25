@@ -11,14 +11,8 @@ AS
 )
 SELECT
 	[o].[Id],
-	IIF([k_2].[not_null] IS NULL, 1, 0)
+	IIF([k_1].[Id] IS NULL, 1, 0)
 FROM
 	[CteNullTestA] [o]
-		LEFT JOIN (
-			SELECT
-				1 as [not_null],
-				[k_1].[Id]
-			FROM
-				[tier] [k_1]
-		) [k_2] ON [k_2].[Id] = [o].[Id]
+		LEFT JOIN [tier] [k_1] ON [k_1].[Id] = [o].[Id]
 

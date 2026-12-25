@@ -1,31 +1,27 @@
 ﻿-- YDB Ydb
 SELECT
-	r_1.Id as Id,
-	r_1.RowNumber as RowNumber,
-	r_1.NullableRowNumber as NullableRowNumber,
-	r_1.Shifted as Shifted,
-	r_1.IsHighestId as IsHighestId,
-	r_1.LegacyRowNumber as LegacyRowNumber
+	r.Id as Id,
+	CAST(r.RowNumber AS Int32) as RowNumber,
+	r.RowNumber as NullableRowNumber,
+	CASE
+		WHEN r.Id IS NULL THEN NULL
+		ELSE r.RowNumber + 100l
+	END as Shifted,
+	CASE
+		WHEN r.Id IS NULL THEN NULL
+		ELSE r.RowNumber = 1l
+	END as IsHighestId,
+	CAST(r.LegacyRowNumber AS Int32) as LegacyRowNumber
 FROM
 	WindowFunctionTestEntity t_1
 		LEFT JOIN (
 			SELECT
-				r.Id as Id,
-				Unwrap(CAST(r.RowNumber AS Int32)) as RowNumber,
-				r.RowNumber as NullableRowNumber,
-				r.RowNumber + 100l as Shifted,
-				r.RowNumber = 1l as IsHighestId,
-				Unwrap(CAST(r.LegacyRowNumber AS Int32)) as LegacyRowNumber
+				t.Id as Id,
+				ROW_NUMBER() OVER (ORDER BY t.Id DESC) as RowNumber,
+				ROW_NUMBER() OVER (ORDER BY t.Id DESC) as LegacyRowNumber
 			FROM
-				(
-					SELECT
-						t.Id as Id,
-						ROW_NUMBER() OVER (ORDER BY t.Id DESC) as RowNumber,
-						ROW_NUMBER() OVER (ORDER BY t.Id DESC) as LegacyRowNumber
-					FROM
-						WindowFunctionTestEntity t
-				) r
-		) r_1 ON r_1.Id = t_1.Id
+				WindowFunctionTestEntity t
+		) r ON r.Id = t_1.Id
 WHERE
 	t_1.Id % 2 = 0
 

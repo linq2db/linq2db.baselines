@@ -5,9 +5,7 @@ SELECT
 	d.ParentId
 FROM
 	PkParent m_1
-		INNER JOIN PkChild d ON d.ParentId = m_1.Id
-WHERE
-	d.Id > 25
+		LEFT JOIN PkChild d ON d.ParentId = m_1.Id AND d.Id > 25
 
 -- ClickHouse.Driver ClickHouse
 SELECT

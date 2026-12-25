@@ -68,3 +68,33 @@ SELECT
 FROM
 	[UpdateRowDupTarget] [t1]
 
+-- SqlServer.2017.MS SqlServer.2017
+UPDATE
+	[UpdateRowNullableDupTarget]
+SET
+	[Flag] = IIF((
+		SELECT TOP (1)
+			[d].[Id]
+		FROM
+			[UpdateRowDupSearch] [d]
+		WHERE
+			[d].[Code] = [UpdateRowNullableDupTarget].[Code]
+	) IS NULL, 1, 0),
+	[Message] = IIF((
+		SELECT TOP (1)
+			[d].[Id]
+		FROM
+			[UpdateRowDupSearch] [d]
+		WHERE
+			[d].[Code] = [UpdateRowNullableDupTarget].[Code]
+	) IS NOT NULL, NULL, N'Duplicate found')
+
+-- SqlServer.2017.MS SqlServer.2017
+SELECT
+	[t1].[Id],
+	[t1].[Code],
+	[t1].[Flag],
+	[t1].[Message]
+FROM
+	[UpdateRowNullableDupTarget] [t1]
+

@@ -1,23 +1,24 @@
 ﻿-- Oracle.21.Managed Oracle.Managed Oracle12
 SELECT
-	r_1."Id",
-	r_1."Ranking",
-	r_1."RowNumber"
+	r."Id",
+	CASE
+		WHEN r."Id" IS NULL THEN NULL
+		WHEN r."Id" > 0 THEN 1
+		WHEN r."Id" <= 0 OR r."Id" IS NULL THEN 0
+		ELSE NULL
+	END,
+	r."RowNumber"
 FROM
-	"WindowFunctionTestEntity" t
+	"WindowFunctionTestEntity" t_1
 		LEFT JOIN (
 			SELECT
-				CASE
-					WHEN r."Id" > 0 THEN 1
-					ELSE 0
-				END as "Ranking",
-				ROW_NUMBER() OVER (ORDER BY r."Id" DESC) as "RowNumber",
-				r."Id"
+				t."Id",
+				ROW_NUMBER() OVER (ORDER BY t."Id" DESC) as "RowNumber"
 			FROM
-				"WindowFunctionTestEntity" r
-		) r_1 ON r_1."Id" = t."Id"
+				"WindowFunctionTestEntity" t
+		) r ON r."Id" = t_1."Id"
 WHERE
-	MOD(t."Id", 2) = 0
+	MOD(t_1."Id", 2) = 0
 
 -- Oracle.21.Managed Oracle.Managed Oracle12
 SELECT

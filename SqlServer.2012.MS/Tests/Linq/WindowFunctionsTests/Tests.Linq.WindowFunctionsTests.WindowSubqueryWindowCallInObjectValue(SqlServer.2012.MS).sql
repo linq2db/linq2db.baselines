@@ -1,20 +1,24 @@
 ﻿-- SqlServer.2012.MS SqlServer.2012
 SELECT
-	[r_1].[Id],
-	[r_1].[Ranking],
-	[r_1].[RowNumber]
+	[r].[Id],
+	CASE
+		WHEN [r].[Id] IS NULL THEN NULL
+		WHEN [r].[Id] > 0 THEN 1
+		WHEN [r].[Id] <= 0 OR [r].[Id] IS NULL THEN 0
+		ELSE NULL
+	END,
+	[r].[RowNumber]
 FROM
-	[WindowFunctionTestEntity] [t]
+	[WindowFunctionTestEntity] [t_1]
 		LEFT JOIN (
 			SELECT
-				IIF([r].[Id] > 0, 1, 0) as [Ranking],
-				ROW_NUMBER() OVER (ORDER BY [r].[Id] DESC) as [RowNumber],
-				[r].[Id]
+				[t].[Id],
+				ROW_NUMBER() OVER (ORDER BY [t].[Id] DESC) as [RowNumber]
 			FROM
-				[WindowFunctionTestEntity] [r]
-		) [r_1] ON [r_1].[Id] = [t].[Id]
+				[WindowFunctionTestEntity] [t]
+		) [r] ON [r].[Id] = [t_1].[Id]
 WHERE
-	[t].[Id] % 2 = 0
+	[t_1].[Id] % 2 = 0
 
 -- SqlServer.2012.MS SqlServer.2012
 SELECT

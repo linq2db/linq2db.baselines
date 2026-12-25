@@ -81,3 +81,43 @@ SELECT
 FROM
 	"UpdateRowDupTarget" "t1"
 
+-- Firebird.3 Firebird3
+UPDATE
+	"UpdateRowNullableDupTarget" "t"
+SET
+	"Flag" = CASE
+		WHEN (
+			SELECT
+				"d"."Id"
+			FROM
+				"UpdateRowDupSearch" "d"
+			WHERE
+				"d"."Code" = "t"."Code"
+			FETCH NEXT 1 ROWS ONLY
+		) IS NULL
+			THEN 1
+		ELSE 0
+	END,
+	"Message" = CASE
+		WHEN (
+			SELECT
+				"d"."Id"
+			FROM
+				"UpdateRowDupSearch" "d"
+			WHERE
+				"d"."Code" = "t"."Code"
+			FETCH NEXT 1 ROWS ONLY
+		) IS NOT NULL
+			THEN NULL
+		ELSE 'Duplicate found'
+	END
+
+-- Firebird.3 Firebird3
+SELECT
+	"t1"."Id",
+	"t1"."Code",
+	"t1"."Flag",
+	"t1"."Message"
+FROM
+	"UpdateRowNullableDupTarget" "t1"
+
