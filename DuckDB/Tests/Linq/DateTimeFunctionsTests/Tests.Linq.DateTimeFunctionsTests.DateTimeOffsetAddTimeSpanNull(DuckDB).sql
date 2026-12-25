@@ -4,10 +4,10 @@ SET     $ts = NULL
 
 SELECT
 	t.Id,
-	t.DateTimeOffset + CAST($ts AS INTERVAL),
-	t.DateTimeOffsetNullable + CAST($ts AS INTERVAL),
-	t.DateTimeOffset - CAST($ts AS INTERVAL),
-	t.DateTimeOffsetNullable - CAST($ts AS INTERVAL),
+	CAST(t.DateTimeOffset AS TIMESTAMPTZ) + To_Microseconds(CAST(NULL AS BIGINT) // 10),
+	CAST(t.DateTimeOffsetNullable AS TIMESTAMPTZ) + To_Microseconds(CAST(NULL AS BIGINT) // 10),
+	CAST(t.DateTimeOffset AS TIMESTAMPTZ) - To_Microseconds(CAST(NULL AS BIGINT) // 10),
+	CAST(t.DateTimeOffsetNullable AS TIMESTAMPTZ) - To_Microseconds(CAST(NULL AS BIGINT) // 10),
 	t.DateTimeOffset + CAST($ts AS INTERVAL),
 	t.DateTimeOffsetNullable + CAST($ts AS INTERVAL)
 FROM
@@ -15,10 +15,10 @@ FROM
 UNION ALL
 SELECT
 	t_1.Id,
-	t_1.DateTimeOffset + CAST($ts AS INTERVAL),
-	t_1.DateTimeOffsetNullable + CAST($ts AS INTERVAL),
-	t_1.DateTimeOffset - CAST($ts AS INTERVAL),
-	t_1.DateTimeOffsetNullable - CAST($ts AS INTERVAL),
+	CAST(t_1.DateTimeOffset AS TIMESTAMPTZ) + To_Microseconds(CAST(NULL AS BIGINT) // 10),
+	CAST(t_1.DateTimeOffsetNullable AS TIMESTAMPTZ) + To_Microseconds(CAST(NULL AS BIGINT) // 10),
+	CAST(t_1.DateTimeOffset AS TIMESTAMPTZ) - To_Microseconds(CAST(NULL AS BIGINT) // 10),
+	CAST(t_1.DateTimeOffsetNullable AS TIMESTAMPTZ) - To_Microseconds(CAST(NULL AS BIGINT) // 10),
 	t_1.DateTimeOffset + CAST($ts AS INTERVAL),
 	t_1.DateTimeOffsetNullable + CAST($ts AS INTERVAL)
 FROM

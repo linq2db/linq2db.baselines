@@ -1,17 +1,14 @@
 ﻿-- DuckDB
-DECLARE $ts NVarChar -- String
-SET     $ts = NULL
-
 SELECT
 	t.Id,
-	t.DateTime + CAST($ts AS INTERVAL),
-	t.DateTimeNullable + CAST($ts AS INTERVAL),
-	t.DateTime2 + CAST($ts AS INTERVAL),
-	t.DateTime2Nullable + CAST($ts AS INTERVAL),
-	t.DateTime - CAST($ts AS INTERVAL),
-	t.DateTimeNullable - CAST($ts AS INTERVAL),
-	t.DateTime2 - CAST($ts AS INTERVAL),
-	t.DateTime2Nullable - CAST($ts AS INTERVAL),
+	CAST(t.DateTime AS TIMESTAMP) + To_Microseconds(CAST(NULL AS BIGINT) // 10),
+	CAST(t.DateTimeNullable AS TIMESTAMP) + To_Microseconds(CAST(NULL AS BIGINT) // 10),
+	CAST(t.DateTime2 AS TIMESTAMP) + To_Microseconds(CAST(NULL AS BIGINT) // 10),
+	CAST(t.DateTime2Nullable AS TIMESTAMP) + To_Microseconds(CAST(NULL AS BIGINT) // 10),
+	CAST(t.DateTime AS TIMESTAMP) - To_Microseconds(CAST(NULL AS BIGINT) // 10),
+	CAST(t.DateTimeNullable AS TIMESTAMP) - To_Microseconds(CAST(NULL AS BIGINT) // 10),
+	CAST(t.DateTime2 AS TIMESTAMP) - To_Microseconds(CAST(NULL AS BIGINT) // 10),
+	CAST(t.DateTime2Nullable AS TIMESTAMP) - To_Microseconds(CAST(NULL AS BIGINT) // 10),
 	CAST(NULL AS TIMESTAMP),
 	CAST(NULL AS TIMESTAMP),
 	CAST(NULL AS TIMESTAMP),
@@ -21,14 +18,14 @@ FROM
 UNION ALL
 SELECT
 	t_1.Id,
-	t_1.DateTime + CAST($ts AS INTERVAL),
-	t_1.DateTimeNullable + CAST($ts AS INTERVAL),
-	t_1.DateTime2 + CAST($ts AS INTERVAL),
-	t_1.DateTime2Nullable + CAST($ts AS INTERVAL),
-	t_1.DateTime - CAST($ts AS INTERVAL),
-	t_1.DateTimeNullable - CAST($ts AS INTERVAL),
-	t_1.DateTime2 - CAST($ts AS INTERVAL),
-	t_1.DateTime2Nullable - CAST($ts AS INTERVAL),
+	CAST(t_1.DateTime AS TIMESTAMP) + To_Microseconds(CAST(NULL AS BIGINT) // 10),
+	CAST(t_1.DateTimeNullable AS TIMESTAMP) + To_Microseconds(CAST(NULL AS BIGINT) // 10),
+	CAST(t_1.DateTime2 AS TIMESTAMP) + To_Microseconds(CAST(NULL AS BIGINT) // 10),
+	CAST(t_1.DateTime2Nullable AS TIMESTAMP) + To_Microseconds(CAST(NULL AS BIGINT) // 10),
+	CAST(t_1.DateTime AS TIMESTAMP) - To_Microseconds(CAST(NULL AS BIGINT) // 10),
+	CAST(t_1.DateTimeNullable AS TIMESTAMP) - To_Microseconds(CAST(NULL AS BIGINT) // 10),
+	CAST(t_1.DateTime2 AS TIMESTAMP) - To_Microseconds(CAST(NULL AS BIGINT) // 10),
+	CAST(t_1.DateTime2Nullable AS TIMESTAMP) - To_Microseconds(CAST(NULL AS BIGINT) // 10),
 	CAST(NULL AS TIMESTAMP),
 	CAST(NULL AS TIMESTAMP),
 	CAST(NULL AS TIMESTAMP),
