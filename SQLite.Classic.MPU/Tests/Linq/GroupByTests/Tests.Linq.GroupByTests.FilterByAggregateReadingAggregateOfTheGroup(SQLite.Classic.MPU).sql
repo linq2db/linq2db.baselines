@@ -1,0 +1,24 @@
+﻿-- SQLite.Classic.MPU SQLite.Classic SQLite
+SELECT
+	[g_1].[ParentID]
+FROM
+	[Child] [g_1]
+GROUP BY
+	[g_1].[ParentID]
+HAVING
+	(
+		SELECT
+			COUNT(*)
+		FROM
+			[Child] [c_1]
+		WHERE
+			[g_1].[ParentID] = [c_1].[ParentID] AND [c_1].[ChildID] < MAX([g_1].[ChildID])
+	) > 1
+
+-- SQLite.Classic.MPU SQLite.Classic SQLite
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
+
