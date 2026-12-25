@@ -1,7 +1,7 @@
 ﻿-- Access.Ace.OleDb AccessOleDb
 SELECT DISTINCT
 	[t2].[ParentID],
-	[t2].[ParentID_1],
+	[t2].[ParentID_1] IS NOT NULL,
 	[t2].[ParentID_2],
 	[t2].[ChildID]
 FROM

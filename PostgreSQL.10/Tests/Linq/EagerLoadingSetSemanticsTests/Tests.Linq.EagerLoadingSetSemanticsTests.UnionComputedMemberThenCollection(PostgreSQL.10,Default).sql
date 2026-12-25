@@ -1,0 +1,34 @@
+﻿-- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
+SELECT
+	m_1."K_1",
+	d."Id"
+FROM
+	(
+		SELECT DISTINCT
+			t1."K_1"
+		FROM
+			(
+				SELECT
+					(c_1."Id" - Floor(c_1."Id"::decimal % 10)::Int) / 10 as "K_1"
+				FROM
+					"SetChild" c_1
+				UNION
+				SELECT
+					c_2."ParentId" as "K_1"
+				FROM
+					"SetChild" c_2
+			) t1
+	) m_1
+		INNER JOIN "SetChild" d ON d."ParentId" = m_1."K_1"
+
+-- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
+SELECT
+	(x."Id" - Floor(x."Id"::decimal % 10)::Int) / 10
+FROM
+	"SetChild" x
+UNION
+SELECT
+	c_1."ParentId"
+FROM
+	"SetChild" c_1
+

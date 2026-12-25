@@ -20,8 +20,7 @@ FROM
 	(
 		SELECT DISTINCT
 			[y].[Id],
-			[y].[V] + 1 as [P],
-			[y].[V]
+			[y].[V] + 1 as [P]
 		FROM
 			(
 				SELECT
