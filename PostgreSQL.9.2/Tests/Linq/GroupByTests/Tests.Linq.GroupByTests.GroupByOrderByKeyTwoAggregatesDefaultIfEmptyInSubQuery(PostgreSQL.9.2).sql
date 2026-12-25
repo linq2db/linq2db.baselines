@@ -1,0 +1,41 @@
+﻿-- PostgreSQL.9.2 PostgreSQL
+SELECT
+	p."ParentID",
+	(
+		SELECT
+			MIN(g_1."GrandChildID")
+		FROM
+			"GrandChild" g_1
+		WHERE
+			g_1."ParentID" = p."ParentID" AND Floor(g_1."ChildID"::decimal % 10)::Int = 1
+		GROUP BY
+			g_1."ChildID"
+	),
+	(
+		SELECT
+			MAX(g_2."GrandChildID")
+		FROM
+			"GrandChild" g_2
+		WHERE
+			g_2."ParentID" = p."ParentID" AND Floor(g_2."ChildID"::decimal % 10)::Int = 1
+		GROUP BY
+			g_2."ChildID"
+	)
+FROM
+	"Parent" p
+
+-- PostgreSQL.9.2 PostgreSQL
+SELECT
+	t1."ParentID",
+	t1."Value1"
+FROM
+	"Parent" t1
+
+-- PostgreSQL.9.2 PostgreSQL
+SELECT
+	t1."ParentID",
+	t1."ChildID",
+	t1."GrandChildID"
+FROM
+	"GrandChild" t1
+

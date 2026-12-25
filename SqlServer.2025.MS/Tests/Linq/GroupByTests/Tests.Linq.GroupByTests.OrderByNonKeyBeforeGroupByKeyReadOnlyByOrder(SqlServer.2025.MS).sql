@@ -1,0 +1,23 @@
+﻿-- SqlServer.2025.MS SqlServer.2025
+DECLARE @take Int -- Int32
+SET     @take = 100
+
+SELECT DISTINCT
+	[t1].[Sum_1]
+FROM
+	(
+		SELECT TOP (@take)
+			SUM([r].[ChildID]) as [Sum_1]
+		FROM
+			[Child] [r]
+		GROUP BY
+			[r].[ParentID]
+	) [t1]
+
+-- SqlServer.2025.MS SqlServer.2025
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
+
