@@ -1,22 +1,26 @@
 ﻿-- Firebird.3 Firebird3
 SELECT
+	t2.Id,
+	t2.CardName,
+	t2.OwnerId,
 	t1.Id,
-	t1.CardName,
-	t1.OwnerId,
-	a_Owner.Id,
-	a_Owner.Name,
-	CASE
-		WHEN a_Owner.Id IS NULL THEN NULL
-		ELSE (
-			SELECT
-				COUNT(*)
-			FROM
-				Card t
-			WHERE
-				t.OwnerId = a_Owner.Id
-		)
-	END
+	t1.Name,
+	t1.CountOfTCards
 FROM
-	Card t1
-		LEFT JOIN Client a_Owner ON a_Owner.Id = t1.OwnerId
+	Card t2
+		LEFT JOIN (
+			SELECT
+				a_Owner.Id,
+				a_Owner.Name,
+				(
+					SELECT
+						COUNT(*)
+					FROM
+						Card t
+					WHERE
+						t.OwnerId = a_Owner.Id
+				) as CountOfTCards
+			FROM
+				Client a_Owner
+		) t1 ON t1.Id = t2.OwnerId
 
