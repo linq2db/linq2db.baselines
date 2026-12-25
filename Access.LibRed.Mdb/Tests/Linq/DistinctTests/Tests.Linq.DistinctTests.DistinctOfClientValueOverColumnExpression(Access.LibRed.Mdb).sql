@@ -18,8 +18,7 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			[p].[ParentID],
-			[p].[ParentID] + 1 as [N]
+			[p].[ParentID]
 		FROM
 			[Parent] [p]
 	) [t1]
@@ -47,11 +46,7 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			[p].[Value1],
-			CASE
-				WHEN [p].[Value1] IS NULL THEN -1
-				ELSE [p].[Value1]
-			END as [N]
+			[p].[Value1]
 		FROM
 			[Parent] [p]
 	) [t1]
