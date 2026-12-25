@@ -44,21 +44,29 @@ SELECT
 		SELECT
 			COUNT(*)
 		FROM
-			[Employees] [e2]
-		WHERE
-			[e2].[ReportsTo] = [employee].[ReportsTo]
-	),
-	[manager].[LastName],
-	[manager].[FirstName],
-	IIF([manager].[EmployeeID] IS NULL, NULL, (
-		SELECT
-			COUNT(*)
-		FROM
 			[Employees] [e2_1]
 		WHERE
-			[e2_1].[ReportsTo] = [manager].[ReportsTo]
-	))
+			[e2_1].[ReportsTo] = [employee].[ReportsTo]
+	),
+	[manager_1].[ManagerLastName],
+	[manager_1].[ManagerFirstName],
+	[manager_1].[ManagerNumberOfSubordinates]
 FROM
 	[Employees] [employee]
-		LEFT JOIN [Employees] [manager] ON [employee].[ReportsTo] = [manager].[EmployeeID]
+		LEFT JOIN (
+			SELECT
+				[manager].[LastName] as [ManagerLastName],
+				[manager].[FirstName] as [ManagerFirstName],
+				(
+					SELECT
+						COUNT(*)
+					FROM
+						[Employees] [e2]
+					WHERE
+						[e2].[ReportsTo] = [manager].[ReportsTo]
+				) as [ManagerNumberOfSubordinates],
+				[manager].[EmployeeID]
+			FROM
+				[Employees] [manager]
+		) [manager_1] ON [employee].[ReportsTo] = [manager_1].[EmployeeID]
 
