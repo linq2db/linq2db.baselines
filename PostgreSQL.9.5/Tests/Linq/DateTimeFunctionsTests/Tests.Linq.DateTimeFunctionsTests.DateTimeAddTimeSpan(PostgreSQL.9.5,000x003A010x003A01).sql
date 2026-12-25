@@ -1,17 +1,19 @@
 ﻿-- PostgreSQL.9.5 PostgreSQL
+DECLARE @Ticks Bigint -- Int64
+SET     @Ticks = 610000000
 DECLARE @ts Interval -- Object
 SET     @ts = 00:01:01
 
 SELECT
 	t."Id",
-	t."DateTime" + :ts,
-	t."DateTimeNullable" + :ts,
-	t."DateTime2" + :ts,
-	t."DateTime2Nullable" + :ts,
-	t."DateTime" - :ts,
-	t."DateTimeNullable" - :ts,
-	t."DateTime2" - :ts,
-	t."DateTime2Nullable" - :ts,
+	t."DateTime" + (:Ticks::BigInt / 10) * Interval '1 microsecond',
+	t."DateTimeNullable" + (:Ticks::BigInt / 10) * Interval '1 microsecond',
+	t."DateTime2" + (:Ticks::BigInt / 10) * Interval '1 microsecond',
+	t."DateTime2Nullable" + (:Ticks::BigInt / 10) * Interval '1 microsecond',
+	t."DateTime" - (:Ticks::BigInt / 10) * Interval '1 microsecond',
+	t."DateTimeNullable" - (:Ticks::BigInt / 10) * Interval '1 microsecond',
+	t."DateTime2" - (:Ticks::BigInt / 10) * Interval '1 microsecond',
+	t."DateTime2Nullable" - (:Ticks::BigInt / 10) * Interval '1 microsecond',
 	t."DateTime" + :ts,
 	t."DateTimeNullable" + :ts,
 	t."DateTime2" + :ts,
@@ -21,14 +23,14 @@ FROM
 UNION ALL
 SELECT
 	t_1."Id",
-	t_1."DateTime" + :ts,
-	t_1."DateTimeNullable" + :ts,
-	t_1."DateTime2" + :ts,
-	t_1."DateTime2Nullable" + :ts,
-	t_1."DateTime" - :ts,
-	t_1."DateTimeNullable" - :ts,
-	t_1."DateTime2" - :ts,
-	t_1."DateTime2Nullable" - :ts,
+	t_1."DateTime" + (:Ticks::BigInt / 10) * Interval '1 microsecond',
+	t_1."DateTimeNullable" + (:Ticks::BigInt / 10) * Interval '1 microsecond',
+	t_1."DateTime2" + (:Ticks::BigInt / 10) * Interval '1 microsecond',
+	t_1."DateTime2Nullable" + (:Ticks::BigInt / 10) * Interval '1 microsecond',
+	t_1."DateTime" - (:Ticks::BigInt / 10) * Interval '1 microsecond',
+	t_1."DateTimeNullable" - (:Ticks::BigInt / 10) * Interval '1 microsecond',
+	t_1."DateTime2" - (:Ticks::BigInt / 10) * Interval '1 microsecond',
+	t_1."DateTime2Nullable" - (:Ticks::BigInt / 10) * Interval '1 microsecond',
 	t_1."DateTime" + :ts,
 	t_1."DateTimeNullable" + :ts,
 	t_1."DateTime2" + :ts,

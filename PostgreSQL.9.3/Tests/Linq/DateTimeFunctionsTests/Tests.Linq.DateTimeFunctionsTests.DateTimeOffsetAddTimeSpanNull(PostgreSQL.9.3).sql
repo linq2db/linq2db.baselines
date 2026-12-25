@@ -4,10 +4,10 @@ SET     @ts = NULL
 
 SELECT
 	t."Id",
-	t."DateTimeOffset" + :ts,
-	t."DateTimeOffsetNullable" + :ts,
-	t."DateTimeOffset" - :ts,
-	t."DateTimeOffsetNullable" - :ts,
+	t."DateTimeOffset" + (NULL::BigInt / 10) * Interval '1 microsecond',
+	t."DateTimeOffsetNullable" + (NULL::BigInt / 10) * Interval '1 microsecond',
+	t."DateTimeOffset" - (NULL::BigInt / 10) * Interval '1 microsecond',
+	t."DateTimeOffsetNullable" - (NULL::BigInt / 10) * Interval '1 microsecond',
 	t."DateTimeOffset" + :ts,
 	t."DateTimeOffsetNullable" + :ts
 FROM
@@ -15,10 +15,10 @@ FROM
 UNION ALL
 SELECT
 	t_1."Id",
-	t_1."DateTimeOffset" + :ts,
-	t_1."DateTimeOffsetNullable" + :ts,
-	t_1."DateTimeOffset" - :ts,
-	t_1."DateTimeOffsetNullable" - :ts,
+	t_1."DateTimeOffset" + (NULL::BigInt / 10) * Interval '1 microsecond',
+	t_1."DateTimeOffsetNullable" + (NULL::BigInt / 10) * Interval '1 microsecond',
+	t_1."DateTimeOffset" - (NULL::BigInt / 10) * Interval '1 microsecond',
+	t_1."DateTimeOffsetNullable" - (NULL::BigInt / 10) * Interval '1 microsecond',
 	t_1."DateTimeOffset" + :ts,
 	t_1."DateTimeOffsetNullable" + :ts
 FROM
