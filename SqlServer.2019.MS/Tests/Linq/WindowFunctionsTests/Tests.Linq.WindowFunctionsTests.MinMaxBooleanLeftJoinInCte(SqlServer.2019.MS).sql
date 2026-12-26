@@ -1,0 +1,39 @@
+﻿-- SqlServer.2019.MS SqlServer.2019
+DECLARE @YesNoMin NVarChar(1) -- String
+SET     @YesNoMin = N'Y'
+
+WITH [CTE_1]
+(
+	[Id],
+	[Flag],
+	[CategoryId],
+	[YesNo]
+)
+AS
+(
+	SELECT
+		[t].[Id],
+		[d].[Flag],
+		[t].[CategoryId],
+		[d].[YesNo]
+	FROM
+		[MinMaxBoolEntity] [t]
+			LEFT JOIN [MinMaxBoolJoinEntity] [d] ON [d].[Id] = [t].[Id]
+)
+SELECT
+	[c_1].[Id],
+	IIF(MIN(CASE
+		WHEN [c_1].[Flag] IS NULL THEN NULL
+		WHEN [c_1].[Flag] = 1 THEN 1
+		ELSE 0
+	END) OVER (PARTITION BY [c_1].[CategoryId]) = 1, 1, 0),
+	IIF(MIN(CASE
+		WHEN [c_1].[YesNo] IS NULL THEN NULL
+		WHEN [c_1].[YesNo] = @YesNoMin THEN 1
+		ELSE 0
+	END) OVER (PARTITION BY [c_1].[CategoryId]) = 1, 1, 0)
+FROM
+	[CTE_1] [c_1]
+ORDER BY
+	[c_1].[Id]
+
