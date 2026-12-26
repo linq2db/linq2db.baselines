@@ -14,21 +14,21 @@ SELECT
 	END,
 	CASE
 		WHEN r."M" - FLOOR(r."M") = 0.5 THEN CASE
-			WHEN FLOOR(r."M") % 2 = 0 THEN FLOOR(r."M")
+			WHEN MOD(FLOOR(r."M"), 2) = 0 THEN FLOOR(r."M")
 			ELSE FLOOR(r."M") + 1
 		END
 		ELSE ROUND(r."M", 0)
 	END,
 	CASE
 		WHEN r."M" - FLOOR(r."M") = 0.5 THEN CASE
-			WHEN FLOOR(r."M") % 2 = 0 THEN FLOOR(r."M")
+			WHEN MOD(FLOOR(r."M"), 2) = 0 THEN FLOOR(r."M")
 			ELSE FLOOR(r."M") + 1
 		END
 		ELSE ROUND(r."M", 0)
 	END,
 	CASE
 		WHEN r."M" - FLOOR(r."M") = 0.5 THEN CASE
-			WHEN FLOOR(r."M") % 2 = 0 THEN FLOOR(r."M")
+			WHEN MOD(FLOOR(r."M"), 2) = 0 THEN FLOOR(r."M")
 			ELSE FLOOR(r."M") + 1
 		END
 		ELSE ROUND(r."M", 0)

@@ -13,15 +13,24 @@ SELECT
 		ELSE ROUND("r".D, 0)
 	END,
 	CASE
-		WHEN "r".M - FLOOR("r".M) = 0.5 THEN ROUND("r".M * 0.5, 0) * 2
+		WHEN "r".M - FLOOR("r".M) = 0.5 THEN CASE
+			WHEN MOD(FLOOR("r".M), 2) = 0 THEN FLOOR("r".M)
+			ELSE FLOOR("r".M) + 1
+		END
 		ELSE ROUND("r".M, 0)
 	END,
 	CASE
-		WHEN "r".M - FLOOR("r".M) = 0.5 THEN ROUND("r".M * 0.5, 0) * 2
+		WHEN "r".M - FLOOR("r".M) = 0.5 THEN CASE
+			WHEN MOD(FLOOR("r".M), 2) = 0 THEN FLOOR("r".M)
+			ELSE FLOOR("r".M) + 1
+		END
 		ELSE ROUND("r".M, 0)
 	END,
 	CASE
-		WHEN "r".M - FLOOR("r".M) = 0.5 THEN ROUND("r".M * 0.5, 0) * 2
+		WHEN "r".M - FLOOR("r".M) = 0.5 THEN CASE
+			WHEN MOD(FLOOR("r".M), 2) = 0 THEN FLOOR("r".M)
+			ELSE FLOOR("r".M) + 1
+		END
 		ELSE ROUND("r".M, 0)
 	END
 FROM
