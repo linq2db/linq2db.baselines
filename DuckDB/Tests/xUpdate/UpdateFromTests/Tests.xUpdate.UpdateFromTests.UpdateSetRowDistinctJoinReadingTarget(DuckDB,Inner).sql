@@ -1,0 +1,28 @@
+﻿-- DuckDB
+UPDATE
+	RowUpdateBooking
+SET
+	Name = (
+		SELECT DISTINCT
+			t1.Name
+		FROM
+			RowUpdateShow t1
+				INNER JOIN RowUpdateEvent ev ON RowUpdateBooking.ShowId = ev.Id
+	),
+	Venue = (
+		SELECT DISTINCT
+			'some'
+		FROM
+			RowUpdateShow t2
+				INNER JOIN RowUpdateEvent ev_1 ON RowUpdateBooking.ShowId = ev_1.Id
+	)
+
+-- DuckDB
+SELECT
+	t1.Id,
+	t1.Name,
+	t1.Venue,
+	t1.ShowId
+FROM
+	RowUpdateBooking t1
+
