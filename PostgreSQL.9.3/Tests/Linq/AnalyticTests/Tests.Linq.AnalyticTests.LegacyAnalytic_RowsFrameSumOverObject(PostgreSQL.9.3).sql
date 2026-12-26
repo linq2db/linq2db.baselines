@@ -1,0 +1,8 @@
+﻿-- PostgreSQL.9.3 PostgreSQL
+SELECT
+	SUM(t."Tiny") OVER (ORDER BY t."Id" ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
+FROM
+	"NarrowNumber" t
+ORDER BY
+	t."Id"
+

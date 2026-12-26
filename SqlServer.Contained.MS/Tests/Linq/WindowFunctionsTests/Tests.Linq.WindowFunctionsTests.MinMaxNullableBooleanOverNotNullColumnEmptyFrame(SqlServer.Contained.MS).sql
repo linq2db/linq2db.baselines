@@ -1,0 +1,22 @@
+﻿-- SqlServer.Contained.MS SqlServer.2025
+SELECT
+	[t].[Id],
+	CASE
+		WHEN MIN(IIF([t].[BoolValue] = 1, 1, 0)) OVER (ORDER BY [t].[Id] ROWS BETWEEN 2 PRECEDING AND 1 PRECEDING) = 1
+			THEN 1
+		WHEN MIN(IIF([t].[BoolValue] = 1, 1, 0)) OVER (ORDER BY [t].[Id] ROWS BETWEEN 2 PRECEDING AND 1 PRECEDING) = 0
+			THEN 0
+		ELSE NULL
+	END,
+	CASE
+		WHEN MAX(IIF([t].[BoolValue] = 1, 1, 0)) OVER (ORDER BY [t].[Id] ROWS BETWEEN 2 PRECEDING AND 1 PRECEDING) = 1
+			THEN 1
+		WHEN MAX(IIF([t].[BoolValue] = 1, 1, 0)) OVER (ORDER BY [t].[Id] ROWS BETWEEN 2 PRECEDING AND 1 PRECEDING) = 0
+			THEN 0
+		ELSE NULL
+	END
+FROM
+	[WindowFunctionTestEntity] [t]
+ORDER BY
+	[t].[Id]
+

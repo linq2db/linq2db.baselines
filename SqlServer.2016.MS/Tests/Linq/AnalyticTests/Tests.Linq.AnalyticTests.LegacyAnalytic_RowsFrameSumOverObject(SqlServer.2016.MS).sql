@@ -1,0 +1,8 @@
+﻿-- SqlServer.2016.MS SqlServer.2016
+SELECT
+	SUM([t].[Tiny]) OVER (ORDER BY [t].[Id] ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
+FROM
+	[NarrowNumber] [t]
+ORDER BY
+	[t].[Id]
+

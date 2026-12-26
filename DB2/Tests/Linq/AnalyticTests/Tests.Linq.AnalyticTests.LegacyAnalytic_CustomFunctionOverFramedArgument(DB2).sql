@@ -1,0 +1,8 @@
+﻿-- DB2 DB2.LUW DB2LUW
+SELECT
+	ABS(MAX("t"."Id") OVER (ORDER BY "t"."Id" ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW))
+FROM
+	"WindowFunctionTestEntity" "t"
+ORDER BY
+	"t"."Id"
+
