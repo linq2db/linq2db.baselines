@@ -1,5 +1,5 @@
 ﻿-- SqlServer.2012
-DECLARE @p VarChar -- AnsiString
+DECLARE @p VarChar(max) -- AnsiString
 SET     @p = Tests.Linq.ParameterTests+VarChar
 
 SELECT
