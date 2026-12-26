@@ -1,4 +1,10 @@
 ﻿-- SQLite.MS SQLite
+SELECT
+	[t].[DateTimeValue]
+FROM
+	[LinqDataTypes] [t]
+
+-- SQLite.MS SQLite
 DECLARE @Ticks Integer -- Int64
 SET     @Ticks = 864000000000
 
