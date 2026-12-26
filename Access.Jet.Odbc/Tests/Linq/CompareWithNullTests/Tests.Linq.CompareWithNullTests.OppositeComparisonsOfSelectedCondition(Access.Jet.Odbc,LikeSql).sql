@@ -1,10 +1,16 @@
 ﻿-- Access.Jet.Odbc AccessODBC
 SELECT
-	[r].[Id]
+	[r_1].[Id]
 FROM
-	[OppositeRow] [r]
+	(
+		SELECT
+			IIF([r].[A] = 3, True, False) as [Selected],
+			[r].[Id]
+		FROM
+			[OppositeRow] [r]
+	) [r_1]
 ORDER BY
-	[r].[Id]
+	[r_1].[Id]
 
 -- Access.Jet.Odbc AccessODBC
 SELECT
@@ -88,11 +94,17 @@ ORDER BY
 
 -- Access.Jet.Odbc AccessODBC
 SELECT
-	[r].[Id]
+	[r_1].[Id]
 FROM
-	[OppositeRow] [r]
+	(
+		SELECT
+			IIF([r].[A] > 3, True, False) as [Selected],
+			[r].[Id]
+		FROM
+			[OppositeRow] [r]
+	) [r_1]
 ORDER BY
-	[r].[Id]
+	[r_1].[Id]
 
 -- Access.Jet.Odbc AccessODBC
 SELECT
@@ -112,11 +124,17 @@ ORDER BY
 
 -- Access.Jet.Odbc AccessODBC
 SELECT
-	[r].[Id]
+	[r_1].[Id]
 FROM
-	[OppositeRow] [r]
+	(
+		SELECT
+			IIF([r].[A] <> [r].[B], True, False) as [Selected],
+			[r].[Id]
+		FROM
+			[OppositeRow] [r]
+	) [r_1]
 ORDER BY
-	[r].[Id]
+	[r_1].[Id]
 
 -- Access.Jet.Odbc AccessODBC
 SELECT
@@ -136,11 +154,17 @@ ORDER BY
 
 -- Access.Jet.Odbc AccessODBC
 SELECT
-	[r].[Id]
+	[r_1].[Id]
 FROM
-	[OppositeRow] [r]
+	(
+		SELECT
+			IIF([r].[A] = 3 AND [r].[B] <> 1, True, False) as [Selected],
+			[r].[Id]
+		FROM
+			[OppositeRow] [r]
+	) [r_1]
 ORDER BY
-	[r].[Id]
+	[r_1].[Id]
 
 -- Access.Jet.Odbc AccessODBC
 SELECT
