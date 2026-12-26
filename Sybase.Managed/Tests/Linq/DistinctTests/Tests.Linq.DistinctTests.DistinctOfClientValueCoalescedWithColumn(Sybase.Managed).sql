@@ -1,0 +1,28 @@
+﻿-- Sybase.Managed Sybase
+SELECT DISTINCT
+	[c_1].[ParentID],
+	-[c_1].[ParentID]
+FROM
+	[Child] [c_1]
+
+-- Sybase.Managed Sybase
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
+
+-- Sybase.Managed Sybase
+SELECT DISTINCT
+	[p].[ParentID],
+	[p].[Value1]
+FROM
+	[Parent] [p]
+
+-- Sybase.Managed Sybase
+SELECT
+	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
+
