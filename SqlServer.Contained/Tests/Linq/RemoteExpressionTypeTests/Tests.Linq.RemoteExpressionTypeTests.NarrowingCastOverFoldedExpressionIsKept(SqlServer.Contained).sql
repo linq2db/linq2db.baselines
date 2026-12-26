@@ -1,0 +1,12 @@
+﻿-- SqlServer.Contained SqlServer.2025
+SELECT TOP (2)
+	CAST([r].[A] + [r].[Id] AS Int)
+FROM
+	[IntTable] [r]
+
+-- SqlServer.Contained SqlServer.2025
+SELECT TOP (2)
+	CAST([r].[A] + 3 AS Int)
+FROM
+	[IntTable] [r]
+
