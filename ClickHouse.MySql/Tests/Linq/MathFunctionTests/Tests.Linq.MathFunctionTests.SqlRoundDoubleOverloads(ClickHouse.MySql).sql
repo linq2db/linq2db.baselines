@@ -1,15 +1,15 @@
 ﻿-- ClickHouse.MySql ClickHouse
 SELECT
 	r.Id,
-	sign(r.F) * CASE
-		WHEN abs(r.F) - floor(abs(r.F)) = toFloat64(0.5) THEN floor(abs(r.F)) + toFloat64(1)
-		ELSE round(abs(r.F), 0)
+	CASE
+		WHEN abs(r.F) - floor(abs(r.F)) = toFloat64(0.5) THEN sign(r.F) * (floor(abs(r.F)) + toFloat64(1))
+		ELSE toFloat64(round(r.F, 0))
 	END,
-	sign(r.F) * (CASE
+	CASE
 		WHEN abs(r.F) * power(toFloat64(10), r.P) - floor(abs(r.F) * power(toFloat64(10), r.P)) = toFloat64(0.5)
-			THEN floor(abs(r.F) * power(toFloat64(10), r.P)) + toFloat64(1)
-		ELSE round(abs(r.F) * power(toFloat64(10), r.P), 0)
-	END / power(toFloat64(10), r.P)),
+			THEN (sign(r.F) * (floor(abs(r.F) * power(toFloat64(10), r.P)) + toFloat64(1))) / power(toFloat64(10), r.P)
+		ELSE toFloat64(round(r.F, r.P))
+	END,
 	roundBankers(r.F),
 	roundBankers(r.F, r.P)
 FROM
