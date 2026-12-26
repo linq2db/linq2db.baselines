@@ -1,10 +1,19 @@
 ﻿-- YDB Ydb
 SELECT
-	r.Id as Id
+	r_1.Id as Id
 FROM
-	OppositeRow r
+	(
+		SELECT
+			CASE
+				WHEN r.A = 3 THEN true
+				ELSE false
+			END as Selected,
+			r.Id as Id
+		FROM
+			OppositeRow r
+	) r_1
 ORDER BY
-	r.Id
+	r_1.Id
 
 -- YDB Ydb
 SELECT
@@ -91,11 +100,20 @@ ORDER BY
 
 -- YDB Ydb
 SELECT
-	r.Id as Id
+	r_1.Id as Id
 FROM
-	OppositeRow r
+	(
+		SELECT
+			CASE
+				WHEN r.A > 3 THEN true
+				ELSE false
+			END as Selected,
+			r.Id as Id
+		FROM
+			OppositeRow r
+	) r_1
 ORDER BY
-	r.Id
+	r_1.Id
 
 -- YDB Ydb
 SELECT
@@ -118,11 +136,20 @@ ORDER BY
 
 -- YDB Ydb
 SELECT
-	r.Id as Id
+	r_1.Id as Id
 FROM
-	OppositeRow r
+	(
+		SELECT
+			CASE
+				WHEN r.A <> r.B THEN true
+				ELSE false
+			END as Selected,
+			r.Id as Id
+		FROM
+			OppositeRow r
+	) r_1
 ORDER BY
-	r.Id
+	r_1.Id
 
 -- YDB Ydb
 SELECT
@@ -145,11 +172,20 @@ ORDER BY
 
 -- YDB Ydb
 SELECT
-	r.Id as Id
+	r_1.Id as Id
 FROM
-	OppositeRow r
+	(
+		SELECT
+			CASE
+				WHEN r.A = 3 AND r.B <> 1 THEN true
+				ELSE false
+			END as Selected,
+			r.Id as Id
+		FROM
+			OppositeRow r
+	) r_1
 ORDER BY
-	r.Id
+	r_1.Id
 
 -- YDB Ydb
 SELECT
