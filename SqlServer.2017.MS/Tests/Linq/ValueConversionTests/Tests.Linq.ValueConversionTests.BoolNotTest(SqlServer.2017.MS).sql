@@ -1,5 +1,5 @@
 ﻿-- SqlServer.2017.MS SqlServer.2017
-DECLARE @false_value VarChar -- AnsiString
+DECLARE @false_value VarChar(max) -- AnsiString
 SET     @false_value = N'N'
 
 SELECT
