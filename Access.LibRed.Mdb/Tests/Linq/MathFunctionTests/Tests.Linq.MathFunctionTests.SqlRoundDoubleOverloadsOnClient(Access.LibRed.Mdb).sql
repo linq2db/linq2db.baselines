@@ -1,9 +1,7 @@
 ﻿-- Access.LibRed.Mdb Access.LibRed AccessLibRed
 SELECT
 	[r].[Id],
-	Sgn([r].[F]) * ((Int(Abs([r].[F]) * 10 ^ [r].[P]) + Int((Abs([r].[F]) * 10 ^ [r].[P] - Int(Abs([r].[F]) * 10 ^ [r].[P])) * 2)) / 10 ^ [r].[P]),
-	[r].[F],
-	Round([r].[F], [r].[P])
+	[r].[F]
 FROM
 	[RoundValues] [r]
 ORDER BY
