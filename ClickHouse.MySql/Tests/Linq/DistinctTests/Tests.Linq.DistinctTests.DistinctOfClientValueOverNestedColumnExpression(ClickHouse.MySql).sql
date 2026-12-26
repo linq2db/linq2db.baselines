@@ -50,8 +50,7 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			p.ParentID as ParentID,
-			p.ParentID + 1 as N
+			p.ParentID as ParentID
 		FROM
 			Parent p
 		WHERE
