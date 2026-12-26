@@ -1,10 +1,19 @@
 ﻿-- Informix.DB2 Informix
 SELECT
-	r.Id
+	r_1.Id
 FROM
-	OppositeRow r
+	(
+		SELECT
+			CASE
+				WHEN r.A = 3 THEN 't'::BOOLEAN
+				ELSE 'f'::BOOLEAN
+			END::BOOLEAN as Selected,
+			r.Id
+		FROM
+			OppositeRow r
+	) r_1
 ORDER BY
-	r.Id
+	r_1.Id
 
 -- Informix.DB2 Informix
 SELECT
@@ -91,11 +100,20 @@ ORDER BY
 
 -- Informix.DB2 Informix
 SELECT
-	r.Id
+	r_1.Id
 FROM
-	OppositeRow r
+	(
+		SELECT
+			CASE
+				WHEN r.A > 3 THEN 't'::BOOLEAN
+				ELSE 'f'::BOOLEAN
+			END::BOOLEAN as Selected,
+			r.Id
+		FROM
+			OppositeRow r
+	) r_1
 ORDER BY
-	r.Id
+	r_1.Id
 
 -- Informix.DB2 Informix
 SELECT
@@ -118,11 +136,20 @@ ORDER BY
 
 -- Informix.DB2 Informix
 SELECT
-	r.Id
+	r_1.Id
 FROM
-	OppositeRow r
+	(
+		SELECT
+			CASE
+				WHEN r.A <> r.B THEN 't'::BOOLEAN
+				ELSE 'f'::BOOLEAN
+			END::BOOLEAN as Selected,
+			r.Id
+		FROM
+			OppositeRow r
+	) r_1
 ORDER BY
-	r.Id
+	r_1.Id
 
 -- Informix.DB2 Informix
 SELECT
@@ -145,11 +172,20 @@ ORDER BY
 
 -- Informix.DB2 Informix
 SELECT
-	r.Id
+	r_1.Id
 FROM
-	OppositeRow r
+	(
+		SELECT
+			CASE
+				WHEN r.A = 3 AND r.B <> 1 THEN 't'::BOOLEAN
+				ELSE 'f'::BOOLEAN
+			END::BOOLEAN as Selected,
+			r.Id
+		FROM
+			OppositeRow r
+	) r_1
 ORDER BY
-	r.Id
+	r_1.Id
 
 -- Informix.DB2 Informix
 SELECT
