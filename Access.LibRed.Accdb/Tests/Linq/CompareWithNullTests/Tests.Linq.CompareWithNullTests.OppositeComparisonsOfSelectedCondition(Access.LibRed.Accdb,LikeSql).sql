@@ -1,10 +1,19 @@
 ﻿-- Access.LibRed.Accdb Access.LibRed AccessLibRed
 SELECT
-	[r].[Id]
+	[r_1].[Id]
 FROM
-	[OppositeRow] [r]
+	(
+		SELECT
+			CASE
+				WHEN [r].[A] = 3 THEN True
+				ELSE False
+			END as [Selected],
+			[r].[Id]
+		FROM
+			[OppositeRow] [r]
+	) [r_1]
 ORDER BY
-	[r].[Id]
+	[r_1].[Id]
 
 -- Access.LibRed.Accdb Access.LibRed AccessLibRed
 SELECT
@@ -91,11 +100,20 @@ ORDER BY
 
 -- Access.LibRed.Accdb Access.LibRed AccessLibRed
 SELECT
-	[r].[Id]
+	[r_1].[Id]
 FROM
-	[OppositeRow] [r]
+	(
+		SELECT
+			CASE
+				WHEN [r].[A] > 3 THEN True
+				ELSE False
+			END as [Selected],
+			[r].[Id]
+		FROM
+			[OppositeRow] [r]
+	) [r_1]
 ORDER BY
-	[r].[Id]
+	[r_1].[Id]
 
 -- Access.LibRed.Accdb Access.LibRed AccessLibRed
 SELECT
@@ -118,11 +136,20 @@ ORDER BY
 
 -- Access.LibRed.Accdb Access.LibRed AccessLibRed
 SELECT
-	[r].[Id]
+	[r_1].[Id]
 FROM
-	[OppositeRow] [r]
+	(
+		SELECT
+			CASE
+				WHEN [r].[A] <> [r].[B] THEN True
+				ELSE False
+			END as [Selected],
+			[r].[Id]
+		FROM
+			[OppositeRow] [r]
+	) [r_1]
 ORDER BY
-	[r].[Id]
+	[r_1].[Id]
 
 -- Access.LibRed.Accdb Access.LibRed AccessLibRed
 SELECT
@@ -145,11 +172,20 @@ ORDER BY
 
 -- Access.LibRed.Accdb Access.LibRed AccessLibRed
 SELECT
-	[r].[Id]
+	[r_1].[Id]
 FROM
-	[OppositeRow] [r]
+	(
+		SELECT
+			CASE
+				WHEN [r].[A] = 3 AND [r].[B] <> 1 THEN True
+				ELSE False
+			END as [Selected],
+			[r].[Id]
+		FROM
+			[OppositeRow] [r]
+	) [r_1]
 ORDER BY
-	[r].[Id]
+	[r_1].[Id]
 
 -- Access.LibRed.Accdb Access.LibRed AccessLibRed
 SELECT
