@@ -1,0 +1,13 @@
+﻿-- MySqlConnector.5.7 MySql.5.7.MySqlConnector MySql57
+DECLARE @Ticks Int64
+SET     @Ticks = 937840000000
+DECLARE @shifted Datetime -- DateTime
+SET     @shifted = '2026-06-02 11:03:04'
+
+SELECT
+	COUNT(*)
+FROM
+	`CoarseConvertedRow` `r`
+WHERE
+	Date_Add(`r`.`Value`, Interval (CAST(@Ticks AS SIGNED) DIV 10) Microsecond) = @shifted
+
