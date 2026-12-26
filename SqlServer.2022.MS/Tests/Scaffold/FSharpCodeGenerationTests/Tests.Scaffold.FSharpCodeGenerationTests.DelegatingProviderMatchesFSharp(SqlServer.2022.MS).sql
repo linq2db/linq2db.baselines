@@ -157,149 +157,162 @@ FROM
 			x.name = 'MS_Description' AND x.class = 2
 
 -- SqlServer.2022.MS SqlServer.2022
-[TestDataMS].[dbo].[AddIssue792Record]
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[AddIssue792Record] '
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N''
+
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
-[TestDataMS].[dbo].[DuplicateColumnNames]
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[DuplicateColumnNames] '
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N''
+
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
-DECLARE @input Int -- Int32
-SET     @input = 0
-DECLARE @output Int -- Int32
-SET     @output = 0
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[ExecuteProcIntParameters] @input, @output'
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N'@input int, @output int'
 
-[TestDataMS].[dbo].[ExecuteProcIntParameters]
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
-DECLARE @input Int -- Int32
-SET     @input = 0
-DECLARE @output Int -- Int32
-SET     @output = 0
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[ExecuteProcStringParameters] @input, @output'
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N'@input int, @output int'
 
-[TestDataMS].[dbo].[ExecuteProcStringParameters]
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
 EXEC('SELECT * FROM [TestDataMS].[dbo].[GetParentByID](NULL)')
 
 -- SqlServer.2022.MS SqlServer.2022
-[TestDataMS].[dbo].[Issue1897]
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[Issue1897] '
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N''
+
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
 EXEC('SELECT * FROM [TestDataMS].[dbo].[Issue1921]()')
 
 -- SqlServer.2022.MS SqlServer.2022
-DECLARE @str VarChar(50) -- AnsiString
-SET     @str = N''
-DECLARE @outputStr VarChar(50) -- AnsiString
-SET     @outputStr = N''
-DECLARE @inputOutputStr VarChar(50) -- AnsiString
-SET     @inputOutputStr = N''
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[OutRefEnumTest] @str, @outputStr, @inputOutputStr'
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N'@str varchar(50), @outputStr varchar(50), @inputOutputStr varchar(50)'
 
-[TestDataMS].[dbo].[OutRefEnumTest]
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
-DECLARE @ID Int -- Int32
-SET     @ID = 0
-DECLARE @outputID Int -- Int32
-SET     @outputID = 0
-DECLARE @inputOutputID Int -- Int32
-SET     @inputOutputID = 0
-DECLARE @str VarChar(50) -- AnsiString
-SET     @str = N''
-DECLARE @outputStr VarChar(50) -- AnsiString
-SET     @outputStr = N''
-DECLARE @inputOutputStr VarChar(50) -- AnsiString
-SET     @inputOutputStr = N''
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[OutRefTest] @ID, @outputID, @inputOutputID, @str, @outputStr, @inputOutputStr'
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N'@ID int, @outputID int, @inputOutputID int, @str varchar(50), @outputStr varchar(50), @inputOutputStr varchar(50)'
 
-[TestDataMS].[dbo].[OutRefTest]
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
-[TestDataMS].[dbo].[Patient_SelectAll]
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[Patient_SelectAll] '
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N''
+
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
-DECLARE @firstName NVarChar(50) -- String
-SET     @firstName = N''
-DECLARE @lastName NVarChar(50) -- String
-SET     @lastName = N''
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[Patient_SelectByName] @firstName, @lastName'
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N'@firstName nvarchar(50), @lastName nvarchar(50)'
 
-[TestDataMS].[dbo].[Patient_SelectByName]
-
--- SqlServer.2022.MS SqlServer.2022
-DECLARE @PersonID Int -- Int32
-SET     @PersonID = 0
-
-[TestDataMS].[dbo].[Person_Delete]
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
-DECLARE @FirstName NVarChar(50) -- String
-SET     @FirstName = N''
-DECLARE @LastName NVarChar(50) -- String
-SET     @LastName = N''
-DECLARE @MiddleName NVarChar(50) -- String
-SET     @MiddleName = N''
-DECLARE @Gender Char(1) -- AnsiStringFixedLength
-SET     @Gender = char(0)
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[Person_Delete] @PersonID'
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N'@PersonID int'
 
-[TestDataMS].[dbo].[Person_Insert]
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
-DECLARE @FirstName NVarChar(50) -- String
-SET     @FirstName = N''
-DECLARE @LastName NVarChar(50) -- String
-SET     @LastName = N''
-DECLARE @MiddleName NVarChar(50) -- String
-SET     @MiddleName = N''
-DECLARE @Gender Char(1) -- AnsiStringFixedLength
-SET     @Gender = char(0)
-DECLARE @PersonID Int -- Int32
-SET     @PersonID = 0
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[Person_Insert] @FirstName, @LastName, @MiddleName, @Gender'
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N'@FirstName nvarchar(50), @LastName nvarchar(50), @MiddleName nvarchar(50), @Gender char(1)'
 
-[TestDataMS].[dbo].[Person_Insert_OutputParameter]
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
-[TestDataMS].[dbo].[Person_SelectAll]
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[Person_Insert_OutputParameter] @FirstName, @LastName, @MiddleName, @Gender, @PersonID'
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N'@FirstName nvarchar(50), @LastName nvarchar(50), @MiddleName nvarchar(50), @Gender char(1), @PersonID int'
+
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
-DECLARE @id Int -- Int32
-SET     @id = 0
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[Person_SelectAll] '
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N''
 
-[TestDataMS].[dbo].[Person_SelectByKey]
-
--- SqlServer.2022.MS SqlServer.2022
-DECLARE @id Int -- Int32
-SET     @id = 0
-
-[TestDataMS].[dbo].[Person_SelectByKeyLowercase]
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
-DECLARE @firstName NVarChar(50) -- String
-SET     @firstName = N''
-DECLARE @lastName NVarChar(50) -- String
-SET     @lastName = N''
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[Person_SelectByKey] @id'
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N'@id int'
 
-[TestDataMS].[dbo].[Person_SelectByName]
-
--- SqlServer.2022.MS SqlServer.2022
-DECLARE @firstName NVarChar(50) -- String
-SET     @firstName = N''
-DECLARE @lastName NVarChar(50) -- String
-SET     @lastName = N''
-
-[TestDataMS].[dbo].[Person_SelectListByName]
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
-DECLARE @PersonID Int -- Int32
-SET     @PersonID = 0
-DECLARE @FirstName NVarChar(50) -- String
-SET     @FirstName = N''
-DECLARE @LastName NVarChar(50) -- String
-SET     @LastName = N''
-DECLARE @MiddleName NVarChar(50) -- String
-SET     @MiddleName = N''
-DECLARE @Gender Char(1) -- AnsiStringFixedLength
-SET     @Gender = char(0)
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[Person_SelectByKeyLowercase] @id'
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N'@id int'
 
-[TestDataMS].[dbo].[Person_Update]
+sp_describe_first_result_set
+
+-- SqlServer.2022.MS SqlServer.2022
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[Person_SelectByName] @firstName, @lastName'
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N'@firstName nvarchar(50), @lastName nvarchar(50)'
+
+sp_describe_first_result_set
+
+-- SqlServer.2022.MS SqlServer.2022
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[Person_SelectListByName] @firstName, @lastName'
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N'@firstName nvarchar(50), @lastName nvarchar(50)'
+
+sp_describe_first_result_set
+
+-- SqlServer.2022.MS SqlServer.2022
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[Person_Update] @PersonID, @FirstName, @LastName, @MiddleName, @Gender'
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N'@PersonID int, @FirstName nvarchar(50), @LastName nvarchar(50), @MiddleName nvarchar(50), @Gender char(1)'
+
+sp_describe_first_result_set
+
+-- SqlServer.2022.MS SqlServer.2022
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[PersonSearch] @nameFilter'
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N'@nameFilter nvarchar(512)'
+
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
 DECLARE @nameFilter NVarChar(512) -- String
@@ -308,35 +321,50 @@ SET     @nameFilter = N''
 [TestDataMS].[dbo].[PersonSearch]
 
 -- SqlServer.2022.MS SqlServer.2022
-DECLARE @input Int -- Int32
-SET     @input = 0
-DECLARE @output1 Int -- Int32
-SET     @output1 = 0
-DECLARE @output2 Int -- Int32
-SET     @output2 = 0
-DECLARE @output3 Int -- Int32
-SET     @output3 = 0
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[QueryProcMultipleParameters] @input, @output1, @output2, @output3'
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N'@input int, @output1 int, @output2 int, @output3 int'
 
-[TestDataMS].[dbo].[QueryProcMultipleParameters]
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
-DECLARE @input Int -- Int32
-SET     @input = 0
-DECLARE @output1 Int -- Int32
-SET     @output1 = 0
-DECLARE @output2 Int -- Int32
-SET     @output2 = 0
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[QueryProcParameters] @input, @output1, @output2'
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N'@input int, @output1 int, @output2 int'
 
-[TestDataMS].[dbo].[QueryProcParameters]
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
-[TestDataMS].[dbo].[SelectImplicitColumn]
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[SelectImplicitColumn] '
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N''
+
+sp_describe_first_result_set
+
+-- SqlServer.2022.MS SqlServer.2022
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[TableTypeTestProc] @table'
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N'@table [dbo].[TestTableType]'
+
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
 DECLARE @table [dbo].[TestTableType] -- Structured -- Object
 SET     @table = NULL
 
 [TestDataMS].[dbo].[TableTypeTestProc]
+
+-- SqlServer.2022.MS SqlServer.2022
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[VariableResults] @ReturnFullRow'
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N'@ReturnFullRow bit'
+
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
 DECLARE @ReturnFullRow Bit -- Boolean
@@ -348,7 +376,12 @@ SET     @ReturnFullRow = 0
 EXEC('SELECT * FROM [TestDataMS].[TestSchema].[SchemaTableFunction](NULL)')
 
 -- SqlServer.2022.MS SqlServer.2022
-[TestDataMS].[TestSchema].[TestProcedure]
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[TestSchema].[TestProcedure] '
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N''
+
+sp_describe_first_result_set
 
 RollbackTransaction
 -- SqlServer.2022.MS SqlServer.2022
@@ -510,149 +543,162 @@ FROM
 			x.name = 'MS_Description' AND x.class = 2
 
 -- SqlServer.2022.MS SqlServer.2022
-[TestDataMS].[dbo].[AddIssue792Record]
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[AddIssue792Record] '
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N''
+
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
-[TestDataMS].[dbo].[DuplicateColumnNames]
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[DuplicateColumnNames] '
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N''
+
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
-DECLARE @input Int -- Int32
-SET     @input = 0
-DECLARE @output Int -- Int32
-SET     @output = 0
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[ExecuteProcIntParameters] @input, @output'
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N'@input int, @output int'
 
-[TestDataMS].[dbo].[ExecuteProcIntParameters]
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
-DECLARE @input Int -- Int32
-SET     @input = 0
-DECLARE @output Int -- Int32
-SET     @output = 0
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[ExecuteProcStringParameters] @input, @output'
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N'@input int, @output int'
 
-[TestDataMS].[dbo].[ExecuteProcStringParameters]
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
 EXEC('SELECT * FROM [TestDataMS].[dbo].[GetParentByID](NULL)')
 
 -- SqlServer.2022.MS SqlServer.2022
-[TestDataMS].[dbo].[Issue1897]
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[Issue1897] '
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N''
+
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
 EXEC('SELECT * FROM [TestDataMS].[dbo].[Issue1921]()')
 
 -- SqlServer.2022.MS SqlServer.2022
-DECLARE @str VarChar(50) -- AnsiString
-SET     @str = N''
-DECLARE @outputStr VarChar(50) -- AnsiString
-SET     @outputStr = N''
-DECLARE @inputOutputStr VarChar(50) -- AnsiString
-SET     @inputOutputStr = N''
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[OutRefEnumTest] @str, @outputStr, @inputOutputStr'
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N'@str varchar(50), @outputStr varchar(50), @inputOutputStr varchar(50)'
 
-[TestDataMS].[dbo].[OutRefEnumTest]
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
-DECLARE @ID Int -- Int32
-SET     @ID = 0
-DECLARE @outputID Int -- Int32
-SET     @outputID = 0
-DECLARE @inputOutputID Int -- Int32
-SET     @inputOutputID = 0
-DECLARE @str VarChar(50) -- AnsiString
-SET     @str = N''
-DECLARE @outputStr VarChar(50) -- AnsiString
-SET     @outputStr = N''
-DECLARE @inputOutputStr VarChar(50) -- AnsiString
-SET     @inputOutputStr = N''
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[OutRefTest] @ID, @outputID, @inputOutputID, @str, @outputStr, @inputOutputStr'
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N'@ID int, @outputID int, @inputOutputID int, @str varchar(50), @outputStr varchar(50), @inputOutputStr varchar(50)'
 
-[TestDataMS].[dbo].[OutRefTest]
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
-[TestDataMS].[dbo].[Patient_SelectAll]
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[Patient_SelectAll] '
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N''
+
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
-DECLARE @firstName NVarChar(50) -- String
-SET     @firstName = N''
-DECLARE @lastName NVarChar(50) -- String
-SET     @lastName = N''
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[Patient_SelectByName] @firstName, @lastName'
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N'@firstName nvarchar(50), @lastName nvarchar(50)'
 
-[TestDataMS].[dbo].[Patient_SelectByName]
-
--- SqlServer.2022.MS SqlServer.2022
-DECLARE @PersonID Int -- Int32
-SET     @PersonID = 0
-
-[TestDataMS].[dbo].[Person_Delete]
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
-DECLARE @FirstName NVarChar(50) -- String
-SET     @FirstName = N''
-DECLARE @LastName NVarChar(50) -- String
-SET     @LastName = N''
-DECLARE @MiddleName NVarChar(50) -- String
-SET     @MiddleName = N''
-DECLARE @Gender Char(1) -- AnsiStringFixedLength
-SET     @Gender = char(0)
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[Person_Delete] @PersonID'
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N'@PersonID int'
 
-[TestDataMS].[dbo].[Person_Insert]
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
-DECLARE @FirstName NVarChar(50) -- String
-SET     @FirstName = N''
-DECLARE @LastName NVarChar(50) -- String
-SET     @LastName = N''
-DECLARE @MiddleName NVarChar(50) -- String
-SET     @MiddleName = N''
-DECLARE @Gender Char(1) -- AnsiStringFixedLength
-SET     @Gender = char(0)
-DECLARE @PersonID Int -- Int32
-SET     @PersonID = 0
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[Person_Insert] @FirstName, @LastName, @MiddleName, @Gender'
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N'@FirstName nvarchar(50), @LastName nvarchar(50), @MiddleName nvarchar(50), @Gender char(1)'
 
-[TestDataMS].[dbo].[Person_Insert_OutputParameter]
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
-[TestDataMS].[dbo].[Person_SelectAll]
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[Person_Insert_OutputParameter] @FirstName, @LastName, @MiddleName, @Gender, @PersonID'
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N'@FirstName nvarchar(50), @LastName nvarchar(50), @MiddleName nvarchar(50), @Gender char(1), @PersonID int'
+
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
-DECLARE @id Int -- Int32
-SET     @id = 0
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[Person_SelectAll] '
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N''
 
-[TestDataMS].[dbo].[Person_SelectByKey]
-
--- SqlServer.2022.MS SqlServer.2022
-DECLARE @id Int -- Int32
-SET     @id = 0
-
-[TestDataMS].[dbo].[Person_SelectByKeyLowercase]
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
-DECLARE @firstName NVarChar(50) -- String
-SET     @firstName = N''
-DECLARE @lastName NVarChar(50) -- String
-SET     @lastName = N''
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[Person_SelectByKey] @id'
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N'@id int'
 
-[TestDataMS].[dbo].[Person_SelectByName]
-
--- SqlServer.2022.MS SqlServer.2022
-DECLARE @firstName NVarChar(50) -- String
-SET     @firstName = N''
-DECLARE @lastName NVarChar(50) -- String
-SET     @lastName = N''
-
-[TestDataMS].[dbo].[Person_SelectListByName]
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
-DECLARE @PersonID Int -- Int32
-SET     @PersonID = 0
-DECLARE @FirstName NVarChar(50) -- String
-SET     @FirstName = N''
-DECLARE @LastName NVarChar(50) -- String
-SET     @LastName = N''
-DECLARE @MiddleName NVarChar(50) -- String
-SET     @MiddleName = N''
-DECLARE @Gender Char(1) -- AnsiStringFixedLength
-SET     @Gender = char(0)
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[Person_SelectByKeyLowercase] @id'
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N'@id int'
 
-[TestDataMS].[dbo].[Person_Update]
+sp_describe_first_result_set
+
+-- SqlServer.2022.MS SqlServer.2022
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[Person_SelectByName] @firstName, @lastName'
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N'@firstName nvarchar(50), @lastName nvarchar(50)'
+
+sp_describe_first_result_set
+
+-- SqlServer.2022.MS SqlServer.2022
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[Person_SelectListByName] @firstName, @lastName'
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N'@firstName nvarchar(50), @lastName nvarchar(50)'
+
+sp_describe_first_result_set
+
+-- SqlServer.2022.MS SqlServer.2022
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[Person_Update] @PersonID, @FirstName, @LastName, @MiddleName, @Gender'
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N'@PersonID int, @FirstName nvarchar(50), @LastName nvarchar(50), @MiddleName nvarchar(50), @Gender char(1)'
+
+sp_describe_first_result_set
+
+-- SqlServer.2022.MS SqlServer.2022
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[PersonSearch] @nameFilter'
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N'@nameFilter nvarchar(512)'
+
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
 DECLARE @nameFilter NVarChar(512) -- String
@@ -661,35 +707,50 @@ SET     @nameFilter = N''
 [TestDataMS].[dbo].[PersonSearch]
 
 -- SqlServer.2022.MS SqlServer.2022
-DECLARE @input Int -- Int32
-SET     @input = 0
-DECLARE @output1 Int -- Int32
-SET     @output1 = 0
-DECLARE @output2 Int -- Int32
-SET     @output2 = 0
-DECLARE @output3 Int -- Int32
-SET     @output3 = 0
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[QueryProcMultipleParameters] @input, @output1, @output2, @output3'
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N'@input int, @output1 int, @output2 int, @output3 int'
 
-[TestDataMS].[dbo].[QueryProcMultipleParameters]
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
-DECLARE @input Int -- Int32
-SET     @input = 0
-DECLARE @output1 Int -- Int32
-SET     @output1 = 0
-DECLARE @output2 Int -- Int32
-SET     @output2 = 0
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[QueryProcParameters] @input, @output1, @output2'
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N'@input int, @output1 int, @output2 int'
 
-[TestDataMS].[dbo].[QueryProcParameters]
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
-[TestDataMS].[dbo].[SelectImplicitColumn]
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[SelectImplicitColumn] '
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N''
+
+sp_describe_first_result_set
+
+-- SqlServer.2022.MS SqlServer.2022
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[TableTypeTestProc] @table'
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N'@table [dbo].[TestTableType]'
+
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
 DECLARE @table [dbo].[TestTableType] -- Structured -- Object
 SET     @table = NULL
 
 [TestDataMS].[dbo].[TableTypeTestProc]
+
+-- SqlServer.2022.MS SqlServer.2022
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[dbo].[VariableResults] @ReturnFullRow'
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N'@ReturnFullRow bit'
+
+sp_describe_first_result_set
 
 -- SqlServer.2022.MS SqlServer.2022
 DECLARE @ReturnFullRow Bit -- Boolean
@@ -701,6 +762,11 @@ SET     @ReturnFullRow = 0
 EXEC('SELECT * FROM [TestDataMS].[TestSchema].[SchemaTableFunction](NULL)')
 
 -- SqlServer.2022.MS SqlServer.2022
-[TestDataMS].[TestSchema].[TestProcedure]
+DECLARE @tsql NVarChar(4000) -- String
+SET     @tsql = N'exec [TestDataMS].[TestSchema].[TestProcedure] '
+DECLARE @params NVarChar(4000) -- String
+SET     @params = N''
+
+sp_describe_first_result_set
 
 RollbackTransaction
