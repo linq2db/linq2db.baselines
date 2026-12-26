@@ -1,0 +1,14 @@
+﻿-- Firebird.4 Firebird4
+SELECT
+	CAST("r".A + "r"."Id" AS Int)
+FROM
+	"IntTable" "r"
+FETCH NEXT 2 ROWS ONLY
+
+-- Firebird.4 Firebird4
+SELECT
+	CAST("r".A + 3 AS Int)
+FROM
+	"IntTable" "r"
+FETCH NEXT 2 ROWS ONLY
+
