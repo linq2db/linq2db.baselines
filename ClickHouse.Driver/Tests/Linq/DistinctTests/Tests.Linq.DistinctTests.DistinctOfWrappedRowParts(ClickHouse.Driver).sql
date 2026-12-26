@@ -63,8 +63,7 @@ FROM
 	(
 		SELECT DISTINCT
 			c_1.ParentID as ParentID,
-			c_1.ChildID as ChildID,
-			-1 as ChildID_1
+			c_1.ChildID as ChildID
 		FROM
 			Parent t1
 				LEFT JOIN Child c_1 ON c_1.ParentID = t1.ParentID AND c_1.ChildID > 20
