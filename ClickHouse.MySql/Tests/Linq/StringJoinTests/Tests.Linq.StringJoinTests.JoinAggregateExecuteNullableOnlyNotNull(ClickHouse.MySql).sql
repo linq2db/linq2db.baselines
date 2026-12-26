@@ -1,6 +1,8 @@
 ﻿-- ClickHouse.MySql ClickHouse
 SELECT
-	arrayStringConcat(arrayMap((t) -> tupleElement(t, 2), arraySort((t) -> (if(isNull(t.1), 0, 1), t.1), groupArrayIf((t1.NotNullableValue, toString(t1.NullableValue)), t1.NullableValue IS NOT NULL))), ', ')
+	arrayStringConcat(arrayMap((t) -> tupleElement(t, 2), arraySort((t) -> (if(isNull(t.1), 0, 1), t.1), groupArray((e.NotNullableValue, toString(Coalesce(e.NullableValue, '')))))), ', ')
 FROM
-	SampleClass t1
+	SampleClass e
+WHERE
+	e.NullableValue IS NOT NULL
 
