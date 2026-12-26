@@ -12,11 +12,9 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			[t2].[ParentID],
-			[a_Parent].[ParentID] as [ParentID_1]
+			[t2].[ParentID]
 		FROM
 			[CTE_1] [t2]
-				LEFT JOIN [Parent] [a_Parent] ON [t2].[ParentID] = [a_Parent].[ParentID]
 	) [t3]
 
 -- SqlServer.2019
