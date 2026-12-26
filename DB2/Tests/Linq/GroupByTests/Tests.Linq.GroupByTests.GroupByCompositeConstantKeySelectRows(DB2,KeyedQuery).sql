@@ -1,0 +1,12 @@
+﻿-- DB2 DB2.LUW DB2LUW
+SELECT
+	"c_1"."ChildID"
+FROM
+	"Child" "c_1"
+
+-- DB2 DB2.LUW DB2LUW
+SELECT DISTINCT
+	1
+FROM
+	"Child" "g_1"
+
