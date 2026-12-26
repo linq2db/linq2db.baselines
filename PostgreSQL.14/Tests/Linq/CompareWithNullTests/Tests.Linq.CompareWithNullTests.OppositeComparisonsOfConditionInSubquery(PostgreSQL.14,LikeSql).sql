@@ -3,6 +3,21 @@ SELECT
 	r_1."Id"
 FROM
 	(
+		SELECT
+			CASE
+				WHEN r."A" = 3 THEN True
+				ELSE False
+			END as "Selected",
+			r."Id"
+		FROM
+			"OppositeRow" r
+	) r_1
+
+-- PostgreSQL.14 PostgreSQL.13 PostgreSQL12
+SELECT
+	r_1."Id"
+FROM
+	(
 		SELECT DISTINCT
 			CASE
 				WHEN r."Id" = 1 THEN r."A" = 3
