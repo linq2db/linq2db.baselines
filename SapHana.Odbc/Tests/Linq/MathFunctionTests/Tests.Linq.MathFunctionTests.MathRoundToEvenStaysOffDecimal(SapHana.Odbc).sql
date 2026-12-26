@@ -18,3 +18,16 @@ SELECT
 FROM
 	"ResidueValues" "t1"
 
+-- SapHana.Odbc SapHanaOdbc
+SELECT
+	CAST(CASE
+		WHEN CAST("r"."F" AS Decimal(38, 10)) - FLOOR(CAST("r"."F" AS Decimal(38, 10))) = 0.5
+			THEN ROUND(CAST("r"."F" AS Decimal(38, 10)) * 0.5, 0) * 2
+		ELSE ROUND(CAST("r"."F" AS Decimal(38, 10)), 0)
+	END AS Double)
+FROM
+	"ResidueValues" "r"
+WHERE
+	"r"."Id" = 2
+LIMIT 2
+
