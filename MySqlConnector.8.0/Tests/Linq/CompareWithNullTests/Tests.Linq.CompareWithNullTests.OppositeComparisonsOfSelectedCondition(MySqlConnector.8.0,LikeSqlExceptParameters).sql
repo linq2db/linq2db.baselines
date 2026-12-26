@@ -1,10 +1,19 @@
 ﻿-- MySqlConnector.8.0 MySql.8.0.MySqlConnector MySql80
 SELECT
-	`r`.`Id`
+	`r_1`.`Id`
 FROM
-	`OppositeRow` `r`
+	(
+		SELECT
+			CASE
+				WHEN `r`.`A` = 3 THEN 1
+				ELSE 0
+			END as `Selected`,
+			`r`.`Id`
+		FROM
+			`OppositeRow` `r`
+	) `r_1`
 ORDER BY
-	`r`.`Id`
+	`r_1`.`Id`
 
 -- MySqlConnector.8.0 MySql.8.0.MySqlConnector MySql80
 SELECT
@@ -91,11 +100,20 @@ ORDER BY
 
 -- MySqlConnector.8.0 MySql.8.0.MySqlConnector MySql80
 SELECT
-	`r`.`Id`
+	`r_1`.`Id`
 FROM
-	`OppositeRow` `r`
+	(
+		SELECT
+			CASE
+				WHEN `r`.`A` > 3 THEN 1
+				ELSE 0
+			END as `Selected`,
+			`r`.`Id`
+		FROM
+			`OppositeRow` `r`
+	) `r_1`
 ORDER BY
-	`r`.`Id`
+	`r_1`.`Id`
 
 -- MySqlConnector.8.0 MySql.8.0.MySqlConnector MySql80
 SELECT
@@ -118,11 +136,20 @@ ORDER BY
 
 -- MySqlConnector.8.0 MySql.8.0.MySqlConnector MySql80
 SELECT
-	`r`.`Id`
+	`r_1`.`Id`
 FROM
-	`OppositeRow` `r`
+	(
+		SELECT
+			CASE
+				WHEN `r`.`A` <> `r`.`B` THEN 1
+				ELSE 0
+			END as `Selected`,
+			`r`.`Id`
+		FROM
+			`OppositeRow` `r`
+	) `r_1`
 ORDER BY
-	`r`.`Id`
+	`r_1`.`Id`
 
 -- MySqlConnector.8.0 MySql.8.0.MySqlConnector MySql80
 SELECT
@@ -145,11 +172,20 @@ ORDER BY
 
 -- MySqlConnector.8.0 MySql.8.0.MySqlConnector MySql80
 SELECT
-	`r`.`Id`
+	`r_1`.`Id`
 FROM
-	`OppositeRow` `r`
+	(
+		SELECT
+			CASE
+				WHEN `r`.`A` = 3 AND `r`.`B` <> 1 THEN 1
+				ELSE 0
+			END as `Selected`,
+			`r`.`Id`
+		FROM
+			`OppositeRow` `r`
+	) `r_1`
 ORDER BY
-	`r`.`Id`
+	`r_1`.`Id`
 
 -- MySqlConnector.8.0 MySql.8.0.MySqlConnector MySql80
 SELECT
