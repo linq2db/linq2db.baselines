@@ -1,8 +1,6 @@
 ﻿-- DuckDB
 DECLARE $Ticks BIGINT -- Int64
 SET     $Ticks = 864000000000
-DECLARE $ts  -- Object
-SET     $ts = INTERVAL '1 days 00:00:00'
 
 SELECT
 	t.Id,
@@ -14,10 +12,10 @@ SELECT
 	CAST(t.DateTimeNullable AS TIMESTAMP) - To_Microseconds(CAST($Ticks AS BIGINT) // 10),
 	CAST(t.DateTime2 AS TIMESTAMP) - To_Microseconds(CAST($Ticks AS BIGINT) // 10),
 	CAST(t.DateTime2Nullable AS TIMESTAMP) - To_Microseconds(CAST($Ticks AS BIGINT) // 10),
-	t.DateTime + CAST($ts AS INTERVAL),
-	t.DateTimeNullable + CAST($ts AS INTERVAL),
-	t.DateTime2 + CAST($ts AS INTERVAL),
-	t.DateTime2Nullable + CAST($ts AS INTERVAL)
+	CAST(t.DateTime AS TIMESTAMP) + To_Microseconds(CAST($Ticks AS BIGINT) // 10),
+	CAST(t.DateTimeNullable AS TIMESTAMP) + To_Microseconds(CAST($Ticks AS BIGINT) // 10),
+	CAST(t.DateTime2 AS TIMESTAMP) + To_Microseconds(CAST($Ticks AS BIGINT) // 10),
+	CAST(t.DateTime2Nullable AS TIMESTAMP) + To_Microseconds(CAST($Ticks AS BIGINT) // 10)
 FROM
 	DateTypes t
 UNION ALL
@@ -31,10 +29,10 @@ SELECT
 	CAST(t_1.DateTimeNullable AS TIMESTAMP) - To_Microseconds(CAST($Ticks AS BIGINT) // 10),
 	CAST(t_1.DateTime2 AS TIMESTAMP) - To_Microseconds(CAST($Ticks AS BIGINT) // 10),
 	CAST(t_1.DateTime2Nullable AS TIMESTAMP) - To_Microseconds(CAST($Ticks AS BIGINT) // 10),
-	t_1.DateTime + CAST($ts AS INTERVAL),
-	t_1.DateTimeNullable + CAST($ts AS INTERVAL),
-	t_1.DateTime2 + CAST($ts AS INTERVAL),
-	t_1.DateTime2Nullable + CAST($ts AS INTERVAL)
+	CAST(t_1.DateTime AS TIMESTAMP) + To_Microseconds(CAST($Ticks AS BIGINT) // 10),
+	CAST(t_1.DateTimeNullable AS TIMESTAMP) + To_Microseconds(CAST($Ticks AS BIGINT) // 10),
+	CAST(t_1.DateTime2 AS TIMESTAMP) + To_Microseconds(CAST($Ticks AS BIGINT) // 10),
+	CAST(t_1.DateTime2Nullable AS TIMESTAMP) + To_Microseconds(CAST($Ticks AS BIGINT) // 10)
 FROM
 	DateTypes t_1
 

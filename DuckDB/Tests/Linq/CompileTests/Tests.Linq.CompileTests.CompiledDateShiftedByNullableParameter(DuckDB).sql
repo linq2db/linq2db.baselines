@@ -1,4 +1,10 @@
 ﻿-- DuckDB
+SELECT
+	t.DateTimeValue
+FROM
+	LinqDataTypes t
+
+-- DuckDB
 DECLARE $Ticks BIGINT -- Int64
 SET     $Ticks = 864000000000
 
