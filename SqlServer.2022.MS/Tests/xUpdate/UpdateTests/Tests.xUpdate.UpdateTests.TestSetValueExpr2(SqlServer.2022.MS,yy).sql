@@ -1,5 +1,5 @@
 ﻿-- SqlServer.2022.MS SqlServer.2022
-DECLARE @str NVarChar(4000) -- String
+DECLARE @str NVarChar(max) -- String
 SET     @str = N'yy'
 DECLARE @id Int -- Int32
 SET     @id = 1
