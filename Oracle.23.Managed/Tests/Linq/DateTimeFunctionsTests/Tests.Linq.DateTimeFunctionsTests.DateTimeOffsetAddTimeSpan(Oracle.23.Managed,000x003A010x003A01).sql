@@ -1,13 +1,15 @@
 ﻿-- Oracle.23.Managed Oracle.Managed Oracle12
+DECLARE @Ticks Int64
+SET     @Ticks = 610000000
 DECLARE @ts IntervalDS -- Object
 SET     @ts = 00:01:01
 
 SELECT
 	t."Id",
-	t."DateTimeOffset" + :ts,
-	t."DateTimeOffsetNullable" + :ts,
-	t."DateTimeOffset" - :ts,
-	t."DateTimeOffsetNullable" - :ts,
+	t."DateTimeOffset" + NumToDSInterval(Trunc(CAST(:Ticks AS Number(19)) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(:Ticks AS Number(19)), 864000000000) / 10000000, 'SECOND'),
+	t."DateTimeOffsetNullable" + NumToDSInterval(Trunc(CAST(:Ticks AS Number(19)) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(:Ticks AS Number(19)), 864000000000) / 10000000, 'SECOND'),
+	t."DateTimeOffset" + NumToDSInterval(Trunc((CAST(:Ticks AS Number(19)) * -1) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(:Ticks AS Number(19)) * -1, 864000000000) / 10000000, 'SECOND'),
+	t."DateTimeOffsetNullable" + NumToDSInterval(Trunc((CAST(:Ticks AS Number(19)) * -1) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(:Ticks AS Number(19)) * -1, 864000000000) / 10000000, 'SECOND'),
 	t."DateTimeOffset" + :ts,
 	t."DateTimeOffsetNullable" + :ts
 FROM
@@ -15,10 +17,10 @@ FROM
 UNION ALL
 SELECT
 	t_1."Id",
-	t_1."DateTimeOffset" + :ts,
-	t_1."DateTimeOffsetNullable" + :ts,
-	t_1."DateTimeOffset" - :ts,
-	t_1."DateTimeOffsetNullable" - :ts,
+	t_1."DateTimeOffset" + NumToDSInterval(Trunc(CAST(:Ticks AS Number(19)) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(:Ticks AS Number(19)), 864000000000) / 10000000, 'SECOND'),
+	t_1."DateTimeOffsetNullable" + NumToDSInterval(Trunc(CAST(:Ticks AS Number(19)) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(:Ticks AS Number(19)), 864000000000) / 10000000, 'SECOND'),
+	t_1."DateTimeOffset" + NumToDSInterval(Trunc((CAST(:Ticks AS Number(19)) * -1) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(:Ticks AS Number(19)) * -1, 864000000000) / 10000000, 'SECOND'),
+	t_1."DateTimeOffsetNullable" + NumToDSInterval(Trunc((CAST(:Ticks AS Number(19)) * -1) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(:Ticks AS Number(19)) * -1, 864000000000) / 10000000, 'SECOND'),
 	t_1."DateTimeOffset" + :ts,
 	t_1."DateTimeOffsetNullable" + :ts
 FROM

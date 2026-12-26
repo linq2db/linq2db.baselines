@@ -4,10 +4,10 @@ SET     ts = NULL
 
 SELECT
 	t.Id as Id,
-	t.DateTimeOffset + $ts as DateTimeOffset,
-	t.DateTimeOffsetNullable + $ts as DateTimeOffsetNullable,
-	t.DateTimeOffset - $ts as M_DateTimeOffset,
-	t.DateTimeOffsetNullable - $ts as M_DateTimeOffsetNullable,
+	CAST(t.DateTimeOffset + DateTime::IntervalFromMicroseconds(CAST(NULL AS Int64) / 10l) AS Timestamp) as DateTimeOffset,
+	CAST(t.DateTimeOffsetNullable + DateTime::IntervalFromMicroseconds(CAST(NULL AS Int64) / 10l) AS Timestamp) as DateTimeOffsetNullable,
+	CAST(t.DateTimeOffset + DateTime::IntervalFromMicroseconds((CAST(NULL AS Int64) * -1l) / 10l) AS Timestamp) as M_DateTimeOffset,
+	CAST(t.DateTimeOffsetNullable + DateTime::IntervalFromMicroseconds((CAST(NULL AS Int64) * -1l) / 10l) AS Timestamp) as M_DateTimeOffsetNullable,
 	t.DateTimeOffset + $ts as C_DateTimeOffset,
 	t.DateTimeOffsetNullable + $ts as C_DateTimeOffsetNullable
 FROM
@@ -15,10 +15,10 @@ FROM
 UNION ALL
 SELECT
 	t_1.Id as Id,
-	t_1.DateTimeOffset + $ts as DateTimeOffset,
-	t_1.DateTimeOffsetNullable + $ts as DateTimeOffsetNullable,
-	t_1.DateTimeOffset - $ts as M_DateTimeOffset,
-	t_1.DateTimeOffsetNullable - $ts as M_DateTimeOffsetNullable,
+	CAST(t_1.DateTimeOffset + DateTime::IntervalFromMicroseconds(CAST(NULL AS Int64) / 10l) AS Timestamp) as DateTimeOffset,
+	CAST(t_1.DateTimeOffsetNullable + DateTime::IntervalFromMicroseconds(CAST(NULL AS Int64) / 10l) AS Timestamp) as DateTimeOffsetNullable,
+	CAST(t_1.DateTimeOffset + DateTime::IntervalFromMicroseconds((CAST(NULL AS Int64) * -1l) / 10l) AS Timestamp) as M_DateTimeOffset,
+	CAST(t_1.DateTimeOffsetNullable + DateTime::IntervalFromMicroseconds((CAST(NULL AS Int64) * -1l) / 10l) AS Timestamp) as M_DateTimeOffsetNullable,
 	t_1.DateTimeOffset + $ts as C_DateTimeOffset,
 	t_1.DateTimeOffsetNullable + $ts as C_DateTimeOffsetNullable
 FROM

@@ -1,0 +1,54 @@
+﻿-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+SELECT
+	COUNT(*)
+FROM
+	(
+		SELECT DISTINCT
+			`p`.`ParentID`
+		FROM
+			`Child` `c_1`
+				INNER JOIN `Parent` `p` ON `c_1`.`ParentID` = `p`.`ParentID` AND `c_1`.`ChildID` > `p`.`ParentID`
+	) `t1`
+
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+SELECT
+	`m_1`.`ParentID`,
+	`d`.`ParentID`,
+	`d`.`ChildID`
+FROM
+	(
+		SELECT DISTINCT
+			`p`.`ParentID`
+		FROM
+			`Child` `c_1`
+				INNER JOIN `Parent` `p` ON `c_1`.`ParentID` = `p`.`ParentID` AND `c_1`.`ChildID` > `p`.`ParentID`
+	) `m_1`
+		INNER JOIN `Child` `d` ON `m_1`.`ParentID` = `d`.`ParentID`
+
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+SELECT DISTINCT
+	`c_1`.`ParentID`,
+	`p`.`ParentID`
+FROM
+	`Child` `c_1`
+		INNER JOIN `Parent` `p` ON `c_1`.`ParentID` = `p`.`ParentID` AND `c_1`.`ChildID` > `p`.`ParentID`
+
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+SELECT
+	COUNT(*)
+FROM
+	(
+		SELECT DISTINCT
+			`c_1`.`ParentID`
+		FROM
+			`Child` `c_1`
+	) `t1`
+
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+SELECT DISTINCT
+	`c_1`.`ParentID`,
+	`a_Parent`.`ParentID` + 1
+FROM
+	`Child` `c_1`
+		LEFT JOIN `Parent` `a_Parent` ON `c_1`.`ParentID` = `a_Parent`.`ParentID`
+

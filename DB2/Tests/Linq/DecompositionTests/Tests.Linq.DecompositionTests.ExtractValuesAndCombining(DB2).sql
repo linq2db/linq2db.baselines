@@ -86,11 +86,11 @@ FROM
 	(
 		SELECT
 			CAST("t"."Kind" = 1 OR "t"."Kind" = 2 AS smallint) as "Top",
+			CAST("t"."Kind" = 1 AS smallint) as "Color",
 			Substr("t"."ItemCode", 1, 2) as "ItemCode",
 			"t"."Color" as "Name",
 			Substr("t"."ItemCode", 3, 2) as "ItemCode_1",
-			"t"."Style" as "Name_1",
-			CAST("t"."Kind" = 1 AS smallint) as "Color"
+			"t"."Style" as "Name_1"
 		FROM
 			"Item" "t"
 	) "t1"
@@ -115,9 +115,9 @@ FROM
 			CAST("t_1"."Kind" = 1 OR "t_1"."Kind" = 3 AS smallint) as "Bottom",
 			Substr("t_1"."ItemCode", 5, 2) as "ItemCode",
 			"t_1"."Color",
+			CAST("t_1"."Kind" = 1 AS smallint) as "Size_1",
 			Substr("t_1"."ItemCode", 7, 2) as "ItemCode_1",
-			"t_1"."Style" as "Style_1",
-			CAST("t_1"."Kind" = 1 AS smallint) as "Size_1"
+			"t_1"."Style" as "Style_1"
 		FROM
 			"Item" "t_1"
 	) "t2"
@@ -151,9 +151,9 @@ FROM
 	(
 		SELECT
 			"x"."Top",
-			"x"."Color_1" as "Color",
+			"x"."Color",
 			"x"."ItemCode",
-			"x"."Color" as "Name",
+			"x"."Color_1" as "Name",
 			"x"."ItemCode_1",
 			"x"."Style_1" as "Name_1",
 			CAST(NULL AS NVarChar(255)) as "ItemCode_2",
@@ -165,11 +165,11 @@ FROM
 			(
 				SELECT
 					CAST("t"."Kind" = 1 OR "t"."Kind" = 2 AS smallint) as "Top",
+					CAST("t"."Kind" = 1 AS smallint) as "Color",
 					Substr("t"."ItemCode", 1, 2) as "ItemCode",
-					"t"."Color",
+					"t"."Color" as "Color_1",
 					Substr("t"."ItemCode", 3, 2) as "ItemCode_1",
-					"t"."Style" as "Style_1",
-					CAST("t"."Kind" = 1 AS smallint) as "Color_1"
+					"t"."Style" as "Style_1"
 				FROM
 					"Item" "t"
 			) "x"
@@ -194,9 +194,9 @@ FROM
 					CAST("t_1"."Kind" = 1 OR "t_1"."Kind" = 3 AS smallint) as "Bottom",
 					Substr("t_1"."ItemCode", 5, 2) as "ItemCode",
 					"t_1"."Color",
+					CAST("t_1"."Kind" = 1 AS smallint) as "Size_1",
 					Substr("t_1"."ItemCode", 7, 2) as "ItemCode_1",
-					"t_1"."Style" as "Style_1",
-					CAST("t_1"."Kind" = 1 AS smallint) as "Size_1"
+					"t_1"."Style" as "Style_1"
 				FROM
 					"Item" "t_1"
 			) "t1"
@@ -233,9 +233,9 @@ FROM
 	(
 		SELECT
 			"x"."Top",
-			"x"."Color_1" as "Color",
+			"x"."Color",
 			"x"."ItemCode",
-			"x"."Color" as "Name",
+			"x"."Color_1" as "Name",
 			"x"."ItemCode_1",
 			"x"."Style_1" as "Name_1",
 			CAST(NULL AS NVarChar(255)) as "ItemCode_2",
@@ -247,11 +247,11 @@ FROM
 			(
 				SELECT
 					CAST("t"."Kind" = 1 OR "t"."Kind" = 2 AS smallint) as "Top",
+					CAST("t"."Kind" = 1 AS smallint) as "Color",
 					Substr("t"."ItemCode", 1, 2) as "ItemCode",
-					"t"."Color",
+					"t"."Color" as "Color_1",
 					Substr("t"."ItemCode", 3, 2) as "ItemCode_1",
-					"t"."Style" as "Style_1",
-					CAST("t"."Kind" = 1 AS smallint) as "Color_1"
+					"t"."Style" as "Style_1"
 				FROM
 					"Item" "t"
 			) "x"
@@ -276,9 +276,9 @@ FROM
 					CAST("t_1"."Kind" = 1 OR "t_1"."Kind" = 3 AS smallint) as "Bottom",
 					Substr("t_1"."ItemCode", 5, 2) as "ItemCode",
 					"t_1"."Color",
+					CAST("t_1"."Kind" = 1 AS smallint) as "Size_1",
 					Substr("t_1"."ItemCode", 7, 2) as "ItemCode_1",
-					"t_1"."Style" as "Style_1",
-					CAST("t_1"."Kind" = 1 AS smallint) as "Size_1"
+					"t_1"."Style" as "Style_1"
 				FROM
 					"Item" "t_1"
 			) "t1"
@@ -316,9 +316,9 @@ FROM
 	(
 		SELECT
 			"x"."Top",
-			"x"."Color_1" as "Color",
+			"x"."Color",
 			"x"."ItemCode",
-			"x"."Color" as "Name",
+			"x"."Color_1" as "Name",
 			"x"."ItemCode_1",
 			"x"."Style_1" as "Name_1",
 			CAST(NULL AS NVarChar(255)) as "ItemCode_2",
@@ -330,11 +330,11 @@ FROM
 			(
 				SELECT
 					CAST("t"."Kind" = 1 OR "t"."Kind" = 2 AS smallint) as "Top",
+					CAST("t"."Kind" = 1 AS smallint) as "Color",
 					Substr("t"."ItemCode", 1, 2) as "ItemCode",
-					"t"."Color",
+					"t"."Color" as "Color_1",
 					Substr("t"."ItemCode", 3, 2) as "ItemCode_1",
-					"t"."Style" as "Style_1",
-					CAST("t"."Kind" = 1 AS smallint) as "Color_1"
+					"t"."Style" as "Style_1"
 				FROM
 					"Item" "t"
 			) "x"
@@ -359,9 +359,9 @@ FROM
 					CAST("t_1"."Kind" = 1 OR "t_1"."Kind" = 3 AS smallint) as "Bottom",
 					Substr("t_1"."ItemCode", 5, 2) as "ItemCode",
 					"t_1"."Color",
+					CAST("t_1"."Kind" = 1 AS smallint) as "Size_1",
 					Substr("t_1"."ItemCode", 7, 2) as "ItemCode_1",
-					"t_1"."Style" as "Style_1",
-					CAST("t_1"."Kind" = 1 AS smallint) as "Size_1"
+					"t_1"."Style" as "Style_1"
 				FROM
 					"Item" "t_1"
 			) "t1"
@@ -398,9 +398,9 @@ FROM
 	(
 		SELECT
 			"x"."Top",
-			"x"."Color_1" as "Color",
+			"x"."Color",
 			"x"."ItemCode",
-			"x"."Color" as "Name",
+			"x"."Color_1" as "Name",
 			"x"."ItemCode_1",
 			"x"."Style_1" as "Name_1",
 			CAST(NULL AS NVarChar(255)) as "ItemCode_2",
@@ -412,11 +412,11 @@ FROM
 			(
 				SELECT
 					CAST("t"."Kind" = 1 OR "t"."Kind" = 2 AS smallint) as "Top",
+					CAST("t"."Kind" = 1 AS smallint) as "Color",
 					Substr("t"."ItemCode", 1, 2) as "ItemCode",
-					"t"."Color",
+					"t"."Color" as "Color_1",
 					Substr("t"."ItemCode", 3, 2) as "ItemCode_1",
-					"t"."Style" as "Style_1",
-					CAST("t"."Kind" = 1 AS smallint) as "Color_1"
+					"t"."Style" as "Style_1"
 				FROM
 					"Item" "t"
 			) "x"
@@ -441,9 +441,9 @@ FROM
 					CAST("t_1"."Kind" = 1 OR "t_1"."Kind" = 3 AS smallint) as "Bottom",
 					Substr("t_1"."ItemCode", 5, 2) as "ItemCode",
 					"t_1"."Color",
+					CAST("t_1"."Kind" = 1 AS smallint) as "Size_1",
 					Substr("t_1"."ItemCode", 7, 2) as "ItemCode_1",
-					"t_1"."Style" as "Style_1",
-					CAST("t_1"."Kind" = 1 AS smallint) as "Size_1"
+					"t_1"."Style" as "Style_1"
 				FROM
 					"Item" "t_1"
 			) "t1"

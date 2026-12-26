@@ -1,0 +1,12 @@
+﻿-- YDB Ydb
+SELECT
+	COUNT(*) as Count_1
+FROM
+	(
+		SELECT DISTINCT
+			p.ParentID as ParentID
+		FROM
+			Child c_1
+				INNER JOIN Parent p ON c_1.ParentID = p.ParentID
+	) t1
+

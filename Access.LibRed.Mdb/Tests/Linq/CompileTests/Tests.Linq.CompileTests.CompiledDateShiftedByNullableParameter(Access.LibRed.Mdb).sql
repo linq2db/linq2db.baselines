@@ -1,0 +1,36 @@
+﻿-- Access.LibRed.Mdb Access.LibRed AccessLibRed
+SELECT
+	[t].[DateTimeValue]
+FROM
+	[LinqDataTypes] [t]
+
+-- Access.LibRed.Mdb Access.LibRed AccessLibRed
+DECLARE @Ticks  -- Int64
+SET     @Ticks = 864000000000
+
+SELECT
+	DateAdd('ms', Fix((@Ticks MOD 10000000) / 10000), DateAdd('s', Fix((@Ticks MOD 864000000000) / 10000000), DateAdd('d', Fix(@Ticks / 864000000000), [t].[DateTimeValue])))
+FROM
+	[LinqDataTypes] [t]
+
+-- Access.LibRed.Mdb Access.LibRed AccessLibRed
+DECLARE @Ticks  -- Int64
+SET     @Ticks = 864000000000
+
+SELECT
+	DateAdd('ms', Fix(((@Ticks * -1) MOD 10000000) / 10000), DateAdd('s', Fix(((@Ticks * -1) MOD 864000000000) / 10000000), DateAdd('d', Fix((@Ticks * -1) / 864000000000), [t].[DateTimeValue])))
+FROM
+	[LinqDataTypes] [t]
+
+-- Access.LibRed.Mdb Access.LibRed AccessLibRed
+SELECT
+	DateAdd('ms', Fix((NULL MOD 10000000) / 10000), DateAdd('s', Fix((NULL MOD 864000000000) / 10000000), DateAdd('d', Fix(NULL / 864000000000), [t].[DateTimeValue])))
+FROM
+	[LinqDataTypes] [t]
+
+-- Access.LibRed.Mdb Access.LibRed AccessLibRed
+SELECT
+	DateAdd('ms', Fix(((NULL * -1) MOD 10000000) / 10000), DateAdd('s', Fix(((NULL * -1) MOD 864000000000) / 10000000), DateAdd('d', Fix((NULL * -1) / 864000000000), [t].[DateTimeValue])))
+FROM
+	[LinqDataTypes] [t]
+

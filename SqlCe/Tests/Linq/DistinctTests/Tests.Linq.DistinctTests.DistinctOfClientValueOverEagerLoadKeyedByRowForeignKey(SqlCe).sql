@@ -1,0 +1,69 @@
+﻿-- SqlCe
+SELECT
+	[m_1].[ParentID],
+	[d].[ParentID] as [ParentID_1],
+	[d].[ChildID]
+FROM
+	(
+		SELECT DISTINCT
+			[a_Parent].[ParentID]
+		FROM
+			[Child] [c_1]
+				LEFT JOIN [Parent] [a_Parent] ON [c_1].[ParentID] = [a_Parent].[ParentID]
+	) [m_1]
+		INNER JOIN [Child] [d] ON [m_1].[ParentID] = [d].[ParentID]
+
+-- SqlCe
+SELECT DISTINCT
+	[c_1].[ParentID],
+	[a_Parent].[ParentID] as [ParentID_1]
+FROM
+	[Child] [c_1]
+		LEFT JOIN [Parent] [a_Parent] ON [c_1].[ParentID] = [a_Parent].[ParentID]
+
+-- SqlCe
+SELECT
+	COUNT(*)
+FROM
+	(
+		SELECT DISTINCT
+			[c_1].[ParentID]
+		FROM
+			[Child] [c_1]
+	) [t1]
+
+-- SqlCe
+SELECT
+	[m_1].[ParentID],
+	[d].[ParentID] as [ParentID_1],
+	[d].[ChildID]
+FROM
+	(
+		SELECT DISTINCT
+			[p].[ParentID]
+		FROM
+			[Child] [c_1]
+				INNER JOIN [Parent] [p] ON [c_1].[ParentID] = [p].[ParentID]
+	) [m_1]
+		INNER JOIN [Child] [d] ON [m_1].[ParentID] = [d].[ParentID]
+
+-- SqlCe
+SELECT DISTINCT
+	[c_1].[ParentID],
+	[p].[ParentID] as [ParentID_1]
+FROM
+	[Child] [c_1]
+		INNER JOIN [Parent] [p] ON [c_1].[ParentID] = [p].[ParentID]
+
+-- SqlCe
+SELECT
+	COUNT(*)
+FROM
+	(
+		SELECT DISTINCT
+			[p].[ParentID]
+		FROM
+			[Child] [c_1]
+				INNER JOIN [Parent] [p] ON [c_1].[ParentID] = [p].[ParentID]
+	) [t1]
+

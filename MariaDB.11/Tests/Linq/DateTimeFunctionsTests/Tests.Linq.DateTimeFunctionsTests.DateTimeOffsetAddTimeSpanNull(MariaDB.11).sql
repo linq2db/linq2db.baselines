@@ -4,10 +4,10 @@ SET     @ts = NULL
 
 SELECT
 	`t`.`Id`,
-	`t`.`DateTimeOffset` + @ts,
-	`t`.`DateTimeOffsetNullable` + @ts,
-	`t`.`DateTimeOffset` - @ts,
-	`t`.`DateTimeOffsetNullable` - @ts,
+	Date_Add(`t`.`DateTimeOffset`, Interval (CAST(NULL AS SIGNED) DIV 10) Microsecond),
+	Date_Add(`t`.`DateTimeOffsetNullable`, Interval (CAST(NULL AS SIGNED) DIV 10) Microsecond),
+	Date_Sub(`t`.`DateTimeOffset`, Interval (CAST(NULL AS SIGNED) DIV 10) Microsecond),
+	Date_Sub(`t`.`DateTimeOffsetNullable`, Interval (CAST(NULL AS SIGNED) DIV 10) Microsecond),
 	`t`.`DateTimeOffset` + @ts,
 	`t`.`DateTimeOffsetNullable` + @ts
 FROM
@@ -15,10 +15,10 @@ FROM
 UNION ALL
 SELECT
 	`t_1`.`Id`,
-	`t_1`.`DateTimeOffset` + @ts,
-	`t_1`.`DateTimeOffsetNullable` + @ts,
-	`t_1`.`DateTimeOffset` - @ts,
-	`t_1`.`DateTimeOffsetNullable` - @ts,
+	Date_Add(`t_1`.`DateTimeOffset`, Interval (CAST(NULL AS SIGNED) DIV 10) Microsecond),
+	Date_Add(`t_1`.`DateTimeOffsetNullable`, Interval (CAST(NULL AS SIGNED) DIV 10) Microsecond),
+	Date_Sub(`t_1`.`DateTimeOffset`, Interval (CAST(NULL AS SIGNED) DIV 10) Microsecond),
+	Date_Sub(`t_1`.`DateTimeOffsetNullable`, Interval (CAST(NULL AS SIGNED) DIV 10) Microsecond),
 	`t_1`.`DateTimeOffset` + @ts,
 	`t_1`.`DateTimeOffsetNullable` + @ts
 FROM

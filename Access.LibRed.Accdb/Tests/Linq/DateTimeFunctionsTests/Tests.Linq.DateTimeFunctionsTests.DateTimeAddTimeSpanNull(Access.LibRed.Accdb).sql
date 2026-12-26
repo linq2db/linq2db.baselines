@@ -1,17 +1,14 @@
 ﻿-- Access.LibRed.Accdb Access.LibRed AccessLibRed
-DECLARE @ts  -- Time
-SET     @ts = NULL
-
 SELECT
 	[t].[Id],
-	[t].[DateTime] + @ts,
-	[t].[DateTimeNullable] + @ts,
-	[t].[DateTime2] + @ts,
-	[t].[DateTime2Nullable] + @ts,
-	[t].[DateTime] - @ts,
-	[t].[DateTimeNullable] - @ts,
-	[t].[DateTime2] - @ts,
-	[t].[DateTime2Nullable] - @ts,
+	DateAdd('ms', Fix((NULL MOD 10000000) / 10000), DateAdd('s', Fix((NULL MOD 864000000000) / 10000000), DateAdd('d', Fix(NULL / 864000000000), [t].[DateTime]))),
+	DateAdd('ms', Fix((NULL MOD 10000000) / 10000), DateAdd('s', Fix((NULL MOD 864000000000) / 10000000), DateAdd('d', Fix(NULL / 864000000000), [t].[DateTimeNullable]))),
+	DateAdd('ms', Fix((NULL MOD 10000000) / 10000), DateAdd('s', Fix((NULL MOD 864000000000) / 10000000), DateAdd('d', Fix(NULL / 864000000000), [t].[DateTime2]))),
+	DateAdd('ms', Fix((NULL MOD 10000000) / 10000), DateAdd('s', Fix((NULL MOD 864000000000) / 10000000), DateAdd('d', Fix(NULL / 864000000000), [t].[DateTime2Nullable]))),
+	DateAdd('ms', Fix(((NULL * -1) MOD 10000000) / 10000), DateAdd('s', Fix(((NULL * -1) MOD 864000000000) / 10000000), DateAdd('d', Fix((NULL * -1) / 864000000000), [t].[DateTime]))),
+	DateAdd('ms', Fix(((NULL * -1) MOD 10000000) / 10000), DateAdd('s', Fix(((NULL * -1) MOD 864000000000) / 10000000), DateAdd('d', Fix((NULL * -1) / 864000000000), [t].[DateTimeNullable]))),
+	DateAdd('ms', Fix(((NULL * -1) MOD 10000000) / 10000), DateAdd('s', Fix(((NULL * -1) MOD 864000000000) / 10000000), DateAdd('d', Fix((NULL * -1) / 864000000000), [t].[DateTime2]))),
+	DateAdd('ms', Fix(((NULL * -1) MOD 10000000) / 10000), DateAdd('s', Fix(((NULL * -1) MOD 864000000000) / 10000000), DateAdd('d', Fix((NULL * -1) / 864000000000), [t].[DateTime2Nullable]))),
 	IIF(False, #0001-01-01#, NULL),
 	IIF(False, #0001-01-01#, NULL),
 	IIF(False, #0001-01-01#, NULL),
@@ -21,14 +18,14 @@ FROM
 UNION ALL
 SELECT
 	[t_1].[Id],
-	[t_1].[DateTime] + @ts,
-	[t_1].[DateTimeNullable] + @ts,
-	[t_1].[DateTime2] + @ts,
-	[t_1].[DateTime2Nullable] + @ts,
-	[t_1].[DateTime] - @ts,
-	[t_1].[DateTimeNullable] - @ts,
-	[t_1].[DateTime2] - @ts,
-	[t_1].[DateTime2Nullable] - @ts,
+	DateAdd('ms', Fix((NULL MOD 10000000) / 10000), DateAdd('s', Fix((NULL MOD 864000000000) / 10000000), DateAdd('d', Fix(NULL / 864000000000), [t_1].[DateTime]))),
+	DateAdd('ms', Fix((NULL MOD 10000000) / 10000), DateAdd('s', Fix((NULL MOD 864000000000) / 10000000), DateAdd('d', Fix(NULL / 864000000000), [t_1].[DateTimeNullable]))),
+	DateAdd('ms', Fix((NULL MOD 10000000) / 10000), DateAdd('s', Fix((NULL MOD 864000000000) / 10000000), DateAdd('d', Fix(NULL / 864000000000), [t_1].[DateTime2]))),
+	DateAdd('ms', Fix((NULL MOD 10000000) / 10000), DateAdd('s', Fix((NULL MOD 864000000000) / 10000000), DateAdd('d', Fix(NULL / 864000000000), [t_1].[DateTime2Nullable]))),
+	DateAdd('ms', Fix(((NULL * -1) MOD 10000000) / 10000), DateAdd('s', Fix(((NULL * -1) MOD 864000000000) / 10000000), DateAdd('d', Fix((NULL * -1) / 864000000000), [t_1].[DateTime]))),
+	DateAdd('ms', Fix(((NULL * -1) MOD 10000000) / 10000), DateAdd('s', Fix(((NULL * -1) MOD 864000000000) / 10000000), DateAdd('d', Fix((NULL * -1) / 864000000000), [t_1].[DateTimeNullable]))),
+	DateAdd('ms', Fix(((NULL * -1) MOD 10000000) / 10000), DateAdd('s', Fix(((NULL * -1) MOD 864000000000) / 10000000), DateAdd('d', Fix((NULL * -1) / 864000000000), [t_1].[DateTime2]))),
+	DateAdd('ms', Fix(((NULL * -1) MOD 10000000) / 10000), DateAdd('s', Fix(((NULL * -1) MOD 864000000000) / 10000000), DateAdd('d', Fix((NULL * -1) / 864000000000), [t_1].[DateTime2Nullable]))),
 	IIF(False, #0001-01-01#, NULL),
 	IIF(False, #0001-01-01#, NULL),
 	IIF(False, #0001-01-01#, NULL),

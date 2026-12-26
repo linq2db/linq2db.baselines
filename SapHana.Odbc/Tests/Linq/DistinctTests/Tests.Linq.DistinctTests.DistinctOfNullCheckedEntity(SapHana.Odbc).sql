@@ -1,0 +1,101 @@
+﻿-- SapHana.Odbc SapHanaOdbc
+SELECT DISTINCT
+	"p"."Value1",
+	0,
+	Coalesce("p"."Value1", -1)
+FROM
+	"Parent" "p"
+
+-- SapHana.Odbc SapHanaOdbc
+SELECT
+	"t1"."ParentID",
+	"t1"."Value1"
+FROM
+	"Parent" "t1"
+
+-- SapHana.Odbc SapHanaOdbc
+SELECT
+	COUNT(*)
+FROM
+	(
+		SELECT DISTINCT
+			0 as "N",
+			"p"."Value1"
+		FROM
+			"Parent" "p"
+	) "t1"
+
+-- SapHana.Odbc SapHanaOdbc
+SELECT DISTINCT
+	"t1"."ParentID",
+	CASE
+		WHEN "c_1"."ParentID" IS NOT NULL THEN 1
+		ELSE 0
+	END
+FROM
+	"Parent" "t1"
+		LEFT JOIN "Child" "c_1" ON "c_1"."ParentID" = "t1"."ParentID"
+
+-- SapHana.Odbc SapHanaOdbc
+SELECT
+	"t1"."ParentID",
+	"t1"."Value1"
+FROM
+	"Parent" "t1"
+
+-- SapHana.Odbc SapHanaOdbc
+SELECT
+	"t1"."ParentID",
+	"t1"."ChildID"
+FROM
+	"Child" "t1"
+
+-- SapHana.Odbc SapHanaOdbc
+SELECT
+	COUNT(*)
+FROM
+	(
+		SELECT DISTINCT
+			"t1"."ParentID"
+		FROM
+			"Parent" "t1"
+				LEFT JOIN "Child" "c_1" ON "c_1"."ParentID" = "t1"."ParentID"
+	) "t2"
+
+-- SapHana.Odbc SapHanaOdbc
+SELECT DISTINCT
+	"t1"."ParentID",
+	CASE
+		WHEN "c_1"."ParentID" IS NOT NULL THEN 1
+		ELSE 0
+	END
+FROM
+	"Parent" "t1"
+		LEFT JOIN "Child" "c_1" ON "c_1"."ParentID" = "t1"."ParentID"
+
+-- SapHana.Odbc SapHanaOdbc
+SELECT
+	"t1"."ParentID",
+	"t1"."Value1"
+FROM
+	"Parent" "t1"
+
+-- SapHana.Odbc SapHanaOdbc
+SELECT
+	"t1"."ParentID",
+	"t1"."ChildID"
+FROM
+	"Child" "t1"
+
+-- SapHana.Odbc SapHanaOdbc
+SELECT
+	COUNT(*)
+FROM
+	(
+		SELECT DISTINCT
+			"t1"."ParentID"
+		FROM
+			"Parent" "t1"
+				LEFT JOIN "Child" "c_1" ON "c_1"."ParentID" = "t1"."ParentID"
+	) "t2"
+

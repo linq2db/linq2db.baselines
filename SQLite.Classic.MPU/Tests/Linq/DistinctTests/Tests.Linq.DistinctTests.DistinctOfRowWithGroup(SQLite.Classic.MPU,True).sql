@@ -1,0 +1,43 @@
+﻿-- SQLite.Classic.MPU SQLite.Classic SQLite
+SELECT DISTINCT
+	[r].[Key_1],
+	1
+FROM
+	(
+		SELECT DISTINCT
+			[g_1].[ParentID] as [Key_1]
+		FROM
+			[Child] [g_1]
+	) [r]
+
+-- SQLite.Classic.MPU SQLite.Classic SQLite
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
+
+-- SQLite.Classic.MPU SQLite.Classic SQLite
+SELECT
+	[r_1].[Value_1]
+FROM
+	(
+		SELECT DISTINCT
+			[r].[ParentID],
+			1 as [Value_1]
+		FROM
+			(
+				SELECT DISTINCT
+					[g_1].[ParentID]
+				FROM
+					[Child] [g_1]
+			) [r]
+	) [r_1]
+
+-- SQLite.Classic.MPU SQLite.Classic SQLite
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
+
