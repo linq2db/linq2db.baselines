@@ -1,15 +1,12 @@
 ﻿-- PostgreSQL.19 PostgreSQL12
-DECLARE @ts Interval -- Object
-SET     @ts = NULL
-
 SELECT
 	t."Id",
 	t."DateTimeOffset" + (NULL::BigInt / 10) * Interval '1 microsecond',
 	t."DateTimeOffsetNullable" + (NULL::BigInt / 10) * Interval '1 microsecond',
 	t."DateTimeOffset" - (NULL::BigInt / 10) * Interval '1 microsecond',
 	t."DateTimeOffsetNullable" - (NULL::BigInt / 10) * Interval '1 microsecond',
-	t."DateTimeOffset" + :ts,
-	t."DateTimeOffsetNullable" + :ts
+	t."DateTimeOffset" + (NULL::BigInt / 10) * Interval '1 microsecond',
+	t."DateTimeOffsetNullable" + (NULL::BigInt / 10) * Interval '1 microsecond'
 FROM
 	"DateTypesOffset" t
 UNION ALL
@@ -19,8 +16,8 @@ SELECT
 	t_1."DateTimeOffsetNullable" + (NULL::BigInt / 10) * Interval '1 microsecond',
 	t_1."DateTimeOffset" - (NULL::BigInt / 10) * Interval '1 microsecond',
 	t_1."DateTimeOffsetNullable" - (NULL::BigInt / 10) * Interval '1 microsecond',
-	t_1."DateTimeOffset" + :ts,
-	t_1."DateTimeOffsetNullable" + :ts
+	t_1."DateTimeOffset" + (NULL::BigInt / 10) * Interval '1 microsecond',
+	t_1."DateTimeOffsetNullable" + (NULL::BigInt / 10) * Interval '1 microsecond'
 FROM
 	"DateTypesOffset" t_1
 
