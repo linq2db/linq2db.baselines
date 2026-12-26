@@ -81,8 +81,7 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			c_1."ParentID",
-			p."ParentID" as "ParentID_1"
+			p."ParentID"
 		FROM
 			"Child" c_1,
 			"Parent" p

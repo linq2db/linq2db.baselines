@@ -18,8 +18,7 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			p."ParentID",
-			p."ParentID" + 1 as N
+			p."ParentID"
 		FROM
 			"Parent" p
 	) t1
@@ -44,8 +43,7 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			p."Value1",
-			Coalesce(p."Value1", -1) as N
+			p."Value1"
 		FROM
 			"Parent" p
 	) t1
