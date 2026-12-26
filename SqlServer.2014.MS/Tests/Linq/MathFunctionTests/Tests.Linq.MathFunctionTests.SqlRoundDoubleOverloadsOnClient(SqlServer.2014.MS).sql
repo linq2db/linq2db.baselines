@@ -1,9 +1,7 @@
 ﻿-- SqlServer.2014.MS SqlServer.2014
 SELECT
 	[r].[Id],
-	ROUND([r].[F], [r].[P]),
-	[r].[F],
-	IIF(([r].[F] * 2 = ROUND([r].[F] * 2, [r].[P]) OR [r].[F] IS NULL AND ([r].[F] IS NULL OR [r].[P] IS NULL)) AND ([r].[F] <> ROUND([r].[F], [r].[P]) OR [r].[F] IS NULL AND NOT ([r].[F] IS NULL OR [r].[P] IS NULL) OR [r].[F] IS NOT NULL AND [r].[P] IS NULL), ROUND([r].[F] / 2, [r].[P]) * 2, ROUND([r].[F], [r].[P]))
+	[r].[F]
 FROM
 	[RoundValues] [r]
 ORDER BY
