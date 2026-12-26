@@ -4,8 +4,7 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			c_1.ParentID as ParentID,
-			p.ParentID as ParentID_1
+			p.ParentID as ParentID
 		FROM
 			Child c_1
 				INNER JOIN Parent p ON c_1.ParentID = p.ParentID
@@ -46,11 +45,9 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			c_1.ParentID as ParentID,
-			a_Parent.ParentID + 1 as N
+			c_1.ParentID as ParentID
 		FROM
 			Child c_1
-				LEFT JOIN Parent a_Parent ON c_1.ParentID = a_Parent.ParentID
 	) t1
 
 -- YDB Ydb
