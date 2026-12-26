@@ -4,7 +4,11 @@ SELECT
 FROM
 	(
 		SELECT
-			ROUND(`p`.`MoneyValue`) as `c1`
+			CASE
+				WHEN abs(`p`.`MoneyValue`) - floor(abs(`p`.`MoneyValue`)) = 0.5
+					THEN sign(`p`.`MoneyValue`) * (floor(abs(`p`.`MoneyValue`)) + 1)
+				ELSE round(`p`.`MoneyValue`, 0)
+			END as `c1`
 		FROM
 			`LinqDataTypes` `p`
 	) `t`

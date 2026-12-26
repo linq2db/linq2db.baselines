@@ -1,0 +1,12 @@
+﻿-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+SELECT
+	CASE
+		WHEN abs(`r`.`F`) * power(10, `r`.`P`) - floor(abs(`r`.`F`) * power(10, `r`.`P`)) = 0.5
+			THEN (sign(`r`.`F`) * (floor(abs(`r`.`F`) * power(10, `r`.`P`)) + 1)) / power(10, `r`.`P`)
+		ELSE round(`r`.`F`, `r`.`P`)
+	END
+FROM
+	`ResidueValues` `r`
+ORDER BY
+	`r`.`Id`
+

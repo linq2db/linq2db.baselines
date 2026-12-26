@@ -1,0 +1,10 @@
+﻿-- SqlServer.2022.MS SqlServer.2022
+SELECT
+	[r].[Id],
+	ROUND([r].[D], 0),
+	IIF([r].[D] - FLOOR([r].[D]) = 0.5, ROUND([r].[D] * 0.5, 0) * 2, ROUND([r].[D], 0))
+FROM
+	[RoundValues] [r]
+ORDER BY
+	[r].[Id]
+

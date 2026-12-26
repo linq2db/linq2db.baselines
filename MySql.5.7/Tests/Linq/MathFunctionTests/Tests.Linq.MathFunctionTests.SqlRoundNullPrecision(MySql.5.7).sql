@@ -1,0 +1,22 @@
+﻿-- MySql.5.7 MySql.5.7.MySql.Data MySql57
+SELECT
+	`r`.`Id`,
+	CASE
+		WHEN abs(`r`.`F`) * power(10, `r`.`P`) - floor(abs(`r`.`F`) * power(10, `r`.`P`)) = 0.5
+			THEN (sign(`r`.`F`) * (floor(abs(`r`.`F`) * power(10, `r`.`P`)) + 1)) / power(10, `r`.`P`)
+		ELSE round(`r`.`F`, `r`.`P`)
+	END
+FROM
+	`RoundValues` `r`
+ORDER BY
+	`r`.`Id`
+
+-- MySql.5.7 MySql.5.7.MySql.Data MySql57
+SELECT
+	`t1`.`Id`,
+	`t1`.`D`,
+	`t1`.`F`,
+	`t1`.`P`
+FROM
+	`RoundValues` `t1`
+
