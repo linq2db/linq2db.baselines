@@ -3,6 +3,21 @@ SELECT
 	[r_1].[Id]
 FROM
 	(
+		SELECT
+			CASE
+				WHEN [r].[A] = 3 THEN 1
+				ELSE 0
+			END as [Selected],
+			[r].[Id]
+		FROM
+			[OppositeRow] [r]
+	) [r_1]
+
+-- SQLite.MS SQLite
+SELECT
+	[r_1].[Id]
+FROM
+	(
 		SELECT DISTINCT
 			CASE
 				WHEN [r].[Id] = 1 THEN [r].[A] = 3
