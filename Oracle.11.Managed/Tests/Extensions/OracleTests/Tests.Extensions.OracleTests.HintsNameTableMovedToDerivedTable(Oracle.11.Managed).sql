@@ -1,0 +1,21 @@
+﻿-- Oracle.11.Managed Oracle11
+SELECT /*+ FULL(p_1.p) FULL(c_1) USE_NL(p_1.p c_1) */
+	p_1."ParentID",
+	c_1."ChildID"
+FROM
+	(
+		SELECT /*+ NO_MERGE */
+			(
+				SELECT
+					MAX(x."ChildID")
+				FROM
+					"Child" x
+				WHERE
+					x."ParentID" = p."ParentID"
+			) as "Max_1",
+			p."ParentID"
+		FROM
+			"Parent" p
+	) p_1
+		LEFT JOIN "Child" c_1 ON c_1."ParentID" = p_1."ParentID" AND c_1."ChildID" = p_1."Max_1"
+
