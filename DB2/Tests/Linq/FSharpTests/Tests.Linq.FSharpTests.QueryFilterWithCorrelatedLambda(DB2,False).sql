@@ -1,0 +1,54 @@
+﻿-- DB2 DB2.LUW DB2LUW
+DECLARE @Min Integer(4) -- Int32
+SET     @Min = 0
+
+SELECT
+	"p"."ParentID"
+FROM
+	"Parent" "p"
+WHERE
+	EXISTS(
+		SELECT
+			*
+		FROM
+			"Child" "c_1"
+		WHERE
+			"c_1"."ParentID" = "p"."ParentID" AND "c_1"."ChildID" > @Min
+	)
+
+-- DB2 DB2.LUW DB2LUW
+DECLARE @Min Integer(4) -- Int32
+SET     @Min = 25
+
+SELECT
+	"p"."ParentID"
+FROM
+	"Parent" "p"
+WHERE
+	EXISTS(
+		SELECT
+			*
+		FROM
+			"Child" "c_1"
+		WHERE
+			"c_1"."ParentID" = "p"."ParentID" AND "c_1"."ChildID" > @Min
+	)
+
+-- DB2 DB2.LUW DB2LUW
+DECLARE @Min Integer(4) -- Int32
+SET     @Min = 0
+
+SELECT
+	"p"."ParentID"
+FROM
+	"Parent" "p"
+WHERE
+	EXISTS(
+		SELECT
+			*
+		FROM
+			"Child" "c_1"
+		WHERE
+			"c_1"."ParentID" = "p"."ParentID" AND "c_1"."ChildID" > @Min
+	)
+
