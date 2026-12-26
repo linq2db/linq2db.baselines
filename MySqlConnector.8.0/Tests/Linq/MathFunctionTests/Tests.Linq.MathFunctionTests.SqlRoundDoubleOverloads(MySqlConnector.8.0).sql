@@ -1,15 +1,15 @@
 ﻿-- MySqlConnector.8.0 MySql.8.0.MySqlConnector MySql80
 SELECT
 	`r`.`Id`,
-	sign(`r`.`F`) * CASE
-		WHEN abs(`r`.`F`) - floor(abs(`r`.`F`)) = 0.5 THEN floor(abs(`r`.`F`)) + 1
-		ELSE round(abs(`r`.`F`), 0)
+	CASE
+		WHEN abs(`r`.`F`) - floor(abs(`r`.`F`)) = 0.5 THEN sign(`r`.`F`) * (floor(abs(`r`.`F`)) + 1)
+		ELSE round(`r`.`F`, 0)
 	END,
-	sign(`r`.`F`) * (CASE
+	CASE
 		WHEN abs(`r`.`F`) * power(10, `r`.`P`) - floor(abs(`r`.`F`) * power(10, `r`.`P`)) = 0.5
-			THEN floor(abs(`r`.`F`) * power(10, `r`.`P`)) + 1
-		ELSE round(abs(`r`.`F`) * power(10, `r`.`P`), 0)
-	END / power(10, `r`.`P`)),
+			THEN (sign(`r`.`F`) * (floor(abs(`r`.`F`) * power(10, `r`.`P`)) + 1)) / power(10, `r`.`P`)
+		ELSE round(`r`.`F`, `r`.`P`)
+	END,
 	CASE
 		WHEN `r`.`F` - FLOOR(`r`.`F`) = 0.5 THEN ROUND(`r`.`F` * 0.5, 0) * 2
 		ELSE ROUND(`r`.`F`, 0)
