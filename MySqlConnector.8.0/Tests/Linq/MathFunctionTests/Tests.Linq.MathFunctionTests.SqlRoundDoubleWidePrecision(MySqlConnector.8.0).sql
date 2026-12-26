@@ -1,10 +1,10 @@
 ﻿-- MySqlConnector.8.0 MySql.8.0.MySqlConnector MySql80
 SELECT
-	sign(`r`.`F`) * (CASE
+	CASE
 		WHEN abs(`r`.`F`) * power(10, `r`.`P`) - floor(abs(`r`.`F`) * power(10, `r`.`P`)) = 0.5
-			THEN floor(abs(`r`.`F`) * power(10, `r`.`P`)) + 1
-		ELSE round(abs(`r`.`F`) * power(10, `r`.`P`), 0)
-	END / power(10, `r`.`P`))
+			THEN (sign(`r`.`F`) * (floor(abs(`r`.`F`) * power(10, `r`.`P`)) + 1)) / power(10, `r`.`P`)
+		ELSE round(`r`.`F`, `r`.`P`)
+	END
 FROM
 	`ResidueValues` `r`
 ORDER BY

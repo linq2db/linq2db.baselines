@@ -1,17 +1,7 @@
 ﻿-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
 SELECT
 	`r`.`Id`,
-	sign(`r`.`F`) * (CASE
-		WHEN abs(`r`.`F`) * power(10, `r`.`P`) - floor(abs(`r`.`F`) * power(10, `r`.`P`)) = 0.5
-			THEN floor(abs(`r`.`F`) * power(10, `r`.`P`)) + 1
-		ELSE round(abs(`r`.`F`) * power(10, `r`.`P`), 0)
-	END / power(10, `r`.`P`)),
-	`r`.`F`,
-	CASE
-		WHEN (`r`.`F` * 2 = ROUND(`r`.`F` * 2, `r`.`P`) OR `r`.`F` IS NULL AND (`r`.`F` IS NULL OR `r`.`P` IS NULL)) AND (`r`.`F` <> ROUND(`r`.`F`, `r`.`P`) OR `r`.`F` IS NULL AND NOT (`r`.`F` IS NULL OR `r`.`P` IS NULL) OR `r`.`F` IS NOT NULL AND `r`.`P` IS NULL)
-			THEN ROUND(`r`.`F` / 2, `r`.`P`) * 2
-		ELSE ROUND(`r`.`F`, `r`.`P`)
-	END
+	`r`.`F`
 FROM
 	`RoundValues` `r`
 ORDER BY
