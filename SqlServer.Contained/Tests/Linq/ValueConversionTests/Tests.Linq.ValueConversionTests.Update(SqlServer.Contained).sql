@@ -46,9 +46,9 @@ DECLARE @EnumWithNull VarChar(50) -- AnsiString
 SET     @EnumWithNull = N'Value2'
 DECLARE @EnumWithNullDeclarative VarChar(50) -- AnsiString
 SET     @EnumWithNullDeclarative = N'Value2'
-DECLARE @BoolValue VarChar -- AnsiString
+DECLARE @BoolValue VarChar(max) -- AnsiString
 SET     @BoolValue = N'N'
-DECLARE @AnotherBoolValue VarChar -- AnsiString
+DECLARE @AnotherBoolValue VarChar(max) -- AnsiString
 SET     @AnotherBoolValue = N'F'
 DECLARE @DateTimeNullable DateTime2
 SET     @DateTimeNullable = NULL
@@ -100,9 +100,9 @@ DECLARE @EnumWithNull VarChar(50) -- AnsiString
 SET     @EnumWithNull = NULL
 DECLARE @EnumWithNullDeclarative VarChar(50) -- AnsiString
 SET     @EnumWithNullDeclarative = NULL
-DECLARE @BoolValue VarChar -- AnsiString
+DECLARE @BoolValue VarChar(max) -- AnsiString
 SET     @BoolValue = N'N'
-DECLARE @AnotherBoolValue VarChar -- AnsiString
+DECLARE @AnotherBoolValue VarChar(max) -- AnsiString
 SET     @AnotherBoolValue = N'F'
 DECLARE @DateTimeNullable DateTime2
 SET     @DateTimeNullable = NULL
