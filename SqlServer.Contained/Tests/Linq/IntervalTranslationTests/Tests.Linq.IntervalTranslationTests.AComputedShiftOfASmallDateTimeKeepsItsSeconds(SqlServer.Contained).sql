@@ -30,7 +30,7 @@ FROM
 	[SmallDateTimeShiftRow] [r]
 
 -- SqlServer.Contained SqlServer.2025
-DECLARE @bound DateTime2
+DECLARE @bound SmallDateTime -- DateTime
 SET     @bound = DATETIME2FROMPARTS(2020, 1, 1, 8, 30, 14, 2500000, 7)
 
 SELECT
