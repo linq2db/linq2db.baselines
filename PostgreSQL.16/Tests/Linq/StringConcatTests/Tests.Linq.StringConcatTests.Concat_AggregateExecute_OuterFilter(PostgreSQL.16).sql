@@ -1,6 +1,8 @@
 ﻿-- PostgreSQL.16 PostgreSQL.15 PostgreSQL12
 SELECT
-	STRING_AGG(t1."Value", '' ORDER BY t1."PK")
+	STRING_AGG(Coalesce(x."Value", ''), '' ORDER BY x."PK" NULLS FIRST)
 FROM
-	"ConcatGroupedEntity" t1
+	"ConcatGroupedEntity" x
+WHERE
+	x."Value" IS NOT NULL
 

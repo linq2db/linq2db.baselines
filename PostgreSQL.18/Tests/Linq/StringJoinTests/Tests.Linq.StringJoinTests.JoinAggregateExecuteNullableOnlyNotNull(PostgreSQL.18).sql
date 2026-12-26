@@ -1,6 +1,8 @@
 ﻿-- PostgreSQL.18 PostgreSQL12
 SELECT
-	STRING_AGG(t1."NullableValue", ', ' ORDER BY t1."NotNullableValue")
+	STRING_AGG(Coalesce(e."NullableValue", ''), ', ' ORDER BY e."NotNullableValue" NULLS FIRST)
 FROM
-	"SampleClass" t1
+	"SampleClass" e
+WHERE
+	e."NullableValue" IS NOT NULL
 

@@ -8,10 +8,12 @@ USING (
 		pa."PatentId",
 		(
 			SELECT
-				STRING_AGG("a_User"."DisplayName", '; ' ORDER BY "a_User"."DisplayName" NULLS FIRST) FILTER (WHERE t1."PatentId" = pa."PatentId")
+				STRING_AGG("a_User"."DisplayName", '; ' ORDER BY "a_User"."DisplayName" NULLS FIRST)
 			FROM
-				"PatentAssessmentReviewer" t1
-					LEFT JOIN "User" "a_User" ON t1."UserId" = "a_User"."Id"
+				"PatentAssessmentReviewer" patr
+					LEFT JOIN "User" "a_User" ON patr."UserId" = "a_User"."Id"
+			WHERE
+				patr."PatentId" = pa."PatentId"
 		) as "TechnicalReviewersText"
 	FROM
 		"PatentAssessment" pa
@@ -20,9 +22,9 @@ USING (
 			SELECT
 				*
 			FROM
-				"PatentAssessmentReviewer" patr
+				"PatentAssessmentReviewer" patr_1
 			WHERE
-				patr."UserId" = :userId AND patr."PatentId" = pa."PatentId"
+				patr_1."UserId" = :userId AND patr_1."PatentId" = pa."PatentId"
 		)
 ) "Source"
 (
