@@ -6,9 +6,9 @@ SELECT
 	ROUND(r.D),
 	roundBankers(r.F),
 	roundBankers(r.F),
-	sign(r.F) * CASE
-		WHEN abs(r.F) - floor(abs(r.F)) = toFloat64(0.5) THEN floor(abs(r.F)) + toFloat64(1)
-		ELSE round(abs(r.F), 0)
+	CASE
+		WHEN abs(r.F) - floor(abs(r.F)) = toFloat64(0.5) THEN sign(r.F) * (floor(abs(r.F)) + toFloat64(1))
+		ELSE toFloat64(round(r.F, 0))
 	END
 FROM
 	MidpointValues r
