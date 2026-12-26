@@ -70,9 +70,11 @@ SELECT
 	c_1."DisplayOrder",
 	(
 		SELECT
-			STRING_AGG(t2."Name", ' -> ' ORDER BY t2."Level_1" DESC NULLS FIRST) FILTER (WHERE t2."RootCategoryId" = c_1."Id")
+			STRING_AGG(t2."Name", ' -> ' ORDER BY t2."Level_1" DESC NULLS FIRST)
 		FROM
 			"categoryHierarchy" t2
+		WHERE
+			t2."RootCategoryId" = c_1."Id"
 	)
 FROM
 	"CteCategory" c_1
