@@ -1,0 +1,38 @@
+﻿-- Informix.DB2 Informix
+SELECT
+	t.Id,
+	CASE
+		WHEN MIN(CASE
+			WHEN NOT t.Flag THEN 1
+			WHEN t.Flag THEN 0
+			ELSE NULL
+		END) OVER (PARTITION BY t.CategoryId) = 1
+			THEN 't'::BOOLEAN
+		WHEN MIN(CASE
+			WHEN NOT t.Flag THEN 1
+			WHEN t.Flag THEN 0
+			ELSE NULL
+		END) OVER (PARTITION BY t.CategoryId) = 0
+			THEN 'f'::BOOLEAN
+		ELSE NULL
+	END,
+	CASE
+		WHEN MAX(CASE
+			WHEN NOT t.Flag THEN 1
+			WHEN t.Flag THEN 0
+			ELSE NULL
+		END) OVER (PARTITION BY t.CategoryId) = 1
+			THEN 't'::BOOLEAN
+		WHEN MAX(CASE
+			WHEN NOT t.Flag THEN 1
+			WHEN t.Flag THEN 0
+			ELSE NULL
+		END) OVER (PARTITION BY t.CategoryId) = 0
+			THEN 'f'::BOOLEAN
+		ELSE NULL
+	END
+FROM
+	MinMaxBoolEntity t
+ORDER BY
+	t.Id
+
