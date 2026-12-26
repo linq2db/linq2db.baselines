@@ -4,10 +4,10 @@ SELECT
 FROM
 	(
 		SELECT
-			sign(CAST("p"."MoneyValue" AS Float)) * CASE
+			CASE
 				WHEN abs(CAST("p"."MoneyValue" AS Float)) - floor(abs(CAST("p"."MoneyValue" AS Float))) = 0.5
-					THEN floor(abs(CAST("p"."MoneyValue" AS Float))) + 1
-				ELSE round(abs(CAST("p"."MoneyValue" AS Float)), 0)
+					THEN sign(CAST("p"."MoneyValue" AS Float)) * (floor(abs(CAST("p"."MoneyValue" AS Float))) + 1)
+				ELSE round(CAST("p"."MoneyValue" AS Float), 0)
 			END as "c1"
 		FROM
 			"LinqDataTypes" "p"
