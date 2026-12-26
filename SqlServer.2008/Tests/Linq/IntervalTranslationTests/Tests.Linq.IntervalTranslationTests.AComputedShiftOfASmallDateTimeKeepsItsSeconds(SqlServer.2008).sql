@@ -30,7 +30,7 @@ FROM
 	[SmallDateTimeShiftRow] [r]
 
 -- SqlServer.2008
-DECLARE @bound DateTime2
+DECLARE @bound SmallDateTime -- DateTime
 SET     @bound = CAST('2020-01-01T08:30:14.2500000' AS DATETIME2)
 
 SELECT
