@@ -1,4 +1,10 @@
 ﻿-- PostgreSQL.12 PostgreSQL12
+SELECT
+	t."DateTimeValue"
+FROM
+	"LinqDataTypes" t
+
+-- PostgreSQL.12 PostgreSQL12
 DECLARE @Ticks Bigint -- Int64
 SET     @Ticks = 864000000000
 
