@@ -1,6 +1,8 @@
 ﻿-- MySql.5.7 MySql.5.7.MySql.Data MySql57
 SELECT
-	GROUP_CONCAT(`t1`.`NullableValue` ORDER BY `t1`.`NotNullableValue` SEPARATOR ', ')
+	GROUP_CONCAT(Coalesce(`e`.`NullableValue`, '') ORDER BY `e`.`NotNullableValue` SEPARATOR ', ')
 FROM
-	`SampleClass` `t1`
+	`SampleClass` `e`
+WHERE
+	`e`.`NullableValue` IS NOT NULL
 

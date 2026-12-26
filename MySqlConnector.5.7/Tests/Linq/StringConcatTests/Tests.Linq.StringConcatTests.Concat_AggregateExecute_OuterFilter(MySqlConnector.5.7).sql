@@ -1,6 +1,8 @@
 ﻿-- MySqlConnector.5.7 MySql.5.7.MySqlConnector MySql57
 SELECT
-	GROUP_CONCAT(`t1`.`Value` ORDER BY `t1`.`PK` SEPARATOR '')
+	GROUP_CONCAT(Coalesce(`x`.`Value`, '') ORDER BY `x`.`PK` SEPARATOR '')
 FROM
-	`ConcatGroupedEntity` `t1`
+	`ConcatGroupedEntity` `x`
+WHERE
+	`x`.`Value` IS NOT NULL
 
