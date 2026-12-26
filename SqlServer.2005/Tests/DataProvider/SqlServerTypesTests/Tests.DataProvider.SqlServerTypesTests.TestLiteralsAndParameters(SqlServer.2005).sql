@@ -86,7 +86,7 @@ FROM
 		SELECT '2020-02-29T17:54:55.123' AS [Value]) [t1]
 
 -- SqlServer.2005
-DECLARE @value VarChar(23) -- AnsiString
+DECLARE @value VarChar(max) -- AnsiString
 SET     @value = N'2020-02-29T17:54:55.123'
 
 SELECT
@@ -106,7 +106,7 @@ FROM
 		SELECT N'2020-02-29T17:54:55.123' AS [Value]) [t1]
 
 -- SqlServer.2005
-DECLARE @value NVarChar(23) -- String
+DECLARE @value NVarChar(max) -- String
 SET     @value = N'2020-02-29T17:54:55.123'
 
 SELECT
@@ -446,7 +446,7 @@ FROM
 		SELECT '2020-02-29T17:54:55.123' AS [Value]) [t1]
 
 -- SqlServer.2005
-DECLARE @value VarChar(23) -- AnsiString
+DECLARE @value VarChar(max) -- AnsiString
 SET     @value = N'2020-02-29T17:54:55.123'
 
 SELECT
@@ -466,7 +466,7 @@ FROM
 		SELECT N'2020-02-29T17:54:55.123' AS [Value]) [t1]
 
 -- SqlServer.2005
-DECLARE @value NVarChar(23) -- String
+DECLARE @value NVarChar(max) -- String
 SET     @value = N'2020-02-29T17:54:55.123'
 
 SELECT

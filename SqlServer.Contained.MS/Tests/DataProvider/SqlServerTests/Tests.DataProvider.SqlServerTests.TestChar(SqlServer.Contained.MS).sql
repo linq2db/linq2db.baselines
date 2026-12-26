@@ -83,19 +83,13 @@ SET     @p = N'1'
 SELECT Cast(@p as char(1))
 
 -- SqlServer.Contained.MS SqlServer.2025
-DECLARE @p VarChar -- AnsiString
+DECLARE @p VarChar(max) -- AnsiString
 SET     @p = N'1'
 
 SELECT @p
 
 -- SqlServer.Contained.MS SqlServer.2025
-DECLARE @p VarChar -- AnsiString
-SET     @p = N'1'
-
-SELECT @p
-
--- SqlServer.Contained.MS SqlServer.2025
-DECLARE @p NChar(1) -- StringFixedLength
+DECLARE @p VarChar(max) -- AnsiString
 SET     @p = N'1'
 
 SELECT @p
@@ -107,13 +101,19 @@ SET     @p = N'1'
 SELECT @p
 
 -- SqlServer.Contained.MS SqlServer.2025
-DECLARE @p NVarChar -- String
+DECLARE @p NChar(1) -- StringFixedLength
 SET     @p = N'1'
 
 SELECT @p
 
 -- SqlServer.Contained.MS SqlServer.2025
-DECLARE @p NVarChar -- String
+DECLARE @p NVarChar(max) -- String
+SET     @p = N'1'
+
+SELECT @p
+
+-- SqlServer.Contained.MS SqlServer.2025
+DECLARE @p NVarChar(max) -- String
 SET     @p = N'1'
 
 SELECT @p

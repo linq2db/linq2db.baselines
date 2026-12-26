@@ -71,13 +71,13 @@ SET     @p = 0x3039
 SELECT @p
 
 -- SqlServer.CS.MS SqlServer.2025
-DECLARE @p VarBinary(2) -- Binary
+DECLARE @p VarBinary(max) -- Binary
 SET     @p = 0x3039
 
 SELECT @p
 
 -- SqlServer.CS.MS SqlServer.2025
-DECLARE @p VarBinary(2) -- Binary
+DECLARE @p VarBinary(max) -- Binary
 SET     @p = 0x3039
 
 SELECT @p

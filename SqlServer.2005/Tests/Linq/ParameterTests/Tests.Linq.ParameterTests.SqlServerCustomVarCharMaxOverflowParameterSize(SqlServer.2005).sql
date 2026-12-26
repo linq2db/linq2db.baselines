@@ -1,5 +1,5 @@
 ﻿-- SqlServer.2005
-DECLARE @VarChar VarChar -- AnsiString
+DECLARE @VarChar VarChar(max) -- AnsiString
 SET     @VarChar = Tests.Linq.ParameterTests+VarChar
 
 INSERT INTO [AllTypesCustomMaxLength]
@@ -20,7 +20,7 @@ FROM
 	[AllTypesCustomMaxLength] [t1]
 
 -- SqlServer.2005
-DECLARE @p VarChar -- AnsiString
+DECLARE @p VarChar(max) -- AnsiString
 SET     @p = Tests.Linq.ParameterTests+VarChar
 
 SELECT
