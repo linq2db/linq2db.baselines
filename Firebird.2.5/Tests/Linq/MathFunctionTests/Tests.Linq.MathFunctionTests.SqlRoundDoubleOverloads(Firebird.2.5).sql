@@ -5,7 +5,10 @@ SELECT
 	ROUND("r".F, "r".P),
 	CAST(CASE
 		WHEN CAST("r".F AS Decimal(18, 10)) - FLOOR(CAST("r".F AS Decimal(18, 10))) = 0.5
-			THEN ROUND(CAST("r".F AS Decimal(18, 10)) * 0.5, 0) * 2
+			THEN CASE
+			WHEN MOD(FLOOR(CAST("r".F AS Decimal(18, 10))), 2) = 0 THEN FLOOR(CAST("r".F AS Decimal(18, 10)))
+			ELSE FLOOR(CAST("r".F AS Decimal(18, 10))) + 1
+		END
 		ELSE ROUND(CAST("r".F AS Decimal(18, 10)), 0)
 	END AS DOUBLE PRECISION),
 	CAST(CASE
