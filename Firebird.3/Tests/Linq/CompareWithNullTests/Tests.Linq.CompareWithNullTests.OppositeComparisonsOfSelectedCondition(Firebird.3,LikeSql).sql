@@ -1,10 +1,19 @@
 ﻿-- Firebird.3 Firebird3
 SELECT
-	"r"."Id"
+	"r_1"."Id"
 FROM
-	"OppositeRow" "r"
+	(
+		SELECT
+			CASE
+				WHEN "r".A = 3 THEN TRUE
+				ELSE FALSE
+			END as "Selected",
+			"r"."Id"
+		FROM
+			"OppositeRow" "r"
+	) "r_1"
 ORDER BY
-	"r"."Id"
+	"r_1"."Id"
 
 -- Firebird.3 Firebird3
 SELECT
@@ -91,11 +100,20 @@ ORDER BY
 
 -- Firebird.3 Firebird3
 SELECT
-	"r"."Id"
+	"r_1"."Id"
 FROM
-	"OppositeRow" "r"
+	(
+		SELECT
+			CASE
+				WHEN "r".A > 3 THEN TRUE
+				ELSE FALSE
+			END as "Selected",
+			"r"."Id"
+		FROM
+			"OppositeRow" "r"
+	) "r_1"
 ORDER BY
-	"r"."Id"
+	"r_1"."Id"
 
 -- Firebird.3 Firebird3
 SELECT
@@ -118,11 +136,20 @@ ORDER BY
 
 -- Firebird.3 Firebird3
 SELECT
-	"r"."Id"
+	"r_1"."Id"
 FROM
-	"OppositeRow" "r"
+	(
+		SELECT
+			CASE
+				WHEN "r".A <> "r".B THEN TRUE
+				ELSE FALSE
+			END as "Selected",
+			"r"."Id"
+		FROM
+			"OppositeRow" "r"
+	) "r_1"
 ORDER BY
-	"r"."Id"
+	"r_1"."Id"
 
 -- Firebird.3 Firebird3
 SELECT
@@ -145,11 +172,20 @@ ORDER BY
 
 -- Firebird.3 Firebird3
 SELECT
-	"r"."Id"
+	"r_1"."Id"
 FROM
-	"OppositeRow" "r"
+	(
+		SELECT
+			CASE
+				WHEN "r".A = 3 AND "r".B <> 1 THEN TRUE
+				ELSE FALSE
+			END as "Selected",
+			"r"."Id"
+		FROM
+			"OppositeRow" "r"
+	) "r_1"
 ORDER BY
-	"r"."Id"
+	"r_1"."Id"
 
 -- Firebird.3 Firebird3
 SELECT
