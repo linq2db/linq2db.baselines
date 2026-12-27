@@ -1,0 +1,23 @@
+﻿-- PostgreSQL.14 PostgreSQL.13 PostgreSQL12
+SELECT
+	t1."Id",
+	t1."Plain",
+	t1."Typed",
+	t1."Day",
+	t1."Converted",
+	t1."Start",
+	t1."End"
+FROM
+	"ShiftRow" t1
+LIMIT 2
+
+-- PostgreSQL.14 PostgreSQL.13 PostgreSQL12
+DECLARE @p Interval -- Object
+SET     @p = 1.02:03:04.2500000
+
+SELECT
+	r."Plain" + :p
+FROM
+	"ShiftRow" r
+LIMIT 2
+
