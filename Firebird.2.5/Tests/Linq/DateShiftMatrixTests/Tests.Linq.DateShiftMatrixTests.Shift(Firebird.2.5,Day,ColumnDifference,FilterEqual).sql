@@ -1,0 +1,23 @@
+﻿-- Firebird.2.5 Firebird
+SELECT FIRST 2
+	"t1"."Id",
+	"t1"."Plain",
+	"t1"."Typed",
+	"t1"."Day",
+	"t1"."Converted",
+	"t1"."Start",
+	"t1"."End"
+FROM
+	"ShiftRow" "t1"
+
+-- Firebird.2.5 Firebird
+DECLARE @Bound TimeStamp -- DateTime
+SET     @Bound = TIMESTAMP '2026-05-05 02:03:04.2500'
+
+SELECT
+	COUNT(*)
+FROM
+	"ShiftRow" "r"
+WHERE
+	DateAdd(millisecond, Mod(CAST(CAST(Floor(DateDiff(millisecond, "r"."Start", "r"."End") * 10) AS BigInt) * 1000 AS BigInt), 864000000000) / 10000, DateAdd(day, CAST(CAST(Floor(DateDiff(millisecond, "r"."Start", "r"."End") * 10) AS BigInt) * 1000 AS BigInt) / 864000000000, CAST("r"."Day" AS TimeStamp))) = @Bound
+

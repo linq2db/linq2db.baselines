@@ -1,0 +1,19 @@
+﻿-- Firebird.2.5 Firebird
+SELECT FIRST 2
+	"t1"."Id",
+	"t1"."Plain",
+	"t1"."Typed",
+	"t1"."Day",
+	"t1"."Converted",
+	"t1"."Start",
+	"t1"."End"
+FROM
+	"ShiftRow" "t1"
+
+-- Firebird.2.5 Firebird
+SELECT FIRST 2
+	"r"."Converted",
+	CAST(CAST(Floor(DateDiff(millisecond, "r"."Start", "r"."End") * 10) AS BigInt) * 1000 AS BigInt)
+FROM
+	"ShiftRow" "r"
+

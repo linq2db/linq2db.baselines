@@ -1,0 +1,21 @@
+﻿-- Firebird.4 Firebird4
+SELECT
+	"t1"."Id",
+	"t1"."Plain",
+	"t1"."Typed",
+	"t1"."Day",
+	"t1"."Converted",
+	"t1"."Start",
+	"t1"."End"
+FROM
+	"ShiftRow" "t1"
+FETCH NEXT 2 ROWS ONLY
+
+-- Firebird.4 Firebird4
+SELECT
+	"r"."Converted",
+	CAST(CAST(Floor(DateDiff(millisecond, "r"."Start", "r"."End") * 10) AS BigInt) * 1000 AS BigInt)
+FROM
+	"ShiftRow" "r"
+FETCH NEXT 2 ROWS ONLY
+
