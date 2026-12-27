@@ -8,8 +8,7 @@ WHERE
 
 -- ClickHouse.MySql ClickHouse
 SELECT
-	toFloat64(toInt32(x.Usd)) / toFloat64(4),
-	toString(toInt32(x.Usd))
+	toFloat64(toInt32(x.Usd)) / toFloat64(4)
 FROM
 	FractionalRate x
 WHERE
