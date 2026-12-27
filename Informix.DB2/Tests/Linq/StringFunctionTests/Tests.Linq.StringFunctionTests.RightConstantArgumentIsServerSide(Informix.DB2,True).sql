@@ -1,6 +1,6 @@
 ﻿-- Informix.DB2 Informix
 SELECT
-	Substr('John', 2, 3)
+	RIGHT('John', 3)
 FROM
 	Person p
 WHERE

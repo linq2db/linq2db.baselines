@@ -1,7 +1,7 @@
 ﻿-- Informix.DB2 Informix
 SELECT
 	r.Id,
-	Substr(r.S, (CHAR_LENGTH(r.S || '.') - 1) - r.N + 1, r.N)
+	RIGHT(r.S, r.N)
 FROM
 	RightValues r
 ORDER BY
@@ -23,7 +23,7 @@ SELECT
 FROM
 	RightValues r
 WHERE
-	Substr(r.S, (CHAR_LENGTH(r.S || '.') - 1) - r.N + 1, r.N) = 'ohn'
+	RIGHT(r.S, r.N) = 'ohn'
 
 -- Informix.DB2 Informix
 SELECT

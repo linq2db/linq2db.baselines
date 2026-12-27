@@ -5,7 +5,7 @@ DECLARE @id Integer(4) -- Int32
 SET     @id = 1
 
 SELECT
-	Substr(p.FirstName, (CHAR_LENGTH(p.FirstName || '.') - 1) - @length::Int + 1, @length::Int)
+	RIGHT(p.FirstName, @length::Int)
 FROM
 	Person p
 WHERE
@@ -18,7 +18,7 @@ DECLARE @id Integer(4) -- Int32
 SET     @id = 1
 
 SELECT
-	Substr(p.FirstName, (CHAR_LENGTH(p.FirstName || '.') - 1) - @length::Int + 1, @length::Int)
+	RIGHT(p.FirstName, @length::Int)
 FROM
 	Person p
 WHERE
