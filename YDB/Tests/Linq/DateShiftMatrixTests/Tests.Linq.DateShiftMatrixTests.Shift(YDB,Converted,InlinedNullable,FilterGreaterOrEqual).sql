@@ -1,0 +1,13 @@
+﻿-- YDB Ydb
+SELECT
+	t1.Id as Id,
+	t1.Plain as Plain,
+	t1.Typed as Typed,
+	t1.`Day` as Day_1,
+	t1.Converted as Converted,
+	t1.`Start` as Start_1,
+	t1.`End` as End_1
+FROM
+	ShiftRow t1
+LIMIT 2
+

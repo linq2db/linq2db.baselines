@@ -71,7 +71,8 @@ FROM
 	(
 		SELECT DISTINCT
 			c_2.ParentID as ParentID,
-			c_2.ChildID as ChildID
+			c_2.ChildID as ChildID,
+			-1 as ChildID_1
 		FROM
 			Parent t1
 				LEFT JOIN (
