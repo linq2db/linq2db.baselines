@@ -1,6 +1,8 @@
 ﻿-- Oracle.23.Managed Oracle.Managed Oracle12
 SELECT
-	LISTAGG(t1."Value", '') WITHIN GROUP (ORDER BY t1.PK)
+	LISTAGG(Coalesce(x."Value", ''), '') WITHIN GROUP (ORDER BY x.PK)
 FROM
-	"ConcatGroupedEntity" t1
+	"ConcatGroupedEntity" x
+WHERE
+	x."Value" IS NOT NULL
 
