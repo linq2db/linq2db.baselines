@@ -1,0 +1,23 @@
+﻿-- SqlServer.2019.MS SqlServer.2019
+SELECT TOP (2)
+	[t1].[Id],
+	[t1].[Plain],
+	[t1].[Typed],
+	[t1].[Day],
+	[t1].[Converted],
+	[t1].[Start],
+	[t1].[End]
+FROM
+	[ShiftRow] [t1]
+
+-- SqlServer.2019.MS SqlServer.2019
+SELECT
+	DateAdd(nanosecond, CAST(250000000 AS Int), DateAdd(second, CAST(7384 AS Int), DateAdd(day, CAST(1 AS Int), CAST([r].[Day] AS DateTime2))))
+FROM
+	[ShiftRow] [r]
+UNION ALL
+SELECT
+	DateAdd(nanosecond, CAST(250000000 AS Int), DateAdd(second, CAST(7384 AS Int), DateAdd(day, CAST(1 AS Int), CAST([r_1].[Day] AS DateTime2))))
+FROM
+	[ShiftRow] [r_1]
+
