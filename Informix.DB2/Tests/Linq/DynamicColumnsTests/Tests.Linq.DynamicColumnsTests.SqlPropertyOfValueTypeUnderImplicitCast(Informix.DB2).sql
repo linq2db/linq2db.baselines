@@ -8,8 +8,7 @@ WHERE
 
 -- Informix.DB2 Informix
 SELECT FIRST 2
-	x.Usd::Int::Float / 4,
-	To_Char(x.Usd::Int)
+	x.Usd::Int::Float / 4
 FROM
 	FractionalRate x
 WHERE

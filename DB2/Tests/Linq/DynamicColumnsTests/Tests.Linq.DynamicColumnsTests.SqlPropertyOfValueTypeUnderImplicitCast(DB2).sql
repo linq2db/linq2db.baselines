@@ -8,8 +8,7 @@ WHERE
 
 -- DB2 DB2.LUW DB2LUW
 SELECT
-	CAST(CAST(Floor("x"."Usd") AS Int) AS Float) / 4,
-	RTrim(Char(CAST(Floor("x"."Usd") AS Int)))
+	CAST(CAST(Floor("x"."Usd") AS Int) AS Float) / 4
 FROM
 	"FractionalRate" "x"
 WHERE

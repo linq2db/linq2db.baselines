@@ -8,8 +8,7 @@ WHERE
 
 -- DuckDB
 SELECT
-	CAST(CAST(Floor(x.Usd) AS INTEGER) AS DOUBLE) / 4,
-	CAST(CAST(Floor(x.Usd) AS INTEGER) AS VARCHAR)
+	CAST(CAST(Floor(x.Usd) AS INTEGER) AS DOUBLE) / 4
 FROM
 	FractionalRate x
 WHERE
