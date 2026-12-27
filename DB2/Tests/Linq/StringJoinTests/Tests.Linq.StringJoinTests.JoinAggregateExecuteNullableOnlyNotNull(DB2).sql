@@ -1,6 +1,8 @@
 ﻿-- DB2 DB2.LUW DB2LUW
 SELECT
-	LISTAGG("t1"."NullableValue", ', ') WITHIN GROUP (ORDER BY "t1"."NotNullableValue")
+	LISTAGG(Coalesce("e"."NullableValue", ''), ', ') WITHIN GROUP (ORDER BY "e"."NotNullableValue")
 FROM
-	"SampleClass" "t1"
+	"SampleClass" "e"
+WHERE
+	"e"."NullableValue" IS NOT NULL
 
