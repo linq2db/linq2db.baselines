@@ -1,0 +1,23 @@
+﻿-- Access.LibRed.Accdb Access.LibRed AccessLibRed
+SELECT TOP 2
+	[t1].[Id],
+	[t1].[Plain],
+	[t1].[Typed],
+	[t1].[Day],
+	[t1].[Converted],
+	[t1].[Start],
+	[t1].[End]
+FROM
+	[ShiftRow] [t1]
+
+-- Access.LibRed.Accdb Access.LibRed AccessLibRed
+DECLARE @Bound  -- DateTime
+SET     @Bound = #2026-05-06 00:13:15#
+
+SELECT
+	COUNT(*)
+FROM
+	[ShiftRow] [r]
+WHERE
+	DateAdd('ms', Fix((((DateDiff_Big('d', [r].[Start], [r].[End]) * 86400) * 10000000 + DateDiff_Big('ms', DateAdd('d', DateDiff_Big('d', [r].[Start], [r].[End]), [r].[Start]), [r].[End]) * 10000) MOD 10000000) / 10000), DateAdd('s', Fix((((DateDiff_Big('d', [r].[Start], [r].[End]) * 86400) * 10000000 + DateDiff_Big('ms', DateAdd('d', DateDiff_Big('d', [r].[Start], [r].[End]), [r].[Start]), [r].[End]) * 10000) MOD 864000000000) / 10000000), DateAdd('d', Fix(((DateDiff_Big('d', [r].[Start], [r].[End]) * 86400) * 10000000 + DateDiff_Big('ms', DateAdd('d', DateDiff_Big('d', [r].[Start], [r].[End]), [r].[Start]), [r].[End]) * 10000) / 864000000000), [r].[Typed]))) >= @Bound
+
