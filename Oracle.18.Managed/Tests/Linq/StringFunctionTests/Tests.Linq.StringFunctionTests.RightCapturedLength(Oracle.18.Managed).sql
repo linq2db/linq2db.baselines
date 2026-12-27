@@ -5,10 +5,7 @@ DECLARE @id Int32
 SET     @id = 1
 
 SELECT
-	Substr(p."FirstName", CASE
-		WHEN Length(p."FirstName") - :length > -1 THEN Length(p."FirstName") - :length + 1
-		ELSE 1
-	END, :length)
+	Substr(p."FirstName", GREATEST(Length(p."FirstName") - :length + 1, 1), :length)
 FROM
 	"Person" p
 WHERE
@@ -21,10 +18,7 @@ DECLARE @id Int32
 SET     @id = 1
 
 SELECT
-	Substr(p."FirstName", CASE
-		WHEN Length(p."FirstName") - :length > -1 THEN Length(p."FirstName") - :length + 1
-		ELSE 1
-	END, :length)
+	Substr(p."FirstName", GREATEST(Length(p."FirstName") - :length + 1, 1), :length)
 FROM
 	"Person" p
 WHERE
