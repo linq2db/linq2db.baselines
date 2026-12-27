@@ -1,0 +1,18 @@
+﻿-- Access.Jet.Odbc AccessODBC
+SELECT TOP 2
+	[t1].[Id],
+	[t1].[Plain],
+	[t1].[Typed],
+	[t1].[Day],
+	[t1].[Converted],
+	[t1].[Start],
+	[t1].[End]
+FROM
+	[ShiftRow] [t1]
+
+-- Access.Jet.Odbc AccessODBC
+SELECT TOP 2
+	[r].[Plain]
+FROM
+	[ShiftRow] [r]
+
