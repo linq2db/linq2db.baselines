@@ -8,8 +8,7 @@ WHERE
 
 -- Firebird.3 Firebird3
 SELECT
-	CAST(CAST(Floor("x"."Usd") AS Int) AS DOUBLE PRECISION) / 4,
-	CAST(Floor("x"."Usd") AS Int)
+	CAST(CAST(Floor("x"."Usd") AS Int) AS DOUBLE PRECISION) / 4
 FROM
 	"FractionalRate" "x"
 WHERE
