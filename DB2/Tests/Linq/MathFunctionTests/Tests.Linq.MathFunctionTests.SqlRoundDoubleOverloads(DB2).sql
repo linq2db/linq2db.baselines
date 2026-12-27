@@ -11,7 +11,10 @@ SELECT
 		ELSE round("r".F, "r".P)
 	END,
 	CASE
-		WHEN "r".F - FLOOR("r".F) = 0.5 THEN ROUND("r".F * 0.5, 0) * 2
+		WHEN "r".F - FLOOR("r".F) = 0.5 THEN CASE
+			WHEN MOD(FLOOR("r".F), 2) = 0 THEN FLOOR("r".F)
+			ELSE FLOOR("r".F) + 1
+		END
 		ELSE ROUND("r".F, 0)
 	END,
 	CASE
