@@ -8,8 +8,7 @@ WHERE
 
 -- Oracle.11.Managed Oracle11
 SELECT
-	CAST(CAST(Floor(x."Usd") AS Int) AS Float) / 4D,
-	CAST(CAST(Floor(x."Usd") AS Int) AS VarChar(255))
+	CAST(CAST(Floor(x."Usd") AS Int) AS Float) / 4D
 FROM
 	"FractionalRate" x
 WHERE
