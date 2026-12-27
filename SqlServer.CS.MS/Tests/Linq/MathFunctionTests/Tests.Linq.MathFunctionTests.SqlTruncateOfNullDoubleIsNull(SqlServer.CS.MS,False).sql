@@ -1,0 +1,6 @@
+﻿-- SqlServer.CS.MS SqlServer.2025
+SELECT
+	Round([r].[F], 0, 1)
+FROM
+	[TruncateValues] [r]
+
