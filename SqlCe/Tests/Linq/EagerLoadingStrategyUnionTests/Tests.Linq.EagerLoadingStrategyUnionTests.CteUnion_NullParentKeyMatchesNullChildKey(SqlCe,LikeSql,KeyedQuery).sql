@@ -1,9 +1,9 @@
 ﻿-- SqlCe
 SELECT
-	[p].[ParentID],
-	[p].[Value1]
+	[p].[Id],
+	[p].[Key]
 FROM
-	[Parent] [p]
+	[NullKeyParent] [p]
 
 -- SqlCe
 SELECT
@@ -12,5 +12,5 @@ SELECT
 FROM
 	[NullKeyChild] [c_1]
 WHERE
-	[c_1].[ParentKey] IN (NULL, 1, 3, 5, 6)
+	[c_1].[ParentKey] IN (NULL, 1, 3)
 

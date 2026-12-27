@@ -1,24 +1,20 @@
 ﻿-- SqlCe
 SELECT
-	[p].[ParentID],
-	[p].[Value1]
+	[p].[Id],
+	[p].[Key]
 FROM
-	[Parent] [p]
+	[NullKeyParent] [p]
 
 -- SqlCe
 SELECT
 	[k_1].[item],
-	[d].[ChildID]
+	[d].[Id]
 FROM
 	(
 		SELECT NULL AS [item]
 		UNION ALL
 		SELECT 1 AS [item]
 		UNION ALL
-		SELECT 3 AS [item]
-		UNION ALL
-		SELECT 5 AS [item]
-		UNION ALL
-		SELECT 6 AS [item]) [k_1]
-		INNER JOIN [Child] [d] ON [d].[ParentID] = [k_1].[item]
+		SELECT 3 AS [item]) [k_1]
+		INNER JOIN [NullKeyIntChild] [d] ON [d].[ParentKey] = [k_1].[item]
 
