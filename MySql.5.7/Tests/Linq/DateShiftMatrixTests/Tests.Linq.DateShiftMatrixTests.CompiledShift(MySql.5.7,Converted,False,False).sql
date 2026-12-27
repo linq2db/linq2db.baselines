@@ -1,0 +1,20 @@
+﻿-- MySql.5.7 MySql.5.7.MySql.Data MySql57
+SELECT
+	`t1`.`Id`,
+	`t1`.`Plain`,
+	`t1`.`Typed`,
+	`t1`.`Day`,
+	`t1`.`Converted`,
+	`t1`.`Start`,
+	`t1`.`End`
+FROM
+	`ShiftRow` `t1`
+LIMIT 2
+
+-- MySql.5.7 MySql.5.7.MySql.Data MySql57
+SELECT
+	`r`.`Converted`
+FROM
+	`ShiftRow` `r`
+LIMIT 2
+

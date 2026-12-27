@@ -69,7 +69,9 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			`c_1`.`ParentID`
+			`c_1`.`ParentID`,
+			1 as `V`,
+			2 as `V_1`
 		FROM
 			`Child` `c_1`
 	) `t1`

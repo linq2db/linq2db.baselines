@@ -1,0 +1,24 @@
+﻿-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+SELECT
+	`t1`.`Id`,
+	`t1`.`Plain`,
+	`t1`.`Typed`,
+	`t1`.`Day`,
+	`t1`.`Converted`,
+	`t1`.`Start`,
+	`t1`.`End`
+FROM
+	`ShiftRow` `t1`
+LIMIT 2
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+DECLARE @NullableBound Datetime -- DateTime
+SET     @NullableBound = '2026-05-05 02:03:04.250'
+
+SELECT
+	COUNT(*)
+FROM
+	`ShiftRow` `r`
+WHERE
+	Date_Add(`r`.`Day`, Interval (CAST(937842500000 AS SIGNED) DIV 10) Microsecond) >= @NullableBound
+
