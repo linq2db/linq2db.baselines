@@ -1,6 +1,8 @@
 ﻿-- SqlServer.2022
 SELECT
-	STRING_AGG([t1].[Value], N'') WITHIN GROUP (ORDER BY [t1].[PK])
+	STRING_AGG(Coalesce([x].[Value], N''), N'') WITHIN GROUP (ORDER BY [x].[PK])
 FROM
-	[ConcatGroupedEntity] [t1]
+	[ConcatGroupedEntity] [x]
+WHERE
+	[x].[Value] IS NOT NULL
 
