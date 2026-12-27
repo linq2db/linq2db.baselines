@@ -1,6 +1,6 @@
 ﻿-- PostgreSQL.9.5 PostgreSQL
-DECLARE @Ticks Bigint -- Int64
-SET     @Ticks = 937840000000
+DECLARE @lockout Interval -- Object
+SET     @lockout = 1.02:03:04
 DECLARE @bound Timestamp -- DateTime2
 SET     @bound = '2026-05-05 14:00:00'::timestamp
 
@@ -9,7 +9,7 @@ SELECT
 FROM
 	"LockedUser" u
 WHERE
-	u."LockedAt" + (:Ticks::BigInt / 10) * Interval '1 microsecond' <= :bound
+	u."LockedAt" + :lockout <= :bound
 ORDER BY
 	u."Id"
 
