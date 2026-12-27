@@ -1,8 +1,8 @@
 ﻿-- ClickHouse.MySql ClickHouse
 SELECT
-	p.ParentID
+	r.Id
 FROM
-	Parent p
+	SourceSchemaShape r
 WHERE
-	toInt64(p.ParentID) = 2
+	r.Kind = 2
 
