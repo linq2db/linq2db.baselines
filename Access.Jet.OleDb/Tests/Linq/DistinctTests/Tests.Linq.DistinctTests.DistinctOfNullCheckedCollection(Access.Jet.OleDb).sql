@@ -4,7 +4,15 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			[p].[ParentID]
+			[p].[ParentID],
+			NOT EXISTS(
+				SELECT
+					*
+				FROM
+					[Child] [a_Children]
+				WHERE
+					[p].[ParentID] = [a_Children].[ParentID]
+			) as [Kids]
 		FROM
 			[Parent] [p]
 	) [t1]
