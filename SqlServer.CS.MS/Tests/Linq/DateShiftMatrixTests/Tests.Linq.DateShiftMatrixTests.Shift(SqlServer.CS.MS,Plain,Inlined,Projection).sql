@@ -1,0 +1,18 @@
+﻿-- SqlServer.CS.MS SqlServer.2025
+SELECT TOP (2)
+	[t1].[Id],
+	[t1].[Plain],
+	[t1].[Typed],
+	[t1].[Day],
+	[t1].[Converted],
+	[t1].[Start],
+	[t1].[End]
+FROM
+	[ShiftRow] [t1]
+
+-- SqlServer.CS.MS SqlServer.2025
+SELECT TOP (2)
+	DateAdd(nanosecond, CAST(250000000 AS Int), DateAdd(second, CAST(7384 AS Int), DateAdd(day, CAST(1 AS Int), CAST([r].[Plain] AS DateTime2))))
+FROM
+	[ShiftRow] [r]
+
