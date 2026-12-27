@@ -8,8 +8,7 @@ WHERE
 
 -- PostgreSQL.9.5 PostgreSQL
 SELECT
-	Floor(x."Usd")::Int::Float / 4,
-	Floor(x."Usd")::Int::text
+	Floor(x."Usd")::Int::Float / 4
 FROM
 	"FractionalRate" x
 WHERE

@@ -12,7 +12,7 @@ SELECT
 FROM
 	"NestedExchangeRate" x
 WHERE
-	Floor(x."ValueUsd")::Int = 10
+	x."ValueUsd" > 20
 
 -- PostgreSQL.9.3 PostgreSQL
 SELECT
@@ -20,13 +20,5 @@ SELECT
 FROM
 	"NestedExchangeRate" x
 WHERE
-	Floor(x."ValueUsd")::Int = 10
-
--- PostgreSQL.9.3 PostgreSQL
-SELECT
-	x."Id"
-FROM
-	"NestedExchangeRate" x
-WHERE
-	Floor(x."ValueUsd")::Int = 10
+	x."ValueUsd" > 20
 
