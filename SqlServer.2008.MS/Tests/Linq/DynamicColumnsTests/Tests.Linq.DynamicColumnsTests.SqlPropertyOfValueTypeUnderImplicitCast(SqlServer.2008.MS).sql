@@ -8,8 +8,7 @@ WHERE
 
 -- SqlServer.2008.MS SqlServer.2008
 SELECT TOP (2)
-	CAST(CAST(Floor([x].[Usd]) AS Int) AS Float) / 4,
-	CAST(CAST(Floor([x].[Usd]) AS Int) AS NVarChar(11))
+	CAST(CAST(Floor([x].[Usd]) AS Int) AS Float) / 4
 FROM
 	[FractionalRate] [x]
 WHERE
