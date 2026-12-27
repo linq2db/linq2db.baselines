@@ -8,8 +8,7 @@ WHERE
 
 -- SQLite.MS SQLite
 SELECT
-	CAST(CAST([x].[Usd] AS INTEGER) AS Float) / 4,
-	CAST(CAST([x].[Usd] AS INTEGER) AS NVarChar(11))
+	CAST(CAST([x].[Usd] AS INTEGER) AS Float) / 4
 FROM
 	[FractionalRate] [x]
 WHERE
