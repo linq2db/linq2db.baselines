@@ -8,8 +8,7 @@ WHERE
 
 -- SqlCe
 SELECT TOP (2)
-	CAST(CAST([x].[Usd] AS Int) AS Float) / 4,
-	CAST(CAST([x].[Usd] AS Int) AS NVarChar(11))
+	CAST(CAST([x].[Usd] AS Int) AS Float) / 4
 FROM
 	[FractionalRate] [x]
 WHERE
