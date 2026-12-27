@@ -8,8 +8,7 @@ WHERE
 
 -- MySql.5.7 MySql.5.7.MySql.Data MySql57
 SELECT
-	CAST(CAST(Floor(`x`.`Usd`) AS SIGNED) AS DECIMAL(29, 10)) / 4,
-	CAST(CAST(Floor(`x`.`Usd`) AS SIGNED) AS CHAR(11))
+	CAST(CAST(Floor(`x`.`Usd`) AS SIGNED) AS DECIMAL(29, 10)) / 4
 FROM
 	`FractionalRate` `x`
 WHERE

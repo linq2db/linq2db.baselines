@@ -8,8 +8,7 @@ WHERE
 
 -- MySqlConnector.8.0 MySql.8.0.MySqlConnector MySql80
 SELECT
-	CAST(CAST(Floor(`x`.`Usd`) AS SIGNED) AS DOUBLE) / 4,
-	CAST(CAST(Floor(`x`.`Usd`) AS SIGNED) AS CHAR(11))
+	CAST(CAST(Floor(`x`.`Usd`) AS SIGNED) AS DOUBLE) / 4
 FROM
 	`FractionalRate` `x`
 WHERE
