@@ -1,0 +1,14 @@
+﻿INSERT BULK "BulkCopyOtherTable"(Id)
+
+-- PostgreSQL.19 PostgreSQL12
+SELECT
+	COUNT(*)
+FROM
+	"BulkCopyOtherTable" t1
+
+-- PostgreSQL.19 PostgreSQL12
+SELECT
+	COUNT(*)
+FROM
+	"BulkCopyMappedTable" t1
+
