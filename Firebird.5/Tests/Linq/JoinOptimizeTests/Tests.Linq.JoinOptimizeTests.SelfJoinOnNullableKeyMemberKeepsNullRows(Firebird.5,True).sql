@@ -1,0 +1,7 @@
+﻿-- Firebird.5 Firebird4
+SELECT
+	"l"."ParentID",
+	"l"."Value1"
+FROM
+	"Parent" "l"
+
