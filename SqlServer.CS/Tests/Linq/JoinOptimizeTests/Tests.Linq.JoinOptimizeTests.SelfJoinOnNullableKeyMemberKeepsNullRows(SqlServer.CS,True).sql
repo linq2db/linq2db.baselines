@@ -1,0 +1,7 @@
+﻿-- SqlServer.CS SqlServer.2025
+SELECT
+	[l].[ParentID],
+	[l].[Value1]
+FROM
+	[Parent] [l]
+
