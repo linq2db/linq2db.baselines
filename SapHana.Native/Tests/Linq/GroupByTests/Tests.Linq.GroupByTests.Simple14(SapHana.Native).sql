@@ -17,10 +17,14 @@ FROM
 			WHERE
 				"m_1"."ParentID" = "d"."ParentID"
 		) "d_1" ON 1=1
+ORDER BY
+	"m_1"."ParentID"
 
 -- SapHana.Native SapHana
 SELECT
 	"p"."ParentID"
 FROM
 	"Parent" "p"
+ORDER BY
+	"p"."ParentID"
 
