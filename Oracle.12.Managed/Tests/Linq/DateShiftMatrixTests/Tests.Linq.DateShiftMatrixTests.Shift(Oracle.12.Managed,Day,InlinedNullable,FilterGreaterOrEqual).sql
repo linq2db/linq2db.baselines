@@ -1,0 +1,24 @@
+﻿-- Oracle.12.Managed Oracle.Managed Oracle12
+SELECT
+	t1."Id",
+	t1."Plain",
+	t1."Typed",
+	t1."Day" as "Day_1",
+	t1."Converted",
+	t1."Start" as "Start_1",
+	t1."End" as "End_1"
+FROM
+	"ShiftRow" t1
+FETCH NEXT 2 ROWS ONLY
+
+-- Oracle.12.Managed Oracle.Managed Oracle12
+DECLARE @NullableBound TimeStamp -- DateTime
+SET     @NullableBound = TIMESTAMP '2026-05-05 02:03:04.250000'
+
+SELECT
+	COUNT(*)
+FROM
+	"ShiftRow" r
+WHERE
+	CAST(r."Day" AS timestamp(7)) + NumToDSInterval(Trunc(1), 'DAY') + NumToDSInterval(7384.25, 'SECOND') >= :NullableBound
+

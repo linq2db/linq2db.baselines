@@ -1,0 +1,25 @@
+﻿-- Oracle.11.Managed Oracle11
+SELECT
+	t1."Id",
+	t1."Plain",
+	t1."Typed",
+	t1."Day",
+	t1."Converted",
+	t1."Start",
+	t1."End"
+FROM
+	"ShiftRow" t1
+WHERE
+	ROWNUM <= 2
+
+-- Oracle.11.Managed Oracle11
+DECLARE @Bound TimeStamp -- DateTime
+SET     @Bound = TIMESTAMP '2026-05-06 00:13:15.373000'
+
+SELECT
+	COUNT(*)
+FROM
+	"ShiftRow" r
+WHERE
+	CAST(r."Plain" AS timestamp(7)) + NumToDSInterval(Trunc(1), 'DAY') + NumToDSInterval(7384.25, 'SECOND') >= :Bound
+
