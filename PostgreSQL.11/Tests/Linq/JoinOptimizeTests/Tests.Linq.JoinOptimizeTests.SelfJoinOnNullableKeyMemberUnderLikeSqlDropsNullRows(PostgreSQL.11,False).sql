@@ -1,0 +1,8 @@
+﻿-- PostgreSQL.11 PostgreSQL
+SELECT
+	l."ParentID",
+	r."Value1"
+FROM
+	"Parent" l
+		INNER JOIN "Parent" r ON l."ParentID" = r."ParentID" AND l."Value1" = r."Value1"
+
