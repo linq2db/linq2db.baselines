@@ -1,0 +1,6 @@
+﻿-- PostgreSQL.19 PostgreSQL12
+SELECT
+	Trunc(r."F"::decimal, 0)::Float
+FROM
+	"TruncateValues" r
+
