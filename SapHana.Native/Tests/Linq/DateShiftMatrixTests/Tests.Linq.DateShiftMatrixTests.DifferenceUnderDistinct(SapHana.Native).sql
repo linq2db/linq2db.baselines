@@ -1,0 +1,19 @@
+﻿-- SapHana.Native SapHana
+SELECT
+	"t1"."Id",
+	"t1"."Plain",
+	"t1"."Typed",
+	"t1"."Day",
+	"t1"."Converted",
+	"t1"."Start",
+	"t1"."End"
+FROM
+	"ShiftRow" "t1"
+LIMIT 2
+
+-- SapHana.Native SapHana
+SELECT DISTINCT
+	Nano100_Between("r"."Start", "r"."End")
+FROM
+	"ShiftRow" "r"
+
