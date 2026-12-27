@@ -1,0 +1,24 @@
+﻿-- SQLite.MS SQLite
+SELECT
+	[t1].[Id],
+	[t1].[Plain],
+	[t1].[Typed],
+	[t1].[Day],
+	[t1].[Converted],
+	[t1].[Start],
+	[t1].[End]
+FROM
+	[ShiftRow] [t1]
+LIMIT 2
+
+-- SQLite.MS SQLite
+DECLARE @Bound Text(23) -- DateTime
+SET     @Bound = '2026-05-05 02:03:04.250'
+
+SELECT
+	COUNT(*)
+FROM
+	[ShiftRow] [r]
+WHERE
+	strftime('%Y-%m-%d %H:%M:%f', JulianDay([r].[Day]) + Round(93784250) * 1.1574074074074074E-08) >= strftime('%Y-%m-%d %H:%M:%f', @Bound)
+
