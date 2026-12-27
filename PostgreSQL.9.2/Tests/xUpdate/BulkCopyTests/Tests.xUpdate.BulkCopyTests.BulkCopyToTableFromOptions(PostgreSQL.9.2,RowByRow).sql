@@ -1,0 +1,38 @@
+﻿-- PostgreSQL.9.2 PostgreSQL
+DECLARE @Id Integer -- Int32
+SET     @Id = 1
+
+INSERT INTO "BulkCopyOtherTable"
+(
+	"Id"
+)
+VALUES
+(
+	:Id
+)
+
+-- PostgreSQL.9.2 PostgreSQL
+DECLARE @Id Integer -- Int32
+SET     @Id = 2
+
+INSERT INTO "BulkCopyOtherTable"
+(
+	"Id"
+)
+VALUES
+(
+	:Id
+)
+
+-- PostgreSQL.9.2 PostgreSQL
+SELECT
+	COUNT(*)
+FROM
+	"BulkCopyOtherTable" t1
+
+-- PostgreSQL.9.2 PostgreSQL
+SELECT
+	COUNT(*)
+FROM
+	"BulkCopyMappedTable" t1
+
