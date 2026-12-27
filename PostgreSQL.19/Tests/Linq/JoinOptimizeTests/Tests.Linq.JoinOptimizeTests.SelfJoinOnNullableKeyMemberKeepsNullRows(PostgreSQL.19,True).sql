@@ -1,0 +1,7 @@
+﻿-- PostgreSQL.19 PostgreSQL12
+SELECT
+	l."ParentID",
+	l."Value1"
+FROM
+	"Parent" l
+
