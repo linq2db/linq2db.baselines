@@ -20,7 +20,8 @@ FROM
 	(
 		SELECT DISTINCT
 			0 as N,
-			"p"."Value1"
+			"p"."Value1",
+			0 as N_1
 		FROM
 			"Parent" "p"
 	) "t1"
@@ -53,7 +54,9 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			"t1"."ParentID"
+			"t1"."ParentID",
+			1 as N,
+			2 as N_1
 		FROM
 			"Parent" "t1"
 				LEFT JOIN "Child" "c_1" ON "c_1"."ParentID" = "t1"."ParentID"

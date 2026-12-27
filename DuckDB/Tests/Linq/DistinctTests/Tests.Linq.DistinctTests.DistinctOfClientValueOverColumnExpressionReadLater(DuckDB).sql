@@ -99,7 +99,7 @@ FROM
 			x.ParentID
 		FROM
 			Parent x
-		WHERE
-			x.ParentID > 1
 	) t1
+WHERE
+	t1.ParentID > 1
 

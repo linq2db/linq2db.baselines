@@ -4,7 +4,15 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			"p"."ParentID"
+			"p"."ParentID",
+			CAST(NOT EXISTS(
+				SELECT
+					*
+				FROM
+					"Child" "a_Children"
+				WHERE
+					"p"."ParentID" = "a_Children"."ParentID"
+			) AS smallint) as "Kids"
 		FROM
 			"Parent" "p"
 	) "t1"
