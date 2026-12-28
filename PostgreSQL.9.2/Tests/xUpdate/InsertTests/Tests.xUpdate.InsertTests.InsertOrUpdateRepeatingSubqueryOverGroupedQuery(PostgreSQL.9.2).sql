@@ -1,0 +1,125 @@
+﻿-- PostgreSQL.9.2 PostgreSQL
+UPDATE
+	"InsertFromWithConstantsTable"
+SET
+	"Value" = 8
+WHERE
+	"InsertFromWithConstantsTable"."Id" = 11
+
+-- PostgreSQL.9.2 PostgreSQL
+INSERT INTO "InsertFromWithConstantsTable"
+(
+	"Id",
+	"Value",
+	"Value1",
+	"Value2"
+)
+VALUES
+(
+	11,
+	(
+		SELECT
+			g_4."Id"
+		FROM
+			"RepeatingSubquerySource" g_4
+		WHERE
+			g_4."Id" = 1
+	),
+	(
+		SELECT
+			t3."First_1"
+		FROM
+			(
+				SELECT
+					g_5."Id" as "Key_1",
+					MIN(g_5."Value1") as "First_1"
+				FROM
+					"RepeatingSubquerySource" g_5
+				GROUP BY
+					g_5."Id"
+			) t3
+		WHERE
+			t3."Key_1" = 1
+	),
+	(
+		SELECT
+			t4."Last_1"
+		FROM
+			(
+				SELECT
+					g_6."Id" as "Key_1",
+					MAX(g_6."Value1") as "Last_1"
+				FROM
+					"RepeatingSubquerySource" g_6
+				GROUP BY
+					g_6."Id"
+			) t4
+		WHERE
+			t4."Key_1" = 1
+	)
+)
+
+-- PostgreSQL.9.2 PostgreSQL
+SELECT
+	t1."Id",
+	t1."Value",
+	t1."Value1",
+	t1."Value2",
+	t1."Value3",
+	t1."Value4"
+FROM
+	"InsertFromWithConstantsTable" t1
+
+-- PostgreSQL.9.2 PostgreSQL
+DELETE FROM
+	"InsertFromWithConstantsTable" t1
+
+-- PostgreSQL.9.2 PostgreSQL
+UPDATE
+	"InsertFromWithConstantsTable"
+SET
+	"Value" = 8
+WHERE
+	"InsertFromWithConstantsTable"."Id" = 12
+
+-- PostgreSQL.9.2 PostgreSQL
+INSERT INTO "InsertFromWithConstantsTable"
+(
+	"Id",
+	"Value",
+	"Value1",
+	"Value2"
+)
+VALUES
+(
+	12,
+	2,
+	(
+		SELECT DISTINCT
+			r_1."Value1"
+		FROM
+			"RepeatingSubquerySource" r_1
+		WHERE
+			r_1."Id" = 1
+	),
+	(
+		SELECT DISTINCT
+			r_1."Value1"
+		FROM
+			"RepeatingSubquerySource" r_1
+		WHERE
+			r_1."Id" = 1
+	)
+)
+
+-- PostgreSQL.9.2 PostgreSQL
+SELECT
+	t1."Id",
+	t1."Value",
+	t1."Value1",
+	t1."Value2",
+	t1."Value3",
+	t1."Value4"
+FROM
+	"InsertFromWithConstantsTable" t1
+
