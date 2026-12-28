@@ -4,19 +4,28 @@ SELECT DISTINCT
 FROM
 	(
 		SELECT DISTINCT
-			([x].[Id] - [x].[Id] % 10) / 10 as [K_1],
-			[x].[Id] % 2 as [M_1]
+			([x].[ChildID] - [x].[ChildID] % 10) / 10 as [K_1],
+			[x].[ChildID] % 2 as [M_1]
 		FROM
-			[SetChild] [x]
+			[Child] [x]
 	) [x_1]
 
 -- SqlServer.2025
 SELECT
 	[k_1].[item],
-	[d].[Id]
+	[d].[ChildID]
 FROM
 	(VALUES
-		(0), (1), (2)
+		(0), (1), (2), (3)
 	) [k_1]([item])
-		INNER JOIN [SetChild] [d] ON ([d].[ParentId] - [d].[ParentId] % 2) / 2 = [k_1].[item]
+		INNER JOIN [Child] [d] ON ([d].[ParentID] - [d].[ParentID] % 2) / 2 = [k_1].[item]
+ORDER BY
+	[d].[ChildID]
+
+-- SqlServer.2025
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
 

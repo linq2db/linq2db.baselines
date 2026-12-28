@@ -4,28 +4,56 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			([x].[Id] - [x].[Id] % 10) / 10 as [K_1]
+			([x].[ChildID] - [x].[ChildID] % 10) / 10 as [K_1]
 		FROM
-			[SetChild] [x]
+			[Child] [x]
 	) [x_1]
 
 -- SqlServer.2022
-SELECT DISTINCT
-	[x].[ParentId],
-	IIF([x].[Id] = 10, NULL, ([x].[Id] - [x].[Id] % 10) / 10)
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
 FROM
-	[SetChild] [x]
+	[Child] [t1]
+
+-- SqlServer.2022
+SELECT DISTINCT
+	[x].[ParentID],
+	IIF([x].[ChildID] = 11, NULL, ([x].[ChildID] - [x].[ChildID] % 10) / 10)
+FROM
+	[Child] [x]
 
 -- SqlServer.2022
 SELECT
-	[p].[Id]
+	[t1].[ParentID],
+	[t1].[ChildID]
 FROM
-	[SetParent] [p]
+	[Child] [t1]
+
+-- SqlServer.2022
+SELECT
+	[p].[ParentID]
+FROM
+	[Parent] [p]
 WHERE
-	[p].[Id] IN (
+	[p].[ParentID] IN (
 		SELECT DISTINCT
-			([c_1].[Id] - [c_1].[Id] % 20) / 20
+			([c_1].[ChildID] - [c_1].[ChildID] % 20) / 20
 		FROM
-			[SetChild] [c_1]
+			[Child] [c_1]
 	)
+
+-- SqlServer.2022
+SELECT
+	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
+
+-- SqlServer.2022
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
 
