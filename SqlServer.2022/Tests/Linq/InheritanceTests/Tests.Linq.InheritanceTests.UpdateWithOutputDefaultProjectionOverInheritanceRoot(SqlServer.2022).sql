@@ -4,22 +4,16 @@ UPDATE
 SET
 	[Code] = [InheritanceFilter].[Code]
 OUTPUT
-	DELETED.[Id],
 	DELETED.[Code],
+	DELETED.[Id],
 	DELETED.[Child1Field],
 	DELETED.[Child2Field],
 	DELETED.[Grandchild11Field],
 	DELETED.[Grandchild12Field],
 	DELETED.[Grandchild21Field],
 	DELETED.[Grandchild22Field],
-	INSERTED.[Id],
 	INSERTED.[Code],
-	INSERTED.[Child1Field],
-	INSERTED.[Child2Field],
-	INSERTED.[Grandchild11Field],
-	INSERTED.[Grandchild12Field],
-	INSERTED.[Grandchild21Field],
-	INSERTED.[Grandchild22Field]
+	INSERTED.[Id]
 WHERE
 	[InheritanceFilter].[Id] = 1
 
