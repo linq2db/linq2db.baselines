@@ -8,8 +8,7 @@ WHERE
 
 -- SapHana.Native SapHana
 SELECT
-	CAST(CAST("x"."Usd" AS Integer) AS Double) / 4,
-	CAST(CAST("x"."Usd" AS Integer) AS NVarChar(11))
+	CAST(CAST("x"."Usd" AS Integer) AS Double) / 4
 FROM
 	"FractionalRate" "x"
 WHERE
