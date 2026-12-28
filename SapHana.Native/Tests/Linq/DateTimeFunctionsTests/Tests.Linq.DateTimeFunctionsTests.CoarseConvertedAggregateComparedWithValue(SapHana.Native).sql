@@ -17,7 +17,7 @@ WHERE
 	"r"."Value" = :"value"
 
 -- SapHana.Native SapHana
-DECLARE @value TimeStamp -- DateTime2
+DECLARE @value TimeStamp -- DateTime
 SET     @value = TIMESTAMP '2026-06-01 09:00:00.0000000'
 
 SELECT
@@ -35,7 +35,7 @@ FROM
 	) "t1"
 
 -- SapHana.Native SapHana
-DECLARE @CoarseValue TimeStamp -- DateTime2
+DECLARE @CoarseValue TimeStamp -- DateTime
 SET     @CoarseValue = TIMESTAMP '2026-06-01 09:00:00.0000000'
 
 SELECT
@@ -53,7 +53,7 @@ FROM
 	) "t1"
 
 -- SapHana.Native SapHana
-DECLARE @day TimeStamp -- DateTime2
+DECLARE @day Date
 SET     @day = TIMESTAMP '2026-05-31 00:00:00.0000000'
 
 SELECT
@@ -71,7 +71,7 @@ FROM
 	) "t1"
 
 -- SapHana.Native SapHana
-DECLARE @CoarseConvertedDay TimeStamp -- DateTime2
+DECLARE @CoarseConvertedDay Date
 SET     @CoarseConvertedDay = TIMESTAMP '2026-05-31 00:00:00.0000000'
 
 SELECT

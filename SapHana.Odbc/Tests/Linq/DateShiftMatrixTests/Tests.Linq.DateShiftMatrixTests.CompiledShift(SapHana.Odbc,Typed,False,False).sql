@@ -22,3 +22,12 @@ WHERE
 	"r"."Id" = 1
 LIMIT 2
 
+-- SapHana.Odbc SapHanaOdbc
+SELECT
+	"r"."Typed"
+FROM
+	"ShiftRow" "r"
+WHERE
+	"r"."Id" = 1
+LIMIT 2
+

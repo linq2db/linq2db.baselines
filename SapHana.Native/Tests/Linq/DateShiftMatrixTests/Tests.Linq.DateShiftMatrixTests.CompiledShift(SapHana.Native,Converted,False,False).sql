@@ -22,3 +22,12 @@ WHERE
 	"r"."Id" = 1
 LIMIT 2
 
+-- SapHana.Native SapHana
+SELECT
+	"r"."Converted"
+FROM
+	"ShiftRow" "r"
+WHERE
+	"r"."Id" = 1
+LIMIT 2
+
