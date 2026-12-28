@@ -1,5 +1,5 @@
 ﻿-- SqlServer.2025.MS SqlServer.2025
-DECLARE @CoarseMidnight Date
+DECLARE @CoarseMidnight DateTime2
 SET     @CoarseMidnight = DATETIME2FROMPARTS(2026, 6, 1, 0, 0, 0, 0, 7)
 
 SELECT
