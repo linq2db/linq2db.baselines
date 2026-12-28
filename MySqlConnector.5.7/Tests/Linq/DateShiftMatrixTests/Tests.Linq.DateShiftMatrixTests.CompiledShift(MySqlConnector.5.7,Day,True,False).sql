@@ -25,3 +25,15 @@ WHERE
 	`r`.`Id` = 1
 LIMIT 2
 
+-- MySqlConnector.5.7 MySql.5.7.MySqlConnector MySql57
+DECLARE @Ticks Int64
+SET     @Ticks = 973842500000
+
+SELECT
+	Date_Add(`r`.`Day`, Interval (CAST(@Ticks AS SIGNED) DIV 10) Microsecond)
+FROM
+	`ShiftRow` `r`
+WHERE
+	`r`.`Id` = 1
+LIMIT 2
+

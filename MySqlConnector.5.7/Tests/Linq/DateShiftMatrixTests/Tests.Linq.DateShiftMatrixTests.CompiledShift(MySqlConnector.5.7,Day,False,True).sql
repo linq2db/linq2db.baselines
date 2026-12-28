@@ -24,3 +24,14 @@ FROM
 WHERE
 	Date_Add(`r`.`Day`, Interval (CAST(@Ticks AS SIGNED) DIV 10) Microsecond) = '2026-05-05 02:03:04.250'
 
+-- MySqlConnector.5.7 MySql.5.7.MySqlConnector MySql57
+DECLARE @Ticks Int64
+SET     @Ticks = 973842500000
+
+SELECT
+	COUNT(*)
+FROM
+	`ShiftRow` `r`
+WHERE
+	Date_Add(`r`.`Day`, Interval (CAST(@Ticks AS SIGNED) DIV 10) Microsecond) = '2026-05-05 02:03:04.250'
+

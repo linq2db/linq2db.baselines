@@ -24,3 +24,14 @@ FROM
 WHERE
 	Date_Add(`r`.`Plain`, Interval (CAST(@Ticks AS SIGNED) DIV 10) Microsecond) = '2026-05-06 00:13:15.250'
 
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+DECLARE @Ticks Int64
+SET     @Ticks = 973842500000
+
+SELECT
+	COUNT(*)
+FROM
+	`ShiftRow` `r`
+WHERE
+	Date_Add(`r`.`Plain`, Interval (CAST(@Ticks AS SIGNED) DIV 10) Microsecond) = '2026-05-06 00:13:15.250'
+
