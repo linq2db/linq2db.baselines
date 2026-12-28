@@ -52,7 +52,7 @@ FROM
 	) [t1]
 
 -- Access.Jet.Odbc AccessODBC
-DECLARE @day DateTime
+DECLARE @day Date
 SET     @day = #2026-05-31#
 
 SELECT
@@ -70,7 +70,7 @@ FROM
 	) [t1]
 
 -- Access.Jet.Odbc AccessODBC
-DECLARE @CoarseConvertedDay DateTime
+DECLARE @CoarseConvertedDay Date
 SET     @CoarseConvertedDay = #2026-05-31#
 
 SELECT

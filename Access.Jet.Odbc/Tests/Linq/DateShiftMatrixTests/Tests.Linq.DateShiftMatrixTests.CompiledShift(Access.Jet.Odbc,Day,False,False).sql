@@ -20,3 +20,11 @@ FROM
 WHERE
 	[r].[Id] = 1
 
+-- Access.Jet.Odbc AccessODBC
+SELECT TOP 2
+	[r].[Day]
+FROM
+	[ShiftRow] [r]
+WHERE
+	[r].[Id] = 1
+
