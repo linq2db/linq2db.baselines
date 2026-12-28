@@ -1,23 +1,26 @@
 ﻿-- Oracle.18.Managed Oracle.Managed Oracle12
+DECLARE @ts IntervalDS -- Object
+SET     @ts = NULL
+
 SELECT
 	t."Id",
-	t."DateTimeOffset" + NumToDSInterval(Trunc(CAST(NULL AS Number(19)) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(NULL AS Number(19)), 864000000000) / 10000000, 'SECOND'),
-	t."DateTimeOffsetNullable" + NumToDSInterval(Trunc(CAST(NULL AS Number(19)) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(NULL AS Number(19)), 864000000000) / 10000000, 'SECOND'),
-	t."DateTimeOffset" + NumToDSInterval(Trunc((CAST(NULL AS Number(19)) * -1) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(NULL AS Number(19)) * -1, 864000000000) / 10000000, 'SECOND'),
-	t."DateTimeOffsetNullable" + NumToDSInterval(Trunc((CAST(NULL AS Number(19)) * -1) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(NULL AS Number(19)) * -1, 864000000000) / 10000000, 'SECOND'),
-	t."DateTimeOffset" + NumToDSInterval(Trunc(CAST(NULL AS Number(19)) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(NULL AS Number(19)), 864000000000) / 10000000, 'SECOND'),
-	t."DateTimeOffsetNullable" + NumToDSInterval(Trunc(CAST(NULL AS Number(19)) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(NULL AS Number(19)), 864000000000) / 10000000, 'SECOND')
+	t."DateTimeOffset" + :ts,
+	t."DateTimeOffsetNullable" + :ts,
+	t."DateTimeOffset" - :ts,
+	t."DateTimeOffsetNullable" - :ts,
+	t."DateTimeOffset" + :ts,
+	t."DateTimeOffsetNullable" + :ts
 FROM
 	"DateTypesOffset" t
 UNION ALL
 SELECT
 	t_1."Id",
-	t_1."DateTimeOffset" + NumToDSInterval(Trunc(CAST(NULL AS Number(19)) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(NULL AS Number(19)), 864000000000) / 10000000, 'SECOND'),
-	t_1."DateTimeOffsetNullable" + NumToDSInterval(Trunc(CAST(NULL AS Number(19)) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(NULL AS Number(19)), 864000000000) / 10000000, 'SECOND'),
-	t_1."DateTimeOffset" + NumToDSInterval(Trunc((CAST(NULL AS Number(19)) * -1) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(NULL AS Number(19)) * -1, 864000000000) / 10000000, 'SECOND'),
-	t_1."DateTimeOffsetNullable" + NumToDSInterval(Trunc((CAST(NULL AS Number(19)) * -1) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(NULL AS Number(19)) * -1, 864000000000) / 10000000, 'SECOND'),
-	t_1."DateTimeOffset" + NumToDSInterval(Trunc(CAST(NULL AS Number(19)) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(NULL AS Number(19)), 864000000000) / 10000000, 'SECOND'),
-	t_1."DateTimeOffsetNullable" + NumToDSInterval(Trunc(CAST(NULL AS Number(19)) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(NULL AS Number(19)), 864000000000) / 10000000, 'SECOND')
+	t_1."DateTimeOffset" + :ts,
+	t_1."DateTimeOffsetNullable" + :ts,
+	t_1."DateTimeOffset" - :ts,
+	t_1."DateTimeOffsetNullable" - :ts,
+	t_1."DateTimeOffset" + :ts,
+	t_1."DateTimeOffsetNullable" + :ts
 FROM
 	"DateTypesOffset" t_1
 

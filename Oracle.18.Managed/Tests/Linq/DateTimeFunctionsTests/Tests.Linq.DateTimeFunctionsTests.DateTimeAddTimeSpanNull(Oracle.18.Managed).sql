@@ -1,14 +1,17 @@
 ﻿-- Oracle.18.Managed Oracle.Managed Oracle12
+DECLARE @ts IntervalDS -- Object
+SET     @ts = NULL
+
 SELECT
 	t."Id",
-	CAST(t."DateTime" AS timestamp(7)) + NumToDSInterval(Trunc(CAST(NULL AS Number(19)) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(NULL AS Number(19)), 864000000000) / 10000000, 'SECOND'),
-	CAST(t."DateTimeNullable" AS timestamp(7)) + NumToDSInterval(Trunc(CAST(NULL AS Number(19)) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(NULL AS Number(19)), 864000000000) / 10000000, 'SECOND'),
-	CAST(t."DateTime2" AS timestamp(7)) + NumToDSInterval(Trunc(CAST(NULL AS Number(19)) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(NULL AS Number(19)), 864000000000) / 10000000, 'SECOND'),
-	CAST(t."DateTime2Nullable" AS timestamp(7)) + NumToDSInterval(Trunc(CAST(NULL AS Number(19)) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(NULL AS Number(19)), 864000000000) / 10000000, 'SECOND'),
-	CAST(t."DateTime" AS timestamp(7)) + NumToDSInterval(Trunc((CAST(NULL AS Number(19)) * -1) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(NULL AS Number(19)) * -1, 864000000000) / 10000000, 'SECOND'),
-	CAST(t."DateTimeNullable" AS timestamp(7)) + NumToDSInterval(Trunc((CAST(NULL AS Number(19)) * -1) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(NULL AS Number(19)) * -1, 864000000000) / 10000000, 'SECOND'),
-	CAST(t."DateTime2" AS timestamp(7)) + NumToDSInterval(Trunc((CAST(NULL AS Number(19)) * -1) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(NULL AS Number(19)) * -1, 864000000000) / 10000000, 'SECOND'),
-	CAST(t."DateTime2Nullable" AS timestamp(7)) + NumToDSInterval(Trunc((CAST(NULL AS Number(19)) * -1) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(NULL AS Number(19)) * -1, 864000000000) / 10000000, 'SECOND'),
+	CAST(t."DateTime" AS timestamp(7)) + :ts,
+	CAST(t."DateTimeNullable" AS timestamp(7)) + :ts,
+	CAST(t."DateTime2" AS timestamp(7)) + :ts,
+	CAST(t."DateTime2Nullable" AS timestamp(7)) + :ts,
+	CAST(t."DateTime" AS timestamp(7)) - :ts,
+	CAST(t."DateTimeNullable" AS timestamp(7)) - :ts,
+	CAST(t."DateTime2" AS timestamp(7)) - :ts,
+	CAST(t."DateTime2Nullable" AS timestamp(7)) - :ts,
 	NULL,
 	NULL,
 	NULL,
@@ -18,14 +21,14 @@ FROM
 UNION ALL
 SELECT
 	t_1."Id",
-	CAST(t_1."DateTime" AS timestamp(7)) + NumToDSInterval(Trunc(CAST(NULL AS Number(19)) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(NULL AS Number(19)), 864000000000) / 10000000, 'SECOND'),
-	CAST(t_1."DateTimeNullable" AS timestamp(7)) + NumToDSInterval(Trunc(CAST(NULL AS Number(19)) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(NULL AS Number(19)), 864000000000) / 10000000, 'SECOND'),
-	CAST(t_1."DateTime2" AS timestamp(7)) + NumToDSInterval(Trunc(CAST(NULL AS Number(19)) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(NULL AS Number(19)), 864000000000) / 10000000, 'SECOND'),
-	CAST(t_1."DateTime2Nullable" AS timestamp(7)) + NumToDSInterval(Trunc(CAST(NULL AS Number(19)) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(NULL AS Number(19)), 864000000000) / 10000000, 'SECOND'),
-	CAST(t_1."DateTime" AS timestamp(7)) + NumToDSInterval(Trunc((CAST(NULL AS Number(19)) * -1) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(NULL AS Number(19)) * -1, 864000000000) / 10000000, 'SECOND'),
-	CAST(t_1."DateTimeNullable" AS timestamp(7)) + NumToDSInterval(Trunc((CAST(NULL AS Number(19)) * -1) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(NULL AS Number(19)) * -1, 864000000000) / 10000000, 'SECOND'),
-	CAST(t_1."DateTime2" AS timestamp(7)) + NumToDSInterval(Trunc((CAST(NULL AS Number(19)) * -1) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(NULL AS Number(19)) * -1, 864000000000) / 10000000, 'SECOND'),
-	CAST(t_1."DateTime2Nullable" AS timestamp(7)) + NumToDSInterval(Trunc((CAST(NULL AS Number(19)) * -1) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(NULL AS Number(19)) * -1, 864000000000) / 10000000, 'SECOND'),
+	CAST(t_1."DateTime" AS timestamp(7)) + :ts,
+	CAST(t_1."DateTimeNullable" AS timestamp(7)) + :ts,
+	CAST(t_1."DateTime2" AS timestamp(7)) + :ts,
+	CAST(t_1."DateTime2Nullable" AS timestamp(7)) + :ts,
+	CAST(t_1."DateTime" AS timestamp(7)) - :ts,
+	CAST(t_1."DateTimeNullable" AS timestamp(7)) - :ts,
+	CAST(t_1."DateTime2" AS timestamp(7)) - :ts,
+	CAST(t_1."DateTime2Nullable" AS timestamp(7)) - :ts,
 	NULL,
 	NULL,
 	NULL,

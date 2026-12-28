@@ -1,14 +1,16 @@
 ﻿-- Oracle.19.Managed Oracle.Managed Oracle12
 SELECT
-	t1."Id",
-	t1."Plain",
-	t1."Typed",
-	t1."Day" as "Day_1",
-	t1."Converted",
-	t1."Start" as "Start_1",
-	t1."End" as "End_1"
+	r."Id",
+	r."Plain",
+	r."Typed",
+	r."Day" as "Day_1",
+	r."Converted",
+	r."Start" as "Start_1",
+	r."End" as "End_1"
 FROM
-	"ShiftRow" t1
+	"ShiftRow" r
+WHERE
+	r."Id" = 1
 FETCH NEXT 2 ROWS ONLY
 
 -- Oracle.19.Managed Oracle.Managed Oracle12
