@@ -48,6 +48,6 @@ SELECT
 FROM
 	BinaryColumnRecord t1
 WHERE
-	t1.`Binary` = $value OR t1.`Binary` IS NULL AND $value IS NULL
+	t1.`Binary` = $value
 LIMIT 2
 
