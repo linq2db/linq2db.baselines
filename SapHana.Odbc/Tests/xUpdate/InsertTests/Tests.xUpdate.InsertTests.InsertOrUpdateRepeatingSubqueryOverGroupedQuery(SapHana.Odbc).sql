@@ -60,6 +60,21 @@ VALUES
 )
 
 -- SapHana.Odbc SapHanaOdbc
+SELECT
+	"t1"."Id",
+	"t1"."Value",
+	"t1"."Value1",
+	"t1"."Value2",
+	"t1"."Value3",
+	"t1"."Value4"
+FROM
+	"InsertFromWithConstantsTable" "t1"
+
+-- SapHana.Odbc SapHanaOdbc
+DELETE FROM
+	"InsertFromWithConstantsTable" "t1"
+
+-- SapHana.Odbc SapHanaOdbc
 UPDATE
 	"InsertFromWithConstantsTable" "t1"
 SET

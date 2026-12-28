@@ -1,5 +1,8 @@
 ﻿-- SapHana.Native SapHana
-INSERT INTO "RepeatingSubqueryIdentity"
+DECLARE @sourceId Integer -- Int32
+SET     @sourceId = 1
+
+INSERT INTO "RepeatingIdentity"
 (
 	"Value1",
 	"Value2"
@@ -13,7 +16,7 @@ FROM
 			1 as "c1"
 		FROM DUMMY
 	) "t1"
-		LEFT JOIN "RepeatingSubquerySource" "r" ON "r"."Id" = 1
+		LEFT JOIN "RepeatingSubquerySource" "r" ON "r"."Id" = :"sourceId"
 
 -- SapHana.Native SapHana
 SELECT
@@ -24,7 +27,7 @@ FROM DUMMY
 SELECT
 	COUNT(*)
 FROM
-	"RepeatingSubqueryIdentity" "t1"
+	"RepeatingIdentity" "t1"
 
 -- SapHana.Native SapHana
 DECLARE @id Integer -- Int32
@@ -35,13 +38,16 @@ SELECT
 	"r"."Value1",
 	"r"."Value2"
 FROM
-	"RepeatingSubqueryIdentity" "r"
+	"RepeatingIdentity" "r"
 WHERE
 	"r"."Id" = :"id"
 LIMIT 2
 
 -- SapHana.Native SapHana
-INSERT INTO "RepeatingSubqueryIdentity"
+DECLARE @sourceId Integer -- Int32
+SET     @sourceId = 2
+
+INSERT INTO "RepeatingIdentity"
 (
 	"Value1",
 	"Value2"
@@ -55,7 +61,7 @@ FROM
 			1 as "c1"
 		FROM DUMMY
 	) "t1"
-		LEFT JOIN "RepeatingSubquerySource" "r" ON "r"."Id" = 1
+		LEFT JOIN "RepeatingSubquerySource" "r" ON "r"."Id" = :"sourceId"
 
 -- SapHana.Native SapHana
 SELECT
@@ -66,7 +72,7 @@ FROM DUMMY
 SELECT
 	COUNT(*)
 FROM
-	"RepeatingSubqueryIdentity" "t1"
+	"RepeatingIdentity" "t1"
 
 -- SapHana.Native SapHana
 DECLARE @id Integer -- Int32
@@ -77,7 +83,7 @@ SELECT
 	"r"."Value1",
 	"r"."Value2"
 FROM
-	"RepeatingSubqueryIdentity" "r"
+	"RepeatingIdentity" "r"
 WHERE
 	"r"."Id" = :"id"
 LIMIT 2
