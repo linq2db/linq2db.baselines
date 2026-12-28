@@ -1,12 +1,27 @@
 ﻿-- SqlCe
 SELECT TOP (2)
-	[t1].[Id],
-	[t1].[Plain],
-	[t1].[Typed],
-	[t1].[Day],
-	[t1].[Converted],
-	[t1].[Start],
-	[t1].[End]
+	[r].[Id],
+	[r].[Plain],
+	[r].[Typed],
+	[r].[Day],
+	[r].[Converted],
+	[r].[Start],
+	[r].[End]
 FROM
-	[ShiftRow] [t1]
+	[ShiftRow] [r]
+WHERE
+	[r].[Id] = 1
+
+-- SqlCe
+DECLARE @Ticks BigInt -- Int64
+SET     @Ticks = 937842500000
+DECLARE @Bound DateTime
+SET     @Bound = '2026-05-05 23:13:15.250'
+
+SELECT
+	COUNT(*)
+FROM
+	[ShiftRow] [r]
+WHERE
+	DateAdd(millisecond, (CAST(@Ticks AS BigInt) % CAST(10000000 AS BigInt)) / CAST(10000 AS BigInt), DateAdd(second, (CAST(@Ticks AS BigInt) % CAST(864000000000 AS BigInt)) / CAST(10000000 AS BigInt), DateAdd(day, CAST(@Ticks AS BigInt) / CAST(864000000000 AS BigInt), [r].[Converted]))) = @Bound
 
