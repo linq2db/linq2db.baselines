@@ -4,22 +4,33 @@ SELECT DISTINCT
 FROM
 	(
 		SELECT DISTINCT
-			(`x`.`Id` - `x`.`Id` % 10) / 10 as `K_1`,
-			`x`.`Id` % 2 as `M_1`
+			(`x`.`ChildID` - `x`.`ChildID` % 10) / 10 as `K_1`,
+			`x`.`ChildID` % 2 as `M_1`
 		FROM
-			`SetChild` `x`
+			`Child` `x`
 	) `x_1`
 
 -- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
 SELECT
 	`k_1`.`item`,
-	`d`.`Id`
+	`d`.`ChildID`
 FROM
 	(
 		SELECT 0 AS `item`
 		UNION ALL
 		SELECT 1
 		UNION ALL
-		SELECT 2) `k_1`
-		INNER JOIN `SetChild` `d` ON (`d`.`ParentId` - `d`.`ParentId` % 2) / 2 = `k_1`.`item`
+		SELECT 2
+		UNION ALL
+		SELECT 3) `k_1`
+		INNER JOIN `Child` `d` ON (`d`.`ParentID` - `d`.`ParentID` % 2) / 2 = `k_1`.`item`
+ORDER BY
+	`d`.`ChildID`
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+SELECT
+	`t1`.`ParentID`,
+	`t1`.`ChildID`
+FROM
+	`Child` `t1`
 

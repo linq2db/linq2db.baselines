@@ -1,17 +1,18 @@
 ﻿-- MySqlConnector.5.7 MySql.5.7.MySqlConnector MySql57
 SELECT DISTINCT
-	`c_1`.`Id`,
-	`c_1`.`ParentId`,
-	`a_Parent`.`Id`
+	`c_1`.`ParentID`,
+	`c_1`.`ChildID`,
+	`a_Parent`.`ParentID`,
+	`a_Parent`.`Value1`
 FROM
-	`SetChild` `c_1`
-		LEFT JOIN `SetParent` `a_Parent` ON `c_1`.`ParentId` = `a_Parent`.`Id`
+	`Child` `c_1`
+		LEFT JOIN `Parent` `a_Parent` ON `c_1`.`ParentID` = `a_Parent`.`ParentID`
 
 -- MySqlConnector.5.7 MySql.5.7.MySqlConnector MySql57
 SELECT
 	`k_1`.`item`,
-	`d`.`Id`,
-	`d`.`ParentId`
+	`d`.`ParentID`,
+	`d`.`ChildID`
 FROM
 	(
 		SELECT 1 AS `item`
@@ -20,6 +21,10 @@ FROM
 		UNION ALL
 		SELECT 3
 		UNION ALL
-		SELECT 4) `k_1`
-		INNER JOIN `SetChild` `d` ON `k_1`.`item` = `d`.`ParentId`
+		SELECT 4
+		UNION ALL
+		SELECT 6
+		UNION ALL
+		SELECT 7) `k_1`
+		INNER JOIN `Child` `d` ON `k_1`.`item` = `d`.`ParentID`
 
