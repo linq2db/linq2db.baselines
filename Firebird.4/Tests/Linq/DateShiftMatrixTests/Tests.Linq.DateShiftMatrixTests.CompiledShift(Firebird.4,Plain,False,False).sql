@@ -25,3 +25,15 @@ WHERE
 	"r"."Id" = 1
 FETCH NEXT 2 ROWS ONLY
 
+-- Firebird.4 Firebird4
+DECLARE @Ticks BigInt -- Int64
+SET     @Ticks = 973842500000
+
+SELECT
+	DateAdd(millisecond, CAST(Mod(CAST(@Ticks AS BigInt), 864000000000) / 1000 AS Decimal(18, 1)) / 10, DateAdd(day, CAST(@Ticks AS BigInt) / 864000000000, CAST("r"."Plain" AS TimeStamp)))
+FROM
+	"ShiftRow" "r"
+WHERE
+	"r"."Id" = 1
+FETCH NEXT 2 ROWS ONLY
+

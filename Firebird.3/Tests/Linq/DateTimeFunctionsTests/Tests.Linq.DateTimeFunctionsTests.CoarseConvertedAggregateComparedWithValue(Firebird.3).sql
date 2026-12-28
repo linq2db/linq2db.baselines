@@ -53,7 +53,7 @@ FROM
 	) "t1"
 
 -- Firebird.3 Firebird3
-DECLARE @day TimeStamp -- DateTime
+DECLARE @day Date
 SET     @day = TIMESTAMP '2026-05-31 00:00:00.0000'
 
 SELECT
@@ -71,7 +71,7 @@ FROM
 	) "t1"
 
 -- Firebird.3 Firebird3
-DECLARE @CoarseConvertedDay TimeStamp -- DateTime
+DECLARE @CoarseConvertedDay Date
 SET     @CoarseConvertedDay = TIMESTAMP '2026-05-31 00:00:00.0000'
 
 SELECT
