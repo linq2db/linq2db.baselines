@@ -1,0 +1,44 @@
+﻿-- YDB Ydb
+SELECT
+	r.Id as Id
+FROM
+	OppositeRow r
+WHERE
+	r.Id < 5 AND NOT (r.Id > 0 AND r.A = 3 AND r.A <> 3)
+ORDER BY
+	r.Id
+
+-- YDB Ydb
+SELECT
+	r_2.Id as Id
+FROM
+	OppositeRow r_2
+		LEFT JOIN (
+			SELECT
+				r.Id as Id
+			FROM
+				OppositeRow r
+			WHERE
+				NOT (r.A = 3 AND r.A <> 3)
+		) r_1 ON r_1.Id = r_2.Id
+WHERE
+	r_1.Id IS NOT NULL
+ORDER BY
+	r_2.Id
+
+-- YDB Ydb
+SELECT
+	g_2.Key_1 as Key_1
+FROM
+	(
+		SELECT
+			g_1.Id as Key_1,
+			MAX(g_1.A) as Max_1
+		FROM
+			OppositeRow g_1
+		GROUP BY
+			g_1.Id
+	) g_2
+WHERE
+	NOT (g_2.Max_1 = 3 AND g_2.Max_1 <> 3)
+
