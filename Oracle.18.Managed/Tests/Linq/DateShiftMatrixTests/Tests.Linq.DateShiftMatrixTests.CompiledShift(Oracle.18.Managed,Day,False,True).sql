@@ -24,3 +24,14 @@ FROM
 WHERE
 	CAST(r."Day" AS timestamp(7)) + :p = TIMESTAMP '2026-05-05 02:03:04.250000'
 
+-- Oracle.18.Managed Oracle.Managed Oracle12
+DECLARE @p IntervalDS -- Object
+SET     @p = 1.03:03:04.2500000
+
+SELECT
+	COUNT(*)
+FROM
+	"ShiftRow" r
+WHERE
+	CAST(r."Day" AS timestamp(7)) + :p = TIMESTAMP '2026-05-05 02:03:04.250000'
+

@@ -25,3 +25,15 @@ WHERE
 	r."Id" = 1
 FETCH NEXT 2 ROWS ONLY
 
+-- Oracle.18.Managed Oracle.Managed Oracle12
+DECLARE @p IntervalDS -- Object
+SET     @p = 1.03:03:04.2500000
+
+SELECT
+	CAST(r."Day" AS timestamp(7)) + :p as "c1"
+FROM
+	"ShiftRow" r
+WHERE
+	r."Id" = 1
+FETCH NEXT 2 ROWS ONLY
+
