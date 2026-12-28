@@ -1,26 +1,30 @@
 ﻿-- PostgreSQL.14 PostgreSQL.13 PostgreSQL12
 SELECT
-	t1."Id",
-	t1."Plain",
-	t1."Typed",
-	t1."Day",
-	t1."Converted",
-	t1."Start",
-	t1."End"
+	r."Id",
+	r."Plain",
+	r."Typed",
+	r."Day",
+	r."Converted",
+	r."Start",
+	r."End"
 FROM
-	"ShiftRow" t1
+	"ShiftRow" r
+WHERE
+	r."Id" = 1
 LIMIT 2
 
 -- PostgreSQL.14 PostgreSQL.13 PostgreSQL12
 SELECT
-	r."Converted",
-	r."End" - r."Start"
+	r."Converted" + (r."End" - r."Start")
 FROM
 	"ShiftRow" r
+WHERE
+	r."Id" = 1
 UNION ALL
 SELECT
-	r_1."Converted",
-	r_1."End" - r_1."Start"
+	r_1."Converted" + (r_1."End" - r_1."Start")
 FROM
 	"ShiftRow" r_1
+WHERE
+	r_1."Id" = 1
 
