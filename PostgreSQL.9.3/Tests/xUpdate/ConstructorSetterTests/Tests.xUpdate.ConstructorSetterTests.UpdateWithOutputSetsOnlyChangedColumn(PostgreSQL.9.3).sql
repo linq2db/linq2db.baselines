@@ -1,0 +1,20 @@
+﻿-- PostgreSQL.9.3 PostgreSQL
+UPDATE
+	"ConstructorSetterRow"
+SET
+	"Price" = 5
+WHERE
+	"ConstructorSetterRow"."Id" = 1
+RETURNING
+	"ConstructorSetterRow"."Price"
+
+-- PostgreSQL.9.3 PostgreSQL
+SELECT
+	t1."Id",
+	t1."Name",
+	t1."Price"
+FROM
+	"ConstructorSetterRow" t1
+ORDER BY
+	t1."Id"
+
