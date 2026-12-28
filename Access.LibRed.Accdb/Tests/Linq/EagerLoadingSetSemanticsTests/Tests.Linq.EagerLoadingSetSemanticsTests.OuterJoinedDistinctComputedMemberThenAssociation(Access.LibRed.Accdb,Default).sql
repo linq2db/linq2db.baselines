@@ -1,34 +1,34 @@
 ﻿-- Access.LibRed.Accdb Access.LibRed AccessLibRed
 SELECT
 	[m_1].[K_1],
-	[d].[Id]
+	[d].[ChildID]
 FROM
 	(
 		SELECT DISTINCT
 			(
 				SELECT DISTINCT
-					([x].[Id] - [x].[Id] MOD 10) / 10
+					([x].[ChildID] - [x].[ChildID] MOD 10) / 10
 				FROM
-					[SetChild] [x]
+					[Child] [x]
 				WHERE
-					([x].[Id] - [x].[Id] MOD 10) / 10 = [t1].[Id]
+					([x].[ChildID] - [x].[ChildID] MOD 10) / 10 = [t1].[ParentID]
 			) as [K_1]
 		FROM
-			[SetParent] [t1]
+			[Parent] [t1]
 	) [m_1]
-		INNER JOIN [SetChild] [d] ON ([m_1].[K_1] = [d].[ParentId])
+		INNER JOIN [Child] [d] ON ([m_1].[K_1] = [d].[ParentID])
 
 -- Access.LibRed.Accdb Access.LibRed AccessLibRed
 SELECT
-	[p].[Id],
+	[p].[ParentID],
 	(
 		SELECT DISTINCT
-			([x].[Id] - [x].[Id] MOD 10) / 10
+			([x].[ChildID] - [x].[ChildID] MOD 10) / 10
 		FROM
-			[SetChild] [x]
+			[Child] [x]
 		WHERE
-			([x].[Id] - [x].[Id] MOD 10) / 10 = [p].[Id]
+			([x].[ChildID] - [x].[ChildID] MOD 10) / 10 = [p].[ParentID]
 	)
 FROM
-	[SetParent] [p]
+	[Parent] [p]
 

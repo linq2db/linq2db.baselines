@@ -1,20 +1,29 @@
 ﻿-- Access.LibRed.Mdb Access.LibRed AccessLibRed
 SELECT
-	([x].[Id] - [x].[Id] MOD 10) / 10
+	([x].[ChildID] - [x].[ChildID] MOD 10) / 10
 FROM
-	[SetChild] [x]
+	[Child] [x]
 UNION
 SELECT
-	[c_1].[ParentId]
+	[c_1].[ParentID]
 FROM
-	[SetChild] [c_1]
+	[Child] [c_1]
 
 -- Access.LibRed.Mdb Access.LibRed AccessLibRed
 SELECT
-	[c_1].[ParentId],
-	[c_1].[Id]
+	[c_1].[ParentID],
+	[c_1].[ChildID]
 FROM
-	[SetChild] [c_1]
+	[Child] [c_1]
 WHERE
-	[c_1].[ParentId] IN (1, 2, 3, 4)
+	[c_1].[ParentID] IN (1, 2, 3, 4, 6, 7)
+ORDER BY
+	[c_1].[ChildID]
+
+-- Access.LibRed.Mdb Access.LibRed AccessLibRed
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
 

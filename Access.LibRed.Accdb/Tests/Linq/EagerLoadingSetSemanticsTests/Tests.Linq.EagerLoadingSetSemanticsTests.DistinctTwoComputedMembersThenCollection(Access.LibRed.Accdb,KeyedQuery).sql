@@ -1,18 +1,27 @@
 ﻿-- Access.LibRed.Accdb Access.LibRed AccessLibRed
 SELECT DISTINCT
-	([x].[Id] - [x].[Id] MOD 10) / 10,
-	[x].[Id] MOD 2
+	([x].[ChildID] - [x].[ChildID] MOD 10) / 10,
+	[x].[ChildID] MOD 2
 FROM
-	[SetChild] [x]
+	[Child] [x]
 
 -- Access.LibRed.Accdb Access.LibRed AccessLibRed
 SELECT
 	[k_1].[Item1],
 	[k_1].[Item2],
-	[d].[Id]
+	[d].[ChildID]
 FROM
 	(VALUES
-		(1,0), (2,0), (2,1), (3,0), (3,1), (4,0), (4,1)
+		(1,1), (2,0), (2,1), (3,0), (3,1), (4,0), (4,1), (6,0), (6,1), (7,1)
 	) [k_1]([Item1], [Item2])
-		INNER JOIN [SetChild] [d] ON ([d].[ParentId] = [k_1].[Item1] AND [d].[Id] MOD 2 = [k_1].[Item2])
+		INNER JOIN [Child] [d] ON ([d].[ParentID] = [k_1].[Item1] AND [d].[ChildID] MOD 2 = [k_1].[Item2])
+ORDER BY
+	[d].[ChildID]
+
+-- Access.LibRed.Accdb Access.LibRed AccessLibRed
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
 
