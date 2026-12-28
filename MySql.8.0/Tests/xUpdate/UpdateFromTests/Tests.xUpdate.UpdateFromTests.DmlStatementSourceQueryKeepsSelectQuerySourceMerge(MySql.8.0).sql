@@ -1,0 +1,83 @@
+﻿-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+UPDATE
+	`UpdateRowDupTarget` `t`
+SET
+	`t`.`Fatal` = (
+		SELECT
+			`dup`.`Id`
+		FROM
+			`UpdateRowDupSearch` `dup`
+		WHERE
+			`dup`.`Code` = `t`.`Code`
+		LIMIT 1
+	) IS NULL,
+	`t`.`Skip` = (
+		SELECT
+			`dup`.`Id`
+		FROM
+			`UpdateRowDupSearch` `dup`
+		WHERE
+			`dup`.`Code` = `t`.`Code`
+		LIMIT 1
+	) IS NOT NULL,
+	`t`.`Message` = CASE
+		WHEN (
+			SELECT
+				`dup`.`Id`
+			FROM
+				`UpdateRowDupSearch` `dup`
+			WHERE
+				`dup`.`Code` = `t`.`Code`
+			LIMIT 1
+		) IS NOT NULL
+			THEN NULL
+		ELSE 'Duplicate found'
+	END
+
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+SELECT
+	`t1`.`Id`,
+	`t1`.`Code`,
+	`t1`.`Fatal`,
+	`t1`.`Skip`,
+	`t1`.`Message`
+FROM
+	`UpdateRowDupTarget` `t1`
+
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+UPDATE
+	`UpdateRowDupTarget` `t`
+SET
+	`t`.`Fatal` = (
+		SELECT
+			`d`.`Id`
+		FROM
+			`UpdateRowDupSearch` `d`
+		WHERE
+			`d`.`Code` = `t`.`Code`
+		LIMIT 1
+	) IS NULL,
+	`t`.`Message` = CASE
+		WHEN (
+			SELECT
+				`d`.`Id`
+			FROM
+				`UpdateRowDupSearch` `d`
+			WHERE
+				`d`.`Code` = `t`.`Code`
+			LIMIT 1
+		) IS NOT NULL
+			THEN NULL
+		ELSE 'Duplicate found'
+	END
+
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+SELECT
+	`t1`.`Id`,
+	`t1`.`Code`,
+	`t1`.`Fatal`,
+	`t1`.`Skip`,
+	`t1`.`Message`
+FROM
+	`UpdateRowDupTarget` `t1`
+

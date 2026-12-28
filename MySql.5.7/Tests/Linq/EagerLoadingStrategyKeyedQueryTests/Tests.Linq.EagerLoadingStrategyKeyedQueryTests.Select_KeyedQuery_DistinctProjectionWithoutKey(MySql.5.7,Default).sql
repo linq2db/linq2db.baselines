@@ -1,0 +1,14 @@
+﻿-- MySql.5.7 MySql.5.7.MySql.Data MySql57
+SELECT
+	`m_1`.`Id`,
+	`d`.`Id` % 2
+FROM
+	`PkParent` `m_1`
+		INNER JOIN `PkChild` `d` ON `d`.`ParentId` = `m_1`.`Id`
+
+-- MySql.5.7 MySql.5.7.MySql.Data MySql57
+SELECT
+	`p`.`Id`
+FROM
+	`PkParent` `p`
+

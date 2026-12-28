@@ -1,0 +1,24 @@
+﻿-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+SELECT
+	COUNT(*)
+FROM
+	(
+		SELECT CAST(NULL AS SIGNED) AS `item`
+		UNION ALL
+		SELECT 1
+		UNION ALL
+		SELECT NULL) `t1`
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+SELECT
+	COUNT(*)
+FROM
+	(
+		SELECT CAST(NULL AS SIGNED) AS `item`
+		UNION ALL
+		SELECT 1
+		UNION ALL
+		SELECT NULL) `t1`
+WHERE
+	`t1`.`item` IS NULL
+
