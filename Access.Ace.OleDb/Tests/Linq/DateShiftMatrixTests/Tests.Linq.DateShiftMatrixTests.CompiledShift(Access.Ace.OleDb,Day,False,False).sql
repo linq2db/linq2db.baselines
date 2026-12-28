@@ -20,3 +20,11 @@ FROM
 WHERE
 	[r].[Id] = 1
 
+-- Access.Ace.OleDb AccessOleDb
+SELECT TOP 2
+	[r].[Day]
+FROM
+	[ShiftRow] [r]
+WHERE
+	[r].[Id] = 1
+
