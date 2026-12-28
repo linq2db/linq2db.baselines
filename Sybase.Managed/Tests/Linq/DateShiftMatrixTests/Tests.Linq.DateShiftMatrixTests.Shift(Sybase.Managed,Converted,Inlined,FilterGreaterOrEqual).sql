@@ -1,12 +1,25 @@
 ﻿-- Sybase.Managed Sybase
 SELECT TOP 2
-	[t1].[Id],
-	[t1].[Plain],
-	[t1].[Typed],
-	[t1].[Day],
-	[t1].[Converted],
-	[t1].[Start],
-	[t1].[End]
+	[r].[Id],
+	[r].[Plain],
+	[r].[Typed],
+	[r].[Day],
+	[r].[Converted],
+	[r].[Start],
+	[r].[End]
 FROM
-	[ShiftRow] [t1]
+	[ShiftRow] [r]
+WHERE
+	[r].[Id] = 1
+
+-- Sybase.Managed Sybase
+DECLARE @Bound DateTime
+SET     @Bound = '2026-05-05 23:13:15.250'
+
+SELECT
+	COUNT(*)
+FROM
+	[ShiftRow] [r]
+WHERE
+	DateAdd(millisecond, 250, DateAdd(second, 7384, DateAdd(day, 1, [r].[Converted]))) >= @Bound
 

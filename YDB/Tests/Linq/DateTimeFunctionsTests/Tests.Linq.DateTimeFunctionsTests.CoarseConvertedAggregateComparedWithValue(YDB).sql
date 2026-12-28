@@ -17,7 +17,7 @@ WHERE
 	r.`Value` = $value
 
 -- YDB Ydb
-DECLARE value Datetime -- DateTime
+DECLARE value Timestamp -- DateTime2
 SET     value = Timestamp('2026-06-01T09:00:00.000000Z')
 
 SELECT
@@ -35,7 +35,7 @@ FROM
 	) t1
 
 -- YDB Ydb
-DECLARE CoarseValue Datetime -- DateTime
+DECLARE CoarseValue Timestamp -- DateTime2
 SET     CoarseValue = Timestamp('2026-06-01T09:00:00.000000Z')
 
 SELECT
@@ -53,7 +53,7 @@ FROM
 	) t1
 
 -- YDB Ydb
-DECLARE day Date
+DECLARE day Timestamp -- DateTime2
 SET     day = Timestamp('2026-05-31T00:00:00.000000Z')
 
 SELECT
@@ -71,7 +71,7 @@ FROM
 	) t1
 
 -- YDB Ydb
-DECLARE CoarseConvertedDay Date
+DECLARE CoarseConvertedDay Timestamp -- DateTime2
 SET     CoarseConvertedDay = Timestamp('2026-05-31T00:00:00.000000Z')
 
 SELECT

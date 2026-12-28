@@ -52,7 +52,7 @@ FROM
 	) [t1]
 
 -- Sybase.Managed Sybase
-DECLARE @day Date
+DECLARE @day DateTime
 SET     @day = '2026-05-31 00:00:00.000'
 
 SELECT
@@ -66,11 +66,11 @@ FROM
 		GROUP BY
 			[g_1].[Id]
 		HAVING
-			MIN([g_1].[Day]) = @day
+			CAST(MIN([g_1].[Day]) AS DateTime) = @day
 	) [t1]
 
 -- Sybase.Managed Sybase
-DECLARE @CoarseConvertedDay Date
+DECLARE @CoarseConvertedDay DateTime
 SET     @CoarseConvertedDay = '2026-05-31 00:00:00.000'
 
 SELECT
@@ -84,7 +84,7 @@ FROM
 		GROUP BY
 			[g_1].[Id]
 		HAVING
-			MIN([g_1].[Day]) = @CoarseConvertedDay
+			CAST(MIN([g_1].[Day]) AS DateTime) = @CoarseConvertedDay
 	) [t1]
 
 -- Sybase.Managed Sybase

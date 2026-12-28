@@ -5,20 +5,20 @@ FROM
 	LinqDataTypes t
 
 -- YDB Ydb
-DECLARE Ticks Int64
-SET     Ticks = 864000000000l
+DECLARE p Interval -- Object
+SET     p = Interval('P1D')
 
 SELECT
-	Unwrap(CAST(Unwrap(CAST(t.DateTimeValue AS Timestamp)) + DateTime::IntervalFromMicroseconds(Unwrap(CAST($Ticks AS Int64)) / 10l) AS Timestamp)) as c1
+	Unwrap(CAST(Unwrap(CAST(t.DateTimeValue AS Timestamp)) + $p AS Timestamp)) as c1
 FROM
 	LinqDataTypes t
 
 -- YDB Ydb
-DECLARE Ticks Int64
-SET     Ticks = 864000000000l
+DECLARE p Interval -- Object
+SET     p = Interval('P1D')
 
 SELECT
-	Unwrap(CAST(Unwrap(CAST(t.DateTimeValue AS Timestamp)) + DateTime::IntervalFromMicroseconds((Unwrap(CAST($Ticks AS Int64)) * -1l) / 10l) AS Timestamp)) as c1
+	Unwrap(CAST(Unwrap(CAST(t.DateTimeValue AS Timestamp)) - $p AS Timestamp)) as c1
 FROM
 	LinqDataTypes t
 
