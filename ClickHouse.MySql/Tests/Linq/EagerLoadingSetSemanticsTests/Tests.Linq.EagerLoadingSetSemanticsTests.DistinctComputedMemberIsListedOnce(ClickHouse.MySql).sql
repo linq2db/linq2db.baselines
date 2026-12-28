@@ -4,31 +4,59 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			(x.Id - x.Id % 10) / 10 as K_1
+			(x.ChildID - x.ChildID % 10) / 10 as K_1
 		FROM
-			SetChild x
+			Child x
 	) x_1
 
 -- ClickHouse.MySql ClickHouse
+SELECT
+	t1.ParentID,
+	t1.ChildID
+FROM
+	Child t1
+
+-- ClickHouse.MySql ClickHouse
 SELECT DISTINCT
-	x.ParentId,
+	x.ParentID,
 	CASE
-		WHEN x.Id = 10 THEN NULL
-		ELSE (x.Id - x.Id % 10) / 10
+		WHEN x.ChildID = 11 THEN NULL
+		ELSE (x.ChildID - x.ChildID % 10) / 10
 	END
 FROM
-	SetChild x
+	Child x
 
 -- ClickHouse.MySql ClickHouse
 SELECT
-	p.Id
+	t1.ParentID,
+	t1.ChildID
 FROM
-	SetParent p
+	Child t1
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	p.ParentID
+FROM
+	Parent p
 WHERE
-	p.Id IN (
+	p.ParentID IN (
 		SELECT DISTINCT
-			(c_1.Id - c_1.Id % 20) / 20
+			(c_1.ChildID - c_1.ChildID % 20) / 20
 		FROM
-			SetChild c_1
+			Child c_1
 	)
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	t1.ParentID,
+	t1.Value1
+FROM
+	Parent t1
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	t1.ParentID,
+	t1.ChildID
+FROM
+	Child t1
 

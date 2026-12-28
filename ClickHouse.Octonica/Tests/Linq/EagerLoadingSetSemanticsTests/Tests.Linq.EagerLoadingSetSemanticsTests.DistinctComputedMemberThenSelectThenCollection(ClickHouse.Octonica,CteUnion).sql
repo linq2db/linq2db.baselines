@@ -8,16 +8,16 @@ WITH CTE_1 AS MATERIALIZED
 	FROM
 		(
 			SELECT DISTINCT
-				(x.Id - x.Id % 10) / 10 as K_1
+				(x.ChildID - x.ChildID % 10) / 10 as K_1
 			FROM
-				SetChild x
+				Child x
 		) y
 ),
 CTE_2 AS
 (
 	SELECT
-		d.Id as Detail,
-		toInt64(0) as field,
+		d.ChildID as Detail,
+		toInt64(ROW_NUMBER() OVER (ORDER BY d.ChildID)) as field,
 		kd.v0K as Key_1
 	FROM
 		(
@@ -26,7 +26,9 @@ CTE_2 AS
 			FROM
 				CTE_1 t1
 		) kd
-			INNER JOIN SetChild d ON d.ParentId = kd.v0K
+			INNER JOIN Child d ON d.ParentID = kd.v0K
+	ORDER BY
+		d.ChildID
 )
 SELECT
 	t4.Item1,
@@ -58,4 +60,11 @@ ORDER BY
 	t4.Item1,
 	t4.Item3,
 	t4.Item2
+
+-- ClickHouse.Octonica ClickHouse
+SELECT
+	t1.ParentID,
+	t1.ChildID
+FROM
+	Child t1
 

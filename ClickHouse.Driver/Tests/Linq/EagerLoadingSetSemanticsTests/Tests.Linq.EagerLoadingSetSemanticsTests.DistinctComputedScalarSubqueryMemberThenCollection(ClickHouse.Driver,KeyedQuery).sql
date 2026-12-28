@@ -1,0 +1,41 @@
+﻿-- ClickHouse.Driver ClickHouse
+SELECT DISTINCT
+	t1.F
+FROM
+	Child x
+		LEFT JOIN (
+			SELECT
+				p.ParentID % 2 as F,
+				ROW_NUMBER() OVER (PARTITION BY p.ParentID ORDER BY p.ParentID) as rn,
+				p.ParentID as ParentID
+			FROM
+				Parent p
+		) t1 ON t1.ParentID = x.ParentID AND t1.rn = 1
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	k_1.item,
+	d.ParentID
+FROM
+	(
+		SELECT 0 AS item
+		UNION ALL
+		SELECT 1) k_1
+		INNER JOIN Parent d ON d.ParentID % 2 = k_1.item
+ORDER BY
+	d.ParentID
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	t1.ParentID,
+	t1.ChildID
+FROM
+	Child t1
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	t1.ParentID,
+	t1.Value1
+FROM
+	Parent t1
+

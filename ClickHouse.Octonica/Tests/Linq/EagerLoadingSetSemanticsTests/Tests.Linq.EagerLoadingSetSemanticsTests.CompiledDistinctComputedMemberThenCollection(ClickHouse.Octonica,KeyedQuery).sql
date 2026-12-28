@@ -1,46 +1,30 @@
 ﻿-- ClickHouse.Octonica ClickHouse
 SELECT DISTINCT
-	(x.Id - x.Id % x.K_1) / x.K_1,
-	x.Kids
+	(x.ChildID - x.ChildID % 10) / 10
 FROM
-	(
-		SELECT
-			(c_1.Id - c_1.Id % 10) / 10 as Kids,
-			c_1.Id as Id,
-			10 as K_1
-		FROM
-			SetChild c_1
-	) x
+	Child x
 
 -- ClickHouse.Octonica ClickHouse
 SELECT
-	c_1.ParentId,
-	c_1.Id
+	c_1.ParentID,
+	c_1.ChildID
 FROM
-	SetChild c_1
+	Child c_1
 WHERE
-	c_1.ParentId IN (1, 2, 3, 4)
+	c_1.ParentID IN (1, 2, 3, 4, 6, 7)
 
 -- ClickHouse.Octonica ClickHouse
 SELECT DISTINCT
-	(x.Id - x.Id % x.K_1) / x.K_1,
-	x.Kids
+	(x.ChildID - x.ChildID % 20) / 20
 FROM
-	(
-		SELECT
-			(c_1.Id - c_1.Id % 20) / 20 as Kids,
-			c_1.Id as Id,
-			20 as K_1
-		FROM
-			SetChild c_1
-	) x
+	Child x
 
 -- ClickHouse.Octonica ClickHouse
 SELECT
-	c_1.ParentId,
-	c_1.Id
+	c_1.ParentID,
+	c_1.ChildID
 FROM
-	SetChild c_1
+	Child c_1
 WHERE
-	c_1.ParentId IN (0, 1, 2)
+	c_1.ParentID IN (0, 1, 2, 3)
 
