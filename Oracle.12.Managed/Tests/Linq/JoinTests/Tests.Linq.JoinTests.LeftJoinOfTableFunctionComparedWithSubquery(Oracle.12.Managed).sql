@@ -24,5 +24,5 @@ FROM
 		FROM
 			SYS.ODCINUMBERLIST(:first, :second, :third) n
 	) n_1
-		LEFT JOIN "Child" c_1 ON c_1."ChildID" = n_1."Max_1"
+		LEFT JOIN "Child" c_1 ON c_1."ParentID" = n_1.COLUMN_VALUE AND c_1."ChildID" = n_1."Max_1"
 

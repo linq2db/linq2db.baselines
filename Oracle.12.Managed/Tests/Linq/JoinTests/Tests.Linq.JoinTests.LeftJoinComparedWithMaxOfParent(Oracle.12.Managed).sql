@@ -64,21 +64,27 @@ FROM
 
 -- Oracle.12.Managed Oracle.Managed Oracle12
 SELECT
-	p."ParentID",
+	t1."ParentID",
 	CASE
 		WHEN c_1."ParentID" IS NULL THEN NULL
 		ELSE c_1."ChildID"
 	END
 FROM
-	"Parent" p
-		LEFT JOIN "Child" c_1 ON (
-			SELECT
-				MAX(x."ChildID") as "Max_1"
-			FROM
-				"Child" x
-			WHERE
-				x."ParentID" = p."ParentID"
-		) = c_1."ChildID"
+	(
+		SELECT /*+ NO_MERGE */
+			(
+				SELECT
+					MAX(x."ChildID")
+				FROM
+					"Child" x
+				WHERE
+					x."ParentID" = p."ParentID"
+			) as "Max_1",
+			p."ParentID"
+		FROM
+			"Parent" p
+	) t1
+		LEFT JOIN "Child" c_1 ON t1."Max_1" = c_1."ChildID"
 
 -- Oracle.12.Managed Oracle.Managed Oracle12
 SELECT
