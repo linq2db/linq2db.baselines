@@ -1,0 +1,36 @@
+﻿-- PostgreSQL.9.3 PostgreSQL
+DECLARE @detailId Integer -- Int32
+SET     @detailId = 21
+
+SELECT
+	d."DetailId",
+	d."MasterId",
+	d."DetailValue",
+	"a_Master"."Id1",
+	"a_Master"."Id2",
+	"a_Master"."Value"
+FROM
+	"OptDetail" d
+		LEFT JOIN "OptMaster" "a_Master" ON d."MasterId" = "a_Master"."Id1"
+WHERE
+	d."DetailId" = :detailId
+LIMIT 1
+
+-- PostgreSQL.9.3 PostgreSQL
+DECLARE @detailId Integer -- Int32
+SET     @detailId = 21
+
+SELECT
+	d."DetailId",
+	d."MasterId",
+	d."DetailValue",
+	"a_Master"."Id1",
+	"a_Master"."Id2",
+	"a_Master"."Value"
+FROM
+	"OptDetail" d
+		LEFT JOIN "OptMaster" "a_Master" ON d."MasterId" = "a_Master"."Id1"
+WHERE
+	d."DetailId" = :detailId
+LIMIT 1
+
