@@ -17,7 +17,7 @@ WHERE
 	r."Value" = $value
 
 -- DuckDB
-DECLARE $value TIMESTAMP -- DateTime
+DECLARE $value TIMESTAMP -- DateTime2
 SET     $value = '2026-06-01 09:00:00.000000'::TIMESTAMP
 
 SELECT
@@ -35,7 +35,7 @@ FROM
 	) t1
 
 -- DuckDB
-DECLARE $CoarseValue TIMESTAMP -- DateTime
+DECLARE $CoarseValue TIMESTAMP -- DateTime2
 SET     $CoarseValue = '2026-06-01 09:00:00.000000'::TIMESTAMP
 
 SELECT
@@ -53,7 +53,7 @@ FROM
 	) t1
 
 -- DuckDB
-DECLARE $day DATE -- Date
+DECLARE $day TIMESTAMP -- DateTime2
 SET     $day = '2026-05-31 00:00:00.000000'::TIMESTAMP
 
 SELECT
@@ -71,7 +71,7 @@ FROM
 	) t1
 
 -- DuckDB
-DECLARE $CoarseConvertedDay DATE -- Date
+DECLARE $CoarseConvertedDay TIMESTAMP -- DateTime2
 SET     $CoarseConvertedDay = '2026-05-31 00:00:00.000000'::TIMESTAMP
 
 SELECT

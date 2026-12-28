@@ -53,7 +53,7 @@ FROM
 	) "t1"
 
 -- DB2 DB2.LUW DB2LUW
-DECLARE @day Date(20)
+DECLARE @day Timestamp(20) -- DateTime
 SET     @day = CAST('2026-05-31-00.00.00.000000' AS TIMESTAMP(6))
 
 SELECT
@@ -71,7 +71,7 @@ FROM
 	) "t1"
 
 -- DB2 DB2.LUW DB2LUW
-DECLARE @CoarseConvertedDay Date(20)
+DECLARE @CoarseConvertedDay Timestamp(20) -- DateTime
 SET     @CoarseConvertedDay = CAST('2026-05-31-00.00.00.000000' AS TIMESTAMP(6))
 
 SELECT

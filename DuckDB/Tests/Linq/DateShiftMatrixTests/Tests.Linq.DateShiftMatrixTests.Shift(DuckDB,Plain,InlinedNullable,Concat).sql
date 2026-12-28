@@ -1,24 +1,30 @@
 ﻿-- DuckDB
 SELECT
-	t1.Id,
-	t1.Plain,
-	t1.Typed,
-	t1."Day",
-	t1.Converted,
-	t1."Start",
-	t1."End"
+	r.Id,
+	r.Plain,
+	r.Typed,
+	r."Day",
+	r.Converted,
+	r."Start",
+	r."End"
 FROM
-	ShiftRow t1
+	ShiftRow r
+WHERE
+	r.Id = 1
 LIMIT 2
 
 -- DuckDB
 SELECT
-	CAST(r.Plain AS TIMESTAMP) + To_Microseconds(CAST(937842500000 AS BIGINT) // 10)
+	CAST(r.Plain AS TIMESTAMP) + CAST(INTERVAL '1 days 02:03:04.250000' AS INTERVAL)
 FROM
 	ShiftRow r
+WHERE
+	r.Id = 1
 UNION ALL
 SELECT
-	CAST(r_1.Plain AS TIMESTAMP) + To_Microseconds(CAST(937842500000 AS BIGINT) // 10)
+	CAST(r_1.Plain AS TIMESTAMP) + CAST(INTERVAL '1 days 02:03:04.250000' AS INTERVAL)
 FROM
 	ShiftRow r_1
+WHERE
+	r_1.Id = 1
 

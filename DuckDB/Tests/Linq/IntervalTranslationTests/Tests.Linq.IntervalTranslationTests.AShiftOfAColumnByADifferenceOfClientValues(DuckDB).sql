@@ -20,44 +20,44 @@ VALUES
 )
 
 -- DuckDB
-DECLARE $Ticks BIGINT -- Int64
-SET     $Ticks = 36002500000
+DECLARE $p  -- Object
+SET     $p = '01:00:00.250000'::INTERVAL
 
 SELECT
-	CAST(r.StartedOn AS TIMESTAMP_NS) + To_Microseconds(CAST($Ticks AS BIGINT) // 10)
+	CAST(r.StartedOn AS TIMESTAMP_NS) + CAST($p AS INTERVAL)
 FROM
 	EventRow r
 LIMIT 2
 
 -- DuckDB
-DECLARE $Ticks BIGINT -- Int64
-SET     $Ticks = 36002500000
+DECLARE $p  -- Object
+SET     $p = '01:00:00.250000'::INTERVAL
 
 SELECT
-	CAST(r.FinishedOn AS TIMESTAMP_NS) - To_Microseconds(CAST($Ticks AS BIGINT) // 10)
+	CAST(r.FinishedOn AS TIMESTAMP_NS) - CAST($p AS INTERVAL)
 FROM
 	EventRow r
 LIMIT 2
 
 -- DuckDB
-DECLARE $Ticks BIGINT -- Int64
-SET     $Ticks = 36002500000
+DECLARE $p  -- Object
+SET     $p = '01:00:00.250000'::INTERVAL
 
 SELECT
 	r.Id
 FROM
 	EventRow r
 WHERE
-	CAST(r.StartedOn AS TIMESTAMP_NS) + To_Microseconds(CAST($Ticks AS BIGINT) // 10) < r.FinishedOn
+	CAST(r.StartedOn AS TIMESTAMP_NS) + CAST($p AS INTERVAL) < r.FinishedOn
 
 -- DuckDB
-DECLARE $Ticks BIGINT -- Int64
-SET     $Ticks = 36002500000
+DECLARE $p  -- Object
+SET     $p = '01:00:00.250000'::INTERVAL
 
 SELECT
 	r.Id
 FROM
 	EventRow r
 WHERE
-	CAST(r.FinishedOn AS TIMESTAMP_NS) - To_Microseconds(CAST($Ticks AS BIGINT) // 10) > r.StartedOn + 1 * Interval '1 Hour'
+	CAST(r.FinishedOn AS TIMESTAMP_NS) - CAST($p AS INTERVAL) > r.StartedOn + 1 * Interval '1 Hour'
 

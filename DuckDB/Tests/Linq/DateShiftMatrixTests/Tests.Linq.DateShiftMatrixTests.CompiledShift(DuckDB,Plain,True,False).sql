@@ -1,23 +1,27 @@
 ﻿-- DuckDB
 SELECT
-	t1.Id,
-	t1.Plain,
-	t1.Typed,
-	t1."Day",
-	t1.Converted,
-	t1."Start",
-	t1."End"
+	r.Id,
+	r.Plain,
+	r.Typed,
+	r."Day",
+	r.Converted,
+	r."Start",
+	r."End"
 FROM
-	ShiftRow t1
+	ShiftRow r
+WHERE
+	r.Id = 1
 LIMIT 2
 
 -- DuckDB
-DECLARE $Ticks BIGINT -- Int64
-SET     $Ticks = 937842500000
+DECLARE $p  -- Object
+SET     $p = INTERVAL '1 days 02:03:04.250000'
 
 SELECT
-	CAST(r.Plain AS TIMESTAMP) + To_Microseconds(CAST($Ticks AS BIGINT) // 10)
+	CAST(r.Plain AS TIMESTAMP) + CAST($p AS INTERVAL)
 FROM
 	ShiftRow r
+WHERE
+	r.Id = 1
 LIMIT 2
 

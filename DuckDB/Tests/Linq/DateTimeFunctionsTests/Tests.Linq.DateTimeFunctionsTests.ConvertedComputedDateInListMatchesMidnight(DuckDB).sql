@@ -1,5 +1,5 @@
 ﻿-- DuckDB
-DECLARE $CoarseMidnight DATE -- Date
+DECLARE $CoarseMidnight TIMESTAMP -- DateTime2
 SET     $CoarseMidnight = '2026-06-01 00:00:00.000000'::TIMESTAMP
 
 SELECT

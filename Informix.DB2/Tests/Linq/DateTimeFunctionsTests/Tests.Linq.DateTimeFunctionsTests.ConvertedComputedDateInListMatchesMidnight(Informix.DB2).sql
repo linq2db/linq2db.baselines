@@ -1,5 +1,5 @@
 ﻿-- Informix.DB2 Informix
-DECLARE @CoarseMidnight Date(16)
+DECLARE @CoarseMidnight Timestamp(16) -- DateTime
 SET     @CoarseMidnight = TO_DATE('2026-06-01', '%Y-%m-%d')
 
 SELECT

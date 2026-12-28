@@ -5,32 +5,38 @@ FROM
 	LinqDataTypes t
 
 -- DuckDB
-DECLARE $Ticks BIGINT -- Int64
-SET     $Ticks = 864000000000
+DECLARE $p  -- Object
+SET     $p = INTERVAL '1 days 00:00:00'
 
 SELECT
-	CAST(t.DateTimeValue AS TIMESTAMP) + To_Microseconds(CAST($Ticks AS BIGINT) // 10)
+	CAST(t.DateTimeValue AS TIMESTAMP) + CAST($p AS INTERVAL)
 FROM
 	LinqDataTypes t
 
 -- DuckDB
-DECLARE $Ticks BIGINT -- Int64
-SET     $Ticks = 864000000000
+DECLARE $p  -- Object
+SET     $p = INTERVAL '1 days 00:00:00'
 
 SELECT
-	CAST(t.DateTimeValue AS TIMESTAMP) - To_Microseconds(CAST($Ticks AS BIGINT) // 10)
+	CAST(t.DateTimeValue AS TIMESTAMP) - CAST($p AS INTERVAL)
 FROM
 	LinqDataTypes t
 
 -- DuckDB
+DECLARE $p NVarChar -- String
+SET     $p = NULL
+
 SELECT
-	CAST(t.DateTimeValue AS TIMESTAMP) + To_Microseconds(CAST(NULL AS BIGINT) // 10)
+	CAST(t.DateTimeValue AS TIMESTAMP) + CAST($p AS INTERVAL)
 FROM
 	LinqDataTypes t
 
 -- DuckDB
+DECLARE $p NVarChar -- String
+SET     $p = NULL
+
 SELECT
-	CAST(t.DateTimeValue AS TIMESTAMP) - To_Microseconds(CAST(NULL AS BIGINT) // 10)
+	CAST(t.DateTimeValue AS TIMESTAMP) - CAST($p AS INTERVAL)
 FROM
 	LinqDataTypes t
 

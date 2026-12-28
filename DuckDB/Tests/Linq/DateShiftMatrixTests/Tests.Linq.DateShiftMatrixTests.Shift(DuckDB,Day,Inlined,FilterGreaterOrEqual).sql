@@ -1,14 +1,16 @@
 ﻿-- DuckDB
 SELECT
-	t1.Id,
-	t1.Plain,
-	t1.Typed,
-	t1."Day",
-	t1.Converted,
-	t1."Start",
-	t1."End"
+	r.Id,
+	r.Plain,
+	r.Typed,
+	r."Day",
+	r.Converted,
+	r."Start",
+	r."End"
 FROM
-	ShiftRow t1
+	ShiftRow r
+WHERE
+	r.Id = 1
 LIMIT 2
 
 -- DuckDB
@@ -20,5 +22,5 @@ SELECT
 FROM
 	ShiftRow r
 WHERE
-	CAST(r."Day" AS TIMESTAMP) + To_Microseconds(CAST(937842500000 AS BIGINT) // 10) >= $Bound
+	CAST(r."Day" AS TIMESTAMP) + CAST(INTERVAL '1 days 02:03:04.250000' AS INTERVAL) >= $Bound
 

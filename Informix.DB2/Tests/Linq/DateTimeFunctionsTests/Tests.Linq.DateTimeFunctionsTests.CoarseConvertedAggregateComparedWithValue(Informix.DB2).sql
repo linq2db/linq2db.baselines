@@ -52,7 +52,7 @@ FROM
 	) t1
 
 -- Informix.DB2 Informix
-DECLARE @day Date(16)
+DECLARE @day Timestamp(16) -- DateTime
 SET     @day = TO_DATE('2026-05-31', '%Y-%m-%d')
 
 SELECT
@@ -70,7 +70,7 @@ FROM
 	) t1
 
 -- Informix.DB2 Informix
-DECLARE @CoarseConvertedDay Date(16)
+DECLARE @CoarseConvertedDay Timestamp(16) -- DateTime
 SET     @CoarseConvertedDay = TO_DATE('2026-05-31', '%Y-%m-%d')
 
 SELECT

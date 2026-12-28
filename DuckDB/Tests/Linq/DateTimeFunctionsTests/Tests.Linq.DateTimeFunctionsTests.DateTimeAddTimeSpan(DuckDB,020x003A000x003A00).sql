@@ -1,38 +1,38 @@
 ﻿-- DuckDB
-DECLARE $Ticks BIGINT -- Int64
-SET     $Ticks = 72000000000
+DECLARE $ts  -- Object
+SET     $ts = '02:00:00'::INTERVAL
 
 SELECT
 	t.Id,
-	CAST(t.DateTime AS TIMESTAMP) + To_Microseconds(CAST($Ticks AS BIGINT) // 10),
-	CAST(t.DateTimeNullable AS TIMESTAMP) + To_Microseconds(CAST($Ticks AS BIGINT) // 10),
-	CAST(t.DateTime2 AS TIMESTAMP) + To_Microseconds(CAST($Ticks AS BIGINT) // 10),
-	CAST(t.DateTime2Nullable AS TIMESTAMP) + To_Microseconds(CAST($Ticks AS BIGINT) // 10),
-	CAST(t.DateTime AS TIMESTAMP) - To_Microseconds(CAST($Ticks AS BIGINT) // 10),
-	CAST(t.DateTimeNullable AS TIMESTAMP) - To_Microseconds(CAST($Ticks AS BIGINT) // 10),
-	CAST(t.DateTime2 AS TIMESTAMP) - To_Microseconds(CAST($Ticks AS BIGINT) // 10),
-	CAST(t.DateTime2Nullable AS TIMESTAMP) - To_Microseconds(CAST($Ticks AS BIGINT) // 10),
-	CAST(t.DateTime AS TIMESTAMP) + To_Microseconds(CAST($Ticks AS BIGINT) // 10),
-	CAST(t.DateTimeNullable AS TIMESTAMP) + To_Microseconds(CAST($Ticks AS BIGINT) // 10),
-	CAST(t.DateTime2 AS TIMESTAMP) + To_Microseconds(CAST($Ticks AS BIGINT) // 10),
-	CAST(t.DateTime2Nullable AS TIMESTAMP) + To_Microseconds(CAST($Ticks AS BIGINT) // 10)
+	CAST(t.DateTime AS TIMESTAMP) + CAST($ts AS INTERVAL),
+	CAST(t.DateTimeNullable AS TIMESTAMP) + CAST($ts AS INTERVAL),
+	CAST(t.DateTime2 AS TIMESTAMP) + CAST($ts AS INTERVAL),
+	CAST(t.DateTime2Nullable AS TIMESTAMP) + CAST($ts AS INTERVAL),
+	CAST(t.DateTime AS TIMESTAMP) - CAST($ts AS INTERVAL),
+	CAST(t.DateTimeNullable AS TIMESTAMP) - CAST($ts AS INTERVAL),
+	CAST(t.DateTime2 AS TIMESTAMP) - CAST($ts AS INTERVAL),
+	CAST(t.DateTime2Nullable AS TIMESTAMP) - CAST($ts AS INTERVAL),
+	CAST(t.DateTime AS TIMESTAMP) + CAST($ts AS INTERVAL),
+	CAST(t.DateTimeNullable AS TIMESTAMP) + CAST($ts AS INTERVAL),
+	CAST(t.DateTime2 AS TIMESTAMP) + CAST($ts AS INTERVAL),
+	CAST(t.DateTime2Nullable AS TIMESTAMP) + CAST($ts AS INTERVAL)
 FROM
 	DateTypes t
 UNION ALL
 SELECT
 	t_1.Id,
-	CAST(t_1.DateTime AS TIMESTAMP) + To_Microseconds(CAST($Ticks AS BIGINT) // 10),
-	CAST(t_1.DateTimeNullable AS TIMESTAMP) + To_Microseconds(CAST($Ticks AS BIGINT) // 10),
-	CAST(t_1.DateTime2 AS TIMESTAMP) + To_Microseconds(CAST($Ticks AS BIGINT) // 10),
-	CAST(t_1.DateTime2Nullable AS TIMESTAMP) + To_Microseconds(CAST($Ticks AS BIGINT) // 10),
-	CAST(t_1.DateTime AS TIMESTAMP) - To_Microseconds(CAST($Ticks AS BIGINT) // 10),
-	CAST(t_1.DateTimeNullable AS TIMESTAMP) - To_Microseconds(CAST($Ticks AS BIGINT) // 10),
-	CAST(t_1.DateTime2 AS TIMESTAMP) - To_Microseconds(CAST($Ticks AS BIGINT) // 10),
-	CAST(t_1.DateTime2Nullable AS TIMESTAMP) - To_Microseconds(CAST($Ticks AS BIGINT) // 10),
-	CAST(t_1.DateTime AS TIMESTAMP) + To_Microseconds(CAST($Ticks AS BIGINT) // 10),
-	CAST(t_1.DateTimeNullable AS TIMESTAMP) + To_Microseconds(CAST($Ticks AS BIGINT) // 10),
-	CAST(t_1.DateTime2 AS TIMESTAMP) + To_Microseconds(CAST($Ticks AS BIGINT) // 10),
-	CAST(t_1.DateTime2Nullable AS TIMESTAMP) + To_Microseconds(CAST($Ticks AS BIGINT) // 10)
+	CAST(t_1.DateTime AS TIMESTAMP) + CAST($ts AS INTERVAL),
+	CAST(t_1.DateTimeNullable AS TIMESTAMP) + CAST($ts AS INTERVAL),
+	CAST(t_1.DateTime2 AS TIMESTAMP) + CAST($ts AS INTERVAL),
+	CAST(t_1.DateTime2Nullable AS TIMESTAMP) + CAST($ts AS INTERVAL),
+	CAST(t_1.DateTime AS TIMESTAMP) - CAST($ts AS INTERVAL),
+	CAST(t_1.DateTimeNullable AS TIMESTAMP) - CAST($ts AS INTERVAL),
+	CAST(t_1.DateTime2 AS TIMESTAMP) - CAST($ts AS INTERVAL),
+	CAST(t_1.DateTime2Nullable AS TIMESTAMP) - CAST($ts AS INTERVAL),
+	CAST(t_1.DateTime AS TIMESTAMP) + CAST($ts AS INTERVAL),
+	CAST(t_1.DateTimeNullable AS TIMESTAMP) + CAST($ts AS INTERVAL),
+	CAST(t_1.DateTime2 AS TIMESTAMP) + CAST($ts AS INTERVAL),
+	CAST(t_1.DateTime2Nullable AS TIMESTAMP) + CAST($ts AS INTERVAL)
 FROM
 	DateTypes t_1
 
