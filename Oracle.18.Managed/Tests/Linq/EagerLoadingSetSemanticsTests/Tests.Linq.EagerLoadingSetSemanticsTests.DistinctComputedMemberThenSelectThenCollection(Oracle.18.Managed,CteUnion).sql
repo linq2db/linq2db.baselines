@@ -9,17 +9,17 @@ AS
 	FROM
 		(
 			SELECT DISTINCT
-				(x."Id" - MOD(x."Id", 10)) / 10 as K_1
+				(x."ChildID" - MOD(x."ChildID", 10)) / 10 as K_1
 			FROM
-				"SetChild" x
+				"Child" x
 		) y
 ),
 CTE_2 ("Detail", "field", "Key_1")
 AS
 (
 	SELECT
-		d."Id",
-		0,
+		d."ChildID",
+		ROW_NUMBER() OVER (ORDER BY d."ChildID"),
 		kd."v0K"
 	FROM
 		(
@@ -28,7 +28,9 @@ AS
 			FROM
 				CTE_1 t1
 		) kd
-			INNER JOIN "SetChild" d ON d."ParentId" = kd."v0K"
+			INNER JOIN "Child" d ON d."ParentID" = kd."v0K"
+	ORDER BY
+		d."ChildID"
 )
 SELECT
 	t4."Item1",
@@ -60,4 +62,11 @@ ORDER BY
 	t4."Item1",
 	t4."Item3",
 	t4."Item2"
+
+-- Oracle.18.Managed Oracle.Managed Oracle12
+SELECT
+	t1."ParentID",
+	t1."ChildID"
+FROM
+	"Child" t1
 
