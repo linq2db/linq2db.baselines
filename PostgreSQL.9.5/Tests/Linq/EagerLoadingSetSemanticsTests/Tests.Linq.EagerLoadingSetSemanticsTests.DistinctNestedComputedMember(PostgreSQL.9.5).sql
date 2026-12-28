@@ -1,6 +1,13 @@
 ﻿-- PostgreSQL.9.5 PostgreSQL
 SELECT DISTINCT
-	(x."Id" - Floor(x."Id"::decimal % 10)::Int) / 10
+	(x."ChildID" - Floor(x."ChildID"::decimal % 10)::Int) / 10
 FROM
-	"SetChild" x
+	"Child" x
+
+-- PostgreSQL.9.5 PostgreSQL
+SELECT
+	t1."ParentID",
+	t1."ChildID"
+FROM
+	"Child" t1
 

@@ -1,34 +1,34 @@
 ﻿-- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
 SELECT
 	m_1."K_1",
-	d."Id"
+	d."ChildID"
 FROM
 	(
 		SELECT DISTINCT
 			(
 				SELECT DISTINCT
-					(x."Id" - Floor(x."Id"::decimal % 10)::Int) / 10
+					(x."ChildID" - Floor(x."ChildID"::decimal % 10)::Int) / 10
 				FROM
-					"SetChild" x
+					"Child" x
 				WHERE
-					(x."Id" - Floor(x."Id"::decimal % 10)::Int) / 10 = t1."Id"
+					(x."ChildID" - Floor(x."ChildID"::decimal % 10)::Int) / 10 = t1."ParentID"
 			) as "K_1"
 		FROM
-			"SetParent" t1
+			"Parent" t1
 	) m_1
-		INNER JOIN "SetChild" d ON m_1."K_1" = d."ParentId"
+		INNER JOIN "Child" d ON m_1."K_1" = d."ParentID"
 
 -- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
 SELECT
-	p."Id",
+	p."ParentID",
 	(
 		SELECT DISTINCT
-			(x."Id" - Floor(x."Id"::decimal % 10)::Int) / 10
+			(x."ChildID" - Floor(x."ChildID"::decimal % 10)::Int) / 10
 		FROM
-			"SetChild" x
+			"Child" x
 		WHERE
-			(x."Id" - Floor(x."Id"::decimal % 10)::Int) / 10 = p."Id"
+			(x."ChildID" - Floor(x."ChildID"::decimal % 10)::Int) / 10 = p."ParentID"
 	)
 FROM
-	"SetParent" p
+	"Parent" p
 

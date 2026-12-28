@@ -1,0 +1,37 @@
+﻿-- PostgreSQL.9.3 PostgreSQL
+SELECT
+	r."Id",
+	r."Plain",
+	r."Typed",
+	r."Day",
+	r."Converted",
+	r."Start",
+	r."End"
+FROM
+	"ShiftRow" r
+WHERE
+	r."Id" = 1
+LIMIT 2
+
+-- PostgreSQL.9.3 PostgreSQL
+DECLARE @p Interval -- Object
+SET     @p = 1.02:03:04.2500000
+
+SELECT
+	COUNT(*)
+FROM
+	"ShiftRow" r
+WHERE
+	r."Day" + :p = '2026-05-05 02:03:04.250'::timestamp
+
+-- PostgreSQL.9.3 PostgreSQL
+DECLARE @p Interval -- Object
+SET     @p = 1.03:03:04.2500000
+
+SELECT
+	COUNT(*)
+FROM
+	"ShiftRow" r
+WHERE
+	r."Day" + :p = '2026-05-05 02:03:04.250'::timestamp
+
