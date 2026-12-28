@@ -1,26 +1,20 @@
 ﻿-- Oracle.12.Managed Oracle.Managed Oracle12
 SELECT
-	p_1."ParentID",
+	p."ParentID",
 	CASE
 		WHEN c_1."ParentID" IS NULL THEN NULL
 		ELSE c_1."ChildID"
 	END
 FROM
-	(
-		SELECT /*+ NO_MERGE */
-			(
-				SELECT
-					MAX(x."DateTimeValue")
-				FROM
-					"LinqDataTypes" x
-				WHERE
-					x.ID = p."ParentID"
-			) as "Day_1",
-			p."ParentID"
-		FROM
-			"Parent" p
-	) p_1
-		LEFT JOIN "Child" c_1 ON c_1."ParentID" = p_1."ParentID" AND c_1."ChildID" = EXTRACT(DAY FROM p_1."Day_1")
+	"Parent" p
+		LEFT JOIN "Child" c_1 ON c_1."ParentID" = p."ParentID" AND c_1."ChildID" = EXTRACT(DAY FROM (
+			SELECT
+				MAX(x."DateTimeValue") as "Day_1"
+			FROM
+				"LinqDataTypes" x
+			WHERE
+				x.ID = p."ParentID"
+		))
 
 -- Oracle.12.Managed Oracle.Managed Oracle12
 SELECT
