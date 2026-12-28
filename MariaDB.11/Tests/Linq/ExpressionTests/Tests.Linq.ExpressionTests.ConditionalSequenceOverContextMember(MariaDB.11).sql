@@ -25,7 +25,7 @@ WHERE
 		FROM
 			`Person` `p_1`
 		WHERE
-			`p_1`.`PersonID` = 2 AND `p_1`.`PersonID` < 2
+			`p_1`.`PersonID` = 2 AND `p_1`.`PersonID` = 1
 	) + 1
 
 -- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
@@ -72,7 +72,7 @@ WHERE
 		FROM
 			`Person` `p_1`
 		WHERE
-			`p_1`.`PersonID` = 1 AND `p_1`.`PersonID` < 2
+			`p_1`.`PersonID` = 1
 	) + 1
 
 -- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
@@ -126,7 +126,7 @@ WHERE
 		FROM
 			`Person` `p_1`
 		WHERE
-			`p_1`.`PersonID` = 2 AND `p_1`.`PersonID` < 2
+			`p_1`.`PersonID` = 2 AND `p_1`.`PersonID` = 1
 	) + 1
 
 -- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
