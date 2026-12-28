@@ -22,3 +22,12 @@ WHERE
 	r.Id = 1
 LIMIT 2
 
+-- ClickHouse.Driver ClickHouse
+SELECT
+	toDateTime64(r.Typed, 7) + toIntervalNanosecond(toInt64(97384250000000))
+FROM
+	ShiftRow r
+WHERE
+	r.Id = 1
+LIMIT 2
+

@@ -21,3 +21,11 @@ FROM
 WHERE
 	toDateTime64(r.Day, 7) + toIntervalNanosecond(toInt64(93784250000000)) = toDateTime64('2026-05-05 02:03:04.2500000', 7)
 
+-- ClickHouse.MySql ClickHouse
+SELECT
+	COUNT(*)
+FROM
+	ShiftRow r
+WHERE
+	toDateTime64(r.Day, 7) + toIntervalNanosecond(toInt64(97384250000000)) = toDateTime64('2026-05-05 02:03:04.2500000', 7)
+

@@ -22,3 +22,12 @@ WHERE
 	r.Id = 1
 LIMIT 2
 
+-- ClickHouse.Octonica ClickHouse
+SELECT
+	toDateTime64(r.Converted, 7) + toIntervalNanosecond(toInt64(97384250000000))
+FROM
+	ShiftRow r
+WHERE
+	r.Id = 1
+LIMIT 2
+
