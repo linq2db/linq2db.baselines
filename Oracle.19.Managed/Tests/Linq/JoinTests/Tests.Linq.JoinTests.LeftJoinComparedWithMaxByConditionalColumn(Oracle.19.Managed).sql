@@ -1,33 +1,20 @@
 ﻿-- Oracle.19.Managed Oracle.Managed Oracle12
 SELECT
-	p_1."ParentID",
+	p."ParentID",
 	CASE
 		WHEN c_1."ParentID" IS NULL THEN NULL
 		ELSE c_1."ChildID"
 	END
 FROM
-	(
-		SELECT /*+ NO_MERGE */
-			(
-				SELECT
-					MAX(x."ChildID")
-				FROM
-					"Child" x
-				WHERE
-					x."ParentID" = p."ParentID"
-			) as "Max_1",
-			p."ParentID"
-		FROM
-			"Parent" p
-	) p_1
-		LEFT JOIN "Child" c_1 ON c_1."ParentID" = p_1."ParentID" AND CASE
+	"Parent" p
+		LEFT JOIN "Child" c_1 ON c_1."ParentID" = p."ParentID" AND CASE
 			WHEN EXISTS(
 				SELECT
 					g_1."ChildID"
 				FROM
 					"Child" g_1
 				WHERE
-					g_1."ParentID" = p_1."ParentID" AND g_1."ChildID" > 21
+					g_1."ParentID" = p."ParentID" AND g_1."ChildID" > 21
 				GROUP BY
 					g_1."ChildID"
 				HAVING
@@ -35,7 +22,14 @@ FROM
 			)
 				THEN c_1."ChildID"
 			ELSE 0
-		END = p_1."Max_1"
+		END = (
+			SELECT
+				MAX(x."ChildID") as "Max_1"
+			FROM
+				"Child" x
+			WHERE
+				x."ParentID" = p."ParentID"
+		)
 
 -- Oracle.19.Managed Oracle.Managed Oracle12
 SELECT

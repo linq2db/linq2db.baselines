@@ -17,5 +17,5 @@ FROM
 		FROM
 			"Parent" p
 	) p_1
-		LEFT JOIN "Child" c_1 ON c_1."ParentID" = p_1."ParentID" AND c_1."ChildID" = p_1."Max_1"
+		LEFT JOIN "Child" c_1 ON c_1."ChildID" = p_1."Max_1"
 
