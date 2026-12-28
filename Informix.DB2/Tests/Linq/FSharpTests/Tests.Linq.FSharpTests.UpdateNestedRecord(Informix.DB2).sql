@@ -1,0 +1,21 @@
+﻿-- Informix.DB2 Informix
+UPDATE
+	NestedRecordSetter row_1
+SET
+	"First" = 'x',
+	Middle = 'y',
+	"Last" = row_1."First"
+WHERE
+	row_1.ID = 1
+
+-- Informix.DB2 Informix
+SELECT
+	t1.ID,
+	t1."First",
+	t1.Middle,
+	t1."Last"
+FROM
+	NestedRecordSetter t1
+ORDER BY
+	t1.ID
+
