@@ -75,3 +75,6 @@ WHERE
 	r.Id = 1
 LIMIT 2
 
+-- DuckDB
+RESET TimeZone
+

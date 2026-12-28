@@ -95,6 +95,113 @@ WHERE
 	CAST(r."Day" AS TIMESTAMP) + CAST($ts AS INTERVAL) = $p
 
 -- DuckDB
+DECLARE $p TIMESTAMP -- DateTime2
+SET     $p = '2026-05-04 00:01:30.000000'::TIMESTAMP
+
+SELECT
+	r.Id
+FROM
+	ConvertedShiftRow r
+WHERE
+	$p = CAST(r."Day" AS TIMESTAMP) + To_Microseconds((r.Elapsed * 10000000) // 10)
+
+-- DuckDB
+DECLARE $p TIMESTAMP -- DateTime2
+SET     $p = '2026-05-05 02:03:04.000000'::TIMESTAMP
+DECLARE $ts  -- Object
+SET     $ts = INTERVAL '1 days 02:03:04'
+
+SELECT
+	r.Id
+FROM
+	ConvertedShiftRow r
+WHERE
+	$p = CAST(r."Day" AS TIMESTAMP) + CAST($ts AS INTERVAL)
+
+-- DuckDB
+DECLARE $ts  -- Object
+SET     $ts = INTERVAL '1 days 02:03:04'
+DECLARE $Hour TIMESTAMP -- DateTime2
+SET     $Hour = '2026-05-03 19:07:07.000000'::TIMESTAMP
+
+SELECT
+	r.Id
+FROM
+	ConvertedShiftRow r
+WHERE
+	CAST(r."Hour" AS TIMESTAMP) - CAST($ts AS INTERVAL) = $Hour
+
+-- DuckDB
+DECLARE $ts  -- Object
+SET     $ts = INTERVAL '1 days 02:03:04'
+DECLARE $p TIMESTAMP -- DateTime2
+SET     $p = '2026-05-02 21:56:56.000000'::TIMESTAMP
+
+SELECT
+	r.Id
+FROM
+	ConvertedShiftRow r
+WHERE
+	CAST(r."Day" AS TIMESTAMP) - CAST($ts AS INTERVAL) = $p
+
+-- DuckDB
+DECLARE $ts  -- Object
+SET     $ts = INTERVAL '1 days 02:03:04'
+
+SELECT
+	r.Id
+FROM
+	ConvertedShiftRow r
+WHERE
+	CAST(r."Day" AS TIMESTAMP) + CAST($ts AS INTERVAL) IN ('2026-05-05 02:03:04.000000'::TIMESTAMP, '2027-05-04 00:00:00.000000'::TIMESTAMP)
+
+-- DuckDB
+DECLARE $ts  -- Object
+SET     $ts = INTERVAL '1 days 02:03:04'
+DECLARE $Day TIMESTAMP -- DateTime2
+SET     $Day = '2026-05-05 02:03:04.000000'::TIMESTAMP
+DECLARE $Day_1 TIMESTAMP -- DateTime2
+SET     $Day_1 = '2027-05-04 00:00:00.000000'::TIMESTAMP
+
+SELECT
+	r.Id
+FROM
+	ConvertedShiftRow r
+WHERE
+	CAST(r."Day" AS TIMESTAMP) + CAST($ts AS INTERVAL) IN ($Day, $Day_1)
+
+-- DuckDB
+DECLARE $ts  -- Object
+SET     $ts = INTERVAL '1 days 02:03:04'
+DECLARE $elapsed  -- Object
+SET     $elapsed = '00:01:30'::INTERVAL
+DECLARE $p TIMESTAMP -- DateTime2
+SET     $p = '2026-05-05 02:03:04.000000'::TIMESTAMP
+
+SELECT
+	r.Id
+FROM
+	ConvertedShiftRow r
+WHERE
+	CASE
+		WHEN r.Id > 0 THEN CAST(r."Day" AS TIMESTAMP) + CAST($ts AS INTERVAL)
+		ELSE CAST(r."Day" AS TIMESTAMP) + CAST($elapsed AS INTERVAL)
+	END = $p
+
+-- DuckDB
+DECLARE $ts  -- Object
+SET     $ts = INTERVAL '1 days 02:03:04'
+DECLARE $p TIMESTAMP -- DateTime2
+SET     $p = '2026-05-05 02:03:04.000000'::TIMESTAMP
+
+SELECT
+	r.Id
+FROM
+	ConvertedShiftRow r
+WHERE
+	CAST(r."Day" AS TIMESTAMP) + CAST($ts AS INTERVAL) = $p
+
+-- DuckDB
 SELECT
 	r.Id
 FROM
@@ -104,7 +211,7 @@ WHERE
 
 -- DuckDB
 DECLARE $Offset TIMESTAMP -- DateTime2
-SET     $Offset = '2026-05-04 22:11:41.000000'::TIMESTAMP
+SET     $Offset = '2026-05-04 19:11:41.000000'::TIMESTAMP
 
 SELECT
 	r.Id
@@ -117,7 +224,7 @@ WHERE
 DECLARE $ts  -- Object
 SET     $ts = INTERVAL '1 days 02:03:04'
 DECLARE $Offset TIMESTAMP -- DateTime2
-SET     $Offset = '2026-05-06 00:13:15.000000'::TIMESTAMP
+SET     $Offset = '2026-05-05 21:13:15.000000'::TIMESTAMP
 
 SELECT
 	r.Id

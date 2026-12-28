@@ -26,3 +26,16 @@ FROM
 WHERE
 	CAST(r.Converted AS TIMESTAMP) + CAST($p AS INTERVAL) = $Converted
 
+-- DuckDB
+DECLARE $p  -- Object
+SET     $p = INTERVAL '1 days 03:03:04.250000'
+DECLARE $Converted TIMESTAMP -- DateTime2
+SET     $Converted = '2026-05-05 23:13:15.250000'::TIMESTAMP
+
+SELECT
+	COUNT(*)
+FROM
+	ShiftRow r
+WHERE
+	CAST(r.Converted AS TIMESTAMP) + CAST($p AS INTERVAL) = $Converted
+

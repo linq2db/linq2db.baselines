@@ -25,3 +25,15 @@ WHERE
 	r.Id = 1
 LIMIT 2
 
+-- DuckDB
+DECLARE $p  -- Object
+SET     $p = INTERVAL '1 days 03:03:04.250000'
+
+SELECT
+	CAST(r."Day" AS TIMESTAMP) + CAST($p AS INTERVAL)
+FROM
+	ShiftRow r
+WHERE
+	r.Id = 1
+LIMIT 2
+

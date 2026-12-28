@@ -1,0 +1,24 @@
+﻿-- DuckDB
+DECLARE $ts  -- Object
+SET     $ts = '01:00:00'::INTERVAL
+DECLARE $max TIMESTAMP -- DateTime2
+SET     $max = '2020-01-01 00:00:00.000000'::TIMESTAMP
+
+SELECT
+	COUNT(*)
+FROM
+	LinqDataTypes t
+WHERE
+	CAST(t.DateTimeValue AS TIMESTAMP) + CAST($ts AS INTERVAL) > $max
+
+-- DuckDB
+DECLARE $max TIMESTAMP -- DateTime2
+SET     $max = '2020-01-01 00:00:00.000000'::TIMESTAMP
+
+SELECT
+	COUNT(*)
+FROM
+	LinqDataTypes t
+WHERE
+	CAST(t.DateTimeValue AS TIMESTAMP) + CAST('01:00:00'::INTERVAL AS INTERVAL) > $max
+

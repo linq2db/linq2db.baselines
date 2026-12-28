@@ -21,3 +21,6 @@ FROM
 	ShiftedOffsetRow r
 LIMIT 2
 
+-- DuckDB
+RESET TimeZone
+
