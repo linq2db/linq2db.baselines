@@ -1,20 +1,27 @@
 ﻿-- MySqlConnector.8.0 MySql.8.0.MySqlConnector MySql80
 SELECT
-	`t1`.`Id`,
-	`t1`.`Plain`,
-	`t1`.`Typed`,
-	`t1`.`Day`,
-	`t1`.`Converted`,
-	`t1`.`Start`,
-	`t1`.`End`
+	`r`.`Id`,
+	`r`.`Plain`,
+	`r`.`Typed`,
+	`r`.`Day`,
+	`r`.`Converted`,
+	`r`.`Start`,
+	`r`.`End`
 FROM
-	`ShiftRow` `t1`
+	`ShiftRow` `r`
+WHERE
+	`r`.`Id` = 1
 LIMIT 2
 
 -- MySqlConnector.8.0 MySql.8.0.MySqlConnector MySql80
+DECLARE @Ticks Int64
+SET     @Ticks = 937842500000
+
 SELECT
-	`r`.`Converted`
+	Date_Add(`r`.`Converted`, Interval (CAST(@Ticks AS SIGNED) DIV 10) Microsecond)
 FROM
 	`ShiftRow` `r`
+WHERE
+	`r`.`Id` = 1
 LIMIT 2
 
