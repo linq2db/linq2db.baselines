@@ -1,0 +1,36 @@
+﻿-- DB2 DB2.LUW DB2LUW
+DECLARE @name VarChar(3) -- String
+SET     @name = '<a>'
+
+MERGE INTO "ConstructorSetterRow" "Target"
+USING (
+	SELECT
+		"r"."Id",
+		CAST(@name AS NVarChar(3)) as "Name"
+	FROM
+		"ConstructorSetterRow" "r"
+	WHERE
+		"r"."Id" = 1
+) "Source"
+(
+	"Id",
+	"Name"
+)
+ON ("Target"."Id" = "Source"."Id")
+
+WHEN MATCHED THEN
+UPDATE
+SET
+	"Name" = "Source"."Name",
+	"Price" = 5
+
+-- DB2 DB2.LUW DB2LUW
+SELECT
+	"t1"."Id",
+	"t1"."Name",
+	"t1"."Price"
+FROM
+	"ConstructorSetterRow" "t1"
+ORDER BY
+	"t1"."Id"
+
