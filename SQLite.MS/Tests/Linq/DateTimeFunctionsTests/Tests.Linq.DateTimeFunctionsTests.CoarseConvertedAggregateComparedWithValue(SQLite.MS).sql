@@ -53,7 +53,7 @@ FROM
 	) [t1]
 
 -- SQLite.MS SQLite
-DECLARE @day Text(23) -- Date
+DECLARE @day Text(23) -- DateTime
 SET     @day = '2026-05-31 00:00:00.000'
 
 SELECT
@@ -67,11 +67,11 @@ FROM
 		GROUP BY
 			[g_1].[Id]
 		HAVING
-			Date(MIN([g_1].[Day])) = Date(@day)
+			strftime('%Y-%m-%d %H:%M:%f', MIN([g_1].[Day])) = strftime('%Y-%m-%d %H:%M:%f', @day)
 	) [t1]
 
 -- SQLite.MS SQLite
-DECLARE @CoarseConvertedDay Text(23) -- Date
+DECLARE @CoarseConvertedDay Text(23) -- DateTime
 SET     @CoarseConvertedDay = '2026-05-31 00:00:00.000'
 
 SELECT
@@ -85,7 +85,7 @@ FROM
 		GROUP BY
 			[g_1].[Id]
 		HAVING
-			Date(MIN([g_1].[Day])) = Date(@CoarseConvertedDay)
+			strftime('%Y-%m-%d %H:%M:%f', MIN([g_1].[Day])) = strftime('%Y-%m-%d %H:%M:%f', @CoarseConvertedDay)
 	) [t1]
 
 -- SQLite.MS SQLite

@@ -67,7 +67,7 @@ FROM
 		GROUP BY
 			[g_1].[Id]
 		HAVING
-			Date(MIN([g_1].[Day])) = Date(@day)
+			strftime('%Y-%m-%d %H:%M:%f', MIN([g_1].[Day])) = strftime('%Y-%m-%d %H:%M:%f', @day)
 	) [t1]
 
 -- SQLite.Classic.MPU SQLite.Classic SQLite
@@ -85,7 +85,7 @@ FROM
 		GROUP BY
 			[g_1].[Id]
 		HAVING
-			Date(MIN([g_1].[Day])) = Date(@CoarseConvertedDay)
+			strftime('%Y-%m-%d %H:%M:%f', MIN([g_1].[Day])) = strftime('%Y-%m-%d %H:%M:%f', @CoarseConvertedDay)
 	) [t1]
 
 -- SQLite.Classic.MPU SQLite.Classic SQLite

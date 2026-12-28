@@ -1,5 +1,5 @@
 ﻿-- SQLite.MS SQLite
-DECLARE @CoarseMidnight Text(23) -- Date
+DECLARE @CoarseMidnight Text(23) -- DateTime
 SET     @CoarseMidnight = '2026-06-01 00:00:00.000'
 
 SELECT
