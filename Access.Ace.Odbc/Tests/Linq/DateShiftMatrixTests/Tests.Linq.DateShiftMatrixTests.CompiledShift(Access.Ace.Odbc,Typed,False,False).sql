@@ -20,3 +20,11 @@ FROM
 WHERE
 	[r].[Id] = 1
 
+-- Access.Ace.Odbc AccessODBC
+SELECT TOP 2
+	[r].[Typed]
+FROM
+	[ShiftRow] [r]
+WHERE
+	[r].[Id] = 1
+
