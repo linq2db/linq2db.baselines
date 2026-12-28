@@ -1,0 +1,7 @@
+﻿-- PostgreSQL.18 PostgreSQL12
+SELECT
+	1 / x."Value"::Float
+FROM
+	"WideningOperandTable" x
+LIMIT 2
+
