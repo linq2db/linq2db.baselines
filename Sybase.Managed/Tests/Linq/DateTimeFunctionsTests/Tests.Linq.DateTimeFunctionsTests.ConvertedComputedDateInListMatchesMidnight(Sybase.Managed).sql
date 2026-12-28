@@ -1,5 +1,5 @@
 ﻿-- Sybase.Managed Sybase
-DECLARE @CoarseMidnight DateTime
+DECLARE @CoarseMidnight Date
 SET     @CoarseMidnight = '2026-06-01 00:00:00.000'
 
 SELECT

@@ -24,3 +24,14 @@ FROM
 WHERE
 	Unwrap(CAST(Unwrap(CAST(r.`Day` AS Timestamp)) + $p AS Timestamp)) = Timestamp('2026-05-05T02:03:04.250000Z')
 
+-- YDB Ydb
+DECLARE p Interval -- Object
+SET     p = Interval('P1DT3H3M4.25S')
+
+SELECT
+	COUNT(*) as Count_1
+FROM
+	ShiftRow r
+WHERE
+	Unwrap(CAST(Unwrap(CAST(r.`Day` AS Timestamp)) + $p AS Timestamp)) = Timestamp('2026-05-05T02:03:04.250000Z')
+

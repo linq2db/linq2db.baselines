@@ -23,3 +23,14 @@ FROM
 WHERE
 	[r].[Id] = 1
 
+-- Sybase.Managed Sybase
+DECLARE @Ticks BigInt -- Int64
+SET     @Ticks = 973842500000
+
+SELECT TOP 2
+	DateAdd(millisecond, (CAST(@Ticks AS BigInt) % 10000000) / 10000, DateAdd(second, (CAST(@Ticks AS BigInt) % 864000000000) / 10000000, DateAdd(day, CAST(@Ticks AS BigInt) / 864000000000, [r].[Typed])))
+FROM
+	[ShiftRow] [r]
+WHERE
+	[r].[Id] = 1
+
