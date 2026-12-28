@@ -1,6 +1,6 @@
 ﻿-- Oracle.12.Managed Oracle.Managed Oracle12
 SELECT
-	Substr('John', 2, 3)
+	Substr('John', GREATEST(2, 1), 3)
 FROM
 	"Person" p
 WHERE

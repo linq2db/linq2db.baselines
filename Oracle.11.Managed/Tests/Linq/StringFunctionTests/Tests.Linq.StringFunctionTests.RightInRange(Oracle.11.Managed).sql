@@ -1,10 +1,7 @@
 ﻿-- Oracle.11.Managed Oracle11
 SELECT
 	r."Id",
-	Substr(r.S, CASE
-		WHEN Length(r.S) - r.N + 1 > 0 THEN Length(r.S) - r.N + 1
-		ELSE 1
-	END, r.N)
+	Substr(r.S, GREATEST(Length(r.S) - r.N + 1, 1), r.N)
 FROM
 	"RightValues" r
 ORDER BY
@@ -26,10 +23,7 @@ SELECT
 FROM
 	"RightValues" r
 WHERE
-	Substr(r.S, CASE
-		WHEN Length(r.S) - r.N + 1 > 0 THEN Length(r.S) - r.N + 1
-		ELSE 1
-	END, r.N) = 'ohn'
+	Substr(r.S, GREATEST(Length(r.S) - r.N + 1, 1), r.N) = 'ohn'
 
 -- Oracle.11.Managed Oracle11
 SELECT
