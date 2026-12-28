@@ -1,5 +1,5 @@
 ﻿-- Access.Jet.Odbc AccessODBC
-DECLARE @CoarseMidnight Date
+DECLARE @CoarseMidnight DateTime
 SET     @CoarseMidnight = #2026-06-01#
 
 SELECT
