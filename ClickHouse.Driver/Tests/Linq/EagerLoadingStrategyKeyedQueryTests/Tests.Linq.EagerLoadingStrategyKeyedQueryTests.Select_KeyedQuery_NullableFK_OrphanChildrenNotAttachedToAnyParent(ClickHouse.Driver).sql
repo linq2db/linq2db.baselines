@@ -1,24 +1,26 @@
 ﻿-- ClickHouse.Driver ClickHouse
 SELECT
-	m_1.Id,
-	d.Id,
-	d.ParentId,
-	d.Name
-FROM
-	NullableParent m_1
-		INNER JOIN NullableChild d ON d.ParentId = m_1.Id
-ORDER BY
-	d.Id,
-	m_1.Id
-
--- ClickHouse.Driver ClickHouse
-SELECT
 	p.Id,
 	p.Name
 FROM
 	NullableParent p
 ORDER BY
 	p.Id
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	k_1.item,
+	d.Id,
+	d.ParentId,
+	d.Name
+FROM
+	(
+		SELECT 1 AS item
+		UNION ALL
+		SELECT 2) k_1
+		INNER JOIN NullableChild d ON d.ParentId = k_1.item OR d.ParentId IS NULL AND k_1.item IS NULL
+ORDER BY
+	d.Id
 
 -- ClickHouse.Driver ClickHouse
 WITH CTE_1 AS MATERIALIZED
