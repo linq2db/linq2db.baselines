@@ -1,0 +1,45 @@
+﻿-- SQLite.Classic SQLite
+SELECT
+	[p].[PersonID]
+FROM
+	[Person] [p]
+WHERE
+	[p].[PersonID] IN (
+		SELECT
+			[p_1].[PersonID]
+		FROM
+			[Person] [p_1]
+		WHERE
+			[p_1].[PersonID] = 1
+	)
+
+-- SQLite.Classic SQLite
+SELECT
+	[p].[PersonID]
+FROM
+	[Person] [p]
+WHERE
+	[p].[PersonID] IN (
+		SELECT
+			[p_1].[PersonID]
+		FROM
+			[Person] [p_1]
+		WHERE
+			[p_1].[PersonID] = 2
+	)
+
+-- SQLite.Classic SQLite
+SELECT
+	[p].[PersonID]
+FROM
+	[Person] [p]
+WHERE
+	[p].[PersonID] IN (
+		SELECT
+			[p_1].[PersonID]
+		FROM
+			[Person] [p_1]
+		WHERE
+			[p_1].[PersonID] = 1
+	)
+
