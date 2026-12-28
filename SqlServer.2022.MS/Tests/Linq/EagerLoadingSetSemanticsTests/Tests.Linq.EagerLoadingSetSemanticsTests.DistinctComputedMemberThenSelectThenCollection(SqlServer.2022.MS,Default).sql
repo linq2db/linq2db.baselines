@@ -1,15 +1,17 @@
 ﻿-- SqlServer.2022.MS SqlServer.2022
 SELECT
 	[m_1].[K2],
-	[d].[Id]
+	[d].[ChildID]
 FROM
 	(
 		SELECT DISTINCT
-			([c_1].[Id] - [c_1].[Id] % 10) / 10 as [K2]
+			([c_1].[ChildID] - [c_1].[ChildID] % 10) / 10 as [K2]
 		FROM
-			[SetChild] [c_1]
+			[Child] [c_1]
 	) [m_1]
-		INNER JOIN [SetChild] [d] ON [d].[ParentId] = [m_1].[K2]
+		INNER JOIN [Child] [d] ON [d].[ParentID] = [m_1].[K2]
+ORDER BY
+	[d].[ChildID]
 
 -- SqlServer.2022.MS SqlServer.2022
 SELECT
@@ -18,8 +20,15 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			([x].[Id] - [x].[Id] % 10) / 10 as [K_1]
+			([x].[ChildID] - [x].[ChildID] % 10) / 10 as [K_1]
 		FROM
-			[SetChild] [x]
+			[Child] [x]
 	) [y]
+
+-- SqlServer.2022.MS SqlServer.2022
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
 

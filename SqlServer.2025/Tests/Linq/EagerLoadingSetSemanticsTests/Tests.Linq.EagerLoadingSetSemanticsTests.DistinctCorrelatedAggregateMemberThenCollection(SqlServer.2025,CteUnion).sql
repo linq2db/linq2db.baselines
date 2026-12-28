@@ -12,20 +12,20 @@ AS
 					SELECT
 						COUNT(*)
 					FROM
-						[SetParent] [p]
+						[Parent] [p]
 					WHERE
-						[p].[Id] * 2 <= [x].[ParentId]
+						[p].[ParentID] * 2 <= [x].[ParentID]
 				) as [N]
 			FROM
-				[SetChild] [x]
+				[Child] [x]
 		) [x_1]
 ),
 [CTE_2] ([Detail], [field], [Key_1])
 AS
 (
 	SELECT
-		[d].[Id],
-		CAST(0 AS BigInt),
+		[d].[ChildID],
+		ROW_NUMBER() OVER (ORDER BY [d].[ChildID]),
 		[kd].[v0N]
 	FROM
 		(
@@ -34,7 +34,7 @@ AS
 			FROM
 				[CTE_1] [t1]
 		) [kd]
-			INNER JOIN [SetChild] [d] ON [d].[ParentId] = [kd].[v0N]
+			INNER JOIN [Child] [d] ON [d].[ParentID] = [kd].[v0N]
 )
 SELECT
 	[t4].[Item1],
@@ -63,4 +63,18 @@ ORDER BY
 	[t4].[Item1],
 	[t4].[Item3],
 	[t4].[Item2]
+
+-- SqlServer.2025
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
+
+-- SqlServer.2025
+SELECT
+	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
 
