@@ -25,7 +25,7 @@ FROM
 		GROUP BY
 			g_1.Id
 		HAVING
-			MAX(g_1.Value) = toDateTime('2026-06-01 09:00:00')
+			MAX(g_1.Value) = toDateTime64('2026-06-01 09:00:00.0000000', 7)
 	) t1
 
 -- ClickHouse.Driver ClickHouse
@@ -40,7 +40,7 @@ FROM
 		GROUP BY
 			g_1.Id
 		HAVING
-			MAX(g_1.Value) = toDateTime('2026-06-01 09:00:00')
+			MAX(g_1.Value) = toDateTime64('2026-06-01 09:00:00.0000000', 7)
 	) t1
 
 -- ClickHouse.Driver ClickHouse
@@ -55,7 +55,7 @@ FROM
 		GROUP BY
 			g_1.Id
 		HAVING
-			MIN(g_1.Day) = toDate32('2026-05-31')
+			MIN(g_1.Day) = toDateTime64('2026-05-31 00:00:00.0000000', 7)
 	) t1
 
 -- ClickHouse.Driver ClickHouse
@@ -70,7 +70,7 @@ FROM
 		GROUP BY
 			g_1.Id
 		HAVING
-			MIN(g_1.Day) = toDate32('2026-05-31')
+			MIN(g_1.Day) = toDateTime64('2026-05-31 00:00:00.0000000', 7)
 	) t1
 
 -- ClickHouse.Driver ClickHouse
