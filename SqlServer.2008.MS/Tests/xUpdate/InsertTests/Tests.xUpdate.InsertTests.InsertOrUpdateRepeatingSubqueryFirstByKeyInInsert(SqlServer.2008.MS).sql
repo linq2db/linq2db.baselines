@@ -1,0 +1,83 @@
+﻿-- SqlServer.2008.MS SqlServer.2008
+MERGE INTO [InsertFromWithConstantsTable] [t1]
+USING (SELECT 11 AS [Id]) [s] ON
+(
+	[t1].[Id] = [s].[Id]
+)
+WHEN MATCHED THEN
+	UPDATE 
+	SET
+		[Value] = 8
+WHEN NOT MATCHED THEN
+	INSERT
+	(
+		[Id],
+		[Value],
+		[Value1]
+	)
+	VALUES
+	(
+		11,
+		(
+			SELECT TOP (1)
+				[t2].[Value]
+			FROM
+				[RepeatingSubquerySource] [t2]
+			ORDER BY
+				[t2].[Id]
+		),
+		(
+			SELECT TOP (1)
+				[t3].[Value1]
+			FROM
+				[RepeatingSubquerySource] [t3]
+			ORDER BY
+				[t3].[Id]
+		)
+	);
+
+-- SqlServer.2008.MS SqlServer.2008
+MERGE INTO [InsertFromWithConstantsTable] [t1]
+USING (SELECT 12 AS [Id]) [s] ON
+(
+	[t1].[Id] = [s].[Id]
+)
+WHEN MATCHED THEN
+	UPDATE 
+	SET
+		[Value] = 8
+WHEN NOT MATCHED THEN
+	INSERT
+	(
+		[Id],
+		[Value],
+		[Value1]
+	)
+	VALUES
+	(
+		12,
+		(
+			SELECT TOP (1)
+				MAX([g_1].[Id])
+			FROM
+				[RepeatingSubquerySource] [g_1]
+		),
+		(
+			SELECT TOP (1)
+				MIN([g_2].[Value1])
+			FROM
+				[RepeatingSubquerySource] [g_2]
+		)
+	);
+
+-- SqlServer.2008.MS SqlServer.2008
+SELECT
+	[t1].[Id],
+	[t1].[Value],
+	[t1].[Value1],
+	[t1].[Value2],
+	[t1].[Value3],
+	[t1].[Value4]
+FROM
+	[InsertFromWithConstantsTable] [t1]
+
