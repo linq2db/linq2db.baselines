@@ -1,0 +1,20 @@
+﻿-- SqlServer.2008.MS SqlServer.2008
+UPDATE
+	[ConstructorSetterRow]
+SET
+	[Price] = 5
+OUTPUT
+	INSERTED.[Price]
+WHERE
+	[ConstructorSetterRow].[Id] = 1
+
+-- SqlServer.2008.MS SqlServer.2008
+SELECT
+	[t1].[Id],
+	[t1].[Name],
+	[t1].[Price]
+FROM
+	[ConstructorSetterRow] [t1]
+ORDER BY
+	[t1].[Id]
+
