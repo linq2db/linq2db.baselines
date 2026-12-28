@@ -129,9 +129,9 @@ WHERE
 				INNER JOIN [GrandChild] [a_GrandChildren] ON [a_Children].[ParentID] = [a_GrandChildren].[ParentID] AND [a_Children].[ChildID] = [a_GrandChildren].[ChildID]
 		WHERE
 			[p].[ParentID] >= 1000 AND
-			[GrandChild].[ParentID] = [a_GrandChildren].[ParentID] AND
-			[GrandChild].[ChildID] = [a_GrandChildren].[ChildID] AND
-			[GrandChild].[GrandChildID] = [a_GrandChildren].[GrandChildID]
+			([GrandChild].[ParentID] = [a_GrandChildren].[ParentID] OR [GrandChild].[ParentID] IS NULL AND [a_GrandChildren].[ParentID] IS NULL) AND
+			([GrandChild].[ChildID] = [a_GrandChildren].[ChildID] OR [GrandChild].[ChildID] IS NULL AND [a_GrandChildren].[ChildID] IS NULL) AND
+			([GrandChild].[GrandChildID] = [a_GrandChildren].[GrandChildID] OR [GrandChild].[GrandChildID] IS NULL AND [a_GrandChildren].[GrandChildID] IS NULL)
 	)
 
 -- SQLite.Classic.MPU SQLite.Classic SQLite

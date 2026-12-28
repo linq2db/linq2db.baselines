@@ -12,10 +12,10 @@ AS MATERIALIZED
 			FROM
 				(
 					SELECT DISTINCT
-						([x].[Id] - [x].[Id] % 10) / 10 as [K_1],
-						[x].[Id] % 2 as [M_1]
+						([x].[ChildID] - [x].[ChildID] % 10) / 10 as [K_1],
+						[x].[ChildID] % 2 as [M_1]
 					FROM
-						[SetChild] [x]
+						[Child] [x]
 				) [x_1]
 		) [x_2]
 ),
@@ -23,8 +23,8 @@ AS MATERIALIZED
 AS
 (
 	SELECT
-		[d].[Id],
-		0,
+		[d].[ChildID],
+		ROW_NUMBER() OVER (ORDER BY [d].[ChildID]),
 		[kd].[v0K2]
 	FROM
 		(
@@ -33,7 +33,9 @@ AS
 			FROM
 				[CTE_1] [t1]
 		) [kd]
-			INNER JOIN [SetChild] [d] ON ([d].[ParentId] - [d].[ParentId] % 2) / 2 = [kd].[v0K2]
+			INNER JOIN [Child] [d] ON ([d].[ParentID] - [d].[ParentID] % 2) / 2 = [kd].[v0K2]
+	ORDER BY
+		[d].[ChildID]
 )
 SELECT
 	[t4].[Item1],
@@ -62,4 +64,11 @@ ORDER BY
 	[t4].[Item1],
 	[t4].[Item3],
 	[t4].[Item2]
+
+-- SQLite.MS SQLite
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
 
