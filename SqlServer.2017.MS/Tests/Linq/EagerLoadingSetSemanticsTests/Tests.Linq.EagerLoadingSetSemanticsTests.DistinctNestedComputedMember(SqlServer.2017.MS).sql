@@ -1,6 +1,13 @@
 ﻿-- SqlServer.2017.MS SqlServer.2017
 SELECT DISTINCT
-	([x].[Id] - [x].[Id] % 10) / 10
+	([x].[ChildID] - [x].[ChildID] % 10) / 10
 FROM
-	[SetChild] [x]
+	[Child] [x]
+
+-- SqlServer.2017.MS SqlServer.2017
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
 

@@ -1,0 +1,63 @@
+﻿-- SqlServer.2019
+SELECT
+	[t1].[ParentID],
+	IIF([t1].[ChildID] IS NOT NULL, N'a', N'b'),
+	IIF([t1].[ChildID] IS NOT NULL, N'c', N'd')
+FROM
+	(
+		SELECT
+			[p].[ParentID],
+			(
+				SELECT TOP (1)
+					[c_1].[ChildID]
+				FROM
+					[Child] [c_1]
+				WHERE
+					[c_1].[ParentID] = [p].[ParentID]
+			) as [ChildID]
+		FROM
+			[Parent] [p]
+	) [t1]
+
+-- SqlServer.2019
+SELECT
+	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
+
+-- SqlServer.2019
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
+
+-- SqlServer.2019
+SELECT
+	1
+
+-- SqlServer.2019
+SELECT
+	1
+
+-- SqlServer.2019
+SELECT
+	1
+
+-- SqlServer.2019
+SELECT
+	1
+
+-- SqlServer.2019
+SELECT
+	1
+
+-- SqlServer.2019
+SELECT
+	1
+
+-- SqlServer.2019
+SELECT
+	1
+

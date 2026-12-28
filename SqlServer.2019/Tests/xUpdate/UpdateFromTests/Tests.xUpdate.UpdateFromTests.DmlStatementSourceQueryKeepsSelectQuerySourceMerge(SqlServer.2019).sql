@@ -1,0 +1,70 @@
+﻿-- SqlServer.2019
+UPDATE
+	[UpdateRowDupTarget]
+SET
+	[Fatal] = IIF((
+		SELECT TOP (1)
+			[dup].[Id]
+		FROM
+			[UpdateRowDupSearch] [dup]
+		WHERE
+			[dup].[Code] = [UpdateRowDupTarget].[Code]
+	) IS NULL, 1, 0),
+	[Skip] = IIF((
+		SELECT TOP (1)
+			[dup].[Id]
+		FROM
+			[UpdateRowDupSearch] [dup]
+		WHERE
+			[dup].[Code] = [UpdateRowDupTarget].[Code]
+	) IS NOT NULL, 1, 0),
+	[Message] = IIF((
+		SELECT TOP (1)
+			[dup].[Id]
+		FROM
+			[UpdateRowDupSearch] [dup]
+		WHERE
+			[dup].[Code] = [UpdateRowDupTarget].[Code]
+	) IS NOT NULL, NULL, N'Duplicate found')
+
+-- SqlServer.2019
+SELECT
+	[t1].[Id],
+	[t1].[Code],
+	[t1].[Fatal],
+	[t1].[Skip],
+	[t1].[Message]
+FROM
+	[UpdateRowDupTarget] [t1]
+
+-- SqlServer.2019
+UPDATE
+	[UpdateRowDupTarget]
+SET
+	[Fatal] = IIF((
+		SELECT TOP (1)
+			[d].[Id]
+		FROM
+			[UpdateRowDupSearch] [d]
+		WHERE
+			[d].[Code] = [UpdateRowDupTarget].[Code]
+	) IS NULL, 1, 0),
+	[Message] = IIF((
+		SELECT TOP (1)
+			[d].[Id]
+		FROM
+			[UpdateRowDupSearch] [d]
+		WHERE
+			[d].[Code] = [UpdateRowDupTarget].[Code]
+	) IS NOT NULL, NULL, N'Duplicate found')
+
+-- SqlServer.2019
+SELECT
+	[t1].[Id],
+	[t1].[Code],
+	[t1].[Fatal],
+	[t1].[Skip],
+	[t1].[Message]
+FROM
+	[UpdateRowDupTarget] [t1]
+
