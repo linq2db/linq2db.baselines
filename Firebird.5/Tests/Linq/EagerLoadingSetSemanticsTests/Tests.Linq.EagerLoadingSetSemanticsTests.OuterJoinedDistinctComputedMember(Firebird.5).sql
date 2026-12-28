@@ -1,14 +1,28 @@
 ﻿-- Firebird.5 Firebird4
 SELECT
-	"p"."Id",
+	"p"."ParentID",
 	(
 		SELECT DISTINCT
-			("x"."Id" - Mod("x"."Id", 10)) / 10
+			("x"."ChildID" - Mod("x"."ChildID", 10)) / 10
 		FROM
-			"SetChild" "x"
+			"Child" "x"
 		WHERE
-			("x"."Id" - Mod("x"."Id", 10)) / 10 = "p"."Id"
+			("x"."ChildID" - Mod("x"."ChildID", 10)) / 10 = "p"."ParentID"
 	)
 FROM
-	"SetParent" "p"
+	"Parent" "p"
+
+-- Firebird.5 Firebird4
+SELECT
+	"t1"."ParentID",
+	"t1"."Value1"
+FROM
+	"Parent" "t1"
+
+-- Firebird.5 Firebird4
+SELECT
+	"t1"."ParentID",
+	"t1"."ChildID"
+FROM
+	"Child" "t1"
 

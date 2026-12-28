@@ -3,50 +3,34 @@ DECLARE @K Integer -- Int32
 SET     @K = 10
 
 SELECT DISTINCT
-	("x"."Id" - Mod("x"."Id", "x".K_1)) / "x".K_1,
-	"x"."Kids"
+	("x"."ChildID" - Mod("x"."ChildID", CAST(@K AS Int))) / CAST(@K AS Int)
 FROM
-	(
-		SELECT
-			("c_1"."Id" - Mod("c_1"."Id", CAST(@K AS Int))) / CAST(@K AS Int) as "Kids",
-			"c_1"."Id",
-			CAST(@K AS Int) as K_1
-		FROM
-			"SetChild" "c_1"
-	) "x"
+	"Child" "x"
 
 -- Firebird.5 Firebird4
 SELECT
-	"c_1"."ParentId",
-	"c_1"."Id"
+	"c_1"."ParentID",
+	"c_1"."ChildID"
 FROM
-	"SetChild" "c_1"
+	"Child" "c_1"
 WHERE
-	"c_1"."ParentId" IN (1, 2, 3, 4)
+	"c_1"."ParentID" IN (1, 2, 3, 4, 6, 7)
 
 -- Firebird.5 Firebird4
 DECLARE @K Integer -- Int32
 SET     @K = 20
 
 SELECT DISTINCT
-	("x"."Id" - Mod("x"."Id", "x".K_1)) / "x".K_1,
-	"x"."Kids"
+	("x"."ChildID" - Mod("x"."ChildID", CAST(@K AS Int))) / CAST(@K AS Int)
 FROM
-	(
-		SELECT
-			("c_1"."Id" - Mod("c_1"."Id", CAST(@K AS Int))) / CAST(@K AS Int) as "Kids",
-			"c_1"."Id",
-			CAST(@K AS Int) as K_1
-		FROM
-			"SetChild" "c_1"
-	) "x"
+	"Child" "x"
 
 -- Firebird.5 Firebird4
 SELECT
-	"c_1"."ParentId",
-	"c_1"."Id"
+	"c_1"."ParentID",
+	"c_1"."ChildID"
 FROM
-	"SetChild" "c_1"
+	"Child" "c_1"
 WHERE
-	"c_1"."ParentId" IN (0, 1, 2)
+	"c_1"."ParentID" IN (0, 1, 2, 3)
 

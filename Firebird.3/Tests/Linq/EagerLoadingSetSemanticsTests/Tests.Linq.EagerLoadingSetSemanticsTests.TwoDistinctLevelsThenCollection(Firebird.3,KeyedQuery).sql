@@ -4,22 +4,33 @@ SELECT DISTINCT
 FROM
 	(
 		SELECT DISTINCT
-			("x"."Id" - Mod("x"."Id", 10)) / 10 as K_1,
-			Mod("x"."Id", 2) as M_1
+			("x"."ChildID" - Mod("x"."ChildID", 10)) / 10 as K_1,
+			Mod("x"."ChildID", 2) as M_1
 		FROM
-			"SetChild" "x"
+			"Child" "x"
 	) "x_1"
 
 -- Firebird.3 Firebird3
 SELECT
 	"k_1"."item",
-	"d"."Id"
+	"d"."ChildID"
 FROM
 	(
 		SELECT 0 AS "item" FROM rdb$database
 		UNION ALL
 		SELECT 1 FROM rdb$database
 		UNION ALL
-		SELECT 2 FROM rdb$database) "k_1"
-		INNER JOIN "SetChild" "d" ON ("d"."ParentId" - Mod("d"."ParentId", 2)) / 2 = "k_1"."item"
+		SELECT 2 FROM rdb$database
+		UNION ALL
+		SELECT 3 FROM rdb$database) "k_1"
+		INNER JOIN "Child" "d" ON ("d"."ParentID" - Mod("d"."ParentID", 2)) / 2 = "k_1"."item"
+ORDER BY
+	"d"."ChildID"
+
+-- Firebird.3 Firebird3
+SELECT
+	"t1"."ParentID",
+	"t1"."ChildID"
+FROM
+	"Child" "t1"
 

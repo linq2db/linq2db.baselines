@@ -4,26 +4,40 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			("x"."Id" - Mod("x"."Id", 10)) / 10 as K_1
+			("x"."ChildID" - Mod("x"."ChildID", 10)) / 10 as K_1
 		FROM
-			"SetChild" "x"
+			"Child" "x"
 	) "x_1"
 
 -- Firebird.4 Firebird4
+SELECT
+	"t1"."ParentID",
+	"t1"."ChildID"
+FROM
+	"Child" "t1"
+
+-- Firebird.4 Firebird4
 SELECT DISTINCT
-	"x"."ParentId",
+	"x"."ParentID",
 	CASE
-		WHEN "x"."Id" = 10 THEN NULL
-		ELSE ("x"."Id" - Mod("x"."Id", 10)) / 10
+		WHEN "x"."ChildID" = 11 THEN NULL
+		ELSE ("x"."ChildID" - Mod("x"."ChildID", 10)) / 10
 	END
 FROM
-	"SetChild" "x"
+	"Child" "x"
 
 -- Firebird.4 Firebird4
 SELECT
-	"p"."Id"
+	"t1"."ParentID",
+	"t1"."ChildID"
 FROM
-	"SetParent" "p"
+	"Child" "t1"
+
+-- Firebird.4 Firebird4
+SELECT
+	"p"."ParentID"
+FROM
+	"Parent" "p"
 WHERE
 	EXISTS(
 		SELECT
@@ -31,11 +45,25 @@ WHERE
 		FROM
 			(
 				SELECT DISTINCT
-					("x"."Id" - Mod("x"."Id", 20)) / 20 as K_1
+					("x"."ChildID" - Mod("x"."ChildID", 20)) / 20 as K_1
 				FROM
-					"SetChild" "x"
+					"Child" "x"
 			) "t1"
 		WHERE
-			"p"."Id" = "t1".K_1
+			"p"."ParentID" = "t1".K_1
 	)
+
+-- Firebird.4 Firebird4
+SELECT
+	"t1"."ParentID",
+	"t1"."Value1"
+FROM
+	"Parent" "t1"
+
+-- Firebird.4 Firebird4
+SELECT
+	"t1"."ParentID",
+	"t1"."ChildID"
+FROM
+	"Child" "t1"
 
