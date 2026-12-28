@@ -1,34 +1,34 @@
 ﻿-- Oracle.23.Managed Oracle.Managed Oracle12
 SELECT
 	m_1.K_1,
-	d."Id"
+	d."ChildID"
 FROM
 	(
 		SELECT DISTINCT
 			(
 				SELECT DISTINCT
-					(x."Id" - MOD(x."Id", 10)) / 10
+					(x."ChildID" - MOD(x."ChildID", 10)) / 10
 				FROM
-					"SetChild" x
+					"Child" x
 				WHERE
-					(x."Id" - MOD(x."Id", 10)) / 10 = t1."Id"
+					(x."ChildID" - MOD(x."ChildID", 10)) / 10 = t1."ParentID"
 			) as K_1
 		FROM
-			"SetParent" t1
+			"Parent" t1
 	) m_1
-		INNER JOIN "SetChild" d ON m_1.K_1 = d."ParentId"
+		INNER JOIN "Child" d ON m_1.K_1 = d."ParentID"
 
 -- Oracle.23.Managed Oracle.Managed Oracle12
 SELECT
-	p."Id",
+	p."ParentID",
 	(
 		SELECT DISTINCT
-			(x."Id" - MOD(x."Id", 10)) / 10
+			(x."ChildID" - MOD(x."ChildID", 10)) / 10
 		FROM
-			"SetChild" x
+			"Child" x
 		WHERE
-			(x."Id" - MOD(x."Id", 10)) / 10 = p."Id"
+			(x."ChildID" - MOD(x."ChildID", 10)) / 10 = p."ParentID"
 	)
 FROM
-	"SetParent" p
+	"Parent" p
 
