@@ -1,0 +1,27 @@
+﻿-- PostgreSQL.17 PostgreSQL.15 PostgreSQL12
+INSERT INTO "NestedCtorSetter"
+(
+	"Id",
+	"First",
+	"Last",
+	"Title"
+)
+SELECT
+	t1."Id" + 1,
+	t1."First",
+	t1."Last",
+	'copy'
+FROM
+	"NestedCtorSetter" t1
+
+-- PostgreSQL.17 PostgreSQL.15 PostgreSQL12
+SELECT
+	t1."Id",
+	t1."First",
+	t1."Last",
+	t1."Title"
+FROM
+	"NestedCtorSetter" t1
+ORDER BY
+	t1."Id"
+
