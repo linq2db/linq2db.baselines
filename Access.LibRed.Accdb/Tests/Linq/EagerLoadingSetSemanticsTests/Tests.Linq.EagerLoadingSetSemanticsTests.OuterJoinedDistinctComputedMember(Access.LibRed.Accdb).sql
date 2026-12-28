@@ -1,14 +1,28 @@
 ﻿-- Access.LibRed.Accdb Access.LibRed AccessLibRed
 SELECT
-	[p].[Id],
+	[p].[ParentID],
 	(
 		SELECT DISTINCT
-			([x].[Id] - [x].[Id] MOD 10) / 10
+			([x].[ChildID] - [x].[ChildID] MOD 10) / 10
 		FROM
-			[SetChild] [x]
+			[Child] [x]
 		WHERE
-			([x].[Id] - [x].[Id] MOD 10) / 10 = [p].[Id]
+			([x].[ChildID] - [x].[ChildID] MOD 10) / 10 = [p].[ParentID]
 	)
 FROM
-	[SetParent] [p]
+	[Parent] [p]
+
+-- Access.LibRed.Accdb Access.LibRed AccessLibRed
+SELECT
+	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
+
+-- Access.LibRed.Accdb Access.LibRed AccessLibRed
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
 

@@ -17,10 +17,14 @@ FROM
 			WHERE
 				[m_1].[ParentID] = [d].[ParentID]
 		) [d_1]
+ORDER BY
+	[m_1].[ParentID]
 
 -- Access.LibRed.Mdb Access.LibRed AccessLibRed
 SELECT
 	[p].[ParentID]
 FROM
 	[Parent] [p]
+ORDER BY
+	[p].[ParentID]
 
