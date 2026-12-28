@@ -1,0 +1,65 @@
+﻿-- ClickHouse.Driver ClickHouse
+WITH CTE_1 AS MATERIALIZED
+(
+	SELECT
+		p.Code as Code,
+		toInt64(ROW_NUMBER() OVER (ORDER BY p.Code)) as field,
+		p.Id as Id
+	FROM
+		NullKeyStringParent p
+),
+CTE_2 AS
+(
+	SELECT
+		d_1.Id as Detail_Id,
+		toInt64(ROW_NUMBER() OVER (ORDER BY d_1.Id)) as field,
+		kd.v0Code as Key_1
+	FROM
+		(
+			SELECT DISTINCT
+				t1.Code as v0Code
+			FROM
+				CTE_1 t1
+		) kd
+			INNER JOIN (
+				SELECT
+					d.Id as Id,
+					ROW_NUMBER() OVER (PARTITION BY d.ParentCode ORDER BY d.Id) as rn,
+					d.ParentCode as ParentCode
+				FROM
+					NullKeyStringChild d
+			) d_1 ON d_1.ParentCode = kd.v0Code AND d_1.rn <= 2
+	ORDER BY
+		d_1.Id
+)
+SELECT
+	t4.Item1,
+	t4.Item2,
+	t4.Item3,
+	t4.Item4,
+	t4.Item5
+FROM
+	(
+		SELECT
+			toInt32(0) as Item1,
+			t2.field as Item3,
+			t2.Key_1 as Item2,
+			t2.Detail_Id as Item4,
+			toString(NULL) as Item5
+		FROM
+			CTE_2 t2
+		UNION ALL
+		SELECT
+			toInt32(1) as Item1,
+			t3.field as Item3,
+			t3.Code as Item2,
+			t3.Id as Item4,
+			t3.Code as Item5
+		FROM
+			CTE_1 t3
+	) t4
+ORDER BY
+	t4.Item1,
+	t4.Item3,
+	t4.Item2
+

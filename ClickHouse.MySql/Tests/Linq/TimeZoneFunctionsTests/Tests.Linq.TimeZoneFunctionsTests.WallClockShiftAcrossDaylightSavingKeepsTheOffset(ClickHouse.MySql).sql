@@ -1,0 +1,14 @@
+﻿-- ClickHouse.MySql ClickHouse
+SELECT
+	r.Dto
+FROM
+	ZonedRow r
+LIMIT 2
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	toTimeZone(toDateTime64(toString(addMonths(toDateTime64(r.Dto, 7), 6)), 7, 'UTC') - toIntervalSecond(timeZoneOffset(toTimeZone(toTimeZone(toDateTime64(toString(toDateTime64(r.Dto, 7)), 7, 'Europe/Prague'), 'UTC'), 'Europe/Prague'))), 'UTC')
+FROM
+	ZonedRow r
+LIMIT 2
+

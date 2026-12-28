@@ -1,54 +1,38 @@
 ﻿-- ClickHouse.Driver ClickHouse
 SELECT
 	m_1.K_1,
-	d.Id
+	d.ChildID
 FROM
 	(
 		SELECT DISTINCT
-			(c_1.Id - c_1.Id % 10) / 10 as K_1
+			(c_1.ChildID - c_1.ChildID % 10) / 10 as K_1
 		FROM
-			SetChild c_1
+			Child c_1
 	) m_1
-		INNER JOIN SetChild d ON d.ParentId = m_1.K_1
+		INNER JOIN Child d ON d.ParentID = m_1.K_1
 
 -- ClickHouse.Driver ClickHouse
 SELECT DISTINCT
-	(x.Id - x.Id % x.K_1) / x.K_1,
-	x.Kids
+	(x.ChildID - x.ChildID % 10) / 10
 FROM
-	(
-		SELECT
-			(c_1.Id - c_1.Id % 10) / 10 as Kids,
-			c_1.Id as Id,
-			10 as K_1
-		FROM
-			SetChild c_1
-	) x
+	Child x
 
 -- ClickHouse.Driver ClickHouse
 SELECT
 	m_1.K_1,
-	d.Id
+	d.ChildID
 FROM
 	(
 		SELECT DISTINCT
-			(c_1.Id - c_1.Id % 20) / 20 as K_1
+			(c_1.ChildID - c_1.ChildID % 20) / 20 as K_1
 		FROM
-			SetChild c_1
+			Child c_1
 	) m_1
-		INNER JOIN SetChild d ON d.ParentId = m_1.K_1
+		INNER JOIN Child d ON d.ParentID = m_1.K_1
 
 -- ClickHouse.Driver ClickHouse
 SELECT DISTINCT
-	(x.Id - x.Id % x.K_1) / x.K_1,
-	x.Kids
+	(x.ChildID - x.ChildID % 20) / 20
 FROM
-	(
-		SELECT
-			(c_1.Id - c_1.Id % 20) / 20 as Kids,
-			c_1.Id as Id,
-			20 as K_1
-		FROM
-			SetChild c_1
-	) x
+	Child x
 
