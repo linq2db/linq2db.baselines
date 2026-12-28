@@ -1,0 +1,9 @@
+﻿-- Informix.DB2 Informix
+SELECT FIRST 2
+	500000000 / x."Value"::Real,
+	10000000000000000 / x."Value"::Float
+FROM
+	LargeOperandTable x
+WHERE
+	x.Id = 3
+

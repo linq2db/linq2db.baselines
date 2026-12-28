@@ -1,0 +1,10 @@
+﻿-- DuckDB
+SELECT
+	'500000000'::FLOAT / CAST(x."Value" AS FLOAT),
+	10000000000000000 / CAST(x."Value" AS DOUBLE)
+FROM
+	LargeOperandTable x
+WHERE
+	x.Id = 3
+LIMIT 2
+
