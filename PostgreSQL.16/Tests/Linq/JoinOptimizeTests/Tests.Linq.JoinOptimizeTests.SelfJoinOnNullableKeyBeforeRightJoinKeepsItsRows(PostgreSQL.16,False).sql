@@ -1,0 +1,9 @@
+﻿-- PostgreSQL.16 PostgreSQL.15 PostgreSQL12
+SELECT
+	l."PersonID",
+	p."ParentID"
+FROM
+	"Person" l
+		INNER JOIN "Person" r ON l."MiddleName" = r."MiddleName"
+		RIGHT JOIN "Parent" p ON p."ParentID" = r."PersonID"
+
