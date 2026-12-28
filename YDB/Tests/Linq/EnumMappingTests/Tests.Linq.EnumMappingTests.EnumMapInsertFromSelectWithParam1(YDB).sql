@@ -29,8 +29,8 @@ INSERT INTO LinqDataTypes
 	BigIntValue
 )
 SELECT
-	r.ID + 1 as Id,
-	$param as TestField
+	r.ID + 1 as ID,
+	$param as BigIntValue
 FROM
 	LinqDataTypes r
 WHERE

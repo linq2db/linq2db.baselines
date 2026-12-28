@@ -27,7 +27,7 @@ INSERT INTO TempTable
 )
 SELECT
 	t1.Id as Id,
-	t1.`Value` as `Value`
+	t1.`Value` as Renamed
 FROM
 	TestTempTable t1
 
