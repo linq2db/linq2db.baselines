@@ -1,13 +1,26 @@
 ﻿-- PostgreSQL.11 PostgreSQL
 SELECT
-	t1."Id",
-	t1."Plain",
-	t1."Typed",
-	t1."Day",
-	t1."Converted",
-	t1."Start",
-	t1."End"
+	r."Id",
+	r."Plain",
+	r."Typed",
+	r."Day",
+	r."Converted",
+	r."Start",
+	r."End"
 FROM
-	"ShiftRow" t1
+	"ShiftRow" r
+WHERE
+	r."Id" = 1
 LIMIT 2
+
+-- PostgreSQL.11 PostgreSQL
+DECLARE @Bound Timestamp -- DateTime2
+SET     @Bound = '2026-05-05 23:13:15.250'::timestamp
+
+SELECT
+	COUNT(*)
+FROM
+	"ShiftRow" r
+WHERE
+	r."Converted" + (r."End" - r."Start") = :Bound
 

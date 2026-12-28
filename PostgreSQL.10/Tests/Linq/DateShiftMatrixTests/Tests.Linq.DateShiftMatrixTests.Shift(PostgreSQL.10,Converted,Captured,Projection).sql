@@ -1,20 +1,27 @@
 ﻿-- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
 SELECT
-	t1."Id",
-	t1."Plain",
-	t1."Typed",
-	t1."Day",
-	t1."Converted",
-	t1."Start",
-	t1."End"
+	r."Id",
+	r."Plain",
+	r."Typed",
+	r."Day",
+	r."Converted",
+	r."Start",
+	r."End"
 FROM
-	"ShiftRow" t1
+	"ShiftRow" r
+WHERE
+	r."Id" = 1
 LIMIT 2
 
 -- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
+DECLARE @Duration Interval -- Object
+SET     @Duration = 1.02:03:04.2500000
+
 SELECT
-	r."Converted"
+	r."Converted" + :Duration
 FROM
 	"ShiftRow" r
+WHERE
+	r."Id" = 1
 LIMIT 2
 
