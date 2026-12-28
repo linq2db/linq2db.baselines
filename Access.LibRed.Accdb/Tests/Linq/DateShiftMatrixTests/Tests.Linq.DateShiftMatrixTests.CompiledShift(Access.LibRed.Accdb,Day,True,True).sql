@@ -25,3 +25,16 @@ FROM
 WHERE
 	DateAdd('ms', Fix((@Ticks MOD 10000000) / 10000), DateAdd('s', Fix((@Ticks MOD 864000000000) / 10000000), DateAdd('d', Fix(@Ticks / 864000000000), [r].[Day]))) = @value
 
+-- Access.LibRed.Accdb Access.LibRed AccessLibRed
+DECLARE @Ticks  -- Int64
+SET     @Ticks = 973842500000
+DECLARE @value  -- DateTime
+SET     @value = #2026-05-05 02:03:04#
+
+SELECT
+	COUNT(*)
+FROM
+	[ShiftRow] [r]
+WHERE
+	DateAdd('ms', Fix((@Ticks MOD 10000000) / 10000), DateAdd('s', Fix((@Ticks MOD 864000000000) / 10000000), DateAdd('d', Fix(@Ticks / 864000000000), [r].[Day]))) = @value
+

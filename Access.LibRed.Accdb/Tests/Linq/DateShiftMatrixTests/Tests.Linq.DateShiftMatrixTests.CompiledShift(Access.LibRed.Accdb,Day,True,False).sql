@@ -23,3 +23,14 @@ FROM
 WHERE
 	[r].[Id] = 1
 
+-- Access.LibRed.Accdb Access.LibRed AccessLibRed
+DECLARE @Ticks  -- Int64
+SET     @Ticks = 973842500000
+
+SELECT TOP 2
+	DateAdd('ms', Fix((@Ticks MOD 10000000) / 10000), DateAdd('s', Fix((@Ticks MOD 864000000000) / 10000000), DateAdd('d', Fix(@Ticks / 864000000000), [r].[Day])))
+FROM
+	[ShiftRow] [r]
+WHERE
+	[r].[Id] = 1
+
