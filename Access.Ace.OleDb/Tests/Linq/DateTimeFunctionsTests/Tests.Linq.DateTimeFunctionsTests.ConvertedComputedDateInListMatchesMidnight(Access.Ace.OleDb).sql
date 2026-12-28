@@ -1,5 +1,5 @@
 ﻿-- Access.Ace.OleDb AccessOleDb
-DECLARE @CoarseMidnight DBDate -- Date
+DECLARE @CoarseMidnight Date -- DateTime
 SET     @CoarseMidnight = #2026-06-01#
 
 SELECT
