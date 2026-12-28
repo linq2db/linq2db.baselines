@@ -1,8 +1,6 @@
 ﻿-- Firebird.2.5 Firebird
 DECLARE @Id Integer -- Int32
 SET     @Id = 5
-DECLARE @IDENTITY_PARAMETER Decimal
-SET     @IDENTITY_PARAMETER = NULL
 
 INSERT INTO "User"
 (

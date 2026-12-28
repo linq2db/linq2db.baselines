@@ -7,8 +7,6 @@ WHERE
 -- Firebird.2.5 Firebird
 DECLARE @Value VarChar(8) -- String
 SET     @Value = 'SeqValue'
-DECLARE @IDENTITY_PARAMETER Decimal
-SET     @IDENTITY_PARAMETER = NULL
 
 INSERT INTO "SequenceTest"
 (

@@ -1,8 +1,6 @@
 ﻿-- Firebird.4 Firebird4
 DECLARE @Has Boolean
 SET     @Has = TRUE
-DECLARE @IDENTITY_PARAMETER Decimal
-SET     @IDENTITY_PARAMETER = NULL
 
 INSERT INTO "FluentIdentityClient"
 (
