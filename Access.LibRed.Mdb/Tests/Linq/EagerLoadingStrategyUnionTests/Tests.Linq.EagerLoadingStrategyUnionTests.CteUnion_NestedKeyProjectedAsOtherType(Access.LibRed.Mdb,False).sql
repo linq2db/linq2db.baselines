@@ -8,25 +8,20 @@ WHERE
 
 -- Access.LibRed.Mdb Access.LibRed AccessLibRed
 SELECT
-	[m_1].[K_1],
-	[d].[GrandChildID]
-FROM
-	(
-		SELECT DISTINCT
-			[c_1].[ParentID] as [K_1]
-		FROM
-			[Child] [c_1]
-		WHERE
-			[c_1].[ParentID] IN (1, 2, 3, 4)
-	) [m_1]
-		INNER JOIN [GrandChild] [d] ON ([d].[ParentID] = [m_1].[K_1])
-
--- Access.LibRed.Mdb Access.LibRed AccessLibRed
-SELECT
 	[x].[ParentID],
 	[x].[ChildID]
 FROM
 	[Child] [x]
 WHERE
 	[x].[ParentID] IN (1, 2, 3, 4)
+
+-- Access.LibRed.Mdb Access.LibRed AccessLibRed
+SELECT
+	[k_1].[item],
+	[d].[GrandChildID]
+FROM
+	(VALUES
+		(1), (2), (3), (4)
+	) [k_1]([item])
+		INNER JOIN [GrandChild] [d] ON ([d].[ParentID] = [k_1].[item] OR [d].[ParentID] IS NULL AND [k_1].[item] IS NULL)
 

@@ -8,29 +8,6 @@ WHERE
 
 -- Access.LibRed.Accdb Access.LibRed AccessLibRed
 SELECT
-	[m_1].[Rn],
-	[d].[GrandChildID]
-FROM
-	(
-		SELECT DISTINCT
-			[t1].[Rn]
-		FROM
-			(
-				SELECT
-					[c_1].[ParentID] as [Key_1],
-					ROW_NUMBER() OVER (ORDER BY [c_1].[ChildID]) as [Rn]
-				FROM
-					[Child] [c_1]
-			) [t1]
-		WHERE
-			[t1].[Key_1] IN (1, 2, 3)
-	) [m_1]
-		INNER JOIN [GrandChild] [d] ON ([d].[ParentID] = [m_1].[Rn])
-ORDER BY
-	[d].[GrandChildID]
-
--- Access.LibRed.Accdb Access.LibRed AccessLibRed
-SELECT
 	[x].[Key_1],
 	[x].[ChildID],
 	[x].[Rn]
@@ -45,4 +22,16 @@ FROM
 	) [x]
 WHERE
 	[x].[Key_1] IN (1, 2, 3)
+
+-- Access.LibRed.Accdb Access.LibRed AccessLibRed
+SELECT
+	[k_1].[item],
+	[d].[GrandChildID]
+FROM
+	(VALUES
+		(1), (2), (3), (4), (5), (6)
+	) [k_1]([item])
+		INNER JOIN [GrandChild] [d] ON ([d].[ParentID] = [k_1].[item] OR [d].[ParentID] IS NULL AND [k_1].[item] IS NULL)
+ORDER BY
+	[d].[GrandChildID]
 

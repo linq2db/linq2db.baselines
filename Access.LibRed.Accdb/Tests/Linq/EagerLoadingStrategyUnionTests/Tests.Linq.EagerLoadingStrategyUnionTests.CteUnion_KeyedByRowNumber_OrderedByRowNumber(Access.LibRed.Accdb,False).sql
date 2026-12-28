@@ -1,28 +1,5 @@
 ﻿-- Access.LibRed.Accdb Access.LibRed AccessLibRed
 SELECT
-	[m_1].[ParentID],
-	[d].[ChildID]
-FROM
-	(
-		SELECT DISTINCT
-			[t1].[ParentID]
-		FROM
-			(
-				SELECT
-					ROW_NUMBER() OVER (ORDER BY [p].[ParentID] DESC) as [Rn],
-					[p].[ParentID]
-				FROM
-					[Parent] [p]
-			) [t1]
-		WHERE
-			[t1].[Rn] <= 3
-	) [m_1]
-		INNER JOIN [Child] [d] ON ([d].[ParentID] = [m_1].[ParentID])
-ORDER BY
-	[d].[ChildID]
-
--- Access.LibRed.Accdb Access.LibRed AccessLibRed
-SELECT
 	[r].[ParentID],
 	[r].[Rn]
 FROM
@@ -37,4 +14,16 @@ WHERE
 	[r].[Rn] <= 3
 ORDER BY
 	[r].[Rn]
+
+-- Access.LibRed.Accdb Access.LibRed AccessLibRed
+SELECT
+	[k_1].[item],
+	[d].[ChildID]
+FROM
+	(VALUES
+		(5), (6), (7)
+	) [k_1]([item])
+		INNER JOIN [Child] [d] ON ([d].[ParentID] = [k_1].[item])
+ORDER BY
+	[d].[ChildID]
 
