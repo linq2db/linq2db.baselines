@@ -1,0 +1,53 @@
+﻿-- PostgreSQL.15 PostgreSQL12
+SELECT
+	p."ParentID",
+	(
+		SELECT DISTINCT
+			(
+				SELECT
+					k_1."Value1"
+				FROM
+					"Parent" k_1
+				WHERE
+					k_1."ParentID" = x."ParentID"
+				LIMIT 1
+			)
+		FROM
+			"Child" x
+		WHERE
+			(
+				SELECT
+					k_1."Value1"
+				FROM
+					"Parent" k_1
+				WHERE
+					k_1."ParentID" = x."ParentID"
+				LIMIT 1
+			) = p."Value1" OR
+			(
+				SELECT
+					k_1."Value1"
+				FROM
+					"Parent" k_1
+				WHERE
+					k_1."ParentID" = x."ParentID"
+				LIMIT 1
+			) IS NULL AND p."Value1" IS NULL
+	)
+FROM
+	"Parent" p
+
+-- PostgreSQL.15 PostgreSQL12
+SELECT
+	t1."ParentID",
+	t1."Value1"
+FROM
+	"Parent" t1
+
+-- PostgreSQL.15 PostgreSQL12
+SELECT
+	t1."ParentID",
+	t1."ChildID"
+FROM
+	"Child" t1
+

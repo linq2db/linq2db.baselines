@@ -1,14 +1,28 @@
 ﻿-- PostgreSQL.14 PostgreSQL.13 PostgreSQL12
 SELECT
-	p."Id",
+	p."ParentID",
 	(
 		SELECT DISTINCT
-			(x."Id" - Floor(x."Id"::decimal % 10)::Int) / 10
+			(x."ChildID" - Floor(x."ChildID"::decimal % 10)::Int) / 10
 		FROM
-			"SetChild" x
+			"Child" x
 		WHERE
-			(x."Id" - Floor(x."Id"::decimal % 10)::Int) / 10 = p."Id"
+			(x."ChildID" - Floor(x."ChildID"::decimal % 10)::Int) / 10 = p."ParentID"
 	)
 FROM
-	"SetParent" p
+	"Parent" p
+
+-- PostgreSQL.14 PostgreSQL.13 PostgreSQL12
+SELECT
+	t1."ParentID",
+	t1."Value1"
+FROM
+	"Parent" t1
+
+-- PostgreSQL.14 PostgreSQL.13 PostgreSQL12
+SELECT
+	t1."ParentID",
+	t1."ChildID"
+FROM
+	"Child" t1
 
