@@ -1,0 +1,14 @@
+﻿-- Oracle.23.Managed Oracle.Managed Oracle12
+SELECT
+	m_1."Id",
+	d."Id"
+FROM
+	"PkParent" m_1
+		LEFT JOIN "PkChild" d ON d."ParentId" = m_1."Id" AND d."Id" > 25
+
+-- Oracle.23.Managed Oracle.Managed Oracle12
+SELECT
+	p."Id"
+FROM
+	"PkParent" p
+

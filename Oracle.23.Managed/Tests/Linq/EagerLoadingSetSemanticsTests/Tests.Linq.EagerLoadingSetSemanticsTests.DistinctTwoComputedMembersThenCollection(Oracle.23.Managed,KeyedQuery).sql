@@ -1,18 +1,18 @@
 ﻿-- Oracle.23.Managed Oracle.Managed Oracle12
 SELECT DISTINCT
-	(x."Id" - MOD(x."Id", 10)) / 10,
-	MOD(x."Id", 2)
+	(x."ChildID" - MOD(x."ChildID", 10)) / 10,
+	MOD(x."ChildID", 2)
 FROM
-	"SetChild" x
+	"Child" x
 
 -- Oracle.23.Managed Oracle.Managed Oracle12
 SELECT
 	k_1."Item1",
 	k_1."Item2",
-	d."Id"
+	d."ChildID"
 FROM
 	(
-		SELECT 1 AS "Item1", 0 AS "Item2" FROM sys.dual
+		SELECT 1 AS "Item1", 1 AS "Item2" FROM sys.dual
 		UNION ALL
 		SELECT 2, 0 FROM sys.dual
 		UNION ALL
@@ -24,6 +24,21 @@ FROM
 		UNION ALL
 		SELECT 4, 0 FROM sys.dual
 		UNION ALL
-		SELECT 4, 1 FROM sys.dual) k_1
-		INNER JOIN "SetChild" d ON d."ParentId" = k_1."Item1" AND MOD(d."Id", 2) = k_1."Item2"
+		SELECT 4, 1 FROM sys.dual
+		UNION ALL
+		SELECT 6, 0 FROM sys.dual
+		UNION ALL
+		SELECT 6, 1 FROM sys.dual
+		UNION ALL
+		SELECT 7, 1 FROM sys.dual) k_1
+		INNER JOIN "Child" d ON d."ParentID" = k_1."Item1" AND MOD(d."ChildID", 2) = k_1."Item2"
+ORDER BY
+	d."ChildID"
+
+-- Oracle.23.Managed Oracle.Managed Oracle12
+SELECT
+	t1."ParentID",
+	t1."ChildID"
+FROM
+	"Child" t1
 
