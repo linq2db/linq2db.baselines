@@ -77,3 +77,6 @@ WHERE
 	r."Id" = 1
 LIMIT 2
 
+-- PostgreSQL.11 PostgreSQL
+RESET TimeZone
+

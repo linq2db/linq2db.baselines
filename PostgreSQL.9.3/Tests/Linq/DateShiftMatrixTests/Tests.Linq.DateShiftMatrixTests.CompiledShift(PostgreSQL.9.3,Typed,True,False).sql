@@ -25,3 +25,15 @@ WHERE
 	r."Id" = 1
 LIMIT 2
 
+-- PostgreSQL.9.3 PostgreSQL
+DECLARE @p Interval -- Object
+SET     @p = 1.03:03:04.2500000
+
+SELECT
+	r."Typed" + :p
+FROM
+	"ShiftRow" r
+WHERE
+	r."Id" = 1
+LIMIT 2
+

@@ -14,3 +14,19 @@ ORDER BY
 	t1."ChildID"
 LIMIT :p OFFSET :p_1 
 
+-- PostgreSQL.9.3 PostgreSQL
+DECLARE @p Integer -- Int32
+SET     @p = 4
+DECLARE @p_1 Integer -- Int32
+SET     @p_1 = 1
+
+SELECT
+	t1."ParentID",
+	t1."ChildID"
+FROM
+	"Child" t1
+ORDER BY
+	t1."ParentID",
+	t1."ChildID"
+LIMIT :p OFFSET :p_1 
+
