@@ -24,3 +24,14 @@ FROM
 WHERE
 	r."Day" + :p = '2026-05-05 02:03:04.250'::timestamp
 
+-- PostgreSQL.16 PostgreSQL.15 PostgreSQL12
+DECLARE @p Interval -- Object
+SET     @p = 1.03:03:04.2500000
+
+SELECT
+	COUNT(*)
+FROM
+	"ShiftRow" r
+WHERE
+	r."Day" + :p = '2026-05-05 02:03:04.250'::timestamp
+

@@ -53,7 +53,7 @@ FROM
 	) t1
 
 -- PostgreSQL.13 PostgreSQL12
-DECLARE @day Timestamp -- DateTime2
+DECLARE @day Date
 SET     @day = '2026-05-31'::date
 
 SELECT
@@ -71,7 +71,7 @@ FROM
 	) t1
 
 -- PostgreSQL.13 PostgreSQL12
-DECLARE @CoarseConvertedDay Timestamp -- DateTime2
+DECLARE @CoarseConvertedDay Date
 SET     @CoarseConvertedDay = '2026-05-31'::date
 
 SELECT

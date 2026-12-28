@@ -22,3 +22,21 @@ SELECT
 FROM
 	"LinqDataTypes" t
 
+-- PostgreSQL.17 PostgreSQL.15 PostgreSQL12
+DECLARE @p Interval -- Object
+SET     @p = 2.03:04:05
+
+SELECT
+	t."DateTimeValue" + :p
+FROM
+	"LinqDataTypes" t
+
+-- PostgreSQL.17 PostgreSQL.15 PostgreSQL12
+DECLARE @p Interval -- Object
+SET     @p = 2.03:04:05
+
+SELECT
+	t."DateTimeValue" - :p
+FROM
+	"LinqDataTypes" t
+

@@ -1,5 +1,5 @@
 ﻿-- PostgreSQL.13 PostgreSQL12
-DECLARE @CoarseMidnight Timestamp -- DateTime2
+DECLARE @CoarseMidnight Date
 SET     @CoarseMidnight = '2026-06-01'::date
 
 SELECT
