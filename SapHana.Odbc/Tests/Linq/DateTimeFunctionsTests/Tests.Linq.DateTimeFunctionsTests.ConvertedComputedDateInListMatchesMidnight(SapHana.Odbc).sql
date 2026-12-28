@@ -1,5 +1,5 @@
 ﻿-- SapHana.Odbc SapHanaOdbc
-DECLARE @CoarseMidnight Date
+DECLARE @CoarseMidnight DateTime
 SET     @CoarseMidnight = TIMESTAMP '2026-06-01 00:00:00.0000000'
 
 SELECT

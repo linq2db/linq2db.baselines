@@ -53,7 +53,7 @@ FROM
 	) "t1"
 
 -- SapHana.Odbc SapHanaOdbc
-DECLARE @day Date
+DECLARE @day DateTime
 SET     @day = TIMESTAMP '2026-05-31 00:00:00.0000000'
 
 SELECT
@@ -71,7 +71,7 @@ FROM
 	) "t1"
 
 -- SapHana.Odbc SapHanaOdbc
-DECLARE @CoarseConvertedDay Date
+DECLARE @CoarseConvertedDay DateTime
 SET     @CoarseConvertedDay = TIMESTAMP '2026-05-31 00:00:00.0000000'
 
 SELECT
