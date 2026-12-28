@@ -1,17 +1,21 @@
 ﻿-- Oracle.12.Managed Oracle.Managed Oracle12
 SELECT
-	t1."Id",
-	t1."Plain",
-	t1."Typed",
-	t1."Day" as "Day_1",
-	t1."Converted",
-	t1."Start" as "Start_1",
-	t1."End" as "End_1"
+	r."Id",
+	r."Plain",
+	r."Typed",
+	r."Day" as "Day_1",
+	r."Converted",
+	r."Start" as "Start_1",
+	r."End" as "End_1"
 FROM
-	"ShiftRow" t1
+	"ShiftRow" r
+WHERE
+	r."Id" = 1
 FETCH NEXT 2 ROWS ONLY
 
 -- Oracle.12.Managed Oracle.Managed Oracle12
+DECLARE @NullableDuration IntervalDS -- Object
+SET     @NullableDuration = 1.02:03:04.2500000
 DECLARE @NullableBound TimeStamp -- DateTime
 SET     @NullableBound = TIMESTAMP '2026-05-06 00:13:15.373000'
 
@@ -20,5 +24,5 @@ SELECT
 FROM
 	"ShiftRow" r
 WHERE
-	CAST(r."Plain" AS timestamp(7)) + NumToDSInterval(Trunc(1), 'DAY') + NumToDSInterval(7384.25, 'SECOND') >= :NullableBound
+	CAST(r."Plain" AS timestamp(7)) + :NullableDuration >= :NullableBound
 

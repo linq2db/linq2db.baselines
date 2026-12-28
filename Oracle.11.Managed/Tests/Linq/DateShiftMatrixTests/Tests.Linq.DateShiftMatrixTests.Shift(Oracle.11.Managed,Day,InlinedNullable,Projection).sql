@@ -1,22 +1,25 @@
 ﻿-- Oracle.11.Managed Oracle11
 SELECT
-	t1."Id",
-	t1."Plain",
-	t1."Typed",
-	t1."Day",
-	t1."Converted",
-	t1."Start",
-	t1."End"
-FROM
-	"ShiftRow" t1
-WHERE
-	ROWNUM <= 2
-
--- Oracle.11.Managed Oracle11
-SELECT
-	CAST(r."Day" AS timestamp(7)) + NumToDSInterval(Trunc(1), 'DAY') + NumToDSInterval(7384.25, 'SECOND')
+	r."Id",
+	r."Plain",
+	r."Typed",
+	r."Day",
+	r."Converted",
+	r."Start",
+	r."End"
 FROM
 	"ShiftRow" r
 WHERE
-	ROWNUM <= 2
+	r."Id" = 1 AND ROWNUM <= 2
+
+-- Oracle.11.Managed Oracle11
+DECLARE @NullableDuration IntervalDS -- Object
+SET     @NullableDuration = 1.02:03:04.2500000
+
+SELECT
+	CAST(r."Day" AS timestamp(7)) + :NullableDuration
+FROM
+	"ShiftRow" r
+WHERE
+	r."Id" = 1 AND ROWNUM <= 2
 

@@ -1,14 +1,25 @@
 ﻿-- Oracle.11.Managed Oracle11
 SELECT
-	t1."Id",
-	t1."Plain",
-	t1."Typed",
-	t1."Day",
-	t1."Converted",
-	t1."Start",
-	t1."End"
+	r."Id",
+	r."Plain",
+	r."Typed",
+	r."Day",
+	r."Converted",
+	r."Start",
+	r."End"
 FROM
-	"ShiftRow" t1
+	"ShiftRow" r
 WHERE
-	ROWNUM <= 2
+	r."Id" = 1 AND ROWNUM <= 2
+
+-- Oracle.11.Managed Oracle11
+DECLARE @Duration IntervalDS -- Object
+SET     @Duration = 1.02:03:04.2500000
+
+SELECT
+	CAST(r."Converted" AS timestamp(7)) + :Duration
+FROM
+	"ShiftRow" r
+WHERE
+	r."Id" = 1 AND ROWNUM <= 2
 
