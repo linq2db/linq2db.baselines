@@ -4,31 +4,59 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			(x."Id" - Floor(x."Id"::decimal % 10)::Int) / 10 as "K_1"
+			(x."ChildID" - Floor(x."ChildID"::decimal % 10)::Int) / 10 as "K_1"
 		FROM
-			"SetChild" x
+			"Child" x
 	) x_1
 
 -- PostgreSQL.9.2 PostgreSQL
+SELECT
+	t1."ParentID",
+	t1."ChildID"
+FROM
+	"Child" t1
+
+-- PostgreSQL.9.2 PostgreSQL
 SELECT DISTINCT
-	x."ParentId",
+	x."ParentID",
 	CASE
-		WHEN x."Id" = 10 THEN NULL
-		ELSE (x."Id" - Floor(x."Id"::decimal % 10)::Int) / 10
+		WHEN x."ChildID" = 11 THEN NULL
+		ELSE (x."ChildID" - Floor(x."ChildID"::decimal % 10)::Int) / 10
 	END
 FROM
-	"SetChild" x
+	"Child" x
 
 -- PostgreSQL.9.2 PostgreSQL
 SELECT
-	p."Id"
+	t1."ParentID",
+	t1."ChildID"
 FROM
-	"SetParent" p
+	"Child" t1
+
+-- PostgreSQL.9.2 PostgreSQL
+SELECT
+	p."ParentID"
+FROM
+	"Parent" p
 WHERE
-	p."Id" IN (
+	p."ParentID" IN (
 		SELECT DISTINCT
-			(c_1."Id" - Floor(c_1."Id"::decimal % 20)::Int) / 20
+			(c_1."ChildID" - Floor(c_1."ChildID"::decimal % 20)::Int) / 20
 		FROM
-			"SetChild" c_1
+			"Child" c_1
 	)
+
+-- PostgreSQL.9.2 PostgreSQL
+SELECT
+	t1."ParentID",
+	t1."Value1"
+FROM
+	"Parent" t1
+
+-- PostgreSQL.9.2 PostgreSQL
+SELECT
+	t1."ParentID",
+	t1."ChildID"
+FROM
+	"Child" t1
 

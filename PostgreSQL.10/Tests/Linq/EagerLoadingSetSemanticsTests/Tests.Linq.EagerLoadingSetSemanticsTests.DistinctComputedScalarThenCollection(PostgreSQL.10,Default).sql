@@ -1,0 +1,28 @@
+﻿-- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
+SELECT
+	m_1.c1,
+	d."ChildID"
+FROM
+	(
+		SELECT DISTINCT
+			(c_1."ChildID" - Floor(c_1."ChildID"::decimal % 10)::Int) / 10 as c1
+		FROM
+			"Child" c_1
+	) m_1
+		INNER JOIN "Child" d ON d."ParentID" = m_1.c1
+ORDER BY
+	d."ChildID"
+
+-- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
+SELECT DISTINCT
+	(k_1."ChildID" - Floor(k_1."ChildID"::decimal % 10)::Int) / 10
+FROM
+	"Child" k_1
+
+-- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
+SELECT
+	t1."ParentID",
+	t1."ChildID"
+FROM
+	"Child" t1
+

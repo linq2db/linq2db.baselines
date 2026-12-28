@@ -1,0 +1,7 @@
+﻿-- PostgreSQL.11 PostgreSQL
+SELECT
+	x."Big"::Float * 0.5
+FROM
+	"NumberWideningLongTable" x
+LIMIT 2
+
