@@ -1,0 +1,38 @@
+﻿-- SQLite.MS SQLite
+DELETE FROM
+	[ParentsToDelete]
+WHERE
+	[ParentsToDelete].[ParentID] IN (1, 2) AND EXISTS(
+		SELECT
+			*
+		FROM
+			[ParentsToDelete] [p]
+		WHERE
+			[p].[ParentID] IN (1, 2) AND [p].[ParentID] > [ParentsToDelete].[ParentID]
+	)
+
+-- SQLite.MS SQLite
+SELECT
+	[p].[ParentID]
+FROM
+	[ParentsToDelete] [p]
+
+-- SQLite.MS SQLite
+DELETE FROM
+	[ParentsToDelete]
+WHERE
+	[ParentsToDelete].[ParentID] IN (1, 2, 3, 4) AND EXISTS(
+		SELECT
+			*
+		FROM
+			[ParentsToDelete] [p]
+		WHERE
+			[p].[ParentID] IN (1, 2, 3, 4) AND [p].[ParentID] > [ParentsToDelete].[ParentID]
+	)
+
+-- SQLite.MS SQLite
+SELECT
+	[p].[ParentID]
+FROM
+	[ParentsToDelete] [p]
+
