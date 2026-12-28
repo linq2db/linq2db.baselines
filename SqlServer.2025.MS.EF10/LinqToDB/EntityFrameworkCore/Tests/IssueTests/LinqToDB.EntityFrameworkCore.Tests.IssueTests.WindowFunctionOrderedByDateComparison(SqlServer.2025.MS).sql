@@ -33,16 +33,14 @@ SELECT
 FROM
 	(
 		SELECT
-			ROW_NUMBER() OVER (PARTITION BY [q].[Code] ORDER BY [t1_1].[Name], IIF([t1].[CreatedOn] > [q].[ToDate] OR [t1].[CreatedOn] IS NULL OR [q].[ToDate] IS NULL, 1, 0), [t1_1].[FromDate] DESC) as [RowNumValidity],
+			ROW_NUMBER() OVER (PARTITION BY [q].[Code] ORDER BY [t1].[Name], IIF([t1].[CreatedOn] > [q].[ToDate] OR [q].[ToDate] IS NULL, 1, 0), [t1].[FromDate] DESC) as [RowNumValidity],
 			[q].[TableOneId],
 			[q].[Code]
 		FROM
 			[Issue6181TableTwos] [q]
-				LEFT JOIN [Issue6181TableOnes] [t1] ON [q].[TableOneId] = [t1].[Id]
-				LEFT JOIN [Issue6181TableOnes] [t1_1] ON [q].[TableOneId] = [t1_1].[Id]
+				INNER JOIN [Issue6181TableOnes] [t1] ON [q].[TableOneId] = [t1].[Id]
 		WHERE
-			[t1].[Name] = N'ONE' AND [t1].[CreatedOn] >= @since AND
-			[t1].[CreatedOn] >= [t1_1].[CreatedOn]
+			[t1].[Name] = N'ONE' AND [t1].[CreatedOn] >= @since
 	) [g_1]
 WHERE
 	[g_1].[RowNumValidity] = 1
