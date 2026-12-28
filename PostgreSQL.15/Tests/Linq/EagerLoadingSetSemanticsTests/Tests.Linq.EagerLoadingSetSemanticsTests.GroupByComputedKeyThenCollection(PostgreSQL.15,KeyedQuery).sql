@@ -1,15 +1,24 @@
 ﻿-- PostgreSQL.15 PostgreSQL12
 SELECT DISTINCT
-	(g_1."Id" - Floor(g_1."Id"::decimal % 10)::Int) / 10
+	(g_1."ChildID" - Floor(g_1."ChildID"::decimal % 10)::Int) / 10
 FROM
-	"SetChild" g_1
+	"Child" g_1
 
 -- PostgreSQL.15 PostgreSQL12
 SELECT
-	c_1."ParentId",
-	c_1."Id"
+	c_1."ParentID",
+	c_1."ChildID"
 FROM
-	"SetChild" c_1
+	"Child" c_1
 WHERE
-	c_1."ParentId" IN (1, 2, 3, 4)
+	c_1."ParentID" IN (1, 2, 3, 4, 6, 7)
+ORDER BY
+	c_1."ChildID"
+
+-- PostgreSQL.15 PostgreSQL12
+SELECT
+	t1."ParentID",
+	t1."ChildID"
+FROM
+	"Child" t1
 

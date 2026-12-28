@@ -1,35 +1,35 @@
 ﻿-- PostgreSQL.17 PostgreSQL.15 PostgreSQL12
 SELECT DISTINCT
-	e."ParentId",
-	Floor(e."Id"::decimal % 2)::Int
+	e."ParentID",
+	Floor(e."ChildID"::decimal % 2)::Int
 FROM
-	"SetChild" e
+	"Child" e
 
 -- PostgreSQL.17 PostgreSQL.15 PostgreSQL12
 SELECT
-	e_1."Key_1",
-	e_1."Value_1"
+	t1."ParentID",
+	t1."ChildID"
 FROM
-	(
-		SELECT DISTINCT
-			e."ParentId" as "Key_1",
-			Floor(e."Id"::decimal % 2)::Int as "Value_1",
-			Floor(e."Id"::decimal % 2)::Int as "Value_2"
-		FROM
-			"SetChild" e
-	) e_1
+	"Child" t1
+
+-- PostgreSQL.17 PostgreSQL.15 PostgreSQL12
+SELECT DISTINCT
+	e."ParentID",
+	Floor(e."ChildID"::decimal % 2)::Int
+FROM
+	"Child" e
 
 -- PostgreSQL.17 PostgreSQL.15 PostgreSQL12
 SELECT
-	e_1."Key_1",
-	e_1."M_1"
+	t1."ParentID",
+	t1."ChildID"
 FROM
-	(
-		SELECT DISTINCT
-			e."ParentId" as "Key_1",
-			Floor(e."Id"::decimal % 2)::Int as "M_1",
-			Floor(e."Id"::decimal % 2)::Int as "M_2"
-		FROM
-			"SetChild" e
-	) e_1
+	"Child" t1
+
+-- PostgreSQL.17 PostgreSQL.15 PostgreSQL12
+SELECT DISTINCT
+	e."ParentID",
+	Floor(e."ChildID"::decimal % 2)::Int
+FROM
+	"Child" e
 

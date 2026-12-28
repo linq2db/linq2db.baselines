@@ -12,10 +12,10 @@ AS MATERIALIZED
 			FROM
 				(
 					SELECT DISTINCT
-						(x."Id" - Floor(x."Id"::decimal % 10)::Int) / 10 as "K_1",
-						Floor(x."Id"::decimal % 2)::Int as "M_1"
+						(x."ChildID" - Floor(x."ChildID"::decimal % 10)::Int) / 10 as "K_1",
+						Floor(x."ChildID"::decimal % 2)::Int as "M_1"
 					FROM
-						"SetChild" x
+						"Child" x
 				) x_1
 		) x_2
 ),
@@ -23,8 +23,8 @@ AS MATERIALIZED
 AS
 (
 	SELECT
-		d."Id",
-		0::BigInt,
+		d."ChildID",
+		ROW_NUMBER() OVER (ORDER BY d."ChildID"),
 		kd."v0K2"
 	FROM
 		(
@@ -33,7 +33,9 @@ AS
 			FROM
 				"CTE_1" t1
 		) kd
-			INNER JOIN "SetChild" d ON (d."ParentId" - Floor(d."ParentId"::decimal % 2)::Int) / 2 = kd."v0K2"
+			INNER JOIN "Child" d ON (d."ParentID" - Floor(d."ParentID"::decimal % 2)::Int) / 2 = kd."v0K2"
+	ORDER BY
+		d."ChildID"
 )
 SELECT
 	t4."Item1",
@@ -62,4 +64,11 @@ ORDER BY
 	t4."Item1",
 	t4."Item3",
 	t4."Item2"
+
+-- PostgreSQL.19 PostgreSQL12
+SELECT
+	t1."ParentID",
+	t1."ChildID"
+FROM
+	"Child" t1
 
