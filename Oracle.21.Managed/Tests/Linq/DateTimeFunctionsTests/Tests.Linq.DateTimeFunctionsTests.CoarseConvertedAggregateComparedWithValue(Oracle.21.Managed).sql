@@ -53,7 +53,7 @@ FROM
 	) t1
 
 -- Oracle.21.Managed Oracle.Managed Oracle12
-DECLARE @day Date
+DECLARE @day TimeStamp -- DateTime
 SET     @day = TIMESTAMP '2026-05-31 00:00:00.000000'
 
 SELECT
@@ -71,7 +71,7 @@ FROM
 	) t1
 
 -- Oracle.21.Managed Oracle.Managed Oracle12
-DECLARE @CoarseConvertedDay Date
+DECLARE @CoarseConvertedDay TimeStamp -- DateTime
 SET     @CoarseConvertedDay = TIMESTAMP '2026-05-31 00:00:00.000000'
 
 SELECT
