@@ -25,3 +25,15 @@ WHERE
 	[r].[Id] = 1
 LIMIT 2
 
+-- SQLite.Classic.MPU SQLite.Classic SQLite
+DECLARE @Ticks Integer -- Int64
+SET     @Ticks = 973842500000
+
+SELECT
+	Strftime('%Y-%m-%d %H:%M:%f', JulianDay([r].[Typed]) + Round(CAST(CAST(@Ticks AS INTEGER) AS Float) * 0.0001) * 1.1574074074074074E-08)
+FROM
+	[ShiftRow] [r]
+WHERE
+	[r].[Id] = 1
+LIMIT 2
+
