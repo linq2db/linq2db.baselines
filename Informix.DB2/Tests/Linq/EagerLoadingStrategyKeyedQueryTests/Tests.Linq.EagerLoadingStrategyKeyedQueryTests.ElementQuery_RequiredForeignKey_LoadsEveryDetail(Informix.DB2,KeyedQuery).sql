@@ -1,0 +1,71 @@
+﻿-- Informix.DB2 Informix
+SELECT FIRST 1
+	m_1.Id
+FROM
+	ReqFkMaster m_1
+WHERE
+	m_1.Id = 1
+
+-- Informix.DB2 Informix
+SELECT
+	k_1."item",
+	d.Id,
+	d.MasterId
+FROM
+	(
+		SELECT 1::Int AS "item" FROM table(set{1})) k_1
+		INNER JOIN ReqFkDetail d ON k_1."item" = d.MasterId
+
+-- Informix.DB2 Informix
+SELECT FIRST 1
+	m_1.Id
+FROM
+	ReqFkMaster m_1
+WHERE
+	m_1.Id = 1
+
+-- Informix.DB2 Informix
+SELECT
+	k_1."item",
+	d.Id,
+	d.MasterId
+FROM
+	(
+		SELECT 1::Int AS "item" FROM table(set{1})) k_1
+		INNER JOIN ReqFkDetail d ON k_1."item" = d.MasterId
+
+-- Informix.DB2 Informix
+SELECT FIRST 1
+	m_1.Id
+FROM
+	ReqFkMaster m_1
+WHERE
+	m_1.Id = 1
+
+-- Informix.DB2 Informix
+SELECT
+	k_1."item",
+	d.Id,
+	d.MasterId
+FROM
+	(
+		SELECT 1::Int AS "item" FROM table(set{1})) k_1
+		INNER JOIN ReqFkDetail d ON k_1."item" = d.MasterId
+
+-- Informix.DB2 Informix
+SELECT FIRST 1
+	m_1.Id
+FROM
+	ReqFkMaster m_1
+WHERE
+	m_1.Id = 1
+
+-- Informix.DB2 Informix
+SELECT
+	d.MasterId,
+	d.Id
+FROM
+	ReqFkDetail d
+WHERE
+	d.MasterId IN (1)
+

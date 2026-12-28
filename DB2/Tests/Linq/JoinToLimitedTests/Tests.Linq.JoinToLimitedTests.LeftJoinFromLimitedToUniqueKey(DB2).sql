@@ -1,0 +1,17 @@
+﻿-- DB2 DB2.LUW DB2LUW
+SELECT
+	"t1"."ChildID",
+	"p"."ParentID"
+FROM
+	(
+		SELECT
+			"c_1"."ChildID",
+			"c_1"."ParentID"
+		FROM
+			"Child" "c_1"
+		WHERE
+			"c_1"."ParentID" = 2
+		FETCH NEXT 2 ROWS ONLY
+	) "t1"
+		LEFT JOIN "Parent" "p" ON "t1"."ParentID" = "p"."ParentID"
+
