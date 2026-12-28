@@ -4,32 +4,24 @@ SET     @K = 10
 
 SELECT
 	"m_1".K_1,
-	"d"."Id"
+	"d"."ChildID"
 FROM
 	(
 		SELECT DISTINCT
-			("c_1"."Id" - Mod("c_1"."Id", CAST(@K AS Int))) / CAST(@K AS Int) as K_1
+			("c_1"."ChildID" - Mod("c_1"."ChildID", CAST(@K AS Int))) / CAST(@K AS Int) as K_1
 		FROM
-			"SetChild" "c_1"
+			"Child" "c_1"
 	) "m_1"
-		INNER JOIN "SetChild" "d" ON "d"."ParentId" = "m_1".K_1
+		INNER JOIN "Child" "d" ON "d"."ParentID" = "m_1".K_1
 
 -- Firebird.2.5 Firebird
 DECLARE @K Integer -- Int32
 SET     @K = 10
 
 SELECT DISTINCT
-	("x"."Id" - Mod("x"."Id", "x".K_1)) / "x".K_1,
-	"x"."Kids"
+	("x"."ChildID" - Mod("x"."ChildID", CAST(@K AS Int))) / CAST(@K AS Int)
 FROM
-	(
-		SELECT
-			("c_1"."Id" - Mod("c_1"."Id", CAST(@K AS Int))) / CAST(@K AS Int) as "Kids",
-			"c_1"."Id",
-			CAST(@K AS Int) as K_1
-		FROM
-			"SetChild" "c_1"
-	) "x"
+	"Child" "x"
 
 -- Firebird.2.5 Firebird
 DECLARE @K Integer -- Int32
@@ -37,30 +29,22 @@ SET     @K = 20
 
 SELECT
 	"m_1".K_1,
-	"d"."Id"
+	"d"."ChildID"
 FROM
 	(
 		SELECT DISTINCT
-			("c_1"."Id" - Mod("c_1"."Id", CAST(@K AS Int))) / CAST(@K AS Int) as K_1
+			("c_1"."ChildID" - Mod("c_1"."ChildID", CAST(@K AS Int))) / CAST(@K AS Int) as K_1
 		FROM
-			"SetChild" "c_1"
+			"Child" "c_1"
 	) "m_1"
-		INNER JOIN "SetChild" "d" ON "d"."ParentId" = "m_1".K_1
+		INNER JOIN "Child" "d" ON "d"."ParentID" = "m_1".K_1
 
 -- Firebird.2.5 Firebird
 DECLARE @K Integer -- Int32
 SET     @K = 20
 
 SELECT DISTINCT
-	("x"."Id" - Mod("x"."Id", "x".K_1)) / "x".K_1,
-	"x"."Kids"
+	("x"."ChildID" - Mod("x"."ChildID", CAST(@K AS Int))) / CAST(@K AS Int)
 FROM
-	(
-		SELECT
-			("c_1"."Id" - Mod("c_1"."Id", CAST(@K AS Int))) / CAST(@K AS Int) as "Kids",
-			"c_1"."Id",
-			CAST(@K AS Int) as K_1
-		FROM
-			"SetChild" "c_1"
-	) "x"
+	"Child" "x"
 
