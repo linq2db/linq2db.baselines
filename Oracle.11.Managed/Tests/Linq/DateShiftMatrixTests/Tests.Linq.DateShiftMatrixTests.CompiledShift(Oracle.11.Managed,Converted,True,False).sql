@@ -23,3 +23,14 @@ FROM
 WHERE
 	r."Id" = 1 AND ROWNUM <= 2
 
+-- Oracle.11.Managed Oracle11
+DECLARE @p IntervalDS -- Object
+SET     @p = 1.03:03:04.2500000
+
+SELECT
+	CAST(r."Converted" AS timestamp(7)) + :p
+FROM
+	"ShiftRow" r
+WHERE
+	r."Id" = 1 AND ROWNUM <= 2
+
