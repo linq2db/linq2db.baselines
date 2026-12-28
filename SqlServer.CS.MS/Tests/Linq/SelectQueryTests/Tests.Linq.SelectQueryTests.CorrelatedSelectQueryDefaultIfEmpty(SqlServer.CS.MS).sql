@@ -1,15 +1,14 @@
 ﻿-- SqlServer.CS.MS SqlServer.2025
 SELECT
 	[c_1].[ChildID],
-	IIF([error].[c1] = 1 OR [error].[c2] = 1, 5, 3),
-	IIF([error].[c1] = 1 OR [error].[c2] = 1, N'bad', NULL)
+	IIF([error].[c1] IS NOT NULL, 5, 3),
+	[error].[c1]
 FROM
 	[Parent] [p]
 		CROSS JOIN [Child] [c_1]
 		OUTER APPLY (
 			SELECT
-				IIF([c_1].[ChildID] <> [p].[ParentID] * 10 + 1, 1, 0) as [c1],
-				IIF([p].[Value1] IS DISTINCT FROM [c_1].[ParentID], 1, 0) as [c2]
+				IIF([c_1].[ChildID] <> [p].[ParentID] * 10 + 1 OR [p].[Value1] IS DISTINCT FROM [c_1].[ParentID], N'bad', NULL) as [c1]
 		) [error]
 WHERE
 	[c_1].[ParentID] = [p].[ParentID]
