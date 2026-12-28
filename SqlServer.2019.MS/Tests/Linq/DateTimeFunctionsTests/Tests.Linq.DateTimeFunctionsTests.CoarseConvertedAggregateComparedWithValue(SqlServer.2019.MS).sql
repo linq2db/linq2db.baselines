@@ -16,7 +16,7 @@ WHERE
 	[r].[Value] = @value
 
 -- SqlServer.2019.MS SqlServer.2019
-DECLARE @value DateTime2
+DECLARE @value DateTime
 SET     @value = DATETIME2FROMPARTS(2026, 6, 1, 9, 0, 0, 0, 7)
 
 SELECT
@@ -34,7 +34,7 @@ FROM
 	) [t1]
 
 -- SqlServer.2019.MS SqlServer.2019
-DECLARE @CoarseValue DateTime2
+DECLARE @CoarseValue DateTime
 SET     @CoarseValue = DATETIME2FROMPARTS(2026, 6, 1, 9, 0, 0, 0, 7)
 
 SELECT
@@ -52,7 +52,7 @@ FROM
 	) [t1]
 
 -- SqlServer.2019.MS SqlServer.2019
-DECLARE @day DateTime2
+DECLARE @day Date
 SET     @day = DATETIME2FROMPARTS(2026, 5, 31, 0, 0, 0, 0, 7)
 
 SELECT
@@ -70,7 +70,7 @@ FROM
 	) [t1]
 
 -- SqlServer.2019.MS SqlServer.2019
-DECLARE @CoarseConvertedDay DateTime2
+DECLARE @CoarseConvertedDay Date
 SET     @CoarseConvertedDay = DATETIME2FROMPARTS(2026, 5, 31, 0, 0, 0, 0, 7)
 
 SELECT
