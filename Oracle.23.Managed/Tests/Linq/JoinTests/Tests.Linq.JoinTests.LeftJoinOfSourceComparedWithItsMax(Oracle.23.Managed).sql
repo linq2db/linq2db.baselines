@@ -2,26 +2,19 @@
 SELECT
 	p."ParentID",
 	CASE
-		WHEN c_2."ParentID" IS NULL THEN NULL
-		ELSE c_2."ChildID"
+		WHEN c_1."ParentID" IS NULL THEN NULL
+		ELSE c_1."ChildID"
 	END
 FROM
 	"Parent" p
-		LEFT JOIN (
-			SELECT /*+ NO_MERGE */
-				(
-					SELECT
-						MAX(x."ChildID")
-					FROM
-						"Child" x
-					WHERE
-						x."ParentID" = c_1."ParentID"
-				) as "Max_1",
-				c_1."ParentID",
-				c_1."ChildID"
+		LEFT JOIN "Child" c_1 ON c_1."ParentID" = p."ParentID" AND c_1."ChildID" = (
+			SELECT
+				MAX(x."ChildID") as "Max_1"
 			FROM
-				"Child" c_1
-		) c_2 ON c_2."ParentID" = p."ParentID" AND c_2."ChildID" = c_2."Max_1"
+				"Child" x
+			WHERE
+				x."ParentID" = c_1."ParentID"
+		)
 
 -- Oracle.23.Managed Oracle.Managed Oracle12
 SELECT
@@ -41,26 +34,19 @@ FROM
 SELECT
 	p."ParentID",
 	CASE
-		WHEN c_2."ParentID" IS NULL THEN NULL
-		ELSE c_2."ChildID"
+		WHEN c_1."ParentID" IS NULL THEN NULL
+		ELSE c_1."ChildID"
 	END
 FROM
 	"Parent" p
-		LEFT JOIN (
-			SELECT /*+ NO_MERGE */
-				(
-					SELECT
-						MAX(x."ChildID")
-					FROM
-						"Child" x
-					WHERE
-						x."ParentID" = c_1."ParentID"
-				) as "max_1",
-				c_1."ParentID",
-				c_1."ChildID"
+		LEFT JOIN "Child" c_1 ON c_1."ParentID" = p."ParentID" AND c_1."ChildID" = (
+			SELECT
+				MAX(x."ChildID") as "max_1"
 			FROM
-				"Child" c_1
-		) c_2 ON c_2."ParentID" = p."ParentID" AND c_2."ChildID" = c_2."max_1"
+				"Child" x
+			WHERE
+				x."ParentID" = c_1."ParentID"
+		)
 
 -- Oracle.23.Managed Oracle.Managed Oracle12
 SELECT
