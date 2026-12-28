@@ -1,6 +1,6 @@
 ﻿-- ClickHouse.MySql ClickHouse
 SELECT
-	toDecimal128(toInt32(toFloat64(toDecimal128('999999999', 10)) % x.Value), 0)
+	toDecimal128(toInt32(toInt128(toDecimal128('999999999', 10)) % x.Value), 10)
 FROM
 	LargeOperandTable x
 WHERE
