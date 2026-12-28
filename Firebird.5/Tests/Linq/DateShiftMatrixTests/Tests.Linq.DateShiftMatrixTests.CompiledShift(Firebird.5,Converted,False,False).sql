@@ -1,20 +1,27 @@
 ﻿-- Firebird.5 Firebird4
 SELECT
-	"t1"."Id",
-	"t1"."Plain",
-	"t1"."Typed",
-	"t1"."Day",
-	"t1"."Converted",
-	"t1"."Start",
-	"t1"."End"
+	"r"."Id",
+	"r"."Plain",
+	"r"."Typed",
+	"r"."Day",
+	"r"."Converted",
+	"r"."Start",
+	"r"."End"
 FROM
-	"ShiftRow" "t1"
+	"ShiftRow" "r"
+WHERE
+	"r"."Id" = 1
 FETCH NEXT 2 ROWS ONLY
 
 -- Firebird.5 Firebird4
+DECLARE @Ticks BigInt -- Int64
+SET     @Ticks = 937842500000
+
 SELECT
-	"r"."Converted"
+	DateAdd(millisecond, CAST(Mod(CAST(@Ticks AS BigInt), 864000000000) / 1000 AS Decimal(18, 1)) / 10, DateAdd(day, CAST(@Ticks AS BigInt) / 864000000000, CAST("r"."Converted" AS TimeStamp)))
 FROM
 	"ShiftRow" "r"
+WHERE
+	"r"."Id" = 1
 FETCH NEXT 2 ROWS ONLY
 

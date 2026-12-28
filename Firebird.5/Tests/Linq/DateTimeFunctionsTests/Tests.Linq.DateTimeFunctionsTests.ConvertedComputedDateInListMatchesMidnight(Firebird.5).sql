@@ -1,5 +1,5 @@
 ﻿-- Firebird.5 Firebird4
-DECLARE @CoarseMidnight Date
+DECLARE @CoarseMidnight TimeStamp -- DateTime
 SET     @CoarseMidnight = TIMESTAMP '2026-06-01 00:00:00.0000'
 
 SELECT

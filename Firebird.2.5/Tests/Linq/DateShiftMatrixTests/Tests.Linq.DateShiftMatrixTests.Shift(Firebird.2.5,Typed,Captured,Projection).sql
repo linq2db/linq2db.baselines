@@ -1,14 +1,16 @@
 ﻿-- Firebird.2.5 Firebird
 SELECT FIRST 2
-	"t1"."Id",
-	"t1"."Plain",
-	"t1"."Typed",
-	"t1"."Day",
-	"t1"."Converted",
-	"t1"."Start",
-	"t1"."End"
+	"r"."Id",
+	"r"."Plain",
+	"r"."Typed",
+	"r"."Day",
+	"r"."Converted",
+	"r"."Start",
+	"r"."End"
 FROM
-	"ShiftRow" "t1"
+	"ShiftRow" "r"
+WHERE
+	"r"."Id" = 1
 
 -- Firebird.2.5 Firebird
 DECLARE @Ticks BigInt -- Int64
@@ -18,4 +20,6 @@ SELECT FIRST 2
 	DateAdd(millisecond, Mod(CAST(@Ticks AS BigInt), 864000000000) / 10000, DateAdd(day, CAST(@Ticks AS BigInt) / 864000000000, CAST("r"."Typed" AS TimeStamp)))
 FROM
 	"ShiftRow" "r"
+WHERE
+	"r"."Id" = 1
 
