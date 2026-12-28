@@ -52,7 +52,7 @@ FROM
 	) [t1]
 
 -- Access.LibRed.Mdb Access.LibRed AccessLibRed
-DECLARE @day  -- Date
+DECLARE @day  -- DateTime
 SET     @day = #2026-05-31#
 
 SELECT
@@ -70,7 +70,7 @@ FROM
 	) [t1]
 
 -- Access.LibRed.Mdb Access.LibRed AccessLibRed
-DECLARE @CoarseConvertedDay  -- Date
+DECLARE @CoarseConvertedDay  -- DateTime
 SET     @CoarseConvertedDay = #2026-05-31#
 
 SELECT
