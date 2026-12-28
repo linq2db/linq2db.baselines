@@ -7,5 +7,5 @@ SELECT
 FROM
 	"AllTypes" x
 WHERE
-	CURRENT_TIMESTAMP > x."datetime2DataType" + :p
+	CURRENT_TIMESTAMP > CAST(x."datetime2DataType" AS timestamp(7)) + :p
 
