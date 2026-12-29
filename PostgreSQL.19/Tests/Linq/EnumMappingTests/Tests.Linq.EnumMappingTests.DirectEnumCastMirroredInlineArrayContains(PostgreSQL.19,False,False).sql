@@ -1,5 +1,5 @@
 ﻿-- PostgreSQL.19 PostgreSQL12
-DECLARE @api Text(1) -- String
+DECLARE @api Char(1) -- String
 SET     @api = 'F'
 
 SELECT

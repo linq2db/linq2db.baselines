@@ -1,22 +1,16 @@
 ﻿-- PostgreSQL.17 PostgreSQL.15 PostgreSQL12
-DECLARE @Gender Char(1) -- String
-SET     @Gender = 'M'
-DECLARE @gender_1 Char(1) -- String
-SET     @gender_1 = 'F'
+DECLARE @gender Char(1) -- String
+SET     @gender = 'M'
 
 SELECT
-	p."FirstName",
-	p."PersonID",
-	p."LastName",
-	p."MiddleName",
-	p."Gender"
+	p."PersonID"
 FROM
 	"Person" p
 WHERE
 	CASE
 		WHEN p."PersonID" > 2 THEN p."Gender"
-		ELSE :Gender
-	END = :gender_1
+		ELSE 'M'
+	END = :gender
 
 -- PostgreSQL.17 PostgreSQL.15 PostgreSQL12
 SELECT
