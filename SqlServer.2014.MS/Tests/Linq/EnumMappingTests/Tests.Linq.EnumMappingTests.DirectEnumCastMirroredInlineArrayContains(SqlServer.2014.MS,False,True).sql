@@ -1,5 +1,5 @@
 ﻿-- SqlServer.2014.MS SqlServer.2014
-DECLARE @api NChar(1) -- StringFixedLength
+DECLARE @api Char(1) -- AnsiStringFixedLength
 SET     @api = N'M'
 
 SELECT
@@ -7,7 +7,7 @@ SELECT
 FROM
 	[Person] [p]
 WHERE
-	@api IN ([p].[Gender], N'M')
+	@api IN ([p].[Gender], 'M')
 
 -- SqlServer.2014.MS SqlServer.2014
 SELECT
