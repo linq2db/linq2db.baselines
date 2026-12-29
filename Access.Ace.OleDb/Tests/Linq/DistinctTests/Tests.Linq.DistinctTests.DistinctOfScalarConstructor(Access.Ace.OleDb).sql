@@ -1,0 +1,13 @@
+﻿-- Access.Ace.OleDb AccessOleDb
+SELECT DISTINCT
+	[c_1].[ChildID]
+FROM
+	[Child] [c_1]
+
+-- Access.Ace.OleDb AccessOleDb
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
+
