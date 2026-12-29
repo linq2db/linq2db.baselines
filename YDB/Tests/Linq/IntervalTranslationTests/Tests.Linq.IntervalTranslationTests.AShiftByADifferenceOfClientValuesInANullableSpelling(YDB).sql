@@ -62,11 +62,11 @@ VALUES
 )
 
 -- YDB Ydb
-DECLARE p Interval -- Object
-SET     p = Interval('PT1H0M0.25S')
+DECLARE Ticks Int64
+SET     Ticks = 36002500000l
 
 SELECT
-	CAST(CAST(r.DueOn AS Timestamp) + $p AS Timestamp) as c1
+	CAST(CAST(r.DueOn AS Timestamp) + DateTime::IntervalFromMicroseconds(Unwrap(CAST($Ticks AS Int64)) / 10l) AS Timestamp) as c1
 FROM
 	OptionalDueRow r
 WHERE
@@ -74,11 +74,11 @@ WHERE
 LIMIT 2
 
 -- YDB Ydb
-DECLARE p Interval -- Object
-SET     p = Interval('PT1H0M0.25S')
+DECLARE Ticks Int64
+SET     Ticks = 36002500000l
 
 SELECT
-	CAST(Unwrap(CAST(r.StartedOn AS Timestamp)) + $p AS Timestamp) as c1
+	Unwrap(CAST(Unwrap(CAST(r.StartedOn AS Timestamp)) + DateTime::IntervalFromMicroseconds(Unwrap(CAST($Ticks AS Int64)) / 10l) AS Timestamp)) as c1
 FROM
 	OptionalDueRow r
 WHERE
@@ -86,11 +86,11 @@ WHERE
 LIMIT 2
 
 -- YDB Ydb
-DECLARE p Interval -- Object
-SET     p = Interval('PT1H0M0.25S')
+DECLARE Ticks Int64
+SET     Ticks = 36002500000l
 
 SELECT
-	CAST(CAST(r.DueOn AS Timestamp) - $p AS Timestamp) as c1
+	CAST(CAST(r.DueOn AS Timestamp) + DateTime::IntervalFromMicroseconds((Unwrap(CAST($Ticks AS Int64)) * -1l) / 10l) AS Timestamp) as c1
 FROM
 	OptionalDueRow r
 WHERE
@@ -98,11 +98,8 @@ WHERE
 LIMIT 2
 
 -- YDB Ydb
-DECLARE p Interval -- Object
-SET     p = NULL
-
 SELECT
-	CAST(Unwrap(CAST(r.StartedOn AS Timestamp)) + $p AS Timestamp) as c1
+	CAST(Unwrap(CAST(r.StartedOn AS Timestamp)) + DateTime::IntervalFromMicroseconds(CAST(NULL AS Int64) / 10l) AS Timestamp) as c1
 FROM
 	OptionalDueRow r
 WHERE
@@ -110,46 +107,46 @@ WHERE
 LIMIT 2
 
 -- YDB Ydb
-DECLARE p Interval -- Object
-SET     p = Interval('PT1H0M0.25S')
+DECLARE Ticks Int64
+SET     Ticks = 36002500000l
 
 SELECT
-	CAST(CAST(r.DueOn AS Timestamp) + $p AS Timestamp) as c1
+	CAST(CAST(r.DueOn AS Timestamp) + DateTime::IntervalFromMicroseconds(Unwrap(CAST($Ticks AS Int64)) / 10l) AS Timestamp) as c1
 FROM
 	OptionalDueRow r
 ORDER BY
 	r.Id
 
 -- YDB Ydb
-DECLARE p Interval -- Object
-SET     p = Interval('PT1H0M0.25S')
+DECLARE Ticks Int64
+SET     Ticks = 36002500000l
 
 SELECT
 	r.Id as Id
 FROM
 	OptionalDueRow r
 WHERE
-	CAST(CAST(r.DueOn AS Timestamp) + $p AS Timestamp) > r.StartedOn + DateTime::IntervalFromHours(Unwrap(CAST(Double('1') AS Int32)))
+	CAST(CAST(r.DueOn AS Timestamp) + DateTime::IntervalFromMicroseconds(Unwrap(CAST($Ticks AS Int64)) / 10l) AS Timestamp) > r.StartedOn + DateTime::IntervalFromHours(Unwrap(CAST(Double('1') AS Int32)))
 ORDER BY
 	r.Id
 
 -- YDB Ydb
-DECLARE p Interval -- Object
-SET     p = Interval('PT1H0M0.25S')
+DECLARE Ticks Int64
+SET     Ticks = 36002500000l
 
 SELECT
 	r.Id as Id
 FROM
 	OptionalDueRow r
 WHERE
-	r.Id = 1 AND CAST(Unwrap(CAST(r.StartedOn AS Timestamp)) + $p AS Timestamp) < r.StartedOn + DateTime::IntervalFromHours(Unwrap(CAST(Double('1') AS Int32)))
+	r.Id = 1 AND Unwrap(CAST(Unwrap(CAST(r.StartedOn AS Timestamp)) + DateTime::IntervalFromMicroseconds(Unwrap(CAST($Ticks AS Int64)) / 10l) AS Timestamp)) < r.StartedOn + DateTime::IntervalFromHours(Unwrap(CAST(Double('1') AS Int32)))
 
 -- YDB Ydb
-DECLARE p Interval -- Object
-SET     p = Interval('PT1H0M0.25S')
+DECLARE Ticks Int64
+SET     Ticks = 36002500000l
 
 SELECT
-	CAST(Unwrap(CAST(r.StartedOn AS Timestamp)) + $p AS Timestamp) as c1
+	Unwrap(CAST(Unwrap(CAST(r.StartedOn AS Timestamp)) + DateTime::IntervalFromMicroseconds(Unwrap(CAST($Ticks AS Int64)) / 10l) AS Timestamp)) as c1
 FROM
 	OptionalDueRow r
 WHERE
@@ -157,11 +154,8 @@ WHERE
 LIMIT 2
 
 -- YDB Ydb
-DECLARE p Interval -- Object
-SET     p = NULL
-
 SELECT
-	CAST(Unwrap(CAST(r.StartedOn AS Timestamp)) + $p AS Timestamp) as c1
+	CAST(Unwrap(CAST(r.StartedOn AS Timestamp)) + DateTime::IntervalFromMicroseconds(CAST(NULL AS Int64) / 10l) AS Timestamp) as c1
 FROM
 	OptionalDueRow r
 WHERE
@@ -169,11 +163,11 @@ WHERE
 LIMIT 2
 
 -- YDB Ydb
-DECLARE p Interval -- Object
-SET     p = Interval('PT2H0M0.25S')
+DECLARE Ticks Int64
+SET     Ticks = 72002500000l
 
 SELECT
-	CAST(Unwrap(CAST(r.StartedOn AS Timestamp)) + $p AS Timestamp) as c1
+	Unwrap(CAST(Unwrap(CAST(r.StartedOn AS Timestamp)) + DateTime::IntervalFromMicroseconds(Unwrap(CAST($Ticks AS Int64)) / 10l) AS Timestamp)) as c1
 FROM
 	OptionalDueRow r
 WHERE

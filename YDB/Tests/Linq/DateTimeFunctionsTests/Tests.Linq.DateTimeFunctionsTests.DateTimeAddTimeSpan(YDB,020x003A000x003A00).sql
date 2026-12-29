@@ -4,35 +4,35 @@ SET     ts = Interval('PT2H')
 
 SELECT
 	t.Id as Id,
-	CAST(Unwrap(CAST(t.DateTime AS Timestamp)) + $ts AS Timestamp) as DateTime,
-	CAST(CAST(t.DateTimeNullable AS Timestamp) + $ts AS Timestamp) as DateTimeNullable,
-	CAST(Unwrap(CAST(t.DateTime2 AS Timestamp)) + $ts AS Timestamp) as DateTime2,
-	CAST(CAST(t.DateTime2Nullable AS Timestamp) + $ts AS Timestamp) as DateTime2Nullable,
-	CAST(Unwrap(CAST(t.DateTime AS Timestamp)) - $ts AS Timestamp) as M_DateTime,
-	CAST(CAST(t.DateTimeNullable AS Timestamp) - $ts AS Timestamp) as M_DateTimeNullable,
-	CAST(Unwrap(CAST(t.DateTime2 AS Timestamp)) - $ts AS Timestamp) as M_DateTime2,
-	CAST(CAST(t.DateTime2Nullable AS Timestamp) - $ts AS Timestamp) as M_DateTime2Nullable,
-	CAST(Unwrap(CAST(t.DateTime AS Timestamp)) + $ts AS Timestamp) as C_DateTime,
-	CAST(CAST(t.DateTimeNullable AS Timestamp) + $ts AS Timestamp) as C_DateTimeNullable,
-	CAST(Unwrap(CAST(t.DateTime2 AS Timestamp)) + $ts AS Timestamp) as C_DateTime2,
-	CAST(CAST(t.DateTime2Nullable AS Timestamp) + $ts AS Timestamp) as C_DateTime2Nullable
+	t.DateTime + $ts as DateTime,
+	t.DateTimeNullable + $ts as DateTimeNullable,
+	t.DateTime2 + $ts as DateTime2,
+	t.DateTime2Nullable + $ts as DateTime2Nullable,
+	t.DateTime - $ts as M_DateTime,
+	t.DateTimeNullable - $ts as M_DateTimeNullable,
+	t.DateTime2 - $ts as M_DateTime2,
+	t.DateTime2Nullable - $ts as M_DateTime2Nullable,
+	t.DateTime + $ts as C_DateTime,
+	t.DateTimeNullable + $ts as C_DateTimeNullable,
+	t.DateTime2 + $ts as C_DateTime2,
+	t.DateTime2Nullable + $ts as C_DateTime2Nullable
 FROM
 	DateTypes t
 UNION ALL
 SELECT
 	t_1.Id as Id,
-	CAST(Unwrap(CAST(t_1.DateTime AS Timestamp)) + $ts AS Timestamp) as DateTime,
-	CAST(CAST(t_1.DateTimeNullable AS Timestamp) + $ts AS Timestamp) as DateTimeNullable,
-	CAST(Unwrap(CAST(t_1.DateTime2 AS Timestamp)) + $ts AS Timestamp) as DateTime2,
-	CAST(CAST(t_1.DateTime2Nullable AS Timestamp) + $ts AS Timestamp) as DateTime2Nullable,
-	CAST(Unwrap(CAST(t_1.DateTime AS Timestamp)) - $ts AS Timestamp) as M_DateTime,
-	CAST(CAST(t_1.DateTimeNullable AS Timestamp) - $ts AS Timestamp) as M_DateTimeNullable,
-	CAST(Unwrap(CAST(t_1.DateTime2 AS Timestamp)) - $ts AS Timestamp) as M_DateTime2,
-	CAST(CAST(t_1.DateTime2Nullable AS Timestamp) - $ts AS Timestamp) as M_DateTime2Nullable,
-	CAST(Unwrap(CAST(t_1.DateTime AS Timestamp)) + $ts AS Timestamp) as C_DateTime,
-	CAST(CAST(t_1.DateTimeNullable AS Timestamp) + $ts AS Timestamp) as C_DateTimeNullable,
-	CAST(Unwrap(CAST(t_1.DateTime2 AS Timestamp)) + $ts AS Timestamp) as C_DateTime2,
-	CAST(CAST(t_1.DateTime2Nullable AS Timestamp) + $ts AS Timestamp) as C_DateTime2Nullable
+	t_1.DateTime + $ts as DateTime,
+	t_1.DateTimeNullable + $ts as DateTimeNullable,
+	t_1.DateTime2 + $ts as DateTime2,
+	t_1.DateTime2Nullable + $ts as DateTime2Nullable,
+	t_1.DateTime - $ts as M_DateTime,
+	t_1.DateTimeNullable - $ts as M_DateTimeNullable,
+	t_1.DateTime2 - $ts as M_DateTime2,
+	t_1.DateTime2Nullable - $ts as M_DateTime2Nullable,
+	t_1.DateTime + $ts as C_DateTime,
+	t_1.DateTimeNullable + $ts as C_DateTimeNullable,
+	t_1.DateTime2 + $ts as C_DateTime2,
+	t_1.DateTime2Nullable + $ts as C_DateTime2Nullable
 FROM
 	DateTypes t_1
 
