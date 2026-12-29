@@ -1,21 +1,15 @@
 ﻿-- SapHana.Odbc SapHanaOdbc
-DECLARE @Gender Char(1) -- AnsiStringFixedLength
-SET     @Gender = 'M'
 DECLARE @gender Char(1) -- AnsiStringFixedLength
-SET     @gender = 'F'
+SET     @gender = 'M'
 
 SELECT
-	"p"."FirstName",
-	"p"."PersonID",
-	"p"."LastName",
-	"p"."MiddleName",
-	"p"."Gender"
+	"p"."PersonID"
 FROM
 	"Person" "p"
 WHERE
 	CASE
 		WHEN "p"."PersonID" > 2 THEN "p"."Gender"
-		ELSE ?
+		ELSE 'M'
 	END = ?
 
 -- SapHana.Odbc SapHanaOdbc

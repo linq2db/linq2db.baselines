@@ -1,5 +1,5 @@
 ﻿-- SapHana.Native SapHana
-DECLARE @api NVarChar(1) -- StringFixedLength
+DECLARE @api VarChar(1) -- AnsiStringFixedLength
 SET     @api = 'F'
 
 SELECT

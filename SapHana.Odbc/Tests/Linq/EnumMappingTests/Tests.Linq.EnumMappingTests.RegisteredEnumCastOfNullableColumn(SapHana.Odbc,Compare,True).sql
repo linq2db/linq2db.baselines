@@ -5,7 +5,7 @@ SET     @api = 'F'
 SELECT
 	"r"."Id"
 FROM
-	"NullableGenderRow" "r"
+	"NullableGenderCastRow" "r"
 WHERE
 	"r"."Gender" = ?
 
@@ -14,5 +14,5 @@ SELECT
 	"t1"."Id",
 	"t1"."Gender"
 FROM
-	"NullableGenderRow" "t1"
+	"NullableGenderCastRow" "t1"
 
