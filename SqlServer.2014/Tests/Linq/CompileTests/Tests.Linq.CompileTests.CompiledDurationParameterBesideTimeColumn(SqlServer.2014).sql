@@ -1,0 +1,7 @@
+﻿-- SqlServer.2014
+SELECT
+	[r].[Id],
+	[r].[Time]
+FROM
+	[TimeRow] [r]
+
