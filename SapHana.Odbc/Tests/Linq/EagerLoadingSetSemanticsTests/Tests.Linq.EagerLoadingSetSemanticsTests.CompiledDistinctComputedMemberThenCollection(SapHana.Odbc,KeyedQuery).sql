@@ -3,58 +3,38 @@ DECLARE @K Int -- Int32
 SET     @K = 10
 DECLARE @K Int -- Int32
 SET     @K = 10
-DECLARE @K Int -- Int32
-SET     @K = 10
 
 SELECT DISTINCT
-	("x"."Id" - MOD("x"."Id", "x"."K_1")) / "x"."K_1",
-	"x"."Kids"
+	("x"."ChildID" - MOD("x"."ChildID", ?)) / ?
 FROM
-	(
-		SELECT
-			("c_1"."Id" - MOD("c_1"."Id", ?)) / ? as "Kids",
-			"c_1"."Id",
-			? as "K_1"
-		FROM
-			"SetChild" "c_1"
-	) "x"
+	"Child" "x"
 
 -- SapHana.Odbc SapHanaOdbc
 SELECT
-	"c_1"."ParentId",
-	"c_1"."Id"
+	"c_1"."ParentID",
+	"c_1"."ChildID"
 FROM
-	"SetChild" "c_1"
+	"Child" "c_1"
 WHERE
-	"c_1"."ParentId" IN (1, 2, 3, 4)
+	"c_1"."ParentID" IN (1, 2, 3, 4, 6, 7)
 
 -- SapHana.Odbc SapHanaOdbc
-DECLARE @K Int -- Int32
-SET     @K = 20
 DECLARE @K Int -- Int32
 SET     @K = 20
 DECLARE @K Int -- Int32
 SET     @K = 20
 
 SELECT DISTINCT
-	("x"."Id" - MOD("x"."Id", "x"."K_1")) / "x"."K_1",
-	"x"."Kids"
+	("x"."ChildID" - MOD("x"."ChildID", ?)) / ?
 FROM
-	(
-		SELECT
-			("c_1"."Id" - MOD("c_1"."Id", ?)) / ? as "Kids",
-			"c_1"."Id",
-			? as "K_1"
-		FROM
-			"SetChild" "c_1"
-	) "x"
+	"Child" "x"
 
 -- SapHana.Odbc SapHanaOdbc
 SELECT
-	"c_1"."ParentId",
-	"c_1"."Id"
+	"c_1"."ParentID",
+	"c_1"."ChildID"
 FROM
-	"SetChild" "c_1"
+	"Child" "c_1"
 WHERE
-	"c_1"."ParentId" IN (0, 1, 2)
+	"c_1"."ParentID" IN (0, 1, 2, 3)
 

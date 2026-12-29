@@ -1,14 +1,28 @@
 ﻿-- SapHana.Odbc SapHanaOdbc
 SELECT
-	"p"."Id",
+	"p"."ParentID",
 	(
 		SELECT DISTINCT
-			("x"."Id" - MOD("x"."Id", 10)) / 10
+			("x"."ChildID" - MOD("x"."ChildID", 10)) / 10
 		FROM
-			"SetChild" "x"
+			"Child" "x"
 		WHERE
-			("x"."Id" - MOD("x"."Id", 10)) / 10 = "p"."Id"
+			("x"."ChildID" - MOD("x"."ChildID", 10)) / 10 = "p"."ParentID"
 	)
 FROM
-	"SetParent" "p"
+	"Parent" "p"
+
+-- SapHana.Odbc SapHanaOdbc
+SELECT
+	"t1"."ParentID",
+	"t1"."Value1"
+FROM
+	"Parent" "t1"
+
+-- SapHana.Odbc SapHanaOdbc
+SELECT
+	"t1"."ParentID",
+	"t1"."ChildID"
+FROM
+	"Child" "t1"
 

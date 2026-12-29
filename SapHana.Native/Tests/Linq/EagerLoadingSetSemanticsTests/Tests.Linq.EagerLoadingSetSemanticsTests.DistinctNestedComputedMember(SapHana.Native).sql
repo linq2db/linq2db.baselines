@@ -1,6 +1,13 @@
 ﻿-- SapHana.Native SapHana
 SELECT DISTINCT
-	("x"."Id" - MOD("x"."Id", 10)) / 10
+	("x"."ChildID" - MOD("x"."ChildID", 10)) / 10
 FROM
-	"SetChild" "x"
+	"Child" "x"
+
+-- SapHana.Native SapHana
+SELECT
+	"t1"."ParentID",
+	"t1"."ChildID"
+FROM
+	"Child" "t1"
 
