@@ -7,7 +7,6 @@ FROM
 		SELECT DISTINCT
 			g_1.ParentID as ParentID,
 			g_1.ChildID as ChildID,
-			a_Parent.ParentID as ParentID_1,
 			a_Parent.Value1 as Value1
 		FROM
 			Child g_1

@@ -10,7 +10,7 @@ FROM
 				(
 					SELECT DISTINCT
 						a_Children.ParentID as ParentID,
-						ROW_NUMBER() OVER (PARTITION BY a_Children.ParentID ORDER BY a_Children.ParentID) as rn
+						DENSE_RANK() OVER (PARTITION BY a_Children.ParentID ORDER BY a_Children.ParentID) as rn
 					FROM
 						Child a_Children
 				) t1
