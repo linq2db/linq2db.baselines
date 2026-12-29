@@ -1,0 +1,36 @@
+﻿-- Oracle.11.Managed Oracle11
+DECLARE @nullable Char(1) -- AnsiStringFixedLength
+SET     @nullable = 'F'
+
+SELECT
+	p."Id"
+FROM
+	"NullableGenderCastRow" p
+WHERE
+	p."Gender" = :nullable
+
+-- Oracle.11.Managed Oracle11
+SELECT
+	t1."Id",
+	t1."Gender"
+FROM
+	"NullableGenderCastRow" t1
+
+-- Oracle.11.Managed Oracle11
+DECLARE @nullable Char(1) -- AnsiStringFixedLength
+SET     @nullable = 'M'
+
+SELECT
+	p."Id"
+FROM
+	"NullableGenderCastRow" p
+WHERE
+	p."Gender" = :nullable
+
+-- Oracle.11.Managed Oracle11
+SELECT
+	t1."Id",
+	t1."Gender"
+FROM
+	"NullableGenderCastRow" t1
+
