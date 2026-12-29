@@ -5,7 +5,7 @@ SET     Ids0_1 = 'F'u
 SELECT
 	r.Id as Id
 FROM
-	NullableGenderRow r
+	NullableGenderCastRow r
 WHERE
 	(r.Gender IN ($Ids0_1) OR r.Gender IS NULL)
 
@@ -14,5 +14,5 @@ SELECT
 	t1.Id as Id,
 	t1.Gender as Gender
 FROM
-	NullableGenderRow t1
+	NullableGenderCastRow t1
 

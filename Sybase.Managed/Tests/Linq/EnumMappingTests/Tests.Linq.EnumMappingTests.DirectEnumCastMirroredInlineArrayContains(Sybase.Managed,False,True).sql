@@ -1,5 +1,5 @@
 ﻿-- Sybase.Managed Sybase
-DECLARE @api UniChar(1) -- StringFixedLength
+DECLARE @api Char(1) -- AnsiStringFixedLength
 SET     @api = 'M'
 
 SELECT

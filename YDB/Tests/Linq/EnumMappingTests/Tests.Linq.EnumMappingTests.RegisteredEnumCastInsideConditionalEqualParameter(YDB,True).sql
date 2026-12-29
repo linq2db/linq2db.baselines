@@ -1,25 +1,18 @@
 ﻿-- YDB Ydb
 DECLARE gender Text(1) -- AnsiStringFixedLength
-SET     gender = 'F'u
+SET     gender = 'M'u
 
 SELECT
-	p.FirstName as FirstName,
-	p.PersonID as PersonID,
-	p.LastName as LastName,
-	p.MiddleName as MiddleName,
-	p.Gender as Gender
+	r.Id as Id
 FROM
-	Person p
+	NullableGenderCastRow r
 WHERE
-	p.Gender = $gender
+	Coalesce(r.Gender, 'M'u) = $gender
 
 -- YDB Ydb
 SELECT
-	t1.FirstName as FirstName,
-	t1.PersonID as PersonID,
-	t1.LastName as LastName,
-	t1.MiddleName as MiddleName,
+	t1.Id as Id,
 	t1.Gender as Gender
 FROM
-	Person t1
+	NullableGenderCastRow t1
 

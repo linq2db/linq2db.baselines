@@ -1,5 +1,5 @@
 ﻿-- YDB Ydb
-DECLARE api Text(1) -- StringFixedLength
+DECLARE api Text(1) -- AnsiStringFixedLength
 SET     api = 'F'u
 
 SELECT
