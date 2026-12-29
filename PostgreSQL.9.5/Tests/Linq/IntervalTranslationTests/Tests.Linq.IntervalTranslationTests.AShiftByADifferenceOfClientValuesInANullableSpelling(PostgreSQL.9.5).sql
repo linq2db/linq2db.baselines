@@ -62,11 +62,11 @@ VALUES
 )
 
 -- PostgreSQL.9.5 PostgreSQL
-DECLARE @p Interval -- Object
-SET     @p = 01:00:00.2500000
+DECLARE @Ticks Bigint -- Int64
+SET     @Ticks = 36002500000
 
 SELECT
-	r."DueOn" + :p
+	r."DueOn" + (:Ticks::BigInt / 10) * Interval '1 microsecond'
 FROM
 	"OptionalDueRow" r
 WHERE
@@ -74,11 +74,11 @@ WHERE
 LIMIT 2
 
 -- PostgreSQL.9.5 PostgreSQL
-DECLARE @p Interval -- Object
-SET     @p = 01:00:00.2500000
+DECLARE @Ticks Bigint -- Int64
+SET     @Ticks = 36002500000
 
 SELECT
-	r."StartedOn" + :p
+	r."StartedOn" + (:Ticks::BigInt / 10) * Interval '1 microsecond'
 FROM
 	"OptionalDueRow" r
 WHERE
@@ -86,11 +86,11 @@ WHERE
 LIMIT 2
 
 -- PostgreSQL.9.5 PostgreSQL
-DECLARE @p Interval -- Object
-SET     @p = 01:00:00.2500000
+DECLARE @Ticks Bigint -- Int64
+SET     @Ticks = 36002500000
 
 SELECT
-	r."DueOn" - :p
+	r."DueOn" - (:Ticks::BigInt / 10) * Interval '1 microsecond'
 FROM
 	"OptionalDueRow" r
 WHERE
@@ -98,11 +98,8 @@ WHERE
 LIMIT 2
 
 -- PostgreSQL.9.5 PostgreSQL
-DECLARE @p Interval -- Object
-SET     @p = NULL
-
 SELECT
-	r."StartedOn" + :p
+	r."StartedOn" + (NULL::BigInt / 10) * Interval '1 microsecond'
 FROM
 	"OptionalDueRow" r
 WHERE
@@ -110,46 +107,46 @@ WHERE
 LIMIT 2
 
 -- PostgreSQL.9.5 PostgreSQL
-DECLARE @p Interval -- Object
-SET     @p = 01:00:00.2500000
+DECLARE @Ticks Bigint -- Int64
+SET     @Ticks = 36002500000
 
 SELECT
-	r."DueOn" + :p
+	r."DueOn" + (:Ticks::BigInt / 10) * Interval '1 microsecond'
 FROM
 	"OptionalDueRow" r
 ORDER BY
 	r."Id"
 
 -- PostgreSQL.9.5 PostgreSQL
-DECLARE @p Interval -- Object
-SET     @p = 01:00:00.2500000
+DECLARE @Ticks Bigint -- Int64
+SET     @Ticks = 36002500000
 
 SELECT
 	r."Id"
 FROM
 	"OptionalDueRow" r
 WHERE
-	r."DueOn" + :p > r."StartedOn" + 1 * Interval '1 Hour'
+	r."DueOn" + (:Ticks::BigInt / 10) * Interval '1 microsecond' > r."StartedOn" + 1 * Interval '1 Hour'
 ORDER BY
 	r."Id"
 
 -- PostgreSQL.9.5 PostgreSQL
-DECLARE @p Interval -- Object
-SET     @p = 01:00:00.2500000
+DECLARE @Ticks Bigint -- Int64
+SET     @Ticks = 36002500000
 
 SELECT
 	r."Id"
 FROM
 	"OptionalDueRow" r
 WHERE
-	r."Id" = 1 AND r."StartedOn" + :p < r."StartedOn" + 1 * Interval '1 Hour'
+	r."Id" = 1 AND r."StartedOn" + (:Ticks::BigInt / 10) * Interval '1 microsecond' < r."StartedOn" + 1 * Interval '1 Hour'
 
 -- PostgreSQL.9.5 PostgreSQL
-DECLARE @p Interval -- Object
-SET     @p = 01:00:00.2500000
+DECLARE @Ticks Bigint -- Int64
+SET     @Ticks = 36002500000
 
 SELECT
-	r."StartedOn" + :p
+	r."StartedOn" + (:Ticks::BigInt / 10) * Interval '1 microsecond'
 FROM
 	"OptionalDueRow" r
 WHERE
@@ -157,11 +154,8 @@ WHERE
 LIMIT 2
 
 -- PostgreSQL.9.5 PostgreSQL
-DECLARE @p Interval -- Object
-SET     @p = NULL
-
 SELECT
-	r."StartedOn" + :p
+	r."StartedOn" + (NULL::BigInt / 10) * Interval '1 microsecond'
 FROM
 	"OptionalDueRow" r
 WHERE
@@ -169,11 +163,11 @@ WHERE
 LIMIT 2
 
 -- PostgreSQL.9.5 PostgreSQL
-DECLARE @p Interval -- Object
-SET     @p = 02:00:00.2500000
+DECLARE @Ticks Bigint -- Int64
+SET     @Ticks = 72002500000
 
 SELECT
-	r."StartedOn" + :p
+	r."StartedOn" + (:Ticks::BigInt / 10) * Interval '1 microsecond'
 FROM
 	"OptionalDueRow" r
 WHERE

@@ -20,44 +20,44 @@ VALUES
 )
 
 -- PostgreSQL.9.2 PostgreSQL
-DECLARE @p Interval -- Object
-SET     @p = 01:00:00.2500000
+DECLARE @Ticks Bigint -- Int64
+SET     @Ticks = 36002500000
 
 SELECT
-	r."StartedOn" + :p
+	r."StartedOn" + (:Ticks::BigInt / 10) * Interval '1 microsecond'
 FROM
 	"EventRow" r
 LIMIT 2
 
 -- PostgreSQL.9.2 PostgreSQL
-DECLARE @p Interval -- Object
-SET     @p = 01:00:00.2500000
+DECLARE @Ticks Bigint -- Int64
+SET     @Ticks = 36002500000
 
 SELECT
-	r."FinishedOn" - :p
+	r."FinishedOn" - (:Ticks::BigInt / 10) * Interval '1 microsecond'
 FROM
 	"EventRow" r
 LIMIT 2
 
 -- PostgreSQL.9.2 PostgreSQL
-DECLARE @p Interval -- Object
-SET     @p = 01:00:00.2500000
+DECLARE @Ticks Bigint -- Int64
+SET     @Ticks = 36002500000
 
 SELECT
 	r."Id"
 FROM
 	"EventRow" r
 WHERE
-	r."StartedOn" + :p < r."FinishedOn"
+	r."StartedOn" + (:Ticks::BigInt / 10) * Interval '1 microsecond' < r."FinishedOn"
 
 -- PostgreSQL.9.2 PostgreSQL
-DECLARE @p Interval -- Object
-SET     @p = 01:00:00.2500000
+DECLARE @Ticks Bigint -- Int64
+SET     @Ticks = 36002500000
 
 SELECT
 	r."Id"
 FROM
 	"EventRow" r
 WHERE
-	r."FinishedOn" - :p > r."StartedOn" + 1 * Interval '1 Hour'
+	r."FinishedOn" - (:Ticks::BigInt / 10) * Interval '1 microsecond' > r."StartedOn" + 1 * Interval '1 Hour'
 
