@@ -1,0 +1,51 @@
+﻿-- DB2 DB2.LUW DB2LUW
+SELECT
+	"m_1".F,
+	"d"."ParentID"
+FROM
+	(
+		SELECT DISTINCT
+			(
+				SELECT
+					"p"."Value1"
+				FROM
+					"Parent" "p"
+				WHERE
+					"p"."ParentID" = "c_1"."ParentID"
+				FETCH NEXT 1 ROWS ONLY
+			) as F
+		FROM
+			"Child" "c_1"
+	) "m_1"
+		INNER JOIN "Parent" "d" ON "d"."Value1" = "m_1".F OR "d"."Value1" IS NULL AND "m_1".F IS NULL
+ORDER BY
+	"d"."ParentID"
+
+-- DB2 DB2.LUW DB2LUW
+SELECT DISTINCT
+	(
+		SELECT
+			"p"."Value1"
+		FROM
+			"Parent" "p"
+		WHERE
+			"p"."ParentID" = "x"."ParentID"
+		FETCH NEXT 1 ROWS ONLY
+	)
+FROM
+	"Child" "x"
+
+-- DB2 DB2.LUW DB2LUW
+SELECT
+	"t1"."ParentID",
+	"t1"."ChildID"
+FROM
+	"Child" "t1"
+
+-- DB2 DB2.LUW DB2LUW
+SELECT
+	"t1"."ParentID",
+	"t1"."Value1"
+FROM
+	"Parent" "t1"
+

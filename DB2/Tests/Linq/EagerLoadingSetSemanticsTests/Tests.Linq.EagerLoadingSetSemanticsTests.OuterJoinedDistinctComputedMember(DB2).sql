@@ -1,13 +1,27 @@
 ﻿-- DB2 DB2.LUW DB2LUW
 SELECT
-	"p"."Id",
+	"p"."ParentID",
 	"x_1".K_1
 FROM
-	"SetParent" "p"
+	"Parent" "p"
 		LEFT JOIN (
 			SELECT DISTINCT
-				("x"."Id" - Mod("x"."Id", 10)) / 10 as K_1
+				("x"."ChildID" - Mod("x"."ChildID", 10)) / 10 as K_1
 			FROM
-				"SetChild" "x"
-		) "x_1" ON "x_1".K_1 = "p"."Id"
+				"Child" "x"
+		) "x_1" ON "x_1".K_1 = "p"."ParentID"
+
+-- DB2 DB2.LUW DB2LUW
+SELECT
+	"t1"."ParentID",
+	"t1"."Value1"
+FROM
+	"Parent" "t1"
+
+-- DB2 DB2.LUW DB2LUW
+SELECT
+	"t1"."ParentID",
+	"t1"."ChildID"
+FROM
+	"Child" "t1"
 

@@ -7,19 +7,28 @@ SELECT FIRST @take
 FROM
 	(
 		SELECT DISTINCT
-			(x.Id - Mod(x.Id, 10)) / 10 as K_1
+			(x.ChildID - Mod(x.ChildID, 10)) / 10 as K_1
 		FROM
-			SetChild x
+			Child x
 	) x_1
 ORDER BY
 	x_1.K_1
 
 -- Informix.DB2 Informix
 SELECT
-	c_1.ParentId,
-	c_1.Id
+	c_1.ParentID,
+	c_1.ChildID
 FROM
-	SetChild c_1
+	Child c_1
 WHERE
-	c_1.ParentId IN (1, 2, 3)
+	c_1.ParentID IN (1, 2, 3)
+ORDER BY
+	c_1.ChildID
+
+-- Informix.DB2 Informix
+SELECT
+	t1.ParentID,
+	t1.ChildID
+FROM
+	Child t1
 

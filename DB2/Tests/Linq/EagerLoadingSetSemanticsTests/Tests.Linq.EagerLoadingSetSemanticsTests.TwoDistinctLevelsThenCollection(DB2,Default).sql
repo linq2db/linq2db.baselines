@@ -1,7 +1,7 @@
 ﻿-- DB2 DB2.LUW DB2LUW
 SELECT
 	"m_1".K2,
-	"d"."Id"
+	"d"."ChildID"
 FROM
 	(
 		SELECT DISTINCT
@@ -9,13 +9,15 @@ FROM
 		FROM
 			(
 				SELECT DISTINCT
-					("x"."Id" - Mod("x"."Id", 10)) / 10 as K_1,
-					Mod("x"."Id", 2) as M_1
+					("x"."ChildID" - Mod("x"."ChildID", 10)) / 10 as K_1,
+					Mod("x"."ChildID", 2) as M_1
 				FROM
-					"SetChild" "x"
+					"Child" "x"
 			) "t1"
 	) "m_1"
-		INNER JOIN "SetChild" "d" ON ("d"."ParentId" - Mod("d"."ParentId", 2)) / 2 = "m_1".K2
+		INNER JOIN "Child" "d" ON ("d"."ParentID" - Mod("d"."ParentID", 2)) / 2 = "m_1".K2
+ORDER BY
+	"d"."ChildID"
 
 -- DB2 DB2.LUW DB2LUW
 SELECT DISTINCT
@@ -23,9 +25,16 @@ SELECT DISTINCT
 FROM
 	(
 		SELECT DISTINCT
-			("x"."Id" - Mod("x"."Id", 10)) / 10 as K_1,
-			Mod("x"."Id", 2) as M_1
+			("x"."ChildID" - Mod("x"."ChildID", 10)) / 10 as K_1,
+			Mod("x"."ChildID", 2) as M_1
 		FROM
-			"SetChild" "x"
+			"Child" "x"
 	) "x_1"
+
+-- DB2 DB2.LUW DB2LUW
+SELECT
+	"t1"."ParentID",
+	"t1"."ChildID"
+FROM
+	"Child" "t1"
 

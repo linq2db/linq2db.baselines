@@ -1,7 +1,7 @@
 ﻿-- Informix.DB2 Informix
 SELECT
 	m_1.K_1,
-	d.Id
+	d.ChildID
 FROM
 	(
 		SELECT DISTINCT
@@ -9,26 +9,35 @@ FROM
 		FROM
 			(
 				SELECT
-					(c_1.Id - Mod(c_1.Id, 10)) / 10 as K_1
+					(c_1.ChildID - Mod(c_1.ChildID, 10)) / 10 as K_1
 				FROM
-					SetChild c_1
+					Child c_1
 				UNION
 				SELECT
-					c_2.ParentId as K_1
+					c_2.ParentID as K_1
 				FROM
-					SetChild c_2
+					Child c_2
 			) t1
 	) m_1
-		INNER JOIN SetChild d ON d.ParentId = m_1.K_1
+		INNER JOIN Child d ON d.ParentID = m_1.K_1
+ORDER BY
+	d.ChildID
 
 -- Informix.DB2 Informix
 SELECT
-	(x.Id - Mod(x.Id, 10)) / 10
+	(x.ChildID - Mod(x.ChildID, 10)) / 10
 FROM
-	SetChild x
+	Child x
 UNION
 SELECT
-	c_1.ParentId
+	c_1.ParentID
 FROM
-	SetChild c_1
+	Child c_1
+
+-- Informix.DB2 Informix
+SELECT
+	t1.ParentID,
+	t1.ChildID
+FROM
+	Child t1
 
