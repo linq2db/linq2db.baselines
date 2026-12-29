@@ -1,19 +1,13 @@
 ﻿-- SqlServer.2016
-DECLARE @Gender Char(1) -- AnsiStringFixedLength
-SET     @Gender = N'M'
-DECLARE @gender_1 Char(1) -- AnsiStringFixedLength
-SET     @gender_1 = N'F'
+DECLARE @gender Char(1) -- AnsiStringFixedLength
+SET     @gender = N'M'
 
 SELECT
-	[p].[FirstName],
-	[p].[PersonID],
-	[p].[LastName],
-	[p].[MiddleName],
-	[p].[Gender]
+	[p].[PersonID]
 FROM
 	[Person] [p]
 WHERE
-	IIF([p].[PersonID] > 2, [p].[Gender], @Gender) = @gender_1
+	IIF([p].[PersonID] > 2, [p].[Gender], 'M') = @gender
 
 -- SqlServer.2016
 SELECT
