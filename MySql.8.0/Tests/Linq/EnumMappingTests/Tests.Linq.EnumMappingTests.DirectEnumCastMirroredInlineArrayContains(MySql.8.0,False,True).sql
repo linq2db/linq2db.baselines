@@ -1,5 +1,5 @@
 ﻿-- MySql.8.0 MySql.8.0.MySql.Data MySql80
-DECLARE @api String(1) -- StringFixedLength
+DECLARE @api String(1) -- AnsiStringFixedLength
 SET     @api = 'M'
 
 SELECT

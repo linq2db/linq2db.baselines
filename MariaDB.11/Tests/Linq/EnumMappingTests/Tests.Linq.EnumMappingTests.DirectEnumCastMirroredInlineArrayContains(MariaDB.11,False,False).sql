@@ -1,5 +1,5 @@
 ﻿-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
-DECLARE @api String(1) -- StringFixedLength
+DECLARE @api String(1) -- AnsiStringFixedLength
 SET     @api = 'F'
 
 SELECT
