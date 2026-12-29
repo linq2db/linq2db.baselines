@@ -4,23 +4,23 @@ SET     $ts = INTERVAL '1 days 00:00:00'
 
 SELECT
 	t.Id,
-	CAST(t.DateTimeOffset AS TIMESTAMPTZ) + CAST($ts AS INTERVAL),
-	CAST(t.DateTimeOffsetNullable AS TIMESTAMPTZ) + CAST($ts AS INTERVAL),
-	CAST(t.DateTimeOffset AS TIMESTAMPTZ) - CAST($ts AS INTERVAL),
-	CAST(t.DateTimeOffsetNullable AS TIMESTAMPTZ) - CAST($ts AS INTERVAL),
-	CAST(t.DateTimeOffset AS TIMESTAMPTZ) + CAST($ts AS INTERVAL),
-	CAST(t.DateTimeOffsetNullable AS TIMESTAMPTZ) + CAST($ts AS INTERVAL)
+	t.DateTimeOffset + CAST($ts AS INTERVAL),
+	t.DateTimeOffsetNullable + CAST($ts AS INTERVAL),
+	t.DateTimeOffset - CAST($ts AS INTERVAL),
+	t.DateTimeOffsetNullable - CAST($ts AS INTERVAL),
+	t.DateTimeOffset + CAST($ts AS INTERVAL),
+	t.DateTimeOffsetNullable + CAST($ts AS INTERVAL)
 FROM
 	DateTypesOffset t
 UNION ALL
 SELECT
 	t_1.Id,
-	CAST(t_1.DateTimeOffset AS TIMESTAMPTZ) + CAST($ts AS INTERVAL),
-	CAST(t_1.DateTimeOffsetNullable AS TIMESTAMPTZ) + CAST($ts AS INTERVAL),
-	CAST(t_1.DateTimeOffset AS TIMESTAMPTZ) - CAST($ts AS INTERVAL),
-	CAST(t_1.DateTimeOffsetNullable AS TIMESTAMPTZ) - CAST($ts AS INTERVAL),
-	CAST(t_1.DateTimeOffset AS TIMESTAMPTZ) + CAST($ts AS INTERVAL),
-	CAST(t_1.DateTimeOffsetNullable AS TIMESTAMPTZ) + CAST($ts AS INTERVAL)
+	t_1.DateTimeOffset + CAST($ts AS INTERVAL),
+	t_1.DateTimeOffsetNullable + CAST($ts AS INTERVAL),
+	t_1.DateTimeOffset - CAST($ts AS INTERVAL),
+	t_1.DateTimeOffsetNullable - CAST($ts AS INTERVAL),
+	t_1.DateTimeOffset + CAST($ts AS INTERVAL),
+	t_1.DateTimeOffsetNullable + CAST($ts AS INTERVAL)
 FROM
 	DateTypesOffset t_1
 

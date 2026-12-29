@@ -62,11 +62,11 @@ VALUES
 )
 
 -- DuckDB
-DECLARE $p  -- Object
-SET     $p = '01:00:00.250000'::INTERVAL
+DECLARE $Ticks BIGINT -- Int64
+SET     $Ticks = 36002500000
 
 SELECT
-	CAST(r.DueOn AS TIMESTAMP_NS) + CAST($p AS INTERVAL)
+	CAST(r.DueOn AS TIMESTAMP_NS) + To_Microseconds(CAST($Ticks AS BIGINT) // 10)
 FROM
 	OptionalDueRow r
 WHERE
@@ -74,11 +74,11 @@ WHERE
 LIMIT 2
 
 -- DuckDB
-DECLARE $p  -- Object
-SET     $p = '01:00:00.250000'::INTERVAL
+DECLARE $Ticks BIGINT -- Int64
+SET     $Ticks = 36002500000
 
 SELECT
-	CAST(r.StartedOn AS TIMESTAMP_NS) + CAST($p AS INTERVAL)
+	CAST(r.StartedOn AS TIMESTAMP_NS) + To_Microseconds(CAST($Ticks AS BIGINT) // 10)
 FROM
 	OptionalDueRow r
 WHERE
@@ -86,11 +86,11 @@ WHERE
 LIMIT 2
 
 -- DuckDB
-DECLARE $p  -- Object
-SET     $p = '01:00:00.250000'::INTERVAL
+DECLARE $Ticks BIGINT -- Int64
+SET     $Ticks = 36002500000
 
 SELECT
-	CAST(r.DueOn AS TIMESTAMP_NS) - CAST($p AS INTERVAL)
+	CAST(r.DueOn AS TIMESTAMP_NS) - To_Microseconds(CAST($Ticks AS BIGINT) // 10)
 FROM
 	OptionalDueRow r
 WHERE
@@ -98,11 +98,8 @@ WHERE
 LIMIT 2
 
 -- DuckDB
-DECLARE $p NVarChar -- String
-SET     $p = NULL
-
 SELECT
-	CAST(r.StartedOn AS TIMESTAMP_NS) + CAST($p AS INTERVAL)
+	CAST(r.StartedOn AS TIMESTAMP_NS) + To_Microseconds(CAST(NULL AS BIGINT) // 10)
 FROM
 	OptionalDueRow r
 WHERE
@@ -110,46 +107,46 @@ WHERE
 LIMIT 2
 
 -- DuckDB
-DECLARE $p  -- Object
-SET     $p = '01:00:00.250000'::INTERVAL
+DECLARE $Ticks BIGINT -- Int64
+SET     $Ticks = 36002500000
 
 SELECT
-	CAST(r.DueOn AS TIMESTAMP_NS) + CAST($p AS INTERVAL)
+	CAST(r.DueOn AS TIMESTAMP_NS) + To_Microseconds(CAST($Ticks AS BIGINT) // 10)
 FROM
 	OptionalDueRow r
 ORDER BY
 	r.Id
 
 -- DuckDB
-DECLARE $p  -- Object
-SET     $p = '01:00:00.250000'::INTERVAL
+DECLARE $Ticks BIGINT -- Int64
+SET     $Ticks = 36002500000
 
 SELECT
 	r.Id
 FROM
 	OptionalDueRow r
 WHERE
-	CAST(r.DueOn AS TIMESTAMP_NS) + CAST($p AS INTERVAL) > r.StartedOn + 1 * Interval '1 Hour'
+	CAST(r.DueOn AS TIMESTAMP_NS) + To_Microseconds(CAST($Ticks AS BIGINT) // 10) > r.StartedOn + 1 * Interval '1 Hour'
 ORDER BY
 	r.Id
 
 -- DuckDB
-DECLARE $p  -- Object
-SET     $p = '01:00:00.250000'::INTERVAL
+DECLARE $Ticks BIGINT -- Int64
+SET     $Ticks = 36002500000
 
 SELECT
 	r.Id
 FROM
 	OptionalDueRow r
 WHERE
-	r.Id = 1 AND CAST(r.StartedOn AS TIMESTAMP_NS) + CAST($p AS INTERVAL) < r.StartedOn + 1 * Interval '1 Hour'
+	r.Id = 1 AND CAST(r.StartedOn AS TIMESTAMP_NS) + To_Microseconds(CAST($Ticks AS BIGINT) // 10) < r.StartedOn + 1 * Interval '1 Hour'
 
 -- DuckDB
-DECLARE $p  -- Object
-SET     $p = '01:00:00.250000'::INTERVAL
+DECLARE $Ticks BIGINT -- Int64
+SET     $Ticks = 36002500000
 
 SELECT
-	CAST(r.StartedOn AS TIMESTAMP_NS) + CAST($p AS INTERVAL)
+	CAST(r.StartedOn AS TIMESTAMP_NS) + To_Microseconds(CAST($Ticks AS BIGINT) // 10)
 FROM
 	OptionalDueRow r
 WHERE
@@ -157,11 +154,8 @@ WHERE
 LIMIT 2
 
 -- DuckDB
-DECLARE $p NVarChar -- String
-SET     $p = NULL
-
 SELECT
-	CAST(r.StartedOn AS TIMESTAMP_NS) + CAST($p AS INTERVAL)
+	CAST(r.StartedOn AS TIMESTAMP_NS) + To_Microseconds(CAST(NULL AS BIGINT) // 10)
 FROM
 	OptionalDueRow r
 WHERE
@@ -169,11 +163,11 @@ WHERE
 LIMIT 2
 
 -- DuckDB
-DECLARE $p  -- Object
-SET     $p = '02:00:00.250000'::INTERVAL
+DECLARE $Ticks BIGINT -- Int64
+SET     $Ticks = 72002500000
 
 SELECT
-	CAST(r.StartedOn AS TIMESTAMP_NS) + CAST($p AS INTERVAL)
+	CAST(r.StartedOn AS TIMESTAMP_NS) + To_Microseconds(CAST($Ticks AS BIGINT) // 10)
 FROM
 	OptionalDueRow r
 WHERE

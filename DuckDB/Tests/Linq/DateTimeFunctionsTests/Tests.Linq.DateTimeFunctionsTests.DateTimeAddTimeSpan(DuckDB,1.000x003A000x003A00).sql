@@ -4,35 +4,35 @@ SET     $ts = INTERVAL '1 days 00:00:00'
 
 SELECT
 	t.Id,
-	CAST(t.DateTime AS TIMESTAMP) + CAST($ts AS INTERVAL),
-	CAST(t.DateTimeNullable AS TIMESTAMP) + CAST($ts AS INTERVAL),
-	CAST(t.DateTime2 AS TIMESTAMP) + CAST($ts AS INTERVAL),
-	CAST(t.DateTime2Nullable AS TIMESTAMP) + CAST($ts AS INTERVAL),
-	CAST(t.DateTime AS TIMESTAMP) - CAST($ts AS INTERVAL),
-	CAST(t.DateTimeNullable AS TIMESTAMP) - CAST($ts AS INTERVAL),
-	CAST(t.DateTime2 AS TIMESTAMP) - CAST($ts AS INTERVAL),
-	CAST(t.DateTime2Nullable AS TIMESTAMP) - CAST($ts AS INTERVAL),
-	CAST(t.DateTime AS TIMESTAMP) + CAST($ts AS INTERVAL),
-	CAST(t.DateTimeNullable AS TIMESTAMP) + CAST($ts AS INTERVAL),
-	CAST(t.DateTime2 AS TIMESTAMP) + CAST($ts AS INTERVAL),
-	CAST(t.DateTime2Nullable AS TIMESTAMP) + CAST($ts AS INTERVAL)
+	t.DateTime + CAST($ts AS INTERVAL),
+	t.DateTimeNullable + CAST($ts AS INTERVAL),
+	t.DateTime2 + CAST($ts AS INTERVAL),
+	t.DateTime2Nullable + CAST($ts AS INTERVAL),
+	t.DateTime - CAST($ts AS INTERVAL),
+	t.DateTimeNullable - CAST($ts AS INTERVAL),
+	t.DateTime2 - CAST($ts AS INTERVAL),
+	t.DateTime2Nullable - CAST($ts AS INTERVAL),
+	t.DateTime + CAST($ts AS INTERVAL),
+	t.DateTimeNullable + CAST($ts AS INTERVAL),
+	t.DateTime2 + CAST($ts AS INTERVAL),
+	t.DateTime2Nullable + CAST($ts AS INTERVAL)
 FROM
 	DateTypes t
 UNION ALL
 SELECT
 	t_1.Id,
-	CAST(t_1.DateTime AS TIMESTAMP) + CAST($ts AS INTERVAL),
-	CAST(t_1.DateTimeNullable AS TIMESTAMP) + CAST($ts AS INTERVAL),
-	CAST(t_1.DateTime2 AS TIMESTAMP) + CAST($ts AS INTERVAL),
-	CAST(t_1.DateTime2Nullable AS TIMESTAMP) + CAST($ts AS INTERVAL),
-	CAST(t_1.DateTime AS TIMESTAMP) - CAST($ts AS INTERVAL),
-	CAST(t_1.DateTimeNullable AS TIMESTAMP) - CAST($ts AS INTERVAL),
-	CAST(t_1.DateTime2 AS TIMESTAMP) - CAST($ts AS INTERVAL),
-	CAST(t_1.DateTime2Nullable AS TIMESTAMP) - CAST($ts AS INTERVAL),
-	CAST(t_1.DateTime AS TIMESTAMP) + CAST($ts AS INTERVAL),
-	CAST(t_1.DateTimeNullable AS TIMESTAMP) + CAST($ts AS INTERVAL),
-	CAST(t_1.DateTime2 AS TIMESTAMP) + CAST($ts AS INTERVAL),
-	CAST(t_1.DateTime2Nullable AS TIMESTAMP) + CAST($ts AS INTERVAL)
+	t_1.DateTime + CAST($ts AS INTERVAL),
+	t_1.DateTimeNullable + CAST($ts AS INTERVAL),
+	t_1.DateTime2 + CAST($ts AS INTERVAL),
+	t_1.DateTime2Nullable + CAST($ts AS INTERVAL),
+	t_1.DateTime - CAST($ts AS INTERVAL),
+	t_1.DateTimeNullable - CAST($ts AS INTERVAL),
+	t_1.DateTime2 - CAST($ts AS INTERVAL),
+	t_1.DateTime2Nullable - CAST($ts AS INTERVAL),
+	t_1.DateTime + CAST($ts AS INTERVAL),
+	t_1.DateTimeNullable + CAST($ts AS INTERVAL),
+	t_1.DateTime2 + CAST($ts AS INTERVAL),
+	t_1.DateTime2Nullable + CAST($ts AS INTERVAL)
 FROM
 	DateTypes t_1
 
