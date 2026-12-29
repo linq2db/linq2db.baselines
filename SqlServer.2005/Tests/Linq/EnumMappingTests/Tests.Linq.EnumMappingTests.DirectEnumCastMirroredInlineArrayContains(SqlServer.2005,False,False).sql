@@ -1,5 +1,5 @@
 ﻿-- SqlServer.2005
-DECLARE @api NChar(1) -- StringFixedLength
+DECLARE @api Char(1) -- AnsiStringFixedLength
 SET     @api = N'F'
 
 SELECT
