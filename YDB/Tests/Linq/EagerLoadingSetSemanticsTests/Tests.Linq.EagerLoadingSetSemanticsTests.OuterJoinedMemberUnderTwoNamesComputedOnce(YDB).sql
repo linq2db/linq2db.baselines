@@ -1,0 +1,46 @@
+﻿-- YDB Ydb
+SELECT
+	x_1.ParentID as ParentID,
+	x_1.not_null as not_null,
+	x_1.W as W,
+	CASE
+		WHEN x_1.not_null IS NULL THEN -1
+		ELSE x_1.W
+	END as W_1,
+	x_1.W2 as W2
+FROM
+	(
+		SELECT DISTINCT
+			x.ParentID as ParentID,
+			v_1.W as W,
+			v_1.not_null as not_null,
+			CASE
+				WHEN v_1.not_null IS NULL THEN -5
+				ELSE v_1.W
+			END as W2
+		FROM
+			Child x
+				LEFT JOIN (
+					SELECT
+						1 as not_null,
+						V.Value1 * 10 as W,
+						V.ParentID as ParentID
+					FROM
+						Parent V
+				) v_1 ON v_1.ParentID = x.ParentID + 1
+	) x_1
+
+-- YDB Ydb
+SELECT
+	t1.ParentID as ParentID,
+	t1.ChildID as ChildID
+FROM
+	Child t1
+
+-- YDB Ydb
+SELECT
+	t1.ParentID as ParentID,
+	t1.Value1 as Value1
+FROM
+	Parent t1
+

@@ -4,9 +4,9 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			(x.Id - x.Id % 10) / 10 as K_1
+			(x.ChildID - x.ChildID % 10) / 10 as K_1
 		FROM
-			SetChild x
+			Child x
 	) x_1
 ORDER BY
 	x_1.K_1
@@ -20,12 +20,25 @@ DECLARE Ids0_3 Int32
 SET     Ids0_3 = 3
 DECLARE Ids0_4 Int32
 SET     Ids0_4 = 4
+DECLARE Ids0_5 Int32
+SET     Ids0_5 = 6
+DECLARE Ids0_6 Int32
+SET     Ids0_6 = 7
 
 SELECT
-	c_1.ParentId as ParentId,
-	c_1.Id as Id
+	c_1.ParentID as ParentID,
+	c_1.ChildID as ChildID
 FROM
-	SetChild c_1
+	Child c_1
 WHERE
-	c_1.ParentId IN ($Ids0_1, $Ids0_2, $Ids0_3, $Ids0_4)
+	c_1.ParentID IN ($Ids0_1, $Ids0_2, $Ids0_3, $Ids0_4, $Ids0_5, $Ids0_6)
+ORDER BY
+	c_1.ChildID
+
+-- YDB Ydb
+SELECT
+	t1.ParentID as ParentID,
+	t1.ChildID as ChildID
+FROM
+	Child t1
 

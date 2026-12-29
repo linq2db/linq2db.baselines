@@ -1,24 +1,25 @@
 ﻿-- YDB Ydb
 SELECT
-	m_1.Id as Id,
-	d.Id as Id_1,
-	d.ParentId as ParentId
+	m_1.ParentID as ParentID,
+	d.ParentID as ParentID_1,
+	d.ChildID as ChildID
 FROM
 	(
 		SELECT DISTINCT
-			a_Parent.Id as Id
+			a_Parent.ParentID as ParentID
 		FROM
-			SetChild c_1
-				LEFT JOIN SetParent a_Parent ON c_1.ParentId = a_Parent.Id
+			Child c_1
+				LEFT JOIN Parent a_Parent ON c_1.ParentID = a_Parent.ParentID
 	) m_1
-		INNER JOIN SetChild d ON m_1.Id = d.ParentId
+		INNER JOIN Child d ON m_1.ParentID = d.ParentID
 
 -- YDB Ydb
 SELECT DISTINCT
-	c_1.Id as Id,
-	c_1.ParentId as ParentId,
-	a_Parent.Id as Id_1
+	c_1.ParentID as ParentID,
+	c_1.ChildID as ChildID,
+	a_Parent.ParentID as ParentID_1,
+	a_Parent.Value1 as Value1
 FROM
-	SetChild c_1
-		LEFT JOIN SetParent a_Parent ON c_1.ParentId = a_Parent.Id
+	Child c_1
+		LEFT JOIN Parent a_Parent ON c_1.ParentID = a_Parent.ParentID
 

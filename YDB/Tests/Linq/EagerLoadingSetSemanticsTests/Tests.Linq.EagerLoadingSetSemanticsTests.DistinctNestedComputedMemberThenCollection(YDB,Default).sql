@@ -1,19 +1,28 @@
 ﻿-- YDB Ydb
 SELECT
 	m_1.K_1 as K_1,
-	d.Id as Id
+	d.ChildID as ChildID
 FROM
 	(
 		SELECT DISTINCT
-			(c_1.Id - c_1.Id % 10) / 10 as K_1
+			(c_1.ChildID - c_1.ChildID % 10) / 10 as K_1
 		FROM
-			SetChild c_1
+			Child c_1
 	) m_1
-		INNER JOIN SetChild d ON d.ParentId = m_1.K_1
+		INNER JOIN Child d ON d.ParentID = m_1.K_1
+ORDER BY
+	d.ChildID
 
 -- YDB Ydb
 SELECT DISTINCT
-	(x.Id - x.Id % 10) / 10 as K_1
+	(x.ChildID - x.ChildID % 10) / 10 as K_1
 FROM
-	SetChild x
+	Child x
+
+-- YDB Ydb
+SELECT
+	t1.ParentID as ParentID,
+	t1.ChildID as ChildID
+FROM
+	Child t1
 

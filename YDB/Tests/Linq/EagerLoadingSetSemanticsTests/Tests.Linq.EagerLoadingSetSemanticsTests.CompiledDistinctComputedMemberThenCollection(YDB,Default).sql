@@ -4,32 +4,24 @@ SET     K = 10
 
 SELECT
 	m_1.K_1 as K_1,
-	d.Id as Id
+	d.ChildID as ChildID
 FROM
 	(
 		SELECT DISTINCT
-			(c_1.Id - c_1.Id % $K) / $K as K_1
+			(c_1.ChildID - c_1.ChildID % $K) / $K as K_1
 		FROM
-			SetChild c_1
+			Child c_1
 	) m_1
-		INNER JOIN SetChild d ON d.ParentId = m_1.K_1
+		INNER JOIN Child d ON d.ParentID = m_1.K_1
 
 -- YDB Ydb
 DECLARE K Int32
 SET     K = 10
 
 SELECT DISTINCT
-	(x.Id - x.Id % x.K_1) / x.K_1 as K_1,
-	x.Kids as Kids
+	(x.ChildID - x.ChildID % $K) / $K as K_1
 FROM
-	(
-		SELECT
-			(c_1.Id - c_1.Id % $K) / $K as Kids,
-			c_1.Id as Id,
-			$K as K_1
-		FROM
-			SetChild c_1
-	) x
+	Child x
 
 -- YDB Ydb
 DECLARE K Int32
@@ -37,30 +29,22 @@ SET     K = 20
 
 SELECT
 	m_1.K_1 as K_1,
-	d.Id as Id
+	d.ChildID as ChildID
 FROM
 	(
 		SELECT DISTINCT
-			(c_1.Id - c_1.Id % $K) / $K as K_1
+			(c_1.ChildID - c_1.ChildID % $K) / $K as K_1
 		FROM
-			SetChild c_1
+			Child c_1
 	) m_1
-		INNER JOIN SetChild d ON d.ParentId = m_1.K_1
+		INNER JOIN Child d ON d.ParentID = m_1.K_1
 
 -- YDB Ydb
 DECLARE K Int32
 SET     K = 20
 
 SELECT DISTINCT
-	(x.Id - x.Id % x.K_1) / x.K_1 as K_1,
-	x.Kids as Kids
+	(x.ChildID - x.ChildID % $K) / $K as K_1
 FROM
-	(
-		SELECT
-			(c_1.Id - c_1.Id % $K) / $K as Kids,
-			c_1.Id as Id,
-			$K as K_1
-		FROM
-			SetChild c_1
-	) x
+	Child x
 
