@@ -1,0 +1,15 @@
+﻿-- SqlServer.2019
+SELECT
+	[r].[Id]
+FROM
+	[NamedLevelRow] [r]
+WHERE
+	[r].[Level] = 'Low'
+
+-- SqlServer.2019
+SELECT
+	[t1].[Id],
+	[t1].[Level]
+FROM
+	[NamedLevelRow] [t1]
+
