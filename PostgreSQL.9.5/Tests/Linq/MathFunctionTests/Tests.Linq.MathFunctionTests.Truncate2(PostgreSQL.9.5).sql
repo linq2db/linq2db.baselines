@@ -1,13 +1,13 @@
 ﻿-- PostgreSQL.9.5 PostgreSQL
 SELECT
-	t.c1
+	t."Value_1"
 FROM
 	(
 		SELECT
-			Trunc((-p."MoneyValue")::Float::decimal, 0)::Float as c1
+			Trunc((-p."MoneyValue")::Float::decimal, 0)::Float as "Value_1"
 		FROM
 			"LinqDataTypes" p
 	) t
 WHERE
-	t.c1 <> 0.10000000000000001
+	t."Value_1" <> 0.10000000000000001
 
