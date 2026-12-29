@@ -13,7 +13,7 @@ FROM
 		UNION ALL
 		SELECT
 			[p].[PersonID] as [ID],
-			CAST(1 AS DECIMAL(1, 0)) as [Value_1]
+			CAST(1 AS DECIMAL(18, 10)) as [Value_1]
 		FROM
 			[Person] [p]
 		WHERE
@@ -37,7 +37,7 @@ FROM
 		UNION ALL
 		SELECT
 			[p].[PersonID] as [ID],
-			CAST(1 AS DECIMAL(1, 0)) as [Value_1]
+			CAST(1 AS DECIMAL(18, 10)) as [Value_1]
 		FROM
 			[Person] [p]
 		WHERE
@@ -61,7 +61,7 @@ FROM
 		UNION ALL
 		SELECT
 			[p].[PersonID] as [ID],
-			CAST(2147483648.123 AS DECIMAL(13, 3)) as [Value_1]
+			CAST(2147483648.123 AS DECIMAL(20, 10)) as [Value_1]
 		FROM
 			[Person] [p]
 		WHERE
@@ -85,7 +85,7 @@ FROM
 		UNION ALL
 		SELECT
 			[p].[PersonID] as [ID],
-			CAST(2147483648.123 AS DECIMAL(13, 3)) as [Value_1]
+			CAST(2147483648.123 AS DECIMAL(20, 10)) as [Value_1]
 		FROM
 			[Person] [p]
 		WHERE
@@ -109,7 +109,7 @@ FROM
 		UNION ALL
 		SELECT
 			[p].[PersonID] as [ID],
-			CAST(NULL AS DECIMAL) as [Value_1]
+			CAST(NULL AS DECIMAL(18, 10)) as [Value_1]
 		FROM
 			[Person] [p]
 		WHERE
@@ -133,7 +133,7 @@ FROM
 		UNION ALL
 		SELECT
 			[p].[PersonID] as [ID],
-			CAST(NULL AS DECIMAL) as [Value_1]
+			CAST(NULL AS DECIMAL(18, 10)) as [Value_1]
 		FROM
 			[Person] [p]
 		WHERE
@@ -157,7 +157,7 @@ FROM
 		UNION ALL
 		SELECT
 			[p].[PersonID] as [ID],
-			CAST(0.00001 AS DECIMAL(5, 5)) as [Value_1]
+			CAST(0.00001 AS DECIMAL(18, 10)) as [Value_1]
 		FROM
 			[Person] [p]
 		WHERE
@@ -181,7 +181,7 @@ FROM
 		UNION ALL
 		SELECT
 			[p].[PersonID] as [ID],
-			CAST(0.00001 AS DECIMAL(5, 5)) as [Value_1]
+			CAST(0.00001 AS DECIMAL(18, 10)) as [Value_1]
 		FROM
 			[Person] [p]
 		WHERE
