@@ -24,7 +24,7 @@ FROM
 			FROM
 				[Person] [p]
 			WHERE
-				[p].[PersonID] = 2 AND [p].[PersonID] < 2
+				[p].[PersonID] = 2 AND [p].[PersonID] = 1
 		) [t1] ON 1=1
 WHERE
 	[p_1].[PersonID] = [t1].[Count_1] + 1
@@ -72,7 +72,7 @@ FROM
 			FROM
 				[Person] [p]
 			WHERE
-				[p].[PersonID] = 1 AND [p].[PersonID] < 2
+				[p].[PersonID] = 1
 		) [t1] ON 1=1
 WHERE
 	[p_1].[PersonID] = [t1].[Count_1] + 1
@@ -127,7 +127,7 @@ FROM
 			FROM
 				[Person] [p]
 			WHERE
-				[p].[PersonID] = 2 AND [p].[PersonID] < 2
+				[p].[PersonID] = 2 AND [p].[PersonID] = 1
 		) [t1] ON 1=1
 WHERE
 	[p_1].[PersonID] = [t1].[Count_1] + 1
