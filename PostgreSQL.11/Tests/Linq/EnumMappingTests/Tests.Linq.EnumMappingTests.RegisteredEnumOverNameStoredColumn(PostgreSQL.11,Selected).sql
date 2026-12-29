@@ -1,0 +1,14 @@
+﻿-- PostgreSQL.11 PostgreSQL
+SELECT
+	r."Id",
+	r."Level"
+FROM
+	"NamedLevelRow" r
+
+-- PostgreSQL.11 PostgreSQL
+SELECT
+	t1."Id",
+	t1."Level"
+FROM
+	"NamedLevelRow" t1
+

@@ -1,0 +1,36 @@
+﻿-- PostgreSQL.9.3 PostgreSQL
+DECLARE @level Varchar(3) -- String
+SET     @level = 'Low'
+
+SELECT
+	r."Id"
+FROM
+	"NamedLevelRow" r
+WHERE
+	r."Level" = :level
+
+-- PostgreSQL.9.3 PostgreSQL
+SELECT
+	t1."Id",
+	t1."Level"
+FROM
+	"NamedLevelRow" t1
+
+-- PostgreSQL.9.3 PostgreSQL
+DECLARE @level Varchar(4) -- String
+SET     @level = 'High'
+
+SELECT
+	r."Id"
+FROM
+	"NamedLevelRow" r
+WHERE
+	r."Level" = :level
+
+-- PostgreSQL.9.3 PostgreSQL
+SELECT
+	t1."Id",
+	t1."Level"
+FROM
+	"NamedLevelRow" t1
+

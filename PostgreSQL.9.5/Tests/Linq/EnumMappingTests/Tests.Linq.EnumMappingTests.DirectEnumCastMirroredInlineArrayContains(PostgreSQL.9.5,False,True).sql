@@ -1,5 +1,5 @@
 ﻿-- PostgreSQL.9.5 PostgreSQL
-DECLARE @api Text(1) -- String
+DECLARE @api Char(1) -- String
 SET     @api = 'M'
 
 SELECT
