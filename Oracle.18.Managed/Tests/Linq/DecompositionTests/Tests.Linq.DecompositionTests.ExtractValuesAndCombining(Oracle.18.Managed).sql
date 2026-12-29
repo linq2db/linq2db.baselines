@@ -98,14 +98,14 @@ FROM
 				WHEN t."Kind" = 1 OR t."Kind" = 2 THEN 1
 				ELSE 0
 			END as "Top",
-			Substr(t."ItemCode", 1, 2) as "ItemCode",
-			t."Color" as "Name",
-			Substr(t."ItemCode", 3, 2) as "ItemCode_1",
-			t."Style" as "Name_1",
 			CASE
 				WHEN t."Kind" = 1 THEN 1
 				ELSE 0
-			END as "Color"
+			END as "Color",
+			Substr(t."ItemCode", 1, 2) as "ItemCode",
+			t."Color" as "Name",
+			Substr(t."ItemCode", 3, 2) as "ItemCode_1",
+			t."Style" as "Name_1"
 		FROM
 			"Item" t
 	) t1
@@ -133,12 +133,12 @@ FROM
 			END as "Bottom",
 			Substr(t_1."ItemCode", 5, 2) as "ItemCode",
 			t_1."Color",
-			Substr(t_1."ItemCode", 7, 2) as "ItemCode_1",
-			t_1."Style" as "Style_1",
 			CASE
 				WHEN t_1."Kind" = 1 THEN 1
 				ELSE 0
-			END as "Size_1"
+			END as "Size_1",
+			Substr(t_1."ItemCode", 7, 2) as "ItemCode_1",
+			t_1."Style" as "Style_1"
 		FROM
 			"Item" t_1
 	) t2
@@ -172,9 +172,9 @@ FROM
 	(
 		SELECT
 			x."Top",
-			x."Color_1" as "Color",
+			x."Color",
 			x."ItemCode",
-			x."Color" as "Name",
+			x."Color_1" as "Name",
 			x."ItemCode_1",
 			x."Style_1" as "Name_1",
 			NULL as "ItemCode_2",
@@ -189,14 +189,14 @@ FROM
 						WHEN t."Kind" = 1 OR t."Kind" = 2 THEN 1
 						ELSE 0
 					END as "Top",
-					Substr(t."ItemCode", 1, 2) as "ItemCode",
-					t."Color",
-					Substr(t."ItemCode", 3, 2) as "ItemCode_1",
-					t."Style" as "Style_1",
 					CASE
 						WHEN t."Kind" = 1 THEN 1
 						ELSE 0
-					END as "Color_1"
+					END as "Color",
+					Substr(t."ItemCode", 1, 2) as "ItemCode",
+					t."Color" as "Color_1",
+					Substr(t."ItemCode", 3, 2) as "ItemCode_1",
+					t."Style" as "Style_1"
 				FROM
 					"Item" t
 			) x
@@ -224,12 +224,12 @@ FROM
 					END as "Bottom",
 					Substr(t_1."ItemCode", 5, 2) as "ItemCode",
 					t_1."Color",
-					Substr(t_1."ItemCode", 7, 2) as "ItemCode_1",
-					t_1."Style" as "Style_1",
 					CASE
 						WHEN t_1."Kind" = 1 THEN 1
 						ELSE 0
-					END as "Size_1"
+					END as "Size_1",
+					Substr(t_1."ItemCode", 7, 2) as "ItemCode_1",
+					t_1."Style" as "Style_1"
 				FROM
 					"Item" t_1
 			) t1
@@ -266,9 +266,9 @@ FROM
 	(
 		SELECT
 			x."Top",
-			x."Color_1" as "Color",
+			x."Color",
 			x."ItemCode",
-			x."Color" as "Name",
+			x."Color_1" as "Name",
 			x."ItemCode_1",
 			x."Style_1" as "Name_1",
 			NULL as "ItemCode_2",
@@ -283,14 +283,14 @@ FROM
 						WHEN t."Kind" = 1 OR t."Kind" = 2 THEN 1
 						ELSE 0
 					END as "Top",
-					Substr(t."ItemCode", 1, 2) as "ItemCode",
-					t."Color",
-					Substr(t."ItemCode", 3, 2) as "ItemCode_1",
-					t."Style" as "Style_1",
 					CASE
 						WHEN t."Kind" = 1 THEN 1
 						ELSE 0
-					END as "Color_1"
+					END as "Color",
+					Substr(t."ItemCode", 1, 2) as "ItemCode",
+					t."Color" as "Color_1",
+					Substr(t."ItemCode", 3, 2) as "ItemCode_1",
+					t."Style" as "Style_1"
 				FROM
 					"Item" t
 			) x
@@ -318,12 +318,12 @@ FROM
 					END as "Bottom",
 					Substr(t_1."ItemCode", 5, 2) as "ItemCode",
 					t_1."Color",
-					Substr(t_1."ItemCode", 7, 2) as "ItemCode_1",
-					t_1."Style" as "Style_1",
 					CASE
 						WHEN t_1."Kind" = 1 THEN 1
 						ELSE 0
-					END as "Size_1"
+					END as "Size_1",
+					Substr(t_1."ItemCode", 7, 2) as "ItemCode_1",
+					t_1."Style" as "Style_1"
 				FROM
 					"Item" t_1
 			) t1
@@ -360,9 +360,9 @@ FROM
 	(
 		SELECT
 			x."Top",
-			x."Color_1" as "Color",
+			x."Color",
 			x."ItemCode",
-			x."Color" as "Name",
+			x."Color_1" as "Name",
 			x."ItemCode_1",
 			x."Style_1" as "Name_1",
 			NULL as "ItemCode_2",
@@ -377,14 +377,14 @@ FROM
 						WHEN t."Kind" = 1 OR t."Kind" = 2 THEN 1
 						ELSE 0
 					END as "Top",
-					Substr(t."ItemCode", 1, 2) as "ItemCode",
-					t."Color",
-					Substr(t."ItemCode", 3, 2) as "ItemCode_1",
-					t."Style" as "Style_1",
 					CASE
 						WHEN t."Kind" = 1 THEN 1
 						ELSE 0
-					END as "Color_1"
+					END as "Color",
+					Substr(t."ItemCode", 1, 2) as "ItemCode",
+					t."Color" as "Color_1",
+					Substr(t."ItemCode", 3, 2) as "ItemCode_1",
+					t."Style" as "Style_1"
 				FROM
 					"Item" t
 			) x
@@ -412,12 +412,12 @@ FROM
 					END as "Bottom",
 					Substr(t_1."ItemCode", 5, 2) as "ItemCode",
 					t_1."Color",
-					Substr(t_1."ItemCode", 7, 2) as "ItemCode_1",
-					t_1."Style" as "Style_1",
 					CASE
 						WHEN t_1."Kind" = 1 THEN 1
 						ELSE 0
-					END as "Size_1"
+					END as "Size_1",
+					Substr(t_1."ItemCode", 7, 2) as "ItemCode_1",
+					t_1."Style" as "Style_1"
 				FROM
 					"Item" t_1
 			) t1
@@ -454,9 +454,9 @@ FROM
 	(
 		SELECT
 			x."Top",
-			x."Color_1" as "Color",
+			x."Color",
 			x."ItemCode",
-			x."Color" as "Name",
+			x."Color_1" as "Name",
 			x."ItemCode_1",
 			x."Style_1" as "Name_1",
 			NULL as "ItemCode_2",
@@ -471,14 +471,14 @@ FROM
 						WHEN t."Kind" = 1 OR t."Kind" = 2 THEN 1
 						ELSE 0
 					END as "Top",
-					Substr(t."ItemCode", 1, 2) as "ItemCode",
-					t."Color",
-					Substr(t."ItemCode", 3, 2) as "ItemCode_1",
-					t."Style" as "Style_1",
 					CASE
 						WHEN t."Kind" = 1 THEN 1
 						ELSE 0
-					END as "Color_1"
+					END as "Color",
+					Substr(t."ItemCode", 1, 2) as "ItemCode",
+					t."Color" as "Color_1",
+					Substr(t."ItemCode", 3, 2) as "ItemCode_1",
+					t."Style" as "Style_1"
 				FROM
 					"Item" t
 			) x
@@ -506,12 +506,12 @@ FROM
 					END as "Bottom",
 					Substr(t_1."ItemCode", 5, 2) as "ItemCode",
 					t_1."Color",
-					Substr(t_1."ItemCode", 7, 2) as "ItemCode_1",
-					t_1."Style" as "Style_1",
 					CASE
 						WHEN t_1."Kind" = 1 THEN 1
 						ELSE 0
-					END as "Size_1"
+					END as "Size_1",
+					Substr(t_1."ItemCode", 7, 2) as "ItemCode_1",
+					t_1."Style" as "Style_1"
 				FROM
 					"Item" t_1
 			) t1
