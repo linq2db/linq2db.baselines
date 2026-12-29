@@ -1,0 +1,25 @@
+﻿-- SqlServer.2012
+MERGE INTO [ReviewIndexes] [Target]
+USING (VALUES
+	(1,N'3'), (2,N'4')
+) [Source]
+(
+	[Id],
+	[Value_1]
+)
+ON ([Target].[Id] = [Source].[Id])
+
+WHEN MATCHED THEN
+UPDATE
+SET
+	[Value] = [Source].[Value_1]
+;
+
+-- SqlServer.2012
+SELECT
+	[t].[Value]
+FROM
+	[ReviewIndexes] [t]
+ORDER BY
+	[t].[Id]
+
