@@ -6,36 +6,26 @@ SET     @K = 10
 
 SELECT
 	[m_1].[K_1],
-	[d].[Id]
+	[d].[ChildID]
 FROM
 	(
 		SELECT DISTINCT
-			([c_1].[Id] - [c_1].[Id] MOD ?) / ? as [K_1]
+			([c_1].[ChildID] - [c_1].[ChildID] MOD ?) / ? as [K_1]
 		FROM
-			[SetChild] [c_1]
+			[Child] [c_1]
 	) [m_1]
-		INNER JOIN [SetChild] [d] ON ([d].[ParentId] = [m_1].[K_1])
+		INNER JOIN [Child] [d] ON ([d].[ParentID] = [m_1].[K_1])
 
 -- Access.Ace.Odbc AccessODBC
 DECLARE @K Int -- Int32
 SET     @K = 10
 DECLARE @K Int -- Int32
 SET     @K = 10
-DECLARE @K Int -- Int32
-SET     @K = 10
 
 SELECT DISTINCT
-	([x].[Id] - [x].[Id] MOD [x].[K_1]) / [x].[K_1],
-	[x].[Kids]
+	([x].[ChildID] - [x].[ChildID] MOD ?) / ?
 FROM
-	(
-		SELECT
-			([c_1].[Id] - [c_1].[Id] MOD ?) / ? as [Kids],
-			[c_1].[Id],
-			CVar(?) as [K_1]
-		FROM
-			[SetChild] [c_1]
-	) [x]
+	[Child] [x]
 
 -- Access.Ace.Odbc AccessODBC
 DECLARE @K Int -- Int32
@@ -45,34 +35,24 @@ SET     @K = 20
 
 SELECT
 	[m_1].[K_1],
-	[d].[Id]
+	[d].[ChildID]
 FROM
 	(
 		SELECT DISTINCT
-			([c_1].[Id] - [c_1].[Id] MOD ?) / ? as [K_1]
+			([c_1].[ChildID] - [c_1].[ChildID] MOD ?) / ? as [K_1]
 		FROM
-			[SetChild] [c_1]
+			[Child] [c_1]
 	) [m_1]
-		INNER JOIN [SetChild] [d] ON ([d].[ParentId] = [m_1].[K_1])
+		INNER JOIN [Child] [d] ON ([d].[ParentID] = [m_1].[K_1])
 
 -- Access.Ace.Odbc AccessODBC
 DECLARE @K Int -- Int32
 SET     @K = 20
 DECLARE @K Int -- Int32
 SET     @K = 20
-DECLARE @K Int -- Int32
-SET     @K = 20
 
 SELECT DISTINCT
-	([x].[Id] - [x].[Id] MOD [x].[K_1]) / [x].[K_1],
-	[x].[Kids]
+	([x].[ChildID] - [x].[ChildID] MOD ?) / ?
 FROM
-	(
-		SELECT
-			([c_1].[Id] - [c_1].[Id] MOD ?) / ? as [Kids],
-			[c_1].[Id],
-			CVar(?) as [K_1]
-		FROM
-			[SetChild] [c_1]
-	) [x]
+	[Child] [x]
 
