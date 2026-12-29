@@ -88,20 +88,11 @@ SELECT DISTINCT
 	),
 	(
 		SELECT
-			'ParentID'
+			[c_11].[ParentID]
 		FROM
 			[Child] [c_11]
 		WHERE
 			[c_11].[ChildID] > 2 AND [c_11].[ParentID] >= [p].[ParentID]
-		LIMIT 1
-	),
-	(
-		SELECT
-			[c_12].[ParentID]
-		FROM
-			[Child] [c_12]
-		WHERE
-			[c_12].[ChildID] > 2 AND [c_12].[ParentID] >= [p].[ParentID]
 		LIMIT 1
 	)
 FROM
