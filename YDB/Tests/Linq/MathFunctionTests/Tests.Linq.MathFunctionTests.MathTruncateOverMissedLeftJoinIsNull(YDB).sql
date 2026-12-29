@@ -1,6 +1,6 @@
 ﻿-- YDB Ydb
 SELECT
-	Math::Trunc(b.G) as c1
+	Math::Trunc(b.G) as Value_1
 FROM
 	TruncateValues a
 		LEFT JOIN TruncateValues b ON b.Id = a.Id + 1

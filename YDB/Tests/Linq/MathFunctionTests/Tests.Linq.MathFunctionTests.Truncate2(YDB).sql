@@ -1,13 +1,13 @@
 ﻿-- YDB Ydb
 SELECT
-	t.c1 as c1
+	t.Value_1 as Value_1
 FROM
 	(
 		SELECT
-			Math::Trunc(Unwrap(CAST(-p.MoneyValue AS Double))) as c1
+			Math::Trunc(Unwrap(CAST(-p.MoneyValue AS Double))) as Value_1
 		FROM
 			LinqDataTypes p
 	) t
 WHERE
-	t.c1 <> Double('0.10000000000000001')
+	t.Value_1 <> Double('0.10000000000000001')
 
