@@ -1,5 +1,5 @@
 ﻿-- Oracle.23.Managed Oracle.Managed Oracle12
-DECLARE @api Varchar2(1) -- String
+DECLARE @api Char(1) -- AnsiStringFixedLength
 SET     @api = 'F'
 
 SELECT
