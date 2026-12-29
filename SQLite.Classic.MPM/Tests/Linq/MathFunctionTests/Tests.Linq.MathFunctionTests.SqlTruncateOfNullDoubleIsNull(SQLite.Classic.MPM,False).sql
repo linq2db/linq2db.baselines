@@ -6,4 +6,6 @@ SELECT
 	END
 FROM
 	[TruncateValues] [r]
+ORDER BY
+	[r].[Id]
 
