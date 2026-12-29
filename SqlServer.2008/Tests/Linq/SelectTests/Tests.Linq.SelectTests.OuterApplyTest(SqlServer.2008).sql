@@ -24,10 +24,9 @@ SELECT DISTINCT
 	[t3].[ChildArray_1],
 	[t4].[ChildDictionary1],
 	[t4].[ChildDictionary1_1],
-	[t5].[ChildDictionary2],
-	[t5].[ChildDictionary2_1],
 	[t5].[ChildDictionary2_2],
-	[t5].[ChildDictionary2_3]
+	[t5].[ChildDictionary2],
+	[t5].[ChildDictionary2_1]
 FROM
 	[Parent] [p]
 		OUTER APPLY (
@@ -77,10 +76,9 @@ FROM
 		) [t4]
 		OUTER APPLY (
 			SELECT TOP (1)
-				N'ChildID' as [ChildDictionary2],
-				[c_5].[ChildID] as [ChildDictionary2_1],
-				N'ParentID' as [ChildDictionary2_2],
-				[c_5].[ParentID] as [ChildDictionary2_3]
+				[c_5].[ChildID] as [ChildDictionary2],
+				[c_5].[ParentID] as [ChildDictionary2_1],
+				N'ChildID' as [ChildDictionary2_2]
 			FROM
 				[Child] [c_5]
 			WHERE
