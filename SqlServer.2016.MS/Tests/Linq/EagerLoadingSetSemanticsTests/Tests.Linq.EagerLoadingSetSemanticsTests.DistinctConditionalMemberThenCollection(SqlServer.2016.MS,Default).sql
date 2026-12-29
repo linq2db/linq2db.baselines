@@ -1,19 +1,28 @@
 ﻿-- SqlServer.2016.MS SqlServer.2016
 SELECT
 	[m_1].[K_1],
-	[d].[Id]
+	[d].[ChildID]
 FROM
 	(
 		SELECT DISTINCT
-			IIF([c_1].[Id] > 25, 3, [c_1].[ParentId]) as [K_1]
+			IIF([c_1].[ChildID] > 35, 3, [c_1].[ParentID]) as [K_1]
 		FROM
-			[SetChild] [c_1]
+			[Child] [c_1]
 	) [m_1]
-		INNER JOIN [SetChild] [d] ON [d].[ParentId] = [m_1].[K_1]
+		INNER JOIN [Child] [d] ON [d].[ParentID] = [m_1].[K_1]
+ORDER BY
+	[d].[ChildID]
 
 -- SqlServer.2016.MS SqlServer.2016
 SELECT DISTINCT
-	IIF([x].[Id] > 25, 3, [x].[ParentId])
+	IIF([x].[ChildID] > 35, 3, [x].[ParentID])
 FROM
-	[SetChild] [x]
+	[Child] [x]
+
+-- SqlServer.2016.MS SqlServer.2016
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
 
