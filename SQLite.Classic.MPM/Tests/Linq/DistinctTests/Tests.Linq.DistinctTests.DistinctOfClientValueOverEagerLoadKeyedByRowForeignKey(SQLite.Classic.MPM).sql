@@ -1,0 +1,69 @@
+﻿-- SQLite.Classic.MPM SQLite.Classic SQLite
+SELECT
+	[m_1].[ParentID],
+	[d].[ParentID],
+	[d].[ChildID]
+FROM
+	(
+		SELECT DISTINCT
+			[a_Parent].[ParentID]
+		FROM
+			[Child] [c_1]
+				LEFT JOIN [Parent] [a_Parent] ON [c_1].[ParentID] = [a_Parent].[ParentID]
+	) [m_1]
+		INNER JOIN [Child] [d] ON [m_1].[ParentID] = [d].[ParentID]
+
+-- SQLite.Classic.MPM SQLite.Classic SQLite
+SELECT DISTINCT
+	[c_1].[ParentID],
+	[a_Parent].[ParentID]
+FROM
+	[Child] [c_1]
+		LEFT JOIN [Parent] [a_Parent] ON [c_1].[ParentID] = [a_Parent].[ParentID]
+
+-- SQLite.Classic.MPM SQLite.Classic SQLite
+SELECT
+	COUNT(*)
+FROM
+	(
+		SELECT DISTINCT
+			[c_1].[ParentID]
+		FROM
+			[Child] [c_1]
+	) [t1]
+
+-- SQLite.Classic.MPM SQLite.Classic SQLite
+SELECT
+	[m_1].[ParentID],
+	[d].[ParentID],
+	[d].[ChildID]
+FROM
+	(
+		SELECT DISTINCT
+			[p].[ParentID]
+		FROM
+			[Child] [c_1]
+				INNER JOIN [Parent] [p] ON [c_1].[ParentID] = [p].[ParentID]
+	) [m_1]
+		INNER JOIN [Child] [d] ON [m_1].[ParentID] = [d].[ParentID]
+
+-- SQLite.Classic.MPM SQLite.Classic SQLite
+SELECT DISTINCT
+	[c_1].[ParentID],
+	[p].[ParentID]
+FROM
+	[Child] [c_1]
+		INNER JOIN [Parent] [p] ON [c_1].[ParentID] = [p].[ParentID]
+
+-- SQLite.Classic.MPM SQLite.Classic SQLite
+SELECT
+	COUNT(*)
+FROM
+	(
+		SELECT DISTINCT
+			[p].[ParentID]
+		FROM
+			[Child] [c_1]
+				INNER JOIN [Parent] [p] ON [c_1].[ParentID] = [p].[ParentID]
+	) [t1]
+
