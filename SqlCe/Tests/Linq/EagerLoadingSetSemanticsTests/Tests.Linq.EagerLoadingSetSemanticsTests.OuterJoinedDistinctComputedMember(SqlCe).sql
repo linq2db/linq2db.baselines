@@ -1,15 +1,29 @@
 ﻿-- SqlCe
 SELECT
-	[p].[Id],
+	[p].[ParentID],
 	[x_1].[K_1]
 FROM
-	[SetParent] [p]
+	[Parent] [p]
 		OUTER APPLY (
 			SELECT DISTINCT
-				([x].[Id] - [x].[Id] % 10) / 10 as [K_1]
+				([x].[ChildID] - [x].[ChildID] % 10) / 10 as [K_1]
 			FROM
-				[SetChild] [x]
+				[Child] [x]
 			WHERE
-				([x].[Id] - [x].[Id] % 10) / 10 = [p].[Id]
+				([x].[ChildID] - [x].[ChildID] % 10) / 10 = [p].[ParentID]
 		) [x_1]
+
+-- SqlCe
+SELECT
+	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
+
+-- SqlCe
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
 

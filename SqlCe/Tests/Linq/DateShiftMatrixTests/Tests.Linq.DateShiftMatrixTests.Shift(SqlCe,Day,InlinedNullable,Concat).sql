@@ -1,0 +1,29 @@
+﻿-- SqlCe
+SELECT TOP (2)
+	[r].[Id],
+	[r].[Plain],
+	[r].[Typed],
+	[r].[Day],
+	[r].[Converted],
+	[r].[Start],
+	[r].[End]
+FROM
+	[ShiftRow] [r]
+WHERE
+	[r].[Id] = 1
+
+-- SqlCe
+SELECT
+	DateAdd(millisecond, 250, DateAdd(second, 7384, DateAdd(day, 1, [r].[Day])))
+FROM
+	[ShiftRow] [r]
+WHERE
+	[r].[Id] = 1
+UNION ALL
+SELECT
+	DateAdd(millisecond, 250, DateAdd(second, 7384, DateAdd(day, 1, [r_1].[Day])))
+FROM
+	[ShiftRow] [r_1]
+WHERE
+	[r_1].[Id] = 1
+

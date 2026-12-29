@@ -1,36 +1,36 @@
 ﻿-- SqlCe
 SELECT
 	[m_1].[K_1],
-	[d].[Id]
+	[d].[ChildID]
 FROM
 	(
 		SELECT DISTINCT
 			[x_1].[K_1]
 		FROM
-			[SetParent] [t1]
+			[Parent] [t1]
 				OUTER APPLY (
 					SELECT DISTINCT
-						([x].[Id] - [x].[Id] % 10) / 10 as [K_1]
+						([x].[ChildID] - [x].[ChildID] % 10) / 10 as [K_1]
 					FROM
-						[SetChild] [x]
+						[Child] [x]
 					WHERE
-						([x].[Id] - [x].[Id] % 10) / 10 = [t1].[Id]
+						([x].[ChildID] - [x].[ChildID] % 10) / 10 = [t1].[ParentID]
 				) [x_1]
 	) [m_1]
-		INNER JOIN [SetChild] [d] ON [m_1].[K_1] = [d].[ParentId]
+		INNER JOIN [Child] [d] ON [m_1].[K_1] = [d].[ParentID]
 
 -- SqlCe
 SELECT
-	[p].[Id],
+	[p].[ParentID],
 	[x_1].[K_1]
 FROM
-	[SetParent] [p]
+	[Parent] [p]
 		OUTER APPLY (
 			SELECT DISTINCT
-				([x].[Id] - [x].[Id] % 10) / 10 as [K_1]
+				([x].[ChildID] - [x].[ChildID] % 10) / 10 as [K_1]
 			FROM
-				[SetChild] [x]
+				[Child] [x]
 			WHERE
-				([x].[Id] - [x].[Id] % 10) / 10 = [p].[Id]
+				([x].[ChildID] - [x].[ChildID] % 10) / 10 = [p].[ParentID]
 		) [x_1]
 
