@@ -1,35 +1,35 @@
 ﻿-- Access.Jet.Odbc AccessODBC
 SELECT DISTINCT
-	[e].[ParentId],
-	[e].[Id] MOD 2
+	[e].[ParentID],
+	[e].[ChildID] MOD 2
 FROM
-	[SetChild] [e]
+	[Child] [e]
 
 -- Access.Jet.Odbc AccessODBC
 SELECT
-	[e_1].[Key_1],
-	[e_1].[Value_1]
+	[t1].[ParentID],
+	[t1].[ChildID]
 FROM
-	(
-		SELECT DISTINCT
-			[e].[ParentId] as [Key_1],
-			[e].[Id] MOD 2 as [Value_1],
-			[e].[Id] MOD 2 as [Value_2]
-		FROM
-			[SetChild] [e]
-	) [e_1]
+	[Child] [t1]
+
+-- Access.Jet.Odbc AccessODBC
+SELECT DISTINCT
+	[e].[ParentID],
+	[e].[ChildID] MOD 2
+FROM
+	[Child] [e]
 
 -- Access.Jet.Odbc AccessODBC
 SELECT
-	[e_1].[Key_1],
-	[e_1].[M_1]
+	[t1].[ParentID],
+	[t1].[ChildID]
 FROM
-	(
-		SELECT DISTINCT
-			[e].[ParentId] as [Key_1],
-			[e].[Id] MOD 2 as [M_1],
-			[e].[Id] MOD 2 as [M_2]
-		FROM
-			[SetChild] [e]
-	) [e_1]
+	[Child] [t1]
+
+-- Access.Jet.Odbc AccessODBC
+SELECT DISTINCT
+	[e].[ParentID],
+	[e].[ChildID] MOD 2
+FROM
+	[Child] [e]
 

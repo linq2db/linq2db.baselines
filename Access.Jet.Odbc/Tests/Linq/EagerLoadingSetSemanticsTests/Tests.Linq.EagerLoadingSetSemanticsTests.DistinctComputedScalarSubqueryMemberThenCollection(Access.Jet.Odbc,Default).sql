@@ -1,0 +1,49 @@
+﻿-- Access.Jet.Odbc AccessODBC
+SELECT
+	[m_1].[F],
+	[d].[ParentID]
+FROM
+	(
+		SELECT DISTINCT
+			(
+				SELECT TOP 1
+					[p].[ParentID] MOD 2
+				FROM
+					[Parent] [p]
+				WHERE
+					[p].[ParentID] = [c_1].[ParentID]
+			) as [F]
+		FROM
+			[Child] [c_1]
+	) [m_1]
+		INNER JOIN [Parent] [d] ON ([d].[ParentID] MOD 2 = [m_1].[F])
+ORDER BY
+	[d].[ParentID]
+
+-- Access.Jet.Odbc AccessODBC
+SELECT DISTINCT
+	(
+		SELECT TOP 1
+			[p].[ParentID] MOD 2
+		FROM
+			[Parent] [p]
+		WHERE
+			[p].[ParentID] = [x].[ParentID]
+	)
+FROM
+	[Child] [x]
+
+-- Access.Jet.Odbc AccessODBC
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
+
+-- Access.Jet.Odbc AccessODBC
+SELECT
+	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
+

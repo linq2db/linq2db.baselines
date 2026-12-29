@@ -1,0 +1,33 @@
+﻿-- Access.Jet.Odbc AccessODBC
+SELECT TOP 2
+	[r].[Id],
+	[r].[Plain],
+	[r].[Typed],
+	[r].[Day],
+	[r].[Converted],
+	[r].[Start],
+	[r].[End]
+FROM
+	[ShiftRow] [r]
+WHERE
+	[r].[Id] = 1
+
+-- Access.Jet.Odbc AccessODBC
+SELECT
+	[r].[Day],
+	[r].[End],
+	[r].[Start]
+FROM
+	[ShiftRow] [r]
+WHERE
+	[r].[Id] = 1
+UNION ALL
+SELECT
+	[r_1].[Day],
+	[r_1].[End],
+	[r_1].[Start]
+FROM
+	[ShiftRow] [r_1]
+WHERE
+	[r_1].[Id] = 1
+

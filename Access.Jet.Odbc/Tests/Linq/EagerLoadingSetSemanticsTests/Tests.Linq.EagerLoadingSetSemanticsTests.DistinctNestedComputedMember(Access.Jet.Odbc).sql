@@ -1,6 +1,13 @@
 ﻿-- Access.Jet.Odbc AccessODBC
 SELECT DISTINCT
-	([x].[Id] - [x].[Id] MOD 10) / 10
+	([x].[ChildID] - [x].[ChildID] MOD 10) / 10
 FROM
-	[SetChild] [x]
+	[Child] [x]
+
+-- Access.Jet.Odbc AccessODBC
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
 
