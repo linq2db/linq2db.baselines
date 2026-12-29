@@ -9,17 +9,17 @@ AS
 	FROM
 		(
 			SELECT DISTINCT
-				([x].[Id] - [x].[Id] % 10) / 10 as [K_1]
+				([x].[ChildID] - [x].[ChildID] % 10) / 10 as [K_1]
 			FROM
-				[SetChild] [x]
+				[Child] [x]
 		) [y]
 ),
 [CTE_2] ([Detail], [field], [Key_1])
 AS
 (
 	SELECT
-		[d].[Id],
-		CAST(0 AS BigInt),
+		[d].[ChildID],
+		ROW_NUMBER() OVER (ORDER BY [d].[ChildID]),
 		[kd].[v0K]
 	FROM
 		(
@@ -28,7 +28,7 @@ AS
 			FROM
 				[CTE_1] [t1]
 		) [kd]
-			INNER JOIN [SetChild] [d] ON [d].[ParentId] = [kd].[v0K]
+			INNER JOIN [Child] [d] ON [d].[ParentID] = [kd].[v0K]
 )
 SELECT
 	[t4].[Item1],
@@ -60,4 +60,11 @@ ORDER BY
 	[t4].[Item1],
 	[t4].[Item3],
 	[t4].[Item2]
+
+-- SqlServer.2012
+SELECT
+	[t1].[ParentID],
+	[t1].[ChildID]
+FROM
+	[Child] [t1]
 
