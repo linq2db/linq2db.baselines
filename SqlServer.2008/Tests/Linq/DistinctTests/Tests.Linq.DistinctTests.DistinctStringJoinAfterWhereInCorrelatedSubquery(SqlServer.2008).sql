@@ -10,20 +10,12 @@ FROM
 			[Parent] [p]
 	) [m_1]
 		CROSS APPLY (
-			SELECT
-				[d].[c1]
+			SELECT DISTINCT
+				CAST([d].[ChildID] AS NVarChar(11)) as [c1]
 			FROM
-				(
-					SELECT DISTINCT
-						CAST([x].[ChildID] AS NVarChar(11)) as [c1],
-						[x].[ChildID]
-					FROM
-						[Child] [x]
-					WHERE
-						[x].[ParentID] = [m_1].[ParentID]
-				) [d]
+				[Child] [d]
 			WHERE
-				[d].[c1] <> N'11'
+				[d].[ParentID] = [m_1].[ParentID] AND CAST([d].[ChildID] AS NVarChar(11)) <> N'11'
 		) [d_1]
 ORDER BY
 	[m_1].[ParentID]
