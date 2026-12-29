@@ -1,25 +1,21 @@
 ﻿-- Access.LibRed.Mdb Access.LibRed AccessLibRed
 DECLARE @gender Char(1) -- AnsiStringFixedLength
-SET     @gender = 'F'
+SET     @gender = 'M'
 
 SELECT
-	[p].[FirstName],
-	[p].[PersonID],
-	[p].[LastName],
-	[p].[MiddleName],
-	[p].[Gender]
+	[r].[Id]
 FROM
-	[Person] [p]
+	[NullableGenderCastRow] [r]
 WHERE
-	[p].[Gender] = @gender
+	CASE
+		WHEN [r].[Gender] IS NULL THEN 'M'
+		ELSE [r].[Gender]
+	END = @gender
 
 -- Access.LibRed.Mdb Access.LibRed AccessLibRed
 SELECT
-	[t1].[FirstName],
-	[t1].[PersonID],
-	[t1].[LastName],
-	[t1].[MiddleName],
+	[t1].[Id],
 	[t1].[Gender]
 FROM
-	[Person] [t1]
+	[NullableGenderCastRow] [t1]
 
