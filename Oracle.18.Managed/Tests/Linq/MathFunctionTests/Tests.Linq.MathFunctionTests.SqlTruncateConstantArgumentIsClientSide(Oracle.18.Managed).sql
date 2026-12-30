@@ -15,13 +15,10 @@ WHERE
 	p."PersonID" = 1
 
 -- Oracle.18.Managed Oracle.Managed Oracle12
-DECLARE @p Decimal(1, 0)
-SET     @p = 1
-
 SELECT
 	COUNT(*)
 FROM
 	"Person" p
 WHERE
-	CAST(p."PersonID" AS Decimal(28, 10)) = :p
+	CAST(p."PersonID" AS Decimal(28, 10)) = 1
 
