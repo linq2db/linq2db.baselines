@@ -14,7 +14,7 @@ SELECT
 FROM
 	(
 		SELECT 1 AS [item]) [k_1]
-		INNER JOIN [WideFkDetail] [d] ON CAST([k_1].[item] AS BigInt) = [d].[MasterId] OR [k_1].[item] IS NULL AND [d].[MasterId] IS NULL
+		INNER JOIN [WideFkDetail] [d] ON CAST([k_1].[item] AS BigInt) = [d].[MasterId]
 
 -- SqlCe
 DECLARE @detailId Int -- Int32
