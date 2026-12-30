@@ -10,8 +10,8 @@ WHERE
 	[FractionalRate].[Id] = 1
 
 -- SQLite.Classic.MPM SQLite.Classic SQLite
-DECLARE @Usd Decimal(2, 1)
-SET     @Usd = 7.5
+DECLARE @Usd Decimal(1, 0)
+SET     @Usd = 7
 
 UPDATE
 	[FractionalRate]
