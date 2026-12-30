@@ -1,0 +1,9 @@
+﻿-- MySql.5.7 MySql.5.7.MySql.Data MySql57
+SELECT
+	`after_1`.`Id`,
+	`o`.`Id`,
+	`o`.`CustomerId`
+FROM
+	`LeftJoinCustomer` `after_1`
+		LEFT JOIN `LeftJoinOrder` `o` ON `o`.`CustomerId` = `after_1`.`Id`
+
