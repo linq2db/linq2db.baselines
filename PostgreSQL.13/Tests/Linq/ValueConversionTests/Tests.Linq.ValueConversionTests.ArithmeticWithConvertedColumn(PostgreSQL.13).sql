@@ -1,9 +1,6 @@
 ﻿-- PostgreSQL.13 PostgreSQL12
-DECLARE @operand Integer -- Int32
-SET     @operand = 2
-
 SELECT
-	SUM(g_1."Cents") * :operand
+	SUM(g_1."Cents")
 FROM
 	"ConvertedAmount" g_1
 GROUP BY
@@ -11,11 +8,8 @@ GROUP BY
 LIMIT 2
 
 -- PostgreSQL.13 PostgreSQL12
-DECLARE @operand Integer -- Int32
-SET     @operand = 2
-
 SELECT
-	:operand * SUM(g_1."Cents")
+	SUM(g_1."Cents")
 FROM
 	"ConvertedAmount" g_1
 GROUP BY
@@ -23,11 +17,8 @@ GROUP BY
 LIMIT 2
 
 -- PostgreSQL.13 PostgreSQL12
-DECLARE @operand Integer -- Int32
-SET     @operand = 2
-
 SELECT
-	SUM(g_1."Cents") / :operand
+	SUM(g_1."Cents")
 FROM
 	"ConvertedAmount" g_1
 GROUP BY
@@ -35,11 +26,8 @@ GROUP BY
 LIMIT 2
 
 -- PostgreSQL.13 PostgreSQL12
-DECLARE @operand Integer -- Int32
-SET     @operand = 200
-
 SELECT
-	Floor(SUM(g_1."Cents")::decimal % :operand)::Int
+	SUM(g_1."Cents")
 FROM
 	"ConvertedAmount" g_1
 GROUP BY
@@ -47,11 +35,8 @@ GROUP BY
 LIMIT 2
 
 -- PostgreSQL.13 PostgreSQL12
-DECLARE @operand Integer -- Int32
-SET     @operand = 200
-
 SELECT
-	SUM(g_1."Cents") + :operand
+	SUM(g_1."Cents")
 FROM
 	"ConvertedAmount" g_1
 GROUP BY
@@ -59,11 +44,8 @@ GROUP BY
 LIMIT 2
 
 -- PostgreSQL.13 PostgreSQL12
-DECLARE @operand Integer -- Int32
-SET     @operand = 2
-
 SELECT
-	x."Cents" * :operand
+	x."Cents"
 FROM
 	"ConvertedAmount" x
 WHERE
@@ -71,11 +53,8 @@ WHERE
 LIMIT 2
 
 -- PostgreSQL.13 PostgreSQL12
-DECLARE @operand Integer -- Int32
-SET     @operand = 200
-
 SELECT
-	Floor(x."Cents"::decimal % :operand)::Int
+	x."Cents"
 FROM
 	"ConvertedAmount" x
 WHERE
@@ -83,11 +62,8 @@ WHERE
 LIMIT 2
 
 -- PostgreSQL.13 PostgreSQL12
-DECLARE @operand Integer -- Int32
-SET     @operand = 200
-
 SELECT
-	x."Cents" + :operand
+	x."Cents"
 FROM
 	"ConvertedAmount" x
 WHERE
@@ -95,11 +71,8 @@ WHERE
 LIMIT 2
 
 -- PostgreSQL.13 PostgreSQL12
-DECLARE @operand Integer -- Int32
-SET     @operand = 200
-
 SELECT
-	x."Cents" - :operand
+	x."Cents"
 FROM
 	"ConvertedAmount" x
 WHERE
