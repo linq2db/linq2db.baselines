@@ -10,13 +10,13 @@ WHERE
 	"x"."Id" = 1
 
 -- DB2 DB2.LUW DB2LUW
-DECLARE @Usd (2, 1) -- Decimal
-SET     @Usd = 7.5
+DECLARE @Usd (1, 0) -- Decimal
+SET     @Usd = 7
 
 UPDATE
 	"FractionalRate" "x"
 SET
-	"Usd" = CAST(@Usd AS Decimal(2, 1))
+	"Usd" = CAST(@Usd AS Decimal(1, 0))
 WHERE
 	"x"."Id" = 2
 

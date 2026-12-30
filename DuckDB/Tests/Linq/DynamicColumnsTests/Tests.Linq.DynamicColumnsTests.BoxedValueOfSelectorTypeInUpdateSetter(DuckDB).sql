@@ -1,0 +1,19 @@
+﻿-- DuckDB
+DECLARE $Rank BIGINT -- Int64
+SET     $Rank = 6
+
+UPDATE
+	ExchangeRate
+SET
+	Rank = $Rank
+WHERE
+	ExchangeRate.Id = 1
+
+-- DuckDB
+SELECT
+	x.Rank
+FROM
+	ExchangeRate x
+ORDER BY
+	x.Id
+

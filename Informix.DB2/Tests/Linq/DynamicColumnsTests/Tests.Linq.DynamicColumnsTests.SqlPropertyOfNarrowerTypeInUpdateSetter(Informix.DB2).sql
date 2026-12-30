@@ -11,7 +11,7 @@ WHERE
 
 -- Informix.DB2 Informix
 DECLARE @Usd Decimal(16)
-SET     @Usd = 7.5
+SET     @Usd = 7
 
 UPDATE
 	FractionalRate x
