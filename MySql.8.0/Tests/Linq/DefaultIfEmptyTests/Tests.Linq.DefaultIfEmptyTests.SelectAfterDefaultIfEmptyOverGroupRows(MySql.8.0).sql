@@ -1,0 +1,20 @@
+﻿-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+SELECT
+	`g_1`.`Key_1`,
+	`c_1`.`ChildID`
+FROM
+	(
+		SELECT DISTINCT
+			`Item1`.`ParentID` as `Key_1`
+		FROM
+			`Child` `Item1`
+	) `g_1`
+		LEFT JOIN `Child` `c_1` ON `g_1`.`Key_1` = `c_1`.`ParentID`
+
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+SELECT
+	`t1`.`ParentID`,
+	`t1`.`ChildID`
+FROM
+	`Child` `t1`
+
