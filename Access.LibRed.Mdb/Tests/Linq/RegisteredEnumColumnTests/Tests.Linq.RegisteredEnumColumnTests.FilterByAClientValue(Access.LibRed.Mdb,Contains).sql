@@ -1,0 +1,38 @@
+﻿-- Access.LibRed.Mdb Access.LibRed AccessLibRed
+INSERT INTO [RegisteredEnumColumn]
+(
+	[Id],
+	[Kind],
+	[OptionalKind]
+)
+VALUES
+(
+	1,
+	'M',
+	'F'
+)
+
+-- Access.LibRed.Mdb Access.LibRed AccessLibRed
+INSERT INTO [RegisteredEnumColumn]
+(
+	[Id],
+	[Kind],
+	[OptionalKind]
+)
+VALUES
+(
+	2,
+	'F',
+	NULL
+)
+
+-- Access.LibRed.Mdb Access.LibRed AccessLibRed
+SELECT
+	[r].[Id]
+FROM
+	[RegisteredEnumColumn] [r]
+WHERE
+	[r].[Kind] IN ('F')
+ORDER BY
+	[r].[Id]
+
