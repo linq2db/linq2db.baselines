@@ -1,0 +1,25 @@
+﻿-- SqlServer.2019.MS SqlServer.2019
+SELECT TOP (2)
+	[r].[Id],
+	[r].[Plain],
+	[r].[Typed],
+	[r].[Day],
+	[r].[Converted],
+	[r].[Start],
+	[r].[End]
+FROM
+	[ShiftRow] [r]
+WHERE
+	[r].[Id] = 1
+
+-- SqlServer.2019.MS SqlServer.2019
+DECLARE @NullableBound DateTime2
+SET     @NullableBound = DATETIME2FROMPARTS(2026, 5, 5, 2, 3, 4, 2500000, 7)
+
+SELECT
+	COUNT(*)
+FROM
+	[ShiftRow] [r]
+WHERE
+	DateAdd(nanosecond, CAST(250000000 AS Int), DateAdd(second, CAST(7384 AS Int), DateAdd(day, CAST(1 AS Int), CAST([r].[Day] AS DateTime2)))) = @NullableBound
+
