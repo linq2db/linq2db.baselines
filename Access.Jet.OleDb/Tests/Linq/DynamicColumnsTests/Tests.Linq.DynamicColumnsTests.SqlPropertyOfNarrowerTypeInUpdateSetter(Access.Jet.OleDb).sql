@@ -10,8 +10,8 @@ WHERE
 	[x].[Id] = 1
 
 -- Access.Jet.OleDb AccessOleDb
-DECLARE @Usd VarChar(2, 1) -- AnsiString
-SET     @Usd = 7.5
+DECLARE @Usd VarChar(1, 0) -- AnsiString
+SET     @Usd = 7
 
 UPDATE
 	[FractionalRate] [x]
