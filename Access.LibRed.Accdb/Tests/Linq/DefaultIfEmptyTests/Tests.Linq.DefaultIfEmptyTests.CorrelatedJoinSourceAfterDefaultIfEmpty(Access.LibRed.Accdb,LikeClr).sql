@@ -5,7 +5,7 @@ SELECT
 	[p2].[ParentID] as [ID_1]
 FROM
 	([Parent] [p]
-		LEFT JOIN [Child] [c_1] ON ([c_1].[ParentID] = [p].[ParentID]))
+		INNER JOIN [Child] [c_1] ON ([c_1].[ParentID] = [p].[ParentID]))
 		INNER JOIN [Parent] [p2] ON ([p2].[ParentID] <= [p].[ParentID] AND [c_1].[ParentID] = [p2].[Value1])
 
 -- Access.LibRed.Accdb Access.LibRed AccessLibRed

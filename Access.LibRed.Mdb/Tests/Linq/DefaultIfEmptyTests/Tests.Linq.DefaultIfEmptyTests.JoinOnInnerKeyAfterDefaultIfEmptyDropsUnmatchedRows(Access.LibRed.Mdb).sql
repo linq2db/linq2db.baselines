@@ -5,7 +5,7 @@ SELECT
 	[g_1].[GrandChildID]
 FROM
 	([Parent] [p]
-		LEFT JOIN [Child] [c_1] ON ([c_1].[ParentID] = [p].[ParentID]))
+		INNER JOIN [Child] [c_1] ON ([c_1].[ParentID] = [p].[ParentID]))
 		INNER JOIN [GrandChild] [g_1] ON ([c_1].[ChildID] = [g_1].[ChildID])
 
 -- Access.LibRed.Mdb Access.LibRed AccessLibRed
