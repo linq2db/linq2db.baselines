@@ -16,6 +16,22 @@ WHERE
 
 -- PostgreSQL.9.5 PostgreSQL
 SELECT
+	l."Id"
+FROM
+	"OppositeRow" l
+WHERE
+	l."Id" > 0 AND (l."A" = 3 OR l."A" <> 3)
+
+-- PostgreSQL.9.5 PostgreSQL
+SELECT
+	l."Id"
+FROM
+	"OppositeRow" l
+WHERE
+	(l."A" = 3 OR l."A" <> 3) AND l."Id" > 0
+
+-- PostgreSQL.9.5 PostgreSQL
+SELECT
 	r_1."Id"
 FROM
 	"OppositeRow" r_1
