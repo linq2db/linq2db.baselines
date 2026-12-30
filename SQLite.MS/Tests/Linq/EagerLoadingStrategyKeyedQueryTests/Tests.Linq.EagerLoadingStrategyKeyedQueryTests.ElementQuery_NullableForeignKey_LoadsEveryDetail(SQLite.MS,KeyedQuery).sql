@@ -22,7 +22,7 @@ FROM
 		VALUES
 			(1)
 		) [k_1]
-		INNER JOIN [OptDetail] [d] ON [k_1].[item] = [d].[MasterId] OR [k_1].[item] IS NULL AND [d].[MasterId] IS NULL
+		INNER JOIN [OptDetail] [d] ON [k_1].[item] = [d].[MasterId]
 
 -- SQLite.MS SQLite
 SELECT
@@ -48,7 +48,7 @@ FROM
 		VALUES
 			(1)
 		) [k_1]
-		INNER JOIN [OptDetail] [d] ON [k_1].[item] = [d].[MasterId] OR [k_1].[item] IS NULL AND [d].[MasterId] IS NULL
+		INNER JOIN [OptDetail] [d] ON [k_1].[item] = [d].[MasterId]
 
 -- SQLite.MS SQLite
 SELECT
@@ -72,7 +72,7 @@ FROM
 		VALUES
 			(1)
 		) [k_1]
-		INNER JOIN [OptDetail] [d] ON [k_1].[item] = [d].[MasterId] OR [k_1].[item] IS NULL AND [d].[MasterId] IS NULL
+		INNER JOIN [OptDetail] [d] ON [k_1].[item] = [d].[MasterId]
 
 -- SQLite.MS SQLite
 SELECT
@@ -94,5 +94,5 @@ FROM
 		VALUES
 			(1)
 		) [k_1]
-		INNER JOIN [OptDetail] [d] ON [k_1].[item] = [d].[MasterId] OR [k_1].[item] IS NULL AND [d].[MasterId] IS NULL
+		INNER JOIN [OptDetail] [d] ON [k_1].[item] = [d].[MasterId]
 

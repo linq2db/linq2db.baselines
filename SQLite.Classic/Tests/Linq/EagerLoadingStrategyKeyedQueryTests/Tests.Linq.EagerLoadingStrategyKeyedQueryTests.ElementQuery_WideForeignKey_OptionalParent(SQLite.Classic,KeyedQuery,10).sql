@@ -19,7 +19,7 @@ FROM
 		VALUES
 			(1)
 		) [k_1]
-		INNER JOIN [WideFkDetail] [d] ON CAST([k_1].[item] AS INTEGER) = [d].[MasterId] OR [k_1].[item] IS NULL AND [d].[MasterId] IS NULL
+		INNER JOIN [WideFkDetail] [d] ON CAST([k_1].[item] AS INTEGER) = [d].[MasterId]
 
 -- SQLite.Classic SQLite
 DECLARE @detailId Integer -- Int32
@@ -48,5 +48,5 @@ FROM
 		VALUES
 			(1)
 		) [k_1]
-		INNER JOIN [WideFkDetail] [d] ON [k_1].[item] IS NOT NULL AND CAST([k_1].[item] AS INTEGER) = [d].[MasterId]
+		INNER JOIN [WideFkDetail] [d] ON CAST([k_1].[item] AS INTEGER) = [d].[MasterId]
 
