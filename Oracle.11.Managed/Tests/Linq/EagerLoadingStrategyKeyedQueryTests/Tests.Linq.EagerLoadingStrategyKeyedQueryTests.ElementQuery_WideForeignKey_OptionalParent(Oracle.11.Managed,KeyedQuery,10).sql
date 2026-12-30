@@ -14,7 +14,7 @@ SELECT
 FROM
 	(
 		SELECT 1 AS "item" FROM sys.dual) k_1
-		INNER JOIN "WideFkDetail" d ON CAST(k_1."item" AS Number(19)) = d."MasterId" OR k_1."item" IS NULL AND d."MasterId" IS NULL
+		INNER JOIN "WideFkDetail" d ON CAST(k_1."item" AS Number(19)) = d."MasterId"
 
 -- Oracle.11.Managed Oracle11
 DECLARE @detailId Int32
@@ -38,5 +38,5 @@ SELECT
 FROM
 	(
 		SELECT 1 AS "item" FROM sys.dual) k_1
-		INNER JOIN "WideFkDetail" d ON k_1."item" IS NOT NULL AND CAST(k_1."item" AS Number(19)) = d."MasterId"
+		INNER JOIN "WideFkDetail" d ON CAST(k_1."item" AS Number(19)) = d."MasterId"
 

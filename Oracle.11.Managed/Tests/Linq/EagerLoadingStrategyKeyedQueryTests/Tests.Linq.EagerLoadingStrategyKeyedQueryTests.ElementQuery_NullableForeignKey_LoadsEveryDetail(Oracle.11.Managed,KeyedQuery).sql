@@ -17,7 +17,7 @@ SELECT
 FROM
 	(
 		SELECT 1 AS "item" FROM sys.dual) k_1
-		INNER JOIN "OptDetail" d ON k_1."item" = d."MasterId" OR k_1."item" IS NULL AND d."MasterId" IS NULL
+		INNER JOIN "OptDetail" d ON k_1."item" = d."MasterId"
 
 -- Oracle.11.Managed Oracle11
 SELECT
@@ -38,7 +38,7 @@ SELECT
 FROM
 	(
 		SELECT 1 AS "item" FROM sys.dual) k_1
-		INNER JOIN "OptDetail" d ON k_1."item" = d."MasterId" OR k_1."item" IS NULL AND d."MasterId" IS NULL
+		INNER JOIN "OptDetail" d ON k_1."item" = d."MasterId"
 
 -- Oracle.11.Managed Oracle11
 SELECT
@@ -57,7 +57,7 @@ SELECT
 FROM
 	(
 		SELECT 1 AS "item" FROM sys.dual) k_1
-		INNER JOIN "OptDetail" d ON k_1."item" = d."MasterId" OR k_1."item" IS NULL AND d."MasterId" IS NULL
+		INNER JOIN "OptDetail" d ON k_1."item" = d."MasterId"
 
 -- Oracle.11.Managed Oracle11
 SELECT
@@ -74,5 +74,5 @@ SELECT
 FROM
 	(
 		SELECT 1 AS "item" FROM sys.dual) k_1
-		INNER JOIN "OptDetail" d ON k_1."item" = d."MasterId" OR k_1."item" IS NULL AND d."MasterId" IS NULL
+		INNER JOIN "OptDetail" d ON k_1."item" = d."MasterId"
 
