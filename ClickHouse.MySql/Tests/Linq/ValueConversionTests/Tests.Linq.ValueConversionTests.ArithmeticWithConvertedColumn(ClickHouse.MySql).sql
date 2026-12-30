@@ -1,6 +1,6 @@
 ﻿-- ClickHouse.MySql ClickHouse
 SELECT
-	SUM(g_1.Cents) * 2
+	SUM(g_1.Cents)
 FROM
 	ConvertedAmount g_1
 GROUP BY
@@ -9,7 +9,7 @@ LIMIT 2
 
 -- ClickHouse.MySql ClickHouse
 SELECT
-	2 * SUM(g_1.Cents)
+	SUM(g_1.Cents)
 FROM
 	ConvertedAmount g_1
 GROUP BY
@@ -18,7 +18,7 @@ LIMIT 2
 
 -- ClickHouse.MySql ClickHouse
 SELECT
-	SUM(g_1.Cents) / 2
+	SUM(g_1.Cents)
 FROM
 	ConvertedAmount g_1
 GROUP BY
@@ -27,7 +27,7 @@ LIMIT 2
 
 -- ClickHouse.MySql ClickHouse
 SELECT
-	SUM(g_1.Cents) % 200
+	SUM(g_1.Cents)
 FROM
 	ConvertedAmount g_1
 GROUP BY
@@ -36,7 +36,7 @@ LIMIT 2
 
 -- ClickHouse.MySql ClickHouse
 SELECT
-	SUM(g_1.Cents) + 200
+	SUM(g_1.Cents)
 FROM
 	ConvertedAmount g_1
 GROUP BY
@@ -45,7 +45,7 @@ LIMIT 2
 
 -- ClickHouse.MySql ClickHouse
 SELECT
-	x.Cents * 2
+	x.Cents
 FROM
 	ConvertedAmount x
 WHERE
@@ -54,7 +54,7 @@ LIMIT 2
 
 -- ClickHouse.MySql ClickHouse
 SELECT
-	x.Cents % 200
+	x.Cents
 FROM
 	ConvertedAmount x
 WHERE
@@ -63,7 +63,7 @@ LIMIT 2
 
 -- ClickHouse.MySql ClickHouse
 SELECT
-	x.Cents + 200
+	x.Cents
 FROM
 	ConvertedAmount x
 WHERE
@@ -72,7 +72,7 @@ LIMIT 2
 
 -- ClickHouse.MySql ClickHouse
 SELECT
-	x.Cents - 200
+	x.Cents
 FROM
 	ConvertedAmount x
 WHERE
