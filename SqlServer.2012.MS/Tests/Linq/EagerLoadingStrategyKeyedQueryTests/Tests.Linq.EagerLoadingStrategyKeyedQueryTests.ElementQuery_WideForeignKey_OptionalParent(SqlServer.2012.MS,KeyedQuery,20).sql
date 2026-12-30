@@ -15,7 +15,7 @@ FROM
 	(VALUES
 		(1)
 	) [k_1]([item])
-		INNER JOIN [WideFkDetail] [d] ON CAST([k_1].[item] AS BigInt) = [d].[MasterId] OR [k_1].[item] IS NULL AND [d].[MasterId] IS NULL
+		INNER JOIN [WideFkDetail] [d] ON CAST([k_1].[item] AS BigInt) = [d].[MasterId]
 
 -- SqlServer.2012.MS SqlServer.2012
 DECLARE @detailId Int -- Int32
