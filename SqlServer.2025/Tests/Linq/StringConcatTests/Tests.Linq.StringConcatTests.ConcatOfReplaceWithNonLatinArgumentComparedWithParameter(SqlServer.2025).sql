@@ -1,7 +1,7 @@
 ﻿-- SqlServer.2025
 DECLARE @replacement NVarChar(4000) -- String
 SET     @replacement = N'ж'
-DECLARE @expected NVarChar(6000) -- String
+DECLARE @expected NVarChar(max) -- String
 SET     @expected = N'жжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжж'
 -- value above truncated for logging
 

@@ -1,5 +1,5 @@
 ﻿-- SqlServer.CS.MS SqlServer.2025
-DECLARE @p NVarChar -- String
+DECLARE @p NVarChar(max) -- String
 SET     @p = Tests.Linq.ParameterTests+NVarChar
 
 SELECT

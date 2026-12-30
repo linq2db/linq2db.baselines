@@ -1,5 +1,5 @@
 ﻿-- SqlServer.2019.MS SqlServer.2019
-DECLARE @BinaryValue VarBinary(5) -- Binary
+DECLARE @BinaryValue VarBinary(max) -- Binary
 SET     @BinaryValue = 0x0102030405
 
 UPDATE

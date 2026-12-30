@@ -7,9 +7,9 @@ DECLARE @Enum NVarChar(50) -- String
 SET     @Enum = N'Value1'
 DECLARE @Value2 NVarChar(200) -- String
 SET     @Value2 = N'[{"Value":"inserted"}]'
-DECLARE @BoolValue VarChar -- AnsiString
+DECLARE @BoolValue VarChar(max) -- AnsiString
 SET     @BoolValue = N'Y'
-DECLARE @AnotherBoolValue VarChar -- AnsiString
+DECLARE @AnotherBoolValue VarChar(max) -- AnsiString
 SET     @AnotherBoolValue = N'T'
 
 INSERT INTO [ValueConversion]
@@ -57,9 +57,9 @@ DECLARE @Value2 NVarChar(200) -- String
 SET     @Value2 = NULL
 DECLARE @Enum NVarChar(50) -- String
 SET     @Enum = N'Value2'
-DECLARE @BoolValue VarChar -- AnsiString
+DECLARE @BoolValue VarChar(max) -- AnsiString
 SET     @BoolValue = N'N'
-DECLARE @AnotherBoolValue VarChar -- AnsiString
+DECLARE @AnotherBoolValue VarChar(max) -- AnsiString
 SET     @AnotherBoolValue = N'F'
 
 INSERT INTO [ValueConversion]
@@ -113,9 +113,9 @@ DECLARE @EnumWithNull VarChar(50) -- AnsiString
 SET     @EnumWithNull = N'Value1'
 DECLARE @EnumWithNullDeclarative VarChar(50) -- AnsiString
 SET     @EnumWithNullDeclarative = N'Value1'
-DECLARE @BoolValue VarChar -- AnsiString
+DECLARE @BoolValue VarChar(max) -- AnsiString
 SET     @BoolValue = N'Y'
-DECLARE @AnotherBoolValue VarChar -- AnsiString
+DECLARE @AnotherBoolValue VarChar(max) -- AnsiString
 SET     @AnotherBoolValue = N'T'
 DECLARE @DateTimeNullable DateTime
 SET     @DateTimeNullable = NULL

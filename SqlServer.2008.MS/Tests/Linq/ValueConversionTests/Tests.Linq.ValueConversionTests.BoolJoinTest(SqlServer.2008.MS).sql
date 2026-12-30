@@ -1,5 +1,5 @@
 ﻿-- SqlServer.2008.MS SqlServer.2008
-DECLARE @true_value VarChar -- AnsiString
+DECLARE @true_value VarChar(max) -- AnsiString
 SET     @true_value = N'Y'
 
 SELECT

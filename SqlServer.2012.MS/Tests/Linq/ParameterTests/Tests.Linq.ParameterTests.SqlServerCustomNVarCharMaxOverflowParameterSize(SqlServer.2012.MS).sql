@@ -1,5 +1,5 @@
 ﻿-- SqlServer.2012.MS SqlServer.2012
-DECLARE @NVarChar NVarChar -- String
+DECLARE @NVarChar NVarChar(max) -- String
 SET     @NVarChar = Tests.Linq.ParameterTests+NVarChar
 
 INSERT INTO [AllTypesCustomMaxLength]
@@ -20,7 +20,7 @@ FROM
 	[AllTypesCustomMaxLength] [t1]
 
 -- SqlServer.2012.MS SqlServer.2012
-DECLARE @p NVarChar -- String
+DECLARE @p NVarChar(max) -- String
 SET     @p = Tests.Linq.ParameterTests+NVarChar
 
 SELECT

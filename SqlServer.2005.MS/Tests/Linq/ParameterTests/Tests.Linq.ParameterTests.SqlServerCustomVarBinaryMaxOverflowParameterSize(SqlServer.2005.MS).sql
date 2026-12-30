@@ -1,5 +1,5 @@
 ﻿-- SqlServer.2005.MS SqlServer.2005
-DECLARE @VarBinary VarBinary -- Binary
+DECLARE @VarBinary VarBinary(max) -- Binary
 SET     @VarBinary = Tests.Linq.ParameterTests+VarBinary
 
 INSERT INTO [AllTypesCustomMaxLength]
@@ -20,7 +20,7 @@ FROM
 	[AllTypesCustomMaxLength] [t1]
 
 -- SqlServer.2005.MS SqlServer.2005
-DECLARE @p VarBinary -- Binary
+DECLARE @p VarBinary(max) -- Binary
 SET     @p = Tests.Linq.ParameterTests+VarBinary
 
 SELECT

@@ -1,5 +1,5 @@
 ﻿-- SqlServer.CS SqlServer.2025
-DECLARE @p VarBinary -- Binary
+DECLARE @p VarBinary(max) -- Binary
 SET     @p = Tests.Linq.ParameterTests+VarBinary
 
 SELECT

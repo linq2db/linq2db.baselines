@@ -7,9 +7,9 @@ DECLARE @Enum NVarChar(50) -- String
 SET     @Enum = N'Value1'
 DECLARE @inserted NVarChar(200) -- String
 SET     @inserted = N'[{"Value":"inserted"}]'
-DECLARE @boolValue VarChar -- AnsiString
+DECLARE @boolValue VarChar(max) -- AnsiString
 SET     @boolValue = N'Y'
-DECLARE @boolValue_1 VarChar -- AnsiString
+DECLARE @boolValue_1 VarChar(max) -- AnsiString
 SET     @boolValue_1 = N'T'
 
 INSERT INTO [ValueConversion]

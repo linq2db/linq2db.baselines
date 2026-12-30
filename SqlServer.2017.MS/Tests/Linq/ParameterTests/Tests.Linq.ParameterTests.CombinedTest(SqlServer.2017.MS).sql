@@ -12,7 +12,7 @@ WHERE
 	[t].[varcharDataType] = @p
 
 -- SqlServer.2017.MS SqlServer.2017
-DECLARE @VarChar VarChar -- AnsiString
+DECLARE @VarChar VarChar(max) -- AnsiString
 SET     @VarChar = Tests.Linq.ParameterTests+VarChar
 
 INSERT INTO [AllTypesCustomMaxLength]
@@ -33,7 +33,7 @@ FROM
 	[AllTypesCustomMaxLength] [t1]
 
 -- SqlServer.2017.MS SqlServer.2017
-DECLARE @p VarChar -- AnsiString
+DECLARE @p VarChar(max) -- AnsiString
 SET     @p = Tests.Linq.ParameterTests+VarChar
 
 SELECT

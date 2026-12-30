@@ -41,13 +41,13 @@ SELECT Cast('2012-12-12 12:12:12' as datetime)
 SELECT Cast('6F9619FF-8B86-D011-B42D-00C04FC964FF' as uniqueidentifier)
 
 -- SqlServer.2022.MS SqlServer.2022
-DECLARE @p VarBinary -- Binary
+DECLARE @p VarBinary(max) -- Binary
 SET     @p = SqlBinary(2)
 
 SELECT @p
 
 -- SqlServer.2022.MS SqlServer.2022
-DECLARE @p VarBinary -- Binary
+DECLARE @p VarBinary(max) -- Binary
 SET     @p = SqlBinary(2)
 
 SELECT @p

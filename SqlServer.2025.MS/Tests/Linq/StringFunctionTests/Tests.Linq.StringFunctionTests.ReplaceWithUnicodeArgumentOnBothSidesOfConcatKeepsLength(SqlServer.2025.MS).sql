@@ -35,7 +35,7 @@ FROM
 -- SqlServer.2025.MS SqlServer.2025
 DECLARE @replacement NVarChar(4000) -- String
 SET     @replacement = N'e'
-DECLARE @expected NVarChar(6000) -- String
+DECLARE @expected NVarChar(max) -- String
 SET     @expected = N'eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee'
 -- value above truncated for logging
 
