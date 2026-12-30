@@ -9,7 +9,7 @@ SELECT
 FROM
 	LockedUser u
 WHERE
-	u.LockedAt + CAST($lockout AS INTERVAL) <= $now
+	CAST(u.LockedAt AS TIMESTAMP) + CAST($lockout AS INTERVAL) <= $now
 ORDER BY
 	u.Id
 
@@ -24,7 +24,7 @@ SELECT
 FROM
 	LockedUser u
 WHERE
-	u.LockedAt + CAST($p AS INTERVAL) <= $now
+	CAST(u.LockedAt AS TIMESTAMP) + CAST($p AS INTERVAL) <= $now
 ORDER BY
 	u.Id
 
@@ -33,7 +33,7 @@ DECLARE $lockout  -- Object
 SET     $lockout = '00:15:00'::INTERVAL
 
 SELECT
-	u.LockedAt + CAST($lockout AS INTERVAL)
+	CAST(u.LockedAt AS TIMESTAMP) + CAST($lockout AS INTERVAL)
 FROM
 	LockedUser u
 ORDER BY

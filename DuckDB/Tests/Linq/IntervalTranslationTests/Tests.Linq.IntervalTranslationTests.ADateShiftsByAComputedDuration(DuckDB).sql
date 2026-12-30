@@ -32,9 +32,9 @@ LIMIT 2
 
 -- DuckDB
 SELECT
-	CAST(r.StartedOn AS TIMESTAMP_NS) + To_Microseconds(CAST(Date_Diff('microsecond', r.StartedOn, r.FinishedOn) * 10 + r.Budget * 10000000 AS BIGINT) // 10),
-	CAST(r.StartedOn AS TIMESTAMP_NS) + To_Microseconds(CAST(CAST(r.Budget + r.Budget AS BIGINT) * 10000000 - Date_Diff('microsecond', r.StartedOn, r.FinishedOn) * 10 AS BIGINT) // 10),
-	CAST(r.StartedOn AS TIMESTAMP_NS) - To_Microseconds(CAST(Date_Diff('microsecond', r.StartedOn, r.FinishedOn) * 10 + r.Budget * 10000000 AS BIGINT) // 10)
+	CAST(r.StartedOn AS TIMESTAMP) + To_Microseconds(CAST(Date_Diff('microsecond', r.StartedOn, r.FinishedOn) * 10 + r.Budget * 10000000 AS BIGINT) // 10),
+	CAST(r.StartedOn AS TIMESTAMP) + To_Microseconds(CAST(CAST(r.Budget + r.Budget AS BIGINT) * 10000000 - Date_Diff('microsecond', r.StartedOn, r.FinishedOn) * 10 AS BIGINT) // 10),
+	CAST(r.StartedOn AS TIMESTAMP) - To_Microseconds(CAST(Date_Diff('microsecond', r.StartedOn, r.FinishedOn) * 10 + r.Budget * 10000000 AS BIGINT) // 10)
 FROM
 	BudgetedTaskRow r
 LIMIT 2
