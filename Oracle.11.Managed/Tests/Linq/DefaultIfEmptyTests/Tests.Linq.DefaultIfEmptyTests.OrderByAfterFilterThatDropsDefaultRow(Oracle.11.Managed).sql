@@ -1,0 +1,26 @@
+﻿-- Oracle.11.Managed Oracle11
+SELECT
+	p."ParentID",
+	id."ChildID"
+FROM
+	"Parent" p
+		INNER JOIN "Child" id ON id."ParentID" = p."ParentID"
+WHERE
+	id."ChildID" > 11
+ORDER BY
+	id."ChildID"
+
+-- Oracle.11.Managed Oracle11
+SELECT
+	t1."ParentID",
+	t1."Value1"
+FROM
+	"Parent" t1
+
+-- Oracle.11.Managed Oracle11
+SELECT
+	t1."ParentID",
+	t1."ChildID"
+FROM
+	"Child" t1
+
