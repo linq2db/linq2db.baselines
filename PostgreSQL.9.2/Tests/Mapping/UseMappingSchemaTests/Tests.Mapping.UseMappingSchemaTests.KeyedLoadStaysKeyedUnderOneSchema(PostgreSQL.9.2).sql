@@ -1,0 +1,20 @@
+﻿-- PostgreSQL.9.2 PostgreSQL
+SELECT
+	t1."Id",
+	t1."Kind"
+FROM
+	"SourceSchemaShape" t1
+
+-- PostgreSQL.9.2 PostgreSQL
+SELECT
+	k_1."Item1",
+	k_1."Item2",
+	d."ChildId",
+	d."ShapeId",
+	d."Kind"
+FROM
+	(VALUES
+		(1,101), (2,102)
+	) k_1("Item1", "Item2")
+		INNER JOIN "SourceSchemaKindChild" d ON k_1."Item1" = d."ShapeId" AND k_1."Item2" = d."Kind"
+
