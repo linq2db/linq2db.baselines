@@ -1,0 +1,45 @@
+﻿-- SqlServer.2017.MS SqlServer.2017
+INSERT INTO [RegisteredEnumColumn]
+(
+	[Id],
+	[Kind],
+	[OptionalKind]
+)
+VALUES
+(
+	1,
+	'M',
+	'M'
+)
+
+-- SqlServer.2017.MS SqlServer.2017
+DECLARE @Id Int -- Int32
+SET     @Id = 2
+DECLARE @Kind NChar(1) -- StringFixedLength
+SET     @Kind = N'F'
+DECLARE @OptionalKind NChar(1) -- StringFixedLength
+SET     @OptionalKind = N'F'
+
+INSERT INTO [RegisteredEnumColumn]
+(
+	[Id],
+	[Kind],
+	[OptionalKind]
+)
+VALUES
+(
+	@Id,
+	@Kind,
+	@OptionalKind
+)
+
+-- SqlServer.2017.MS SqlServer.2017
+SELECT
+	[t1].[Id],
+	[t1].[Kind],
+	[t1].[OptionalKind]
+FROM
+	[RegisteredEnumColumn] [t1]
+ORDER BY
+	[t1].[Id]
+
