@@ -40,7 +40,7 @@ AS
 			SELECT 32 FROM rdb$database
 			UNION ALL
 			SELECT 33 FROM rdb$database) "k_1"
-			INNER JOIN "GrandChild" "d" ON "d"."ChildID" = "k_1"."item" OR "d"."ChildID" IS NULL AND "k_1"."item" IS NULL
+			INNER JOIN "GrandChild" "d" ON "d"."ChildID" = "k_1"."item"
 ),
 CTE_2 ("Detail", "field", "Key_1")
 AS

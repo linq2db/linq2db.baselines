@@ -15,7 +15,7 @@ SELECT
 FROM
 	(
 		SELECT 1 AS "item" FROM rdb$database) "k_1"
-		INNER JOIN "WideFkDetail" "d" ON CAST("k_1"."item" AS BigInt) = "d"."MasterId" OR "k_1"."item" IS NULL AND "d"."MasterId" IS NULL
+		INNER JOIN "WideFkDetail" "d" ON CAST("k_1"."item" AS BigInt) = "d"."MasterId"
 
 -- Firebird.4 Firebird4
 DECLARE @detailId Integer -- Int32
@@ -40,5 +40,5 @@ SELECT
 FROM
 	(
 		SELECT 1 AS "item" FROM rdb$database) "k_1"
-		INNER JOIN "WideFkDetail" "d" ON "k_1"."item" IS NOT NULL AND CAST("k_1"."item" AS BigInt) = "d"."MasterId"
+		INNER JOIN "WideFkDetail" "d" ON CAST("k_1"."item" AS BigInt) = "d"."MasterId"
 

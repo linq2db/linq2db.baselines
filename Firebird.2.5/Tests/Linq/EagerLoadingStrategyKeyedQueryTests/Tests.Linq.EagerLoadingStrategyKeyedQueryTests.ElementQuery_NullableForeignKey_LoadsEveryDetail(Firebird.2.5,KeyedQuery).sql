@@ -17,7 +17,7 @@ SELECT
 FROM
 	(
 		SELECT 1 AS "item" FROM rdb$database) "k_1"
-		INNER JOIN "OptDetail" "d" ON "k_1"."item" = "d"."MasterId" OR "k_1"."item" IS NULL AND "d"."MasterId" IS NULL
+		INNER JOIN "OptDetail" "d" ON "k_1"."item" = "d"."MasterId"
 
 -- Firebird.2.5 Firebird
 SELECT FIRST 1
@@ -38,7 +38,7 @@ SELECT
 FROM
 	(
 		SELECT 1 AS "item" FROM rdb$database) "k_1"
-		INNER JOIN "OptDetail" "d" ON "k_1"."item" = "d"."MasterId" OR "k_1"."item" IS NULL AND "d"."MasterId" IS NULL
+		INNER JOIN "OptDetail" "d" ON "k_1"."item" = "d"."MasterId"
 
 -- Firebird.2.5 Firebird
 SELECT FIRST 1
@@ -57,7 +57,7 @@ SELECT
 FROM
 	(
 		SELECT 1 AS "item" FROM rdb$database) "k_1"
-		INNER JOIN "OptDetail" "d" ON "k_1"."item" = "d"."MasterId" OR "k_1"."item" IS NULL AND "d"."MasterId" IS NULL
+		INNER JOIN "OptDetail" "d" ON "k_1"."item" = "d"."MasterId"
 
 -- Firebird.2.5 Firebird
 SELECT FIRST 1
@@ -74,5 +74,5 @@ SELECT
 FROM
 	(
 		SELECT 1 AS "item" FROM rdb$database) "k_1"
-		INNER JOIN "OptDetail" "d" ON "k_1"."item" = "d"."MasterId" OR "k_1"."item" IS NULL AND "d"."MasterId" IS NULL
+		INNER JOIN "OptDetail" "d" ON "k_1"."item" = "d"."MasterId"
 
