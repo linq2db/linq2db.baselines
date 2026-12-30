@@ -10,6 +10,16 @@ ORDER BY
 
 -- SQLite.Classic SQLite
 SELECT
+	[r].[Id]
+FROM
+	[OppositeRow] [r]
+WHERE
+	NOT ([r].[Id] > 4 OR NOT ([r].[A] = 3 OR [r].[A] <> 3))
+ORDER BY
+	[r].[Id]
+
+-- SQLite.Classic SQLite
+SELECT
 	[r_1].[Id]
 FROM
 	[OppositeRow] [r_1]
