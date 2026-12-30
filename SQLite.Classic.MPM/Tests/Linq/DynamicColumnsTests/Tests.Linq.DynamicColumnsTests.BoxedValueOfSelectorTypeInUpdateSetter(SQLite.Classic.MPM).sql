@@ -1,5 +1,5 @@
 ﻿-- SQLite.Classic.MPM SQLite.Classic SQLite
-DECLARE @Rank Integer -- Int64
+DECLARE @Rank Integer -- Int32
 SET     @Rank = 6
 
 UPDATE
