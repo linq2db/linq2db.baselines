@@ -19,9 +19,7 @@ FROM
 	(VALUES
 		(1)
 	) k_1(item)
-		CROSS JOIN OptDetail d
-WHERE
-	k_1.item = d.MasterId OR k_1.item IS NULL AND d.MasterId IS NULL
+		INNER JOIN OptDetail d ON k_1.item = d.MasterId
 
 -- YDB Ydb
 SELECT
@@ -44,9 +42,7 @@ FROM
 	(VALUES
 		(1)
 	) k_1(item)
-		CROSS JOIN OptDetail d
-WHERE
-	k_1.item = d.MasterId OR k_1.item IS NULL AND d.MasterId IS NULL
+		INNER JOIN OptDetail d ON k_1.item = d.MasterId
 
 -- YDB Ydb
 SELECT
@@ -67,9 +63,7 @@ FROM
 	(VALUES
 		(1)
 	) k_1(item)
-		CROSS JOIN OptDetail d
-WHERE
-	k_1.item = d.MasterId OR k_1.item IS NULL AND d.MasterId IS NULL
+		INNER JOIN OptDetail d ON k_1.item = d.MasterId
 
 -- YDB Ydb
 SELECT
@@ -88,7 +82,5 @@ FROM
 	(VALUES
 		(1)
 	) k_1(item)
-		CROSS JOIN OptDetail d
-WHERE
-	k_1.item = d.MasterId OR k_1.item IS NULL AND d.MasterId IS NULL
+		INNER JOIN OptDetail d ON k_1.item = d.MasterId
 

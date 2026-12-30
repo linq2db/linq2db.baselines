@@ -14,5 +14,5 @@ FROM
 	) k_1(item)
 		CROSS JOIN PkChild d
 WHERE
-	d.Id < 22 AND (d.ParentId <> k_1.item OR k_1.item IS NULL)
+	d.Id < 22 AND d.ParentId <> k_1.item
 

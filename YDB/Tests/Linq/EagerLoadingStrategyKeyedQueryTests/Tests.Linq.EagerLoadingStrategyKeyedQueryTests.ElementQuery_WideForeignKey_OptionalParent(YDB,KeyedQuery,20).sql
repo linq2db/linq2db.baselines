@@ -16,9 +16,7 @@ FROM
 	(VALUES
 		(1)
 	) k_1(item)
-		CROSS JOIN WideFkDetail d
-WHERE
-	CAST(k_1.item AS Int64) = d.MasterId OR k_1.item IS NULL AND d.MasterId IS NULL
+		INNER JOIN WideFkDetail d ON Unwrap(CAST(k_1.item AS Int64)) = d.MasterId
 
 -- YDB Ydb
 DECLARE detailId Int32
