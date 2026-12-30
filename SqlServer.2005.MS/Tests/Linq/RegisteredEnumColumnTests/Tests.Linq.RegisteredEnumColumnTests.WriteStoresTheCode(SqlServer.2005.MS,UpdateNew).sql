@@ -1,0 +1,38 @@
+﻿-- SqlServer.2005.MS SqlServer.2005
+INSERT INTO [RegisteredEnumColumn]
+(
+	[Id],
+	[Kind],
+	[OptionalKind]
+)
+VALUES
+(
+	1,
+	'M',
+	'M'
+)
+
+-- SqlServer.2005.MS SqlServer.2005
+DECLARE @api NChar(1) -- StringFixedLength
+SET     @api = N'F'
+DECLARE @optional NChar(1) -- StringFixedLength
+SET     @optional = N'F'
+
+UPDATE
+	[RegisteredEnumColumn]
+SET
+	[Kind] = @api,
+	[OptionalKind] = @optional
+WHERE
+	[RegisteredEnumColumn].[Id] = 1
+
+-- SqlServer.2005.MS SqlServer.2005
+SELECT
+	[t1].[Id],
+	[t1].[Kind],
+	[t1].[OptionalKind]
+FROM
+	[RegisteredEnumColumn] [t1]
+ORDER BY
+	[t1].[Id]
+
