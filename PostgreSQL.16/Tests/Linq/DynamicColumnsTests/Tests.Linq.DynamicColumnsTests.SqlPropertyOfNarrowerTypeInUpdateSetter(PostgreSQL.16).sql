@@ -10,8 +10,8 @@ WHERE
 	"FractionalRate"."Id" = 1
 
 -- PostgreSQL.16 PostgreSQL.15 PostgreSQL12
-DECLARE @Usd Numeric(2, 1) -- Decimal
-SET     @Usd = 7.5
+DECLARE @Usd Numeric(1, 0) -- Decimal
+SET     @Usd = 7
 
 UPDATE
 	"FractionalRate"
