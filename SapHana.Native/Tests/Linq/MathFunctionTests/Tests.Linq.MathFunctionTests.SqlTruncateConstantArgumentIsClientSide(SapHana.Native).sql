@@ -15,13 +15,10 @@ WHERE
 	"p"."PersonID" = 1
 
 -- SapHana.Native SapHana
-DECLARE @p Decimal(1, 0)
-SET     @p = 1
-
 SELECT
 	COUNT(*)
 FROM
 	"Person" "p"
 WHERE
-	CAST("p"."PersonID" AS Decimal(38, 10)) = :"p"
+	CAST("p"."PersonID" AS Decimal(38, 10)) = 1
 
