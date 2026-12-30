@@ -24,6 +24,6 @@ FROM
 				[PkGrandChild] [g_1]
 			WHERE
 				[g_1].[ChildId] = [d].[Id] AND [g_1].[Id] > 2000 AND
-				([d].[ParentId] <> [k_1].[item] OR [k_1].[item] IS NULL)
+				[d].[ParentId] <> [k_1].[item]
 		)
 
