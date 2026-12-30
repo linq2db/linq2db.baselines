@@ -4,35 +4,35 @@ SET     @ts = 01:01:00
 
 SELECT
 	t."Id",
-	t."DateTime" + :ts,
-	t."DateTimeNullable" + :ts,
-	t."DateTime2" + :ts,
-	t."DateTime2Nullable" + :ts,
-	t."DateTime" - :ts,
-	t."DateTimeNullable" - :ts,
-	t."DateTime2" - :ts,
-	t."DateTime2Nullable" - :ts,
-	t."DateTime" + :ts,
-	t."DateTimeNullable" + :ts,
-	t."DateTime2" + :ts,
-	t."DateTime2Nullable" + :ts
+	CAST(t."DateTime" AS timestamp(7)) + :ts,
+	CAST(t."DateTimeNullable" AS timestamp(7)) + :ts,
+	CAST(t."DateTime2" AS timestamp(7)) + :ts,
+	CAST(t."DateTime2Nullable" AS timestamp(7)) + :ts,
+	CAST(t."DateTime" AS timestamp(7)) - :ts,
+	CAST(t."DateTimeNullable" AS timestamp(7)) - :ts,
+	CAST(t."DateTime2" AS timestamp(7)) - :ts,
+	CAST(t."DateTime2Nullable" AS timestamp(7)) - :ts,
+	CAST(t."DateTime" AS timestamp(7)) + :ts,
+	CAST(t."DateTimeNullable" AS timestamp(7)) + :ts,
+	CAST(t."DateTime2" AS timestamp(7)) + :ts,
+	CAST(t."DateTime2Nullable" AS timestamp(7)) + :ts
 FROM
 	"DateTypes" t
 UNION ALL
 SELECT
 	t_1."Id",
-	t_1."DateTime" + :ts,
-	t_1."DateTimeNullable" + :ts,
-	t_1."DateTime2" + :ts,
-	t_1."DateTime2Nullable" + :ts,
-	t_1."DateTime" - :ts,
-	t_1."DateTimeNullable" - :ts,
-	t_1."DateTime2" - :ts,
-	t_1."DateTime2Nullable" - :ts,
-	t_1."DateTime" + :ts,
-	t_1."DateTimeNullable" + :ts,
-	t_1."DateTime2" + :ts,
-	t_1."DateTime2Nullable" + :ts
+	CAST(t_1."DateTime" AS timestamp(7)) + :ts,
+	CAST(t_1."DateTimeNullable" AS timestamp(7)) + :ts,
+	CAST(t_1."DateTime2" AS timestamp(7)) + :ts,
+	CAST(t_1."DateTime2Nullable" AS timestamp(7)) + :ts,
+	CAST(t_1."DateTime" AS timestamp(7)) - :ts,
+	CAST(t_1."DateTimeNullable" AS timestamp(7)) - :ts,
+	CAST(t_1."DateTime2" AS timestamp(7)) - :ts,
+	CAST(t_1."DateTime2Nullable" AS timestamp(7)) - :ts,
+	CAST(t_1."DateTime" AS timestamp(7)) + :ts,
+	CAST(t_1."DateTimeNullable" AS timestamp(7)) + :ts,
+	CAST(t_1."DateTime2" AS timestamp(7)) + :ts,
+	CAST(t_1."DateTime2Nullable" AS timestamp(7)) + :ts
 FROM
 	"DateTypes" t_1
 
