@@ -1,0 +1,39 @@
+﻿-- Firebird.4 Firebird4
+SELECT
+	"p"."ParentID",
+	"r_1"."ChildID"
+FROM
+	"Parent" "p"
+		CROSS JOIN LATERAL (
+			SELECT DISTINCT
+				"r"."ParentID",
+				"g_1"."ChildID"
+			FROM
+				"Child" "r"
+					INNER JOIN "GrandChild" "g_1" ON "r"."ChildID" = "g_1"."ChildID"
+			WHERE
+				"r"."ParentID" = "p"."ParentID"
+		) "r_1"
+
+-- Firebird.4 Firebird4
+SELECT
+	"t1"."ParentID",
+	"t1"."Value1"
+FROM
+	"Parent" "t1"
+
+-- Firebird.4 Firebird4
+SELECT
+	"t1"."ParentID",
+	"t1"."ChildID"
+FROM
+	"Child" "t1"
+
+-- Firebird.4 Firebird4
+SELECT
+	"t1"."ParentID",
+	"t1"."ChildID",
+	"t1"."GrandChildID"
+FROM
+	"GrandChild" "t1"
+
