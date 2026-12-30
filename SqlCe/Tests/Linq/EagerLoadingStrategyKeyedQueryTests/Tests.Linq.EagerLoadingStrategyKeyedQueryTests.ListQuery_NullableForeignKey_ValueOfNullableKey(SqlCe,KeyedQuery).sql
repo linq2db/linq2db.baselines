@@ -1,24 +1,24 @@
 ﻿-- SqlCe
 SELECT
-	[m_1].[MasterId],
-	[d_1].[Id],
-	[d_1].[DetailId],
-	[d_1].[MasterId] as [MasterId_1]
-FROM
-	(
-		SELECT DISTINCT
-			[d].[MasterId]
-		FROM
-			[OptDetail] [d]
-	) [m_1]
-		INNER JOIN [OptSubDetail] [d_1] ON [d_1].[MasterId] = [m_1].[MasterId] OR [d_1].[MasterId] IS NULL AND [m_1].[MasterId] IS NULL
-
--- SqlCe
-SELECT
 	[d].[DetailId],
 	[d].[MasterId]
 FROM
 	[OptDetail] [d]
 ORDER BY
 	[d].[DetailId]
+
+-- SqlCe
+SELECT
+	[k_1].[item],
+	[d].[Id],
+	[d].[DetailId],
+	[d].[MasterId]
+FROM
+	(
+		SELECT NULL AS [item]
+		UNION ALL
+		SELECT 1 AS [item]
+		UNION ALL
+		SELECT 999 AS [item]) [k_1]
+		INNER JOIN [OptSubDetail] [d] ON [d].[MasterId] = [k_1].[item] OR [d].[MasterId] IS NULL AND [k_1].[item] IS NULL
 
