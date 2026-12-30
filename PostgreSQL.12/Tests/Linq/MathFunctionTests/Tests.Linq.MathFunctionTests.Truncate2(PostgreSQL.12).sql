@@ -4,7 +4,7 @@ SELECT
 FROM
 	(
 		SELECT
-			Trunc((-p."MoneyValue")::Float::decimal, 0)::Float as "Value_1"
+			Trunc((-p."MoneyValue")::Float) as "Value_1"
 		FROM
 			"LinqDataTypes" p
 	) t

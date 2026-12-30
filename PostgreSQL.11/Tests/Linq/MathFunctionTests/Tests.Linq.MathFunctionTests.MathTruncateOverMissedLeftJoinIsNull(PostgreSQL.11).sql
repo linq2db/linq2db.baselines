@@ -1,6 +1,6 @@
 ﻿-- PostgreSQL.11 PostgreSQL
 SELECT
-	Trunc(b."G"::decimal, 0)::Float
+	Trunc(b."G"::Float)
 FROM
 	"TruncateValues" a
 		LEFT JOIN "TruncateValues" b ON b."Id" = a."Id" + 1

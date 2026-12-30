@@ -15,13 +15,10 @@ WHERE
 	p."PersonID" = 1
 
 -- PostgreSQL.9.5 PostgreSQL
-DECLARE @p Numeric(1, 0) -- Decimal
-SET     @p = 1
-
 SELECT
 	COUNT(*)
 FROM
 	"Person" p
 WHERE
-	p."PersonID"::decimal = :p
+	p."PersonID"::decimal = 1
 
