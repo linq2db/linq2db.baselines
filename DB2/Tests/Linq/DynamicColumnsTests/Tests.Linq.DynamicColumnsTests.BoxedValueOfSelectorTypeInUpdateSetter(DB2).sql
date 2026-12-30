@@ -1,11 +1,11 @@
 ﻿-- DB2 DB2.LUW DB2LUW
-DECLARE @Rank BigInt(4) -- Int64
+DECLARE @Rank Integer(4) -- Int32
 SET     @Rank = 6
 
 UPDATE
 	"ExchangeRate" "x"
 SET
-	"Rank" = CAST(@Rank AS BigInt)
+	"Rank" = CAST(@Rank AS Int)
 WHERE
 	"x"."Id" = 1
 

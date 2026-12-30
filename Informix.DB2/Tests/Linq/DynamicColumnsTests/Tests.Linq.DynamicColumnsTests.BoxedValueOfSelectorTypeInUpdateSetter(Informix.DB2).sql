@@ -1,5 +1,5 @@
 ﻿-- Informix.DB2 Informix
-DECLARE @Rank BigInt(4) -- Int64
+DECLARE @Rank Integer(4) -- Int32
 SET     @Rank = 6
 
 UPDATE

@@ -1,5 +1,5 @@
 ﻿-- DuckDB
-DECLARE $Rank BIGINT -- Int64
+DECLARE $Rank INTEGER -- Int32
 SET     $Rank = 6
 
 UPDATE
