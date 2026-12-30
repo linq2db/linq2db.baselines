@@ -1,0 +1,11 @@
+﻿-- DB2 DB2.LUW DB2LUW
+SELECT
+	SUM("t1"."c1")
+FROM
+	(
+		SELECT DISTINCT
+			("c_1"."ChildID" - Mod("c_1"."ChildID", 10)) / 10 as "c1"
+		FROM
+			"Child" "c_1"
+	) "t1"
+

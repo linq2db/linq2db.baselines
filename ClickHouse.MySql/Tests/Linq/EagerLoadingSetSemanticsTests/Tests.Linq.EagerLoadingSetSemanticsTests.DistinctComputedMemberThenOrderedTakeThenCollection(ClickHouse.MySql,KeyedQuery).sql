@@ -1,0 +1,32 @@
+﻿-- ClickHouse.MySql ClickHouse
+SELECT
+	x_1.K_1
+FROM
+	(
+		SELECT DISTINCT
+			(x.ChildID - x.ChildID % 10) / 10 as K_1
+		FROM
+			Child x
+	) x_1
+ORDER BY
+	x_1.K_1
+LIMIT 3
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	c_1.ParentID,
+	c_1.ChildID
+FROM
+	Child c_1
+WHERE
+	c_1.ParentID IN (1, 2, 3)
+ORDER BY
+	c_1.ChildID
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	t1.ParentID,
+	t1.ChildID
+FROM
+	Child t1
+

@@ -1,0 +1,25 @@
+﻿-- SqlServer.2019
+SELECT TOP (2)
+	[r].[Id],
+	[r].[Plain],
+	[r].[Typed],
+	[r].[Day],
+	[r].[Converted],
+	[r].[Start],
+	[r].[End]
+FROM
+	[ShiftRow] [r]
+WHERE
+	[r].[Id] = 1
+
+-- SqlServer.2019
+DECLARE @Bound DateTime2
+SET     @Bound = DATETIME2FROMPARTS(2026, 5, 5, 23, 13, 15, 2500000, 7)
+
+SELECT
+	COUNT(*)
+FROM
+	[ShiftRow] [r]
+WHERE
+	DateAdd(nanosecond, CAST((((DateDiff_Big(day, [r].[Start], [r].[End]) * 86400) * 10000000 + DateDiff_Big(nanosecond, DateAdd(day, CAST(DateDiff_Big(day, [r].[Start], [r].[End]) AS Int), [r].[Start]), [r].[End]) / 100) % 10000000) * 100 AS Int), DateAdd(second, CAST((((DateDiff_Big(day, [r].[Start], [r].[End]) * 86400) * 10000000 + DateDiff_Big(nanosecond, DateAdd(day, CAST(DateDiff_Big(day, [r].[Start], [r].[End]) AS Int), [r].[Start]), [r].[End]) / 100) % 864000000000) / 10000000 AS Int), DateAdd(day, CAST(((DateDiff_Big(day, [r].[Start], [r].[End]) * 86400) * 10000000 + DateDiff_Big(nanosecond, DateAdd(day, CAST(DateDiff_Big(day, [r].[Start], [r].[End]) AS Int), [r].[Start]), [r].[End]) / 100) / 864000000000 AS Int), CAST(CAST([r].[Converted] AS DateTime2(3)) AS DateTime2)))) = @Bound
+

@@ -1,0 +1,27 @@
+﻿-- DuckDB
+SELECT
+	r.Id,
+	r.Plain,
+	r.Typed,
+	r."Day",
+	r.Converted,
+	r."Start",
+	r."End"
+FROM
+	ShiftRow r
+WHERE
+	r.Id = 1
+LIMIT 2
+
+-- DuckDB
+DECLARE $Duration  -- Object
+SET     $Duration = INTERVAL '1 days 02:03:04.250000'
+
+SELECT
+	CAST(r.Plain AS TIMESTAMP) + CAST($Duration AS INTERVAL)
+FROM
+	ShiftRow r
+WHERE
+	r.Id = 1
+LIMIT 2
+

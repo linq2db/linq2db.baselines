@@ -1,0 +1,15 @@
+﻿-- PostgreSQL.9.2 PostgreSQL
+SELECT DISTINCT
+	(x."ChildID" - Floor(x."ChildID"::decimal % 10)::Int) / 10
+FROM
+	"Child" x
+
+-- PostgreSQL.9.2 PostgreSQL
+SELECT
+	c_1."ParentID",
+	c_1."ChildID"
+FROM
+	"Child" c_1
+WHERE
+	c_1."ParentID" IN (1, 2, 3, 4, 6, 7)
+

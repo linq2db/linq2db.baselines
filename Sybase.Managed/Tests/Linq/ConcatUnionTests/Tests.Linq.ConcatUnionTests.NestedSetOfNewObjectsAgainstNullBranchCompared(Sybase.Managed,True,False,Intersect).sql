@@ -1,6 +1,10 @@
 ﻿-- Sybase.Managed Sybase
 SELECT DISTINCT
 	[t1].[ParentID],
+	CASE
+		WHEN [t1].[ParentID_1] IS NOT NULL THEN 1
+		ELSE 0
+	END,
 	[t1].[ParentID_1],
 	[t1].[ChildID]
 FROM

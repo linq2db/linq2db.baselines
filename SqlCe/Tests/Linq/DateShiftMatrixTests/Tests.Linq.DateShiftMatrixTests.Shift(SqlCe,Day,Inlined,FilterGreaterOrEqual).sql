@@ -1,0 +1,25 @@
+﻿-- SqlCe
+SELECT TOP (2)
+	[r].[Id],
+	[r].[Plain],
+	[r].[Typed],
+	[r].[Day],
+	[r].[Converted],
+	[r].[Start],
+	[r].[End]
+FROM
+	[ShiftRow] [r]
+WHERE
+	[r].[Id] = 1
+
+-- SqlCe
+DECLARE @Bound DateTime
+SET     @Bound = '2026-05-05 02:03:04.250'
+
+SELECT
+	COUNT(*)
+FROM
+	[ShiftRow] [r]
+WHERE
+	DateAdd(millisecond, 250, DateAdd(second, 7384, DateAdd(day, 1, [r].[Day]))) >= @Bound
+

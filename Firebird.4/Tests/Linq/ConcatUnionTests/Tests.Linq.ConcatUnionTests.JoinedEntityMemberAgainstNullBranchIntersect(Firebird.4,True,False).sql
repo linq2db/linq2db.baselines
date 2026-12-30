@@ -5,7 +5,8 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			"x"."ParentID"
+			"x"."ParentID",
+			NULL as "ChildID"
 		FROM
 			"Parent" "x"
 		WHERE

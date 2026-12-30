@@ -1,0 +1,52 @@
+﻿-- Oracle.12.Managed Oracle.Managed Oracle12
+SELECT DISTINCT
+	x."ParentID",
+	MOD(v."ChildID", 2)
+FROM
+	"Parent" x
+		INNER JOIN "Child" v ON v."ParentID" = x."ParentID"
+
+-- Oracle.12.Managed Oracle.Managed Oracle12
+SELECT
+	k_1."Item1",
+	k_1."Item2",
+	d."ChildID"
+FROM
+	(
+		SELECT 1 AS "Item1", 1 AS "Item2" FROM sys.dual
+		UNION ALL
+		SELECT 2, 0 FROM sys.dual
+		UNION ALL
+		SELECT 2, 1 FROM sys.dual
+		UNION ALL
+		SELECT 3, 0 FROM sys.dual
+		UNION ALL
+		SELECT 3, 1 FROM sys.dual
+		UNION ALL
+		SELECT 4, 0 FROM sys.dual
+		UNION ALL
+		SELECT 4, 1 FROM sys.dual
+		UNION ALL
+		SELECT 6, 0 FROM sys.dual
+		UNION ALL
+		SELECT 6, 1 FROM sys.dual
+		UNION ALL
+		SELECT 7, 1 FROM sys.dual) k_1
+		INNER JOIN "Child" d ON d."ParentID" = k_1."Item1" AND MOD(d."ChildID", 2) = k_1."Item2"
+ORDER BY
+	d."ChildID"
+
+-- Oracle.12.Managed Oracle.Managed Oracle12
+SELECT
+	t1."ParentID",
+	t1."Value1"
+FROM
+	"Parent" t1
+
+-- Oracle.12.Managed Oracle.Managed Oracle12
+SELECT
+	t1."ParentID",
+	t1."ChildID"
+FROM
+	"Child" t1
+

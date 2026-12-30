@@ -1,0 +1,45 @@
+﻿-- SQLite.MS SQLite
+SELECT
+	[t].[Id],
+	Strftime('%Y-%m-%d %H:%M:%f', JulianDay([t].[DateTime]) + Round(CAST(CAST(NULL AS INTEGER) AS Float) * 0.0001) * 1.1574074074074074E-08),
+	Strftime('%Y-%m-%d %H:%M:%f', JulianDay([t].[DateTimeNullable]) + Round(CAST(CAST(NULL AS INTEGER) AS Float) * 0.0001) * 1.1574074074074074E-08),
+	Strftime('%Y-%m-%d %H:%M:%f', JulianDay([t].[DateTime2]) + Round(CAST(CAST(NULL AS INTEGER) AS Float) * 0.0001) * 1.1574074074074074E-08),
+	Strftime('%Y-%m-%d %H:%M:%f', JulianDay([t].[DateTime2Nullable]) + Round(CAST(CAST(NULL AS INTEGER) AS Float) * 0.0001) * 1.1574074074074074E-08),
+	Strftime('%Y-%m-%d %H:%M:%f', JulianDay([t].[DateTime]) + Round(CAST(CAST(NULL AS INTEGER) * -1 AS Float) * 0.0001) * 1.1574074074074074E-08),
+	Strftime('%Y-%m-%d %H:%M:%f', JulianDay([t].[DateTimeNullable]) + Round(CAST(CAST(NULL AS INTEGER) * -1 AS Float) * 0.0001) * 1.1574074074074074E-08),
+	Strftime('%Y-%m-%d %H:%M:%f', JulianDay([t].[DateTime2]) + Round(CAST(CAST(NULL AS INTEGER) * -1 AS Float) * 0.0001) * 1.1574074074074074E-08),
+	Strftime('%Y-%m-%d %H:%M:%f', JulianDay([t].[DateTime2Nullable]) + Round(CAST(CAST(NULL AS INTEGER) * -1 AS Float) * 0.0001) * 1.1574074074074074E-08),
+	NULL,
+	NULL,
+	NULL,
+	NULL
+FROM
+	[DateTypes] [t]
+UNION ALL
+SELECT
+	[t_1].[Id],
+	Strftime('%Y-%m-%d %H:%M:%f', JulianDay([t_1].[DateTime]) + Round(CAST(CAST(NULL AS INTEGER) AS Float) * 0.0001) * 1.1574074074074074E-08),
+	Strftime('%Y-%m-%d %H:%M:%f', JulianDay([t_1].[DateTimeNullable]) + Round(CAST(CAST(NULL AS INTEGER) AS Float) * 0.0001) * 1.1574074074074074E-08),
+	Strftime('%Y-%m-%d %H:%M:%f', JulianDay([t_1].[DateTime2]) + Round(CAST(CAST(NULL AS INTEGER) AS Float) * 0.0001) * 1.1574074074074074E-08),
+	Strftime('%Y-%m-%d %H:%M:%f', JulianDay([t_1].[DateTime2Nullable]) + Round(CAST(CAST(NULL AS INTEGER) AS Float) * 0.0001) * 1.1574074074074074E-08),
+	Strftime('%Y-%m-%d %H:%M:%f', JulianDay([t_1].[DateTime]) + Round(CAST(CAST(NULL AS INTEGER) * -1 AS Float) * 0.0001) * 1.1574074074074074E-08),
+	Strftime('%Y-%m-%d %H:%M:%f', JulianDay([t_1].[DateTimeNullable]) + Round(CAST(CAST(NULL AS INTEGER) * -1 AS Float) * 0.0001) * 1.1574074074074074E-08),
+	Strftime('%Y-%m-%d %H:%M:%f', JulianDay([t_1].[DateTime2]) + Round(CAST(CAST(NULL AS INTEGER) * -1 AS Float) * 0.0001) * 1.1574074074074074E-08),
+	Strftime('%Y-%m-%d %H:%M:%f', JulianDay([t_1].[DateTime2Nullable]) + Round(CAST(CAST(NULL AS INTEGER) * -1 AS Float) * 0.0001) * 1.1574074074074074E-08),
+	NULL,
+	NULL,
+	NULL,
+	NULL
+FROM
+	[DateTypes] [t_1]
+
+-- SQLite.MS SQLite
+SELECT
+	[t1].[Id],
+	[t1].[DateTime],
+	[t1].[DateTimeNullable],
+	[t1].[DateTime2],
+	[t1].[DateTime2Nullable]
+FROM
+	[DateTypes] [t1]
+

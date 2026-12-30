@@ -1,0 +1,71 @@
+﻿-- DB2 DB2.LUW DB2LUW
+WITH CTE_1 ("Odd", "field")
+AS
+(
+	SELECT
+		"x_1"."Odd",
+		ROW_NUMBER() OVER (ORDER BY "x_1"."Odd")
+	FROM
+		(
+			SELECT DISTINCT
+				CAST(Mod("x"."ChildID", 2) = 1 AS smallint) as "Odd"
+			FROM
+				"Child" "x"
+		) "x_1"
+),
+CTE_2 ("Detail", "field", "Key_1")
+AS
+(
+	SELECT
+		"d"."ChildID",
+		ROW_NUMBER() OVER (ORDER BY "d"."ChildID"),
+		"kd"."v0Odd"
+	FROM
+		(
+			SELECT DISTINCT
+				"t1"."Odd" as "v0Odd"
+			FROM
+				CTE_1 "t1"
+		) "kd"
+			INNER JOIN "Child" "d" ON (Mod("d"."ChildID", 2) = 1) = ("kd"."v0Odd")
+	ORDER BY
+		"d"."ChildID"
+)
+SELECT
+	"t4"."Item1",
+	"t4"."Item2",
+	"t4"."Item3",
+	"t4"."Item4",
+	"t4"."Item5"
+FROM
+	(
+		SELECT
+			CAST(0 AS Int) as "Item1",
+			"t2"."field" as "Item3",
+			"t2"."Key_1" as "Item2",
+			"t2"."Detail" as "Item4",
+			CAST(NULL AS smallint) as "Item5"
+		FROM
+			CTE_2 "t2"
+		UNION ALL
+		SELECT
+			CAST(1 AS Int) as "Item1",
+			"t3"."field" as "Item3",
+			"t3"."Odd" as "Item2",
+			CAST(NULL AS Int) as "Item4",
+			"t3"."Odd" as "Item5"
+		FROM
+			CTE_1 "t3"
+	) "t4"
+ORDER BY
+	"t4"."Item1",
+	"t4"."Item3",
+	"t4"."Item2"
+
+-- DB2 DB2.LUW DB2LUW
+SELECT
+	"t1"."ParentID",
+	"t1"."ChildID"
+FROM
+	"Child" "t1"
+

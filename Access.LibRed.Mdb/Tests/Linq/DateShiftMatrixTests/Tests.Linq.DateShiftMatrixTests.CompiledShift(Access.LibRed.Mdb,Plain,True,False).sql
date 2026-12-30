@@ -1,0 +1,36 @@
+﻿-- Access.LibRed.Mdb Access.LibRed AccessLibRed
+SELECT TOP 2
+	[r].[Id],
+	[r].[Plain],
+	[r].[Typed],
+	[r].[Day],
+	[r].[Converted],
+	[r].[Start],
+	[r].[End]
+FROM
+	[ShiftRow] [r]
+WHERE
+	[r].[Id] = 1
+
+-- Access.LibRed.Mdb Access.LibRed AccessLibRed
+DECLARE @Ticks  -- Int64
+SET     @Ticks = 937842500000
+
+SELECT TOP 2
+	DateAdd('ms', Fix((@Ticks MOD 10000000) / 10000), DateAdd('s', Fix((@Ticks MOD 864000000000) / 10000000), DateAdd('d', Fix(@Ticks / 864000000000), [r].[Plain])))
+FROM
+	[ShiftRow] [r]
+WHERE
+	[r].[Id] = 1
+
+-- Access.LibRed.Mdb Access.LibRed AccessLibRed
+DECLARE @Ticks  -- Int64
+SET     @Ticks = 973842500000
+
+SELECT TOP 2
+	DateAdd('ms', Fix((@Ticks MOD 10000000) / 10000), DateAdd('s', Fix((@Ticks MOD 864000000000) / 10000000), DateAdd('d', Fix(@Ticks / 864000000000), [r].[Plain])))
+FROM
+	[ShiftRow] [r]
+WHERE
+	[r].[Id] = 1
+
