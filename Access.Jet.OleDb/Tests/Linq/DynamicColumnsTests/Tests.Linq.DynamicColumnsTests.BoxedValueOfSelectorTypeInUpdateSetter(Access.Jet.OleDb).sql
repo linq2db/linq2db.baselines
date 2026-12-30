@@ -1,5 +1,5 @@
 ﻿-- Access.Jet.OleDb AccessOleDb
-DECLARE @Rank BigInt -- Int64
+DECLARE @Rank Integer -- Int32
 SET     @Rank = 6
 
 UPDATE
