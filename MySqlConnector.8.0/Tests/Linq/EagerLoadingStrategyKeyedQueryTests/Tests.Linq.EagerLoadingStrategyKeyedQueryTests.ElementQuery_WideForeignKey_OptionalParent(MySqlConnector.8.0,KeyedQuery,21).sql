@@ -15,7 +15,7 @@ SELECT
 FROM
 	(
 		SELECT 1 AS `item`) `k_1`
-		INNER JOIN `WideFkDetail` `d` ON CAST(`k_1`.`item` AS SIGNED) = `d`.`MasterId` OR `k_1`.`item` IS NULL AND `d`.`MasterId` IS NULL
+		INNER JOIN `WideFkDetail` `d` ON CAST(`k_1`.`item` AS SIGNED) = `d`.`MasterId`
 
 -- MySqlConnector.8.0 MySql.8.0.MySqlConnector MySql80
 DECLARE @detailId Int32

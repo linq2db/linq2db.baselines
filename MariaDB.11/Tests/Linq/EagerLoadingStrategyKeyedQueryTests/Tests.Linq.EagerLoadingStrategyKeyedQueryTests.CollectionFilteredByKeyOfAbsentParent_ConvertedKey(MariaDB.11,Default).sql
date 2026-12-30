@@ -1,0 +1,252 @@
+﻿-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+SELECT
+	`m_1`.`Id`,
+	`d_1`.`Id`,
+	`d_1`.`MasterId`
+FROM
+	(
+		SELECT DISTINCT
+			`a_Master`.`Id`
+		FROM
+			`ReqFkDetail` `d`
+				LEFT JOIN `ReqFkMaster` `a_Master` ON `d`.`MasterId` = `a_Master`.`Id`
+	) `m_1`
+		INNER JOIN `ReqFkDetail` `d_1` ON `d_1`.`MasterId` <> `m_1`.`Id`
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+SELECT
+	`a_Master`.`Id`
+FROM
+	`ReqFkDetail` `d`
+		LEFT JOIN `ReqFkMaster` `a_Master` ON `d`.`MasterId` = `a_Master`.`Id`
+ORDER BY
+	`d`.`Id`
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+DECLARE @Id Int32
+SET     @Id = 10
+
+SELECT
+	`m_1`.`Id`,
+	`d_1`.`Id`,
+	`d_1`.`MasterId`
+FROM
+	(
+		SELECT
+			`a_Master`.`Id`
+		FROM
+			`ReqFkDetail` `d`
+				LEFT JOIN `ReqFkMaster` `a_Master` ON `d`.`MasterId` = `a_Master`.`Id`
+		WHERE
+			`d`.`Id` = @Id
+		LIMIT 1
+	) `m_1`
+		INNER JOIN `ReqFkDetail` `d_1` ON `d_1`.`MasterId` <> `m_1`.`Id`
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+DECLARE @Id Int32
+SET     @Id = 10
+
+SELECT
+	`a_Master`.`Id`
+FROM
+	`ReqFkDetail` `d`
+		LEFT JOIN `ReqFkMaster` `a_Master` ON `d`.`MasterId` = `a_Master`.`Id`
+WHERE
+	`d`.`Id` = @Id
+LIMIT 1
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+DECLARE @Id Int32
+SET     @Id = 11
+
+SELECT
+	`m_1`.`Id`,
+	`d_1`.`Id`,
+	`d_1`.`MasterId`
+FROM
+	(
+		SELECT
+			`a_Master`.`Id`
+		FROM
+			`ReqFkDetail` `d`
+				LEFT JOIN `ReqFkMaster` `a_Master` ON `d`.`MasterId` = `a_Master`.`Id`
+		WHERE
+			`d`.`Id` = @Id
+		LIMIT 1
+	) `m_1`
+		INNER JOIN `ReqFkDetail` `d_1` ON `d_1`.`MasterId` <> `m_1`.`Id`
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+DECLARE @Id Int32
+SET     @Id = 11
+
+SELECT
+	`a_Master`.`Id`
+FROM
+	`ReqFkDetail` `d`
+		LEFT JOIN `ReqFkMaster` `a_Master` ON `d`.`MasterId` = `a_Master`.`Id`
+WHERE
+	`d`.`Id` = @Id
+LIMIT 1
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+DECLARE @Id Int32
+SET     @Id = 21
+
+SELECT
+	`m_1`.`Id`,
+	`d_1`.`Id`,
+	`d_1`.`MasterId`
+FROM
+	(
+		SELECT
+			`a_Master`.`Id`
+		FROM
+			`ReqFkDetail` `d`
+				LEFT JOIN `ReqFkMaster` `a_Master` ON `d`.`MasterId` = `a_Master`.`Id`
+		WHERE
+			`d`.`Id` = @Id
+		LIMIT 1
+	) `m_1`
+		INNER JOIN `ReqFkDetail` `d_1` ON `d_1`.`MasterId` <> `m_1`.`Id`
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+DECLARE @Id Int32
+SET     @Id = 21
+
+SELECT
+	`a_Master`.`Id`
+FROM
+	`ReqFkDetail` `d`
+		LEFT JOIN `ReqFkMaster` `a_Master` ON `d`.`MasterId` = `a_Master`.`Id`
+WHERE
+	`d`.`Id` = @Id
+LIMIT 1
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+SELECT
+	`m_1`.`Id`,
+	`d_1`.`Id`,
+	`d_1`.`MasterId`
+FROM
+	(
+		SELECT DISTINCT
+			`a_Master`.`Id`
+		FROM
+			`ReqFkDetail` `d`
+				LEFT JOIN `ReqFkMaster` `a_Master` ON `d`.`MasterId` = `a_Master`.`Id`
+	) `m_1`
+		INNER JOIN `ReqFkDetail` `d_1` ON `d_1`.`MasterId` <> `m_1`.`Id`
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+SELECT
+	`a_Master`.`Id`
+FROM
+	`ReqFkDetail` `d`
+		LEFT JOIN `ReqFkMaster` `a_Master` ON `d`.`MasterId` = `a_Master`.`Id`
+ORDER BY
+	`d`.`Id`
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+DECLARE @Id Int32
+SET     @Id = 10
+
+SELECT
+	`m_1`.`Id`,
+	`d_1`.`Id`,
+	`d_1`.`MasterId`
+FROM
+	(
+		SELECT
+			`a_Master`.`Id`
+		FROM
+			`ReqFkDetail` `d`
+				LEFT JOIN `ReqFkMaster` `a_Master` ON `d`.`MasterId` = `a_Master`.`Id`
+		WHERE
+			`d`.`Id` = @Id
+		LIMIT 1
+	) `m_1`
+		INNER JOIN `ReqFkDetail` `d_1` ON `d_1`.`MasterId` <> `m_1`.`Id`
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+DECLARE @Id Int32
+SET     @Id = 10
+
+SELECT
+	`a_Master`.`Id`
+FROM
+	`ReqFkDetail` `d`
+		LEFT JOIN `ReqFkMaster` `a_Master` ON `d`.`MasterId` = `a_Master`.`Id`
+WHERE
+	`d`.`Id` = @Id
+LIMIT 1
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+DECLARE @Id Int32
+SET     @Id = 11
+
+SELECT
+	`m_1`.`Id`,
+	`d_1`.`Id`,
+	`d_1`.`MasterId`
+FROM
+	(
+		SELECT
+			`a_Master`.`Id`
+		FROM
+			`ReqFkDetail` `d`
+				LEFT JOIN `ReqFkMaster` `a_Master` ON `d`.`MasterId` = `a_Master`.`Id`
+		WHERE
+			`d`.`Id` = @Id
+		LIMIT 1
+	) `m_1`
+		INNER JOIN `ReqFkDetail` `d_1` ON `d_1`.`MasterId` <> `m_1`.`Id`
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+DECLARE @Id Int32
+SET     @Id = 11
+
+SELECT
+	`a_Master`.`Id`
+FROM
+	`ReqFkDetail` `d`
+		LEFT JOIN `ReqFkMaster` `a_Master` ON `d`.`MasterId` = `a_Master`.`Id`
+WHERE
+	`d`.`Id` = @Id
+LIMIT 1
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+DECLARE @Id Int32
+SET     @Id = 21
+
+SELECT
+	`m_1`.`Id`,
+	`d_1`.`Id`,
+	`d_1`.`MasterId`
+FROM
+	(
+		SELECT
+			`a_Master`.`Id`
+		FROM
+			`ReqFkDetail` `d`
+				LEFT JOIN `ReqFkMaster` `a_Master` ON `d`.`MasterId` = `a_Master`.`Id`
+		WHERE
+			`d`.`Id` = @Id
+		LIMIT 1
+	) `m_1`
+		INNER JOIN `ReqFkDetail` `d_1` ON `d_1`.`MasterId` <> `m_1`.`Id`
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+DECLARE @Id Int32
+SET     @Id = 21
+
+SELECT
+	`a_Master`.`Id`
+FROM
+	`ReqFkDetail` `d`
+		LEFT JOIN `ReqFkMaster` `a_Master` ON `d`.`MasterId` = `a_Master`.`Id`
+WHERE
+	`d`.`Id` = @Id
+LIMIT 1
+

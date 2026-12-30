@@ -1,0 +1,180 @@
+﻿-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+SELECT
+	`a_Master`.`Id`
+FROM
+	`ReqFkDetail` `d`
+		LEFT JOIN `ReqFkMaster` `a_Master` ON `d`.`MasterId` = `a_Master`.`Id`
+ORDER BY
+	`d`.`Id`
+
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+SELECT
+	`k_1`.`item`,
+	`d`.`Id`,
+	`d`.`MasterId`
+FROM
+	(
+		SELECT CAST(NULL AS SIGNED) AS `item`
+		UNION ALL
+		SELECT 1) `k_1`
+		INNER JOIN `ReqFkDetail` `d` ON `d`.`MasterId` <> `k_1`.`item`
+
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+DECLARE @Id Int32
+SET     @Id = 10
+
+SELECT
+	`a_Master`.`Id`
+FROM
+	`ReqFkDetail` `d`
+		LEFT JOIN `ReqFkMaster` `a_Master` ON `d`.`MasterId` = `a_Master`.`Id`
+WHERE
+	`d`.`Id` = @Id
+LIMIT 1
+
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+SELECT
+	`k_1`.`item`,
+	`d`.`Id`,
+	`d`.`MasterId`
+FROM
+	(
+		SELECT 1 AS `item`) `k_1`
+		INNER JOIN `ReqFkDetail` `d` ON `d`.`MasterId` <> `k_1`.`item`
+
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+DECLARE @Id Int32
+SET     @Id = 11
+
+SELECT
+	`a_Master`.`Id`
+FROM
+	`ReqFkDetail` `d`
+		LEFT JOIN `ReqFkMaster` `a_Master` ON `d`.`MasterId` = `a_Master`.`Id`
+WHERE
+	`d`.`Id` = @Id
+LIMIT 1
+
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+SELECT
+	`k_1`.`item`,
+	`d`.`Id`,
+	`d`.`MasterId`
+FROM
+	(
+		SELECT 1 AS `item`) `k_1`
+		INNER JOIN `ReqFkDetail` `d` ON `d`.`MasterId` <> `k_1`.`item`
+
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+DECLARE @Id Int32
+SET     @Id = 21
+
+SELECT
+	`a_Master`.`Id`
+FROM
+	`ReqFkDetail` `d`
+		LEFT JOIN `ReqFkMaster` `a_Master` ON `d`.`MasterId` = `a_Master`.`Id`
+WHERE
+	`d`.`Id` = @Id
+LIMIT 1
+
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+SELECT
+	`k_1`.`item`,
+	`d`.`Id`,
+	`d`.`MasterId`
+FROM
+	(
+		SELECT CAST(NULL AS SIGNED) AS `item`) `k_1`
+		INNER JOIN `ReqFkDetail` `d` ON `d`.`MasterId` <> `k_1`.`item`
+
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+SELECT
+	`a_Master`.`Id`
+FROM
+	`ReqFkDetail` `d`
+		LEFT JOIN `ReqFkMaster` `a_Master` ON `d`.`MasterId` = `a_Master`.`Id`
+ORDER BY
+	`d`.`Id`
+
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+SELECT
+	`k_1`.`item`,
+	`d`.`Id`,
+	`d`.`MasterId`
+FROM
+	(
+		SELECT CAST(NULL AS SIGNED) AS `item`
+		UNION ALL
+		SELECT 1) `k_1`
+		INNER JOIN `ReqFkDetail` `d` ON `d`.`MasterId` <> `k_1`.`item`
+
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+DECLARE @Id Int32
+SET     @Id = 10
+
+SELECT
+	`a_Master`.`Id`
+FROM
+	`ReqFkDetail` `d`
+		LEFT JOIN `ReqFkMaster` `a_Master` ON `d`.`MasterId` = `a_Master`.`Id`
+WHERE
+	`d`.`Id` = @Id
+LIMIT 1
+
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+SELECT
+	`k_1`.`item`,
+	`d`.`Id`,
+	`d`.`MasterId`
+FROM
+	(
+		SELECT 1 AS `item`) `k_1`
+		INNER JOIN `ReqFkDetail` `d` ON `d`.`MasterId` <> `k_1`.`item`
+
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+DECLARE @Id Int32
+SET     @Id = 11
+
+SELECT
+	`a_Master`.`Id`
+FROM
+	`ReqFkDetail` `d`
+		LEFT JOIN `ReqFkMaster` `a_Master` ON `d`.`MasterId` = `a_Master`.`Id`
+WHERE
+	`d`.`Id` = @Id
+LIMIT 1
+
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+SELECT
+	`k_1`.`item`,
+	`d`.`Id`,
+	`d`.`MasterId`
+FROM
+	(
+		SELECT 1 AS `item`) `k_1`
+		INNER JOIN `ReqFkDetail` `d` ON `d`.`MasterId` <> `k_1`.`item`
+
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+DECLARE @Id Int32
+SET     @Id = 21
+
+SELECT
+	`a_Master`.`Id`
+FROM
+	`ReqFkDetail` `d`
+		LEFT JOIN `ReqFkMaster` `a_Master` ON `d`.`MasterId` = `a_Master`.`Id`
+WHERE
+	`d`.`Id` = @Id
+LIMIT 1
+
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+SELECT
+	`k_1`.`item`,
+	`d`.`Id`,
+	`d`.`MasterId`
+FROM
+	(
+		SELECT CAST(NULL AS SIGNED) AS `item`) `k_1`
+		INNER JOIN `ReqFkDetail` `d` ON `d`.`MasterId` <> `k_1`.`item`
+
