@@ -10,6 +10,16 @@ ORDER BY
 
 -- Oracle.18.Managed Oracle.Managed Oracle12
 SELECT
+	r."Id"
+FROM
+	"OppositeRow" r
+WHERE
+	NOT (r."Id" > 4 OR NOT (r.A = 3 OR r.A <> 3))
+ORDER BY
+	r."Id"
+
+-- Oracle.18.Managed Oracle.Managed Oracle12
+SELECT
 	r_1."Id"
 FROM
 	"OppositeRow" r_1
