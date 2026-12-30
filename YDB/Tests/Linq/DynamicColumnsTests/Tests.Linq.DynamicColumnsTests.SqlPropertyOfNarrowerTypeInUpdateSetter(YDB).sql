@@ -11,7 +11,7 @@ WHERE
 
 -- YDB Ydb
 DECLARE Usd Decimal(10, 2)
-SET     Usd = Decimal('7.5', 22, 9)
+SET     Usd = Decimal('7', 22, 9)
 
 UPDATE
 	FractionalRate
