@@ -10,13 +10,13 @@ WHERE
 	"x"."Id" = 1
 
 -- Firebird.4 Firebird4
-DECLARE @Usd Decimal(2, 1)
-SET     @Usd = 7.5
+DECLARE @Usd Decimal(1, 0)
+SET     @Usd = 7
 
 UPDATE
 	"FractionalRate" "x"
 SET
-	"Usd" = CAST(@Usd AS Decimal(2, 1))
+	"Usd" = CAST(@Usd AS Decimal(1, 0))
 WHERE
 	"x"."Id" = 2
 
