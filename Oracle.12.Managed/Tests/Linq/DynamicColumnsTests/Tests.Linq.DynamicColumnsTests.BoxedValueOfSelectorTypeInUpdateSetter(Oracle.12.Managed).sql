@@ -1,5 +1,5 @@
 ﻿-- Oracle.12.Managed Oracle.Managed Oracle12
-DECLARE @Rank Int64
+DECLARE @Rank Int32
 SET     @Rank = 6
 
 UPDATE
