@@ -2,7 +2,7 @@
 ALTER TABLE
 	ExchangeRate
 UPDATE
-	Rank = toInt64(6)
+	Rank = 6
 WHERE
 	Id = 1
 
