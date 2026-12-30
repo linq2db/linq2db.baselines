@@ -12,5 +12,10 @@ SELECT
 FROM
 	Person p
 WHERE
-	p.PersonID = ($CTE_1)
+	p.PersonID IN (
+		SELECT
+			t1.Count_1
+		FROM
+			$CTE_1 t1
+	)
 
