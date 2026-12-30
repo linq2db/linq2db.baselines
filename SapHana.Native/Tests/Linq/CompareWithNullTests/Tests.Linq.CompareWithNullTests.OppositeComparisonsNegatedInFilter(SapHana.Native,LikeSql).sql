@@ -10,6 +10,16 @@ ORDER BY
 
 -- SapHana.Native SapHana
 SELECT
+	"r"."Id"
+FROM
+	"OppositeRow" "r"
+WHERE
+	NOT ("r"."Id" > 4 OR NOT ("r"."A" = 3 OR "r"."A" <> 3))
+ORDER BY
+	"r"."Id"
+
+-- SapHana.Native SapHana
+SELECT
 	"r_1"."Id"
 FROM
 	"OppositeRow" "r_1"
