@@ -1,0 +1,11 @@
+﻿-- Access.LibRed.Mdb Access.LibRed AccessLibRed
+SELECT
+	[p].[ParentID]
+FROM
+	[Parent] [p]
+WHERE
+	[p].[ParentID] <= 7 AND NOT ([p].[Value1] <= 4 OR [p].[Value1] IS NULL) AND
+	([p].[Value1] <= 2 OR [p].[Value1] IS NULL)
+ORDER BY
+	[p].[ParentID]
+

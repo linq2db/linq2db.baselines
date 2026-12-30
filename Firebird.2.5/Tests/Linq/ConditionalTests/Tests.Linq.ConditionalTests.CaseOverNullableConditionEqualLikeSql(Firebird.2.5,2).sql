@@ -1,0 +1,20 @@
+﻿-- Firebird.2.5 Firebird
+SELECT
+	"p"."ParentID",
+	"p"."Value1"
+FROM
+	"Parent" "p"
+WHERE
+	CASE
+		WHEN "p"."Value1" > 4 THEN 1
+		WHEN "p"."Value1" > 2 THEN 2
+		ELSE 3
+	END = 2
+
+-- Firebird.2.5 Firebird
+SELECT
+	"t1"."ParentID",
+	"t1"."Value1"
+FROM
+	"Parent" "t1"
+
