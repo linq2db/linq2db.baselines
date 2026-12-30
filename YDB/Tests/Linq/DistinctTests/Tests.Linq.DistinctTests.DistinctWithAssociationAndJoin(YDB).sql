@@ -14,7 +14,7 @@ FROM
 			Child c_1
 				LEFT JOIN Parent a_Parent ON c_1.ParentID = a_Parent.ParentID
 	) t1
-		LEFT JOIN Parent a_Parent_1 ON t1.ParentID = a_Parent_1.ParentID
+		INNER JOIN Parent a_Parent_1 ON t1.ParentID = a_Parent_1.ParentID
 ORDER BY
 	t1.ChildID
 
