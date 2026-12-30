@@ -6,8 +6,8 @@ SET
 WHERE
 	"InheritanceFilter"."Id" = 2
 RETURNING
-	"InheritanceFilter"."Id",
 	"InheritanceFilter"."Code",
+	"InheritanceFilter"."Id",
 	"InheritanceFilter"."Child1Field",
 	"InheritanceFilter"."Child2Field",
 	"InheritanceFilter"."Grandchild11Field",

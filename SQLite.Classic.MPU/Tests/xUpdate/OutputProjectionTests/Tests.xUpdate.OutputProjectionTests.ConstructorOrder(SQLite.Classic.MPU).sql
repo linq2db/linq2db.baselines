@@ -1,0 +1,57 @@
+﻿-- SQLite.Classic.MPU SQLite.Classic SQLite
+DECLARE @Id Integer -- Int32
+SET     @Id = 2
+DECLARE @First NVarChar(1) -- String
+SET     @First = 'f'
+DECLARE @Last NVarChar(1) -- String
+SET     @Last = 'l'
+DECLARE @Note NVarChar(1) -- String
+SET     @Note = 'n'
+
+INSERT INTO [OutputProjection]
+(
+	[Id],
+	[First],
+	[Last],
+	[Note]
+)
+VALUES
+(
+	@Id,
+	@First,
+	@Last,
+	@Note
+)
+RETURNING
+	[OutputProjection].[Note],
+	[OutputProjection].[Last],
+	[OutputProjection].[First],
+	[OutputProjection].[Id]
+
+-- SQLite.Classic.MPU SQLite.Classic SQLite
+DECLARE @Note NVarChar(3) -- String
+SET     @Note = 'new'
+
+UPDATE
+	[OutputProjection]
+SET
+	[Note] = @Note
+WHERE
+	[OutputProjection].[Id] = 1
+RETURNING
+	[OutputProjection].[Note],
+	[OutputProjection].[Last],
+	[OutputProjection].[First],
+	[OutputProjection].[Id]
+
+-- SQLite.Classic.MPU SQLite.Classic SQLite
+DELETE FROM
+	[OutputProjection]
+WHERE
+	[OutputProjection].[Id] = 2
+RETURNING
+	[OutputProjection].[Note],
+	[OutputProjection].[Last],
+	[OutputProjection].[First],
+	[OutputProjection].[Id]
+

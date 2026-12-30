@@ -1,8 +1,7 @@
 ﻿-- Access.LibRed.Mdb Access.LibRed AccessLibRed
 SELECT
 	[p].[Value1],
-	[p].[ParentID],
-	[p].[Value1] as [Value1_1]
+	[p].[ParentID]
 FROM
 	[Parent] [p]
 WHERE

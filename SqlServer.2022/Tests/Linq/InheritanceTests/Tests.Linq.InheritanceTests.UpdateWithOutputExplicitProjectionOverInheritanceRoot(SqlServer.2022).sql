@@ -4,8 +4,8 @@ UPDATE
 SET
 	[Code] = [InheritanceFilter].[Code]
 OUTPUT
-	INSERTED.[Id],
 	INSERTED.[Code],
+	INSERTED.[Id],
 	INSERTED.[Child1Field],
 	INSERTED.[Child2Field],
 	INSERTED.[Grandchild11Field],
