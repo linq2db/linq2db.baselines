@@ -10,8 +10,8 @@ WHERE
 	`x`.`Id` = 1
 
 -- MySqlConnector.8.0 MySql.8.0.MySqlConnector MySql80
-DECLARE @Usd NewDecimal(2, 1) -- Decimal
-SET     @Usd = 7.5
+DECLARE @Usd NewDecimal(1, 0) -- Decimal
+SET     @Usd = 7
 
 UPDATE
 	`FractionalRate` `x`

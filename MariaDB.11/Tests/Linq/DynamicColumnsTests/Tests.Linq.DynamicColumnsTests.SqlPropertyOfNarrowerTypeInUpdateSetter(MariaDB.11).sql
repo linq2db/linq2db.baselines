@@ -10,8 +10,8 @@ WHERE
 	`x`.`Id` = 1
 
 -- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
-DECLARE @Usd NewDecimal(2, 1) -- Decimal
-SET     @Usd = 7.5
+DECLARE @Usd NewDecimal(1, 0) -- Decimal
+SET     @Usd = 7
 
 UPDATE
 	`FractionalRate` `x`

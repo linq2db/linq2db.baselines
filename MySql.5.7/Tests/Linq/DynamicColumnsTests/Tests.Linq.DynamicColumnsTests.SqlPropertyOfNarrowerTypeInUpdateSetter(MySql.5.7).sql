@@ -10,8 +10,8 @@ WHERE
 	`x`.`Id` = 1
 
 -- MySql.5.7 MySql.5.7.MySql.Data MySql57
-DECLARE @Usd Decimal(2, 1)
-SET     @Usd = 7.5
+DECLARE @Usd Decimal(1, 0)
+SET     @Usd = 7
 
 UPDATE
 	`FractionalRate` `x`
