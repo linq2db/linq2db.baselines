@@ -10,6 +10,16 @@ ORDER BY
 
 -- YDB Ydb
 SELECT
+	r.Id as Id
+FROM
+	OppositeRow r
+WHERE
+	NOT (r.Id > 4 OR NOT (r.A = 3 OR r.A <> 3))
+ORDER BY
+	r.Id
+
+-- YDB Ydb
+SELECT
 	r_2.Id as Id
 FROM
 	OppositeRow r_2
