@@ -14,7 +14,7 @@ SELECT
 FROM
 	(
 		SELECT 1::Int AS "item" FROM table(set{1})) k_1
-		INNER JOIN WideFkDetail d ON k_1."item"::BigInt = d.MasterId OR k_1."item" IS NULL AND d.MasterId IS NULL
+		INNER JOIN WideFkDetail d ON k_1."item"::BigInt = d.MasterId
 
 -- Informix.DB2 Informix
 DECLARE @detailId Integer(4) -- Int32
@@ -38,5 +38,5 @@ SELECT
 FROM
 	(
 		SELECT 1::Int AS "item" FROM table(set{1})) k_1
-		INNER JOIN WideFkDetail d ON k_1."item" IS NOT NULL AND k_1."item"::BigInt = d.MasterId
+		INNER JOIN WideFkDetail d ON k_1."item"::BigInt = d.MasterId
 

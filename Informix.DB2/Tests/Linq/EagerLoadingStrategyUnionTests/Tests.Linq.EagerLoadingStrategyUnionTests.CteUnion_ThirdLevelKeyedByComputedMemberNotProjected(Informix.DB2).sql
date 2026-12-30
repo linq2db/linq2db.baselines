@@ -40,7 +40,7 @@ AS
 			SELECT 32::Int FROM table(set{1})
 			UNION ALL
 			SELECT 33::Int FROM table(set{1})) k_1
-			INNER JOIN GrandChild d ON d.ChildID = k_1."item" OR d.ChildID IS NULL AND k_1."item" IS NULL
+			INNER JOIN GrandChild d ON d.ChildID = k_1."item"
 ),
 CTE_2 (Detail, field, Key_1)
 AS
@@ -70,7 +70,7 @@ FROM
 			0::Int as Item1,
 			t2.field as Item3,
 			t2.Key_1 as Item2,
-			NVL(t2.Detail, NULL) as Item4,
+			t2.Detail as Item4,
 			NULL::Int as Item5
 		FROM
 			CTE_2 t2

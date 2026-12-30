@@ -19,7 +19,7 @@ FROM
 	(VALUES
 		(1)
 	) "k_1"("item")
-		INNER JOIN "OptDetail" "d" ON "k_1"."item" = "d"."MasterId" OR "k_1"."item" IS NULL AND "d"."MasterId" IS NULL
+		INNER JOIN "OptDetail" "d" ON "k_1"."item" = "d"."MasterId"
 
 -- DB2 DB2.LUW DB2LUW
 SELECT
@@ -42,7 +42,7 @@ FROM
 	(VALUES
 		(1)
 	) "k_1"("item")
-		INNER JOIN "OptDetail" "d" ON "k_1"."item" = "d"."MasterId" OR "k_1"."item" IS NULL AND "d"."MasterId" IS NULL
+		INNER JOIN "OptDetail" "d" ON "k_1"."item" = "d"."MasterId"
 
 -- DB2 DB2.LUW DB2LUW
 SELECT
@@ -63,7 +63,7 @@ FROM
 	(VALUES
 		(1)
 	) "k_1"("item")
-		INNER JOIN "OptDetail" "d" ON "k_1"."item" = "d"."MasterId" OR "k_1"."item" IS NULL AND "d"."MasterId" IS NULL
+		INNER JOIN "OptDetail" "d" ON "k_1"."item" = "d"."MasterId"
 
 -- DB2 DB2.LUW DB2LUW
 SELECT
@@ -82,5 +82,5 @@ FROM
 	(VALUES
 		(1)
 	) "k_1"("item")
-		INNER JOIN "OptDetail" "d" ON "k_1"."item" = "d"."MasterId" OR "k_1"."item" IS NULL AND "d"."MasterId" IS NULL
+		INNER JOIN "OptDetail" "d" ON "k_1"."item" = "d"."MasterId"
 
