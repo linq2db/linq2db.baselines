@@ -23,5 +23,5 @@ FROM
 	(VALUES
 		(1), (2), (3), (4)
 	) [k_1]([item])
-		INNER JOIN [GrandChild] [d] ON ([d].[ParentID] = [k_1].[item] OR [d].[ParentID] IS NULL AND [k_1].[item] IS NULL)
+		INNER JOIN [GrandChild] [d] ON ([d].[ParentID] = [k_1].[item])
 

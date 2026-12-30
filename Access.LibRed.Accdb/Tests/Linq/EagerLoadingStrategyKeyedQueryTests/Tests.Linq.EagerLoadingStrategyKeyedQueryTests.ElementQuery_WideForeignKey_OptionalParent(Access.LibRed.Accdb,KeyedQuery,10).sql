@@ -15,7 +15,7 @@ FROM
 	(VALUES
 		(1)
 	) [k_1]([item])
-		INNER JOIN [WideFkDetail] [d] ON ([k_1].[item] = [d].[MasterId] OR [k_1].[item] IS NULL AND [d].[MasterId] IS NULL)
+		INNER JOIN [WideFkDetail] [d] ON ([k_1].[item] = [d].[MasterId])
 
 -- Access.LibRed.Accdb Access.LibRed AccessLibRed
 DECLARE @detailId  -- Int32

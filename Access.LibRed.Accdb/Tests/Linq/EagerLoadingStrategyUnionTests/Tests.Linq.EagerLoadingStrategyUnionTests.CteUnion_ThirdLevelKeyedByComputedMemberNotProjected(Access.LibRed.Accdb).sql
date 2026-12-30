@@ -27,7 +27,7 @@ FROM
 			(VALUES
 				(11), (21), (22), (31), (32), (33)
 			) [t1]([item])
-				INNER JOIN [GrandChild] [d] ON ([d].[ChildID] = [t1].[item] OR [d].[ChildID] IS NULL AND [t1].[item] IS NULL)
+				INNER JOIN [GrandChild] [d] ON ([d].[ChildID] = [t1].[item])
 	) [m_1]
 		INNER JOIN [Child] [d_1] ON ([d_1].[ParentID] = [m_1].[GrandChildID] MOD 10)
 
@@ -39,5 +39,5 @@ FROM
 	(VALUES
 		(11), (21), (22), (31), (32), (33)
 	) [k_1]([item])
-		INNER JOIN [GrandChild] [d] ON ([d].[ChildID] = [k_1].[item] OR [d].[ChildID] IS NULL AND [k_1].[item] IS NULL)
+		INNER JOIN [GrandChild] [d] ON ([d].[ChildID] = [k_1].[item])
 
