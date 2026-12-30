@@ -2,11 +2,11 @@
 SELECT
 	r."Id",
 	Trunc(r."D", 0),
-	Trunc(r."F"::decimal, 0)::Float,
+	Trunc(r."F"::Float),
 	Trunc(r."N", 0),
-	Trunc(r."G"::decimal, 0)::Float,
+	Trunc(r."G"::Float),
 	Trunc(r."D", 0),
-	Trunc(r."F"::decimal, 0)::Float
+	Trunc(r."F"::Float)
 FROM
 	"TruncateValues" r
 ORDER BY
