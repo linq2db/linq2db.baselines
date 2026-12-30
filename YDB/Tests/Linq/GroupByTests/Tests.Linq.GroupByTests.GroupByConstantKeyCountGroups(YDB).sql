@@ -1,0 +1,11 @@
+﻿-- YDB Ydb
+SELECT
+	COUNT(*) as Count_1
+FROM
+	(
+		SELECT DISTINCT
+			1 as Key_1
+		FROM
+			Child t1
+	) t2
+

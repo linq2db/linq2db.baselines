@@ -1,0 +1,52 @@
+﻿-- PostgreSQL.19 PostgreSQL12
+WITH "CTE_1" ("Detail", field, "Key_1")
+AS
+(
+	SELECT
+		d."ChildID",
+		0::BigInt,
+		0
+	FROM
+		"Child" d
+),
+"CTE_2" (field)
+AS
+(
+	SELECT
+		0::BigInt
+	FROM
+		(
+			SELECT DISTINCT
+				1 as c1
+			FROM
+				"Child" g_1
+		) g_2
+)
+SELECT
+	t3."Item1",
+	t3."Item2",
+	t3."Item3",
+	t3."Item4"
+FROM
+	(
+		SELECT
+			0::Int as "Item1",
+			t1.field as "Item3",
+			t1."Key_1" as "Item2",
+			t1."Detail" as "Item4"
+		FROM
+			"CTE_1" t1
+		UNION ALL
+		SELECT
+			1::Int as "Item1",
+			t2.field as "Item3",
+			0::Int as "Item2",
+			NULL::Int as "Item4"
+		FROM
+			"CTE_2" t2
+	) t3
+ORDER BY
+	t3."Item1",
+	t3."Item3",
+	t3."Item2"
+
