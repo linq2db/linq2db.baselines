@@ -1,14 +1,10 @@
 ﻿-- ClickHouse.Octonica ClickHouse
 SELECT
-	p.FirstName,
-	p.PersonID,
-	p.LastName,
-	p.MiddleName,
-	p.Gender
+	p.PersonID
 FROM
 	Person p
 WHERE
-	p.Gender = 'F' AND p.PersonID > 2
+	p.PersonID <= 2 OR p.Gender = 'M'
 
 -- ClickHouse.Octonica ClickHouse
 SELECT

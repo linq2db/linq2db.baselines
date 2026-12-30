@@ -1,0 +1,14 @@
+﻿-- ClickHouse.MySql ClickHouse
+SELECT
+	r.Id,
+	r.Level
+FROM
+	NamedLevelRow r
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	t1.Id,
+	t1.Level
+FROM
+	NamedLevelRow t1
+
