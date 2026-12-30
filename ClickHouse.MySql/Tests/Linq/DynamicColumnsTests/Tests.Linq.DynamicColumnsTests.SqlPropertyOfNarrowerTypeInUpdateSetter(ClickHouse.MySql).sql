@@ -10,7 +10,7 @@ WHERE
 ALTER TABLE
 	FractionalRate
 UPDATE
-	Usd = toDecimal128('7.5', 2)
+	Usd = toDecimal128('7', 2)
 WHERE
 	Id = 2
 
