@@ -16,7 +16,7 @@ FROM
 	(VALUES
 		(1)
 	) k_1(item)
-		INNER JOIN "WideFkDetail" d ON k_1.item::BigInt = d."MasterId" OR k_1.item IS NULL AND d."MasterId" IS NULL
+		INNER JOIN "WideFkDetail" d ON k_1.item::BigInt = d."MasterId"
 
 -- PostgreSQL.18 PostgreSQL12
 DECLARE @detailId Integer -- Int32
