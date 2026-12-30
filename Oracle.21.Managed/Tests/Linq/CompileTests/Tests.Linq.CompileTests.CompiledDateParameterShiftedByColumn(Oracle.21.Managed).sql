@@ -3,16 +3,28 @@ DECLARE @Id Int32
 SET     @Id = 1
 DECLARE @Ticks Int64
 SET     @Ticks = 37230000000
+DECLARE @Rest Int64
+SET     @Rest = NULL
+DECLARE @Factor BinaryDouble -- Double
+SET     @Factor = 1.5D
+DECLARE @Date_1 TimeStamp -- DateTime
+SET     @Date_1 = TIMESTAMP '2026-05-04 10:00:00.000000'
 
 INSERT INTO "DurationRow"
 (
 	"Id",
-	"Ticks"
+	"Ticks",
+	"Rest",
+	"Factor",
+	"Date"
 )
 VALUES
 (
 	:Id,
-	:Ticks
+	:Ticks,
+	:Rest,
+	:Factor,
+	:Date_1
 )
 
 -- Oracle.21.Managed Oracle.Managed Oracle12
@@ -20,16 +32,28 @@ DECLARE @Id Int32
 SET     @Id = 2
 DECLARE @Ticks Int64
 SET     @Ticks = 1838450000000
+DECLARE @Rest Int64
+SET     @Rest = 108000000000
+DECLARE @Factor BinaryDouble -- Double
+SET     @Factor = 2.5D
+DECLARE @Date_1 TimeStamp -- DateTime
+SET     @Date_1 = TIMESTAMP '2026-05-05 11:00:00.000000'
 
 INSERT INTO "DurationRow"
 (
 	"Id",
-	"Ticks"
+	"Ticks",
+	"Rest",
+	"Factor",
+	"Date"
 )
 VALUES
 (
 	:Id,
-	:Ticks
+	:Ticks,
+	:Rest,
+	:Factor,
+	:Date_1
 )
 
 -- Oracle.21.Managed Oracle.Managed Oracle12
