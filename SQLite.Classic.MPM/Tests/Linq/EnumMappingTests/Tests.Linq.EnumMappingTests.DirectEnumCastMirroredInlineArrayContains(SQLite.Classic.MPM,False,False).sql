@@ -1,5 +1,5 @@
 ﻿-- SQLite.Classic.MPM SQLite.Classic SQLite
-DECLARE @api NChar(1) -- StringFixedLength
+DECLARE @api Char(1) -- AnsiStringFixedLength
 SET     @api = 'F'
 
 SELECT

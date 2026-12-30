@@ -1,25 +1,18 @@
 ﻿-- SQLite.Classic.MPU SQLite.Classic SQLite
 DECLARE @gender Char(1) -- AnsiStringFixedLength
-SET     @gender = 'F'
+SET     @gender = 'M'
 
 SELECT
-	[p].[FirstName],
-	[p].[PersonID],
-	[p].[LastName],
-	[p].[MiddleName],
-	[p].[Gender]
+	[r].[Id]
 FROM
-	[Person] [p]
+	[NullableGenderCastRow] [r]
 WHERE
-	[p].[Gender] = @gender
+	Coalesce([r].[Gender], 'M') = @gender
 
 -- SQLite.Classic.MPU SQLite.Classic SQLite
 SELECT
-	[t1].[FirstName],
-	[t1].[PersonID],
-	[t1].[LastName],
-	[t1].[MiddleName],
+	[t1].[Id],
 	[t1].[Gender]
 FROM
-	[Person] [t1]
+	[NullableGenderCastRow] [t1]
 
