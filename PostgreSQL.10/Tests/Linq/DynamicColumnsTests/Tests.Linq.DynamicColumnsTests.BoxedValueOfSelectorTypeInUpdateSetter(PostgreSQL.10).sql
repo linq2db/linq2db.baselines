@@ -1,5 +1,5 @@
 ﻿-- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
-DECLARE @Rank Bigint -- Int64
+DECLARE @Rank Integer -- Int32
 SET     @Rank = 6
 
 UPDATE
