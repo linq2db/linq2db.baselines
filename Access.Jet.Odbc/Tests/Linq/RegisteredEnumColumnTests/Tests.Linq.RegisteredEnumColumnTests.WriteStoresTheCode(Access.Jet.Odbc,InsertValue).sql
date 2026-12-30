@@ -1,0 +1,45 @@
+﻿-- Access.Jet.Odbc AccessODBC
+INSERT INTO [RegisteredEnumColumn]
+(
+	[Id],
+	[Kind],
+	[OptionalKind]
+)
+VALUES
+(
+	1,
+	'M',
+	'M'
+)
+
+-- Access.Jet.Odbc AccessODBC
+DECLARE @Id Int -- Int32
+SET     @Id = 2
+DECLARE @Kind NChar(1) -- StringFixedLength
+SET     @Kind = 'F'
+DECLARE @optional NChar(1) -- StringFixedLength
+SET     @optional = 'F'
+
+INSERT INTO [RegisteredEnumColumn]
+(
+	[Id],
+	[Kind],
+	[OptionalKind]
+)
+VALUES
+(
+	?,
+	?,
+	?
+)
+
+-- Access.Jet.Odbc AccessODBC
+SELECT
+	[t1].[Id],
+	[t1].[Kind],
+	[t1].[OptionalKind]
+FROM
+	[RegisteredEnumColumn] [t1]
+ORDER BY
+	[t1].[Id]
+

@@ -1,0 +1,45 @@
+﻿-- SQLite.MS SQLite
+INSERT INTO [RegisteredEnumColumn]
+(
+	[Id],
+	[Kind],
+	[OptionalKind]
+)
+VALUES
+(
+	1,
+	'M',
+	'M'
+)
+
+-- SQLite.MS SQLite
+DECLARE @Id Integer -- Int32
+SET     @Id = 2
+DECLARE @Kind NChar(1) -- StringFixedLength
+SET     @Kind = 'F'
+DECLARE @optional NChar(1) -- StringFixedLength
+SET     @optional = 'F'
+
+INSERT INTO [RegisteredEnumColumn]
+(
+	[Id],
+	[Kind],
+	[OptionalKind]
+)
+VALUES
+(
+	@Id,
+	@Kind,
+	@optional
+)
+
+-- SQLite.MS SQLite
+SELECT
+	[t1].[Id],
+	[t1].[Kind],
+	[t1].[OptionalKind]
+FROM
+	[RegisteredEnumColumn] [t1]
+ORDER BY
+	[t1].[Id]
+
