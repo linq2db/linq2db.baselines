@@ -1,13 +1,15 @@
 ﻿-- Firebird.5 Firebird4
 SELECT
-	LIST("t2"."NullableValue", ', ')
+	LIST(Coalesce("t1"."NullableValue", ''), ', ')
 FROM
 	(
 		SELECT
-			"t1"."NullableValue"
+			"e"."NullableValue"
 		FROM
-			"SampleClass" "t1"
+			"SampleClass" "e"
+		WHERE
+			"e"."NullableValue" IS NOT NULL
 		ORDER BY
-			"t1"."NotNullableValue"
-	) "t2"
+			"e"."NotNullableValue"
+	) "t1"
 

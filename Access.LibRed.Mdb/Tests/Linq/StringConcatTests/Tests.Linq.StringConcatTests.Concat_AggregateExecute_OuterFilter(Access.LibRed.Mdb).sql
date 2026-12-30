@@ -1,6 +1,11 @@
 ﻿-- Access.LibRed.Mdb Access.LibRed AccessLibRed
 SELECT
-	STRING_AGG([t1].[Value], '') WITHIN GROUP (ORDER BY [t1].[PK])
+	STRING_AGG(CASE
+		WHEN [x].[Value] IS NULL THEN ''
+		ELSE [x].[Value]
+	END, '') WITHIN GROUP (ORDER BY [x].[PK])
 FROM
-	[ConcatGroupedEntity] [t1]
+	[ConcatGroupedEntity] [x]
+WHERE
+	[x].[Value] IS NOT NULL
 

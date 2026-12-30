@@ -1,13 +1,15 @@
 ﻿-- SQLite.Classic SQLite
 SELECT
-	GROUP_CONCAT([t2].[NullableValue], ', ')
+	GROUP_CONCAT(Coalesce([t1].[NullableValue], ''), ', ')
 FROM
 	(
 		SELECT
-			[t1].[NullableValue]
+			[e].[NullableValue]
 		FROM
-			[SampleClass] [t1]
+			[SampleClass] [e]
+		WHERE
+			[e].[NullableValue] IS NOT NULL
 		ORDER BY
-			[t1].[NotNullableValue]
-	) [t2]
+			[e].[NotNullableValue]
+	) [t1]
 

@@ -1,6 +1,8 @@
 ﻿-- SqlServer.2025.MS SqlServer.2025
 SELECT
-	STRING_AGG([t1].[NullableValue], N', ') WITHIN GROUP (ORDER BY [t1].[NotNullableValue])
+	STRING_AGG(Coalesce([e].[NullableValue], N''), N', ') WITHIN GROUP (ORDER BY [e].[NotNullableValue])
 FROM
-	[SampleClass] [t1]
+	[SampleClass] [e]
+WHERE
+	[e].[NullableValue] IS NOT NULL
 

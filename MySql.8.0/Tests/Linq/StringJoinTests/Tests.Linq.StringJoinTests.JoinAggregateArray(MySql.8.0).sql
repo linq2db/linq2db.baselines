@@ -16,10 +16,7 @@ SELECT
 	), ''),
 	Coalesce((
 		SELECT
-			GROUP_CONCAT(DISTINCT CASE
-				WHEN `t2`.`item` <> 'A' OR `t2`.`item` IS NULL THEN Coalesce(`t2`.`item`, '')
-				ELSE NULL
-			END ORDER BY CASE
+			GROUP_CONCAT(DISTINCT Coalesce(`t2`.`item`, '') ORDER BY CASE
 				WHEN `t2`.`item` IS NULL THEN 0
 				ELSE 1
 			END, `t2`.`item` SEPARATOR ', ')
@@ -32,6 +29,8 @@ SELECT
 				SELECT `t`.`NotNullableValue`
 				UNION ALL
 				SELECT `t`.`NVarcharValue`) `t2`
+		WHERE
+			`t2`.`item` <> 'A' OR `t2`.`item` IS NULL
 	), '')
 FROM
 	`SampleClass` `t`

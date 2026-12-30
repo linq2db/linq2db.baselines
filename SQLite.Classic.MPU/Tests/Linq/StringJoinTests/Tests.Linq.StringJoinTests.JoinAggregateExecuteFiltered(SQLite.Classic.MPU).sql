@@ -1,16 +1,15 @@
 ﻿-- SQLite.Classic.MPU SQLite.Classic SQLite
 SELECT
-	GROUP_CONCAT(CASE
-		WHEN [t2].[NullableValue] IN ('A', 'B') THEN [t2].[NullableValue]
-		ELSE NULL
-	END, ', ')
+	GROUP_CONCAT(Coalesce([t1].[NullableValue], ''), ', ')
 FROM
 	(
 		SELECT
-			[t1].[NullableValue]
+			[x].[NullableValue]
 		FROM
-			[SampleClass] [t1]
+			[SampleClass] [x]
+		WHERE
+			[x].[NullableValue] IS NOT NULL AND [x].[NullableValue] IN ('A', 'B')
 		ORDER BY
-			[t1].[NotNullableValue]
-	) [t2]
+			[x].[NotNullableValue]
+	) [t1]
 

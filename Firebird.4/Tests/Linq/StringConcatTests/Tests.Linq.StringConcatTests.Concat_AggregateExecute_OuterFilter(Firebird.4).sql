@@ -1,13 +1,15 @@
 ﻿-- Firebird.4 Firebird4
 SELECT
-	LIST("t2"."Value_1", '')
+	LIST(Coalesce("t1"."Value_1", ''), '')
 FROM
 	(
 		SELECT
-			"t1"."Value" as "Value_1"
+			"x"."Value" as "Value_1"
 		FROM
-			"ConcatGroupedEntity" "t1"
+			"ConcatGroupedEntity" "x"
+		WHERE
+			"x"."Value" IS NOT NULL
 		ORDER BY
-			"t1".PK
-	) "t2"
+			"x".PK
+	) "t1"
 

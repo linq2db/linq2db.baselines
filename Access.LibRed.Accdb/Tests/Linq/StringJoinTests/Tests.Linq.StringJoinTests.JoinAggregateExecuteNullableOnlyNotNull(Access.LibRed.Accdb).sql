@@ -1,6 +1,11 @@
 ﻿-- Access.LibRed.Accdb Access.LibRed AccessLibRed
 SELECT
-	STRING_AGG([t1].[NullableValue], ', ') WITHIN GROUP (ORDER BY [t1].[NotNullableValue])
+	STRING_AGG(CASE
+		WHEN [e].[NullableValue] IS NULL THEN ''
+		ELSE [e].[NullableValue]
+	END, ', ') WITHIN GROUP (ORDER BY [e].[NotNullableValue])
 FROM
-	[SampleClass] [t1]
+	[SampleClass] [e]
+WHERE
+	[e].[NullableValue] IS NOT NULL
 
