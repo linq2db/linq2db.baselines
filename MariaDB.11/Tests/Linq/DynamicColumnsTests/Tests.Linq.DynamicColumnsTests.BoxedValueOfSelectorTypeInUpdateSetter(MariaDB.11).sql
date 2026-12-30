@@ -1,5 +1,5 @@
 ﻿-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
-DECLARE @Rank Int64
+DECLARE @Rank Int32
 SET     @Rank = 6
 
 UPDATE

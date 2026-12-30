@@ -1,5 +1,5 @@
 ﻿-- MySql.5.7 MySql.5.7.MySql.Data MySql57
-DECLARE @Rank Int64
+DECLARE @Rank Int32
 SET     @Rank = 6
 
 UPDATE
