@@ -3,8 +3,7 @@ DECLARE @p Int32
 SET     @p = 2
 
 SELECT
-	:p as "Id",
-	c_1."Id" as "Id_1"
+	c_1."Id"
 FROM
 	"AsyncDataTable" c_1
 WHERE

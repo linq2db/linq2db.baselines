@@ -62,106 +62,112 @@ VALUES
 )
 
 -- Oracle.11.Managed Oracle11
-DECLARE @Ticks Int64
-SET     @Ticks = 36002500000
+DECLARE @p IntervalDS -- Object
+SET     @p = 01:00:00.2500000
 
 SELECT
-	CAST(r."DueOn" AS timestamp(7)) + NumToDSInterval(Trunc(CAST(:Ticks AS Number(19)) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(:Ticks AS Number(19)), 864000000000) / 10000000, 'SECOND')
+	CAST(r."DueOn" AS timestamp(7)) + :p
 FROM
 	"OptionalDueRow" r
 WHERE
 	r."Id" = 1 AND ROWNUM <= 2
 
 -- Oracle.11.Managed Oracle11
-DECLARE @Ticks Int64
-SET     @Ticks = 36002500000
+DECLARE @p IntervalDS -- Object
+SET     @p = 01:00:00.2500000
 
 SELECT
-	CAST(r."StartedOn" AS timestamp(7)) + NumToDSInterval(Trunc(CAST(:Ticks AS Number(19)) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(:Ticks AS Number(19)), 864000000000) / 10000000, 'SECOND')
+	CAST(r."StartedOn" AS timestamp(7)) + :p
 FROM
 	"OptionalDueRow" r
 WHERE
 	r."Id" = 1 AND ROWNUM <= 2
 
 -- Oracle.11.Managed Oracle11
-DECLARE @Ticks Int64
-SET     @Ticks = 36002500000
+DECLARE @p IntervalDS -- Object
+SET     @p = 01:00:00.2500000
 
 SELECT
-	CAST(r."DueOn" AS timestamp(7)) + NumToDSInterval(Trunc((CAST(:Ticks AS Number(19)) * -1) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(:Ticks AS Number(19)) * -1, 864000000000) / 10000000, 'SECOND')
+	CAST(r."DueOn" AS timestamp(7)) - :p
 FROM
 	"OptionalDueRow" r
 WHERE
 	r."Id" = 1 AND ROWNUM <= 2
 
 -- Oracle.11.Managed Oracle11
+DECLARE @p IntervalDS -- Object
+SET     @p = NULL
+
 SELECT
-	CAST(r."StartedOn" AS timestamp(7)) + NumToDSInterval(Trunc(CAST(NULL AS Number(19)) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(NULL AS Number(19)), 864000000000) / 10000000, 'SECOND')
+	CAST(r."StartedOn" AS timestamp(7)) + :p
 FROM
 	"OptionalDueRow" r
 WHERE
 	r."Id" = 1 AND ROWNUM <= 2
 
 -- Oracle.11.Managed Oracle11
-DECLARE @Ticks Int64
-SET     @Ticks = 36002500000
+DECLARE @p IntervalDS -- Object
+SET     @p = 01:00:00.2500000
 
 SELECT
-	CAST(r."DueOn" AS timestamp(7)) + NumToDSInterval(Trunc(CAST(:Ticks AS Number(19)) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(:Ticks AS Number(19)), 864000000000) / 10000000, 'SECOND')
+	CAST(r."DueOn" AS timestamp(7)) + :p
 FROM
 	"OptionalDueRow" r
 ORDER BY
 	r."Id"
 
 -- Oracle.11.Managed Oracle11
-DECLARE @Ticks Int64
-SET     @Ticks = 36002500000
+DECLARE @p IntervalDS -- Object
+SET     @p = 01:00:00.2500000
 
 SELECT
 	r."Id"
 FROM
 	"OptionalDueRow" r
 WHERE
-	CAST(r."DueOn" AS timestamp(7)) + NumToDSInterval(Trunc(CAST(:Ticks AS Number(19)) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(:Ticks AS Number(19)), 864000000000) / 10000000, 'SECOND') > r."StartedOn" + 1D * INTERVAL '1' HOUR
+	CAST(r."DueOn" AS timestamp(7)) + :p > r."StartedOn" + 1D * INTERVAL '1' HOUR
 ORDER BY
 	r."Id"
 
 -- Oracle.11.Managed Oracle11
-DECLARE @Ticks Int64
-SET     @Ticks = 36002500000
+DECLARE @p IntervalDS -- Object
+SET     @p = 01:00:00.2500000
 
 SELECT
 	r."Id"
 FROM
 	"OptionalDueRow" r
 WHERE
-	r."Id" = 1 AND CAST(r."StartedOn" AS timestamp(7)) + NumToDSInterval(Trunc(CAST(:Ticks AS Number(19)) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(:Ticks AS Number(19)), 864000000000) / 10000000, 'SECOND') < r."StartedOn" + 1D * INTERVAL '1' HOUR
+	r."Id" = 1 AND CAST(r."StartedOn" AS timestamp(7)) + :p < r."StartedOn" + 1D * INTERVAL '1' HOUR
 
 -- Oracle.11.Managed Oracle11
-DECLARE @Ticks Int64
-SET     @Ticks = 36002500000
+DECLARE @p IntervalDS -- Object
+SET     @p = 01:00:00.2500000
 
 SELECT
-	CAST(r."StartedOn" AS timestamp(7)) + NumToDSInterval(Trunc(CAST(:Ticks AS Number(19)) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(:Ticks AS Number(19)), 864000000000) / 10000000, 'SECOND')
+	CAST(r."StartedOn" AS timestamp(7)) + :p
 FROM
 	"OptionalDueRow" r
 WHERE
 	r."Id" = 1 AND ROWNUM <= 2
 
 -- Oracle.11.Managed Oracle11
+DECLARE @p IntervalDS -- Object
+SET     @p = NULL
+
 SELECT
-	CAST(r."StartedOn" AS timestamp(7)) + NumToDSInterval(Trunc(CAST(NULL AS Number(19)) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(NULL AS Number(19)), 864000000000) / 10000000, 'SECOND')
+	CAST(r."StartedOn" AS timestamp(7)) + :p
 FROM
 	"OptionalDueRow" r
 WHERE
 	r."Id" = 1 AND ROWNUM <= 2
 
 -- Oracle.11.Managed Oracle11
-DECLARE @Ticks Int64
-SET     @Ticks = 72002500000
+DECLARE @p IntervalDS -- Object
+SET     @p = 02:00:00.2500000
 
 SELECT
-	CAST(r."StartedOn" AS timestamp(7)) + NumToDSInterval(Trunc(CAST(:Ticks AS Number(19)) / 864000000000), 'DAY') + NumToDSInterval(MOD(CAST(:Ticks AS Number(19)), 864000000000) / 10000000, 'SECOND')
+	CAST(r."StartedOn" AS timestamp(7)) + :p
 FROM
 	"OptionalDueRow" r
 WHERE
