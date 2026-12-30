@@ -1,5 +1,5 @@
 ﻿-- Access.LibRed.Mdb Access.LibRed AccessLibRed
-DECLARE @Rank  -- Int64
+DECLARE @Rank  -- Int32
 SET     @Rank = 6
 
 UPDATE
