@@ -15,13 +15,10 @@ WHERE
 	p.PersonID = 1
 
 -- DuckDB
-DECLARE $p Decimal(1, 0)
-SET     $p = 1
-
 SELECT
 	COUNT(*)
 FROM
 	Person p
 WHERE
-	CAST(p.PersonID AS DECIMAL) = $p
+	CAST(p.PersonID AS DECIMAL) = 1
 

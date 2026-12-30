@@ -15,13 +15,10 @@ WHERE
 	p.PersonID = 1
 
 -- Informix.DB2 Informix
-DECLARE @p Decimal(16)
-SET     @p = 1
-
 SELECT
 	COUNT(*)
 FROM
 	Person p
 WHERE
-	p.PersonID::Decimal = @p
+	p.PersonID::Decimal = 1
 
