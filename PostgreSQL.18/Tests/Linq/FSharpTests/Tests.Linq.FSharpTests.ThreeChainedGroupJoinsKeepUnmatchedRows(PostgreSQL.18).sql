@@ -262,13 +262,13 @@ SELECT
 	x."ReceiptDealNumber",
 	x."ReceiptParcelGroup",
 	x."ReceiptParcelID",
-	x_1."Id",
-	x_1."DeliveryDealNumber",
-	x_1."DeliveryParcelGroup",
-	x_1."DeliveryParcelID",
-	x_1."ReceiptDealNumber",
-	x_1."ReceiptParcelGroup",
-	x_1."ReceiptParcelID",
+	y."Id",
+	y."DeliveryDealNumber",
+	y."DeliveryParcelGroup",
+	y."DeliveryParcelID",
+	y."ReceiptDealNumber",
+	y."ReceiptParcelGroup",
+	y."ReceiptParcelID",
 	arg4."Id",
 	arg4."DealNumber",
 	arg4."ParcelGroupID",
@@ -276,7 +276,7 @@ SELECT
 FROM
 	"TradeValid" after_1
 		LEFT JOIN "NominationValid" x ON after_1."DealNumber" = x."DeliveryDealNumber" AND after_1."ParcelGroupID" = x."DeliveryParcelGroup" AND after_1."ParcelID" = x."DeliveryParcelID"
-		LEFT JOIN "NominationValid" x_1 ON after_1."DealNumber" = x_1."ReceiptDealNumber" AND after_1."ParcelGroupID" = x_1."ReceiptParcelGroup" AND after_1."ParcelID" = x_1."ReceiptParcelID"
+		LEFT JOIN "NominationValid" y ON after_1."DealNumber" = y."ReceiptDealNumber" AND after_1."ParcelGroupID" = y."ReceiptParcelGroup" AND after_1."ParcelID" = y."ReceiptParcelID"
 		LEFT JOIN "TradeValid" arg4 ON after_1."DealNumber" = arg4."Id"
 ORDER BY
 	after_1."Id"
