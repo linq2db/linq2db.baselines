@@ -1,5 +1,5 @@
 ﻿-- SqlServer.2012.MS SqlServer.2012
-DECLARE @Rank BigInt -- Int64
+DECLARE @Rank Int -- Int32
 SET     @Rank = 6
 
 UPDATE
