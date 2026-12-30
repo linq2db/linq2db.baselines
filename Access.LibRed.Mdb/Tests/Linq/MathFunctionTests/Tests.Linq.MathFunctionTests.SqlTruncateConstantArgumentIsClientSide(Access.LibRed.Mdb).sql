@@ -15,13 +15,10 @@ WHERE
 	[p].[PersonID] = 1
 
 -- Access.LibRed.Mdb Access.LibRed AccessLibRed
-DECLARE @p Decimal(1, 0)
-SET     @p = 1
-
 SELECT
 	COUNT(*)
 FROM
 	[Person] [p]
 WHERE
-	[p].[PersonID] = @p
+	[p].[PersonID] = 1
 
