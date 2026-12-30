@@ -18,7 +18,7 @@ FROM
 		SELECT 1 AS "item" FROM sys.dual
 		UNION ALL
 		SELECT 2 FROM sys.dual) k_1
-		INNER JOIN "NullableChild" d ON d."ParentId" = k_1."item" OR d."ParentId" IS NULL AND k_1."item" IS NULL
+		INNER JOIN "NullableChild" d ON d."ParentId" = k_1."item"
 ORDER BY
 	d."Id"
 
