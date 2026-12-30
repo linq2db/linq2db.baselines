@@ -15,17 +15,6 @@ DECLARE @n Integer -- Int32
 SET     @n = 12345
 
 SELECT
-	"x"."Id"
-FROM
-	"CastTextRow" "x"
-WHERE
-	"x"."Text" = CAST(@n AS VARCHAR(8191))
-
--- Firebird.4 Firebird4
-DECLARE @n Integer -- Int32
-SET     @n = 12345
-
-SELECT
 	CAST(@n AS VARCHAR(8191))
 FROM
 	"CastTextRow" "x"
@@ -50,17 +39,6 @@ DECLARE @n Integer -- Int32
 SET     @n = 7
 
 SELECT
-	"x"."Id"
-FROM
-	"CastTextRow" "x"
-WHERE
-	"x"."Text" = CAST(@n AS VARCHAR(8191))
-
--- Firebird.4 Firebird4
-DECLARE @n Integer -- Int32
-SET     @n = 7
-
-SELECT
 	CAST(@n AS VARCHAR(8191))
 FROM
 	"CastTextRow" "x"
@@ -79,17 +57,6 @@ FROM
 WHERE
 	"x"."Text" = CAST(@n AS VARCHAR(8191))
 FETCH NEXT 1 ROWS ONLY
-
--- Firebird.4 Firebird4
-DECLARE @n Integer -- Int32
-SET     @n = 1234567
-
-SELECT
-	"x"."Id"
-FROM
-	"CastTextRow" "x"
-WHERE
-	"x"."Text" = CAST(@n AS VARCHAR(8191))
 
 -- Firebird.4 Firebird4
 DECLARE @n Integer -- Int32
