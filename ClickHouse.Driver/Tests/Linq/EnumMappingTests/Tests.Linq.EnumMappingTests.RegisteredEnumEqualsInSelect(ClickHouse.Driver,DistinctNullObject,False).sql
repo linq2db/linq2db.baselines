@@ -1,6 +1,6 @@
 ﻿-- ClickHouse.Driver ClickHouse
 SELECT DISTINCT
-	0,
+	1,
 	false
 FROM
 	Person p
