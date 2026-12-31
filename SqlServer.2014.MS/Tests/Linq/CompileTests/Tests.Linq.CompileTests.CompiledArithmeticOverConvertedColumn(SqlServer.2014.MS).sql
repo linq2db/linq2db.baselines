@@ -41,6 +41,18 @@ FROM
 	[OffsetRow] [r]
 
 -- SqlServer.2014.MS SqlServer.2014
+SELECT
+	[r].[Value]
+FROM
+	[OffsetRow] [r]
+
+-- SqlServer.2014.MS SqlServer.2014
+SELECT
+	[r].[Value]
+FROM
+	[OffsetRow] [r]
+
+-- SqlServer.2014.MS SqlServer.2014
 DECLARE @true_value VarChar(1) -- AnsiString
 SET     @true_value = N'Y'
 
