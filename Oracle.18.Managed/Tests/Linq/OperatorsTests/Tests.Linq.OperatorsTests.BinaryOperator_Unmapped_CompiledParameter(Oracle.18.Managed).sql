@@ -6,12 +6,9 @@ FROM
 FETCH NEXT 2 ROWS ONLY
 
 -- Oracle.18.Managed Oracle.Managed Oracle12
-DECLARE @Id Int32
-SET     @Id = 3
-
 SELECT
 	r."Hour" as "Hour_1",
-	r."Id" * :Id as "c1"
+	r."Id"
 FROM
 	"ClockTable" r
 FETCH NEXT 2 ROWS ONLY
