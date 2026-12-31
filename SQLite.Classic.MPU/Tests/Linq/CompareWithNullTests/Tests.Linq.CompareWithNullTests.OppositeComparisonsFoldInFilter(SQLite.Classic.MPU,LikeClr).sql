@@ -78,6 +78,36 @@ ORDER BY
 
 -- SQLite.Classic.MPU SQLite.Classic SQLite
 SELECT
+	[r].[Id]
+FROM
+	[OppositeRow] [r]
+WHERE
+	[r].[Id] = 2
+ORDER BY
+	[r].[Id]
+
+-- SQLite.Classic.MPU SQLite.Classic SQLite
+SELECT
+	[r].[Id]
+FROM
+	[OppositeRow] [r]
+WHERE
+	[r].[Id] = 2
+ORDER BY
+	[r].[Id]
+
+-- SQLite.Classic.MPU SQLite.Classic SQLite
+SELECT
+	[r].[Id]
+FROM
+	[OppositeRow] [r]
+WHERE
+	1 = 0
+ORDER BY
+	[r].[Id]
+
+-- SQLite.Classic.MPU SQLite.Classic SQLite
+SELECT
 	[r_1].[Id]
 FROM
 	[OppositeRow] [r_1]
@@ -99,6 +129,31 @@ FROM
 	) [r_1]
 WHERE
 	1 = 0
+
+-- SQLite.Classic.MPU SQLite.Classic SQLite
+SELECT
+	CASE
+		WHEN [r].[Id] = 1 THEN 10
+		WHEN [r].[Id] = 2 THEN 30
+		ELSE 40
+	END
+FROM
+	[OppositeRow] [r]
+ORDER BY
+	[r].[Id]
+
+-- SQLite.Classic.MPU SQLite.Classic SQLite
+SELECT
+	CASE
+		WHEN [r].[Id] = 1 THEN 10
+		WHEN [r].[A] = 3 AND ([r].[A] <> 3 OR [r].[A] IS NULL) THEN 20
+		WHEN [r].[Id] = 2 THEN 30
+		ELSE 40
+	END
+FROM
+	[OppositeRow] [r]
+ORDER BY
+	[r].[Id]
 
 -- SQLite.Classic.MPU SQLite.Classic SQLite
 SELECT

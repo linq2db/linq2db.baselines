@@ -143,6 +143,42 @@ WHERE
 	1 = 0
 
 -- SQLite.MS SQLite
+DECLARE @Id Integer -- Int32
+SET     @Id = 2
+DECLARE @A Integer -- Int32
+SET     @A = NULL
+DECLARE @B Integer -- Int32
+SET     @B = NULL
+DECLARE @Text NVarChar -- String
+SET     @Text = NULL
+DECLARE @Kind Integer -- Int32
+SET     @Kind = NULL
+
+INSERT INTO [OppositeRow] AS [t1]
+(
+	[Id],
+	[A],
+	[B],
+	[Text],
+	[Kind]
+)
+VALUES
+(
+	@Id,
+	@A,
+	@B,
+	@Text,
+	@Kind
+)
+ON CONFLICT ([Id]) DO UPDATE SET
+	[A] = @A,
+	[B] = 0,
+	[Text] = @Text,
+	[Kind] = @Kind
+WHERE
+	[t1].[Id] >= 5
+
+-- SQLite.MS SQLite
 SELECT
 	[r].[Id]
 FROM

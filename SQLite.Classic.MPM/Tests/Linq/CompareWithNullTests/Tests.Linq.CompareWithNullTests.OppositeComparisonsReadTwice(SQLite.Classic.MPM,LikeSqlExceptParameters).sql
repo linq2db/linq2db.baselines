@@ -32,6 +32,22 @@ WHERE
 
 -- SQLite.Classic.MPM SQLite.Classic SQLite
 SELECT
+	[l].[Id]
+FROM
+	[OppositeRow] [l]
+WHERE
+	[l].[Id] > 0 AND NOT ([l].[A] = 3 AND [l].[A] <> 3)
+
+-- SQLite.Classic.MPM SQLite.Classic SQLite
+SELECT
+	[l].[Id]
+FROM
+	[OppositeRow] [l]
+WHERE
+	NOT ([l].[A] = 3 AND [l].[A] <> 3) AND [l].[Id] > 0
+
+-- SQLite.Classic.MPM SQLite.Classic SQLite
+SELECT
 	[r_1].[Id]
 FROM
 	[OppositeRow] [r_1]
