@@ -1,9 +1,6 @@
 ﻿-- YDB Ydb
-DECLARE operand Int32
-SET     operand = 2
-
 SELECT
-	SUM(g_1.Cents) * $operand as c1
+	SUM(g_1.Cents) as Sum_1
 FROM
 	ConvertedAmount g_1
 GROUP BY
@@ -11,11 +8,8 @@ GROUP BY
 LIMIT 2
 
 -- YDB Ydb
-DECLARE operand Int32
-SET     operand = 2
-
 SELECT
-	$operand * SUM(g_1.Cents) as c1
+	SUM(g_1.Cents) as Sum_1
 FROM
 	ConvertedAmount g_1
 GROUP BY
@@ -23,11 +17,8 @@ GROUP BY
 LIMIT 2
 
 -- YDB Ydb
-DECLARE operand Int32
-SET     operand = 2
-
 SELECT
-	SUM(g_1.Cents) / $operand as c1
+	SUM(g_1.Cents) as Sum_1
 FROM
 	ConvertedAmount g_1
 GROUP BY
@@ -35,11 +26,8 @@ GROUP BY
 LIMIT 2
 
 -- YDB Ydb
-DECLARE operand Int32
-SET     operand = 200
-
 SELECT
-	SUM(g_1.Cents) % $operand as c1
+	SUM(g_1.Cents) as Sum_1
 FROM
 	ConvertedAmount g_1
 GROUP BY
@@ -47,11 +35,8 @@ GROUP BY
 LIMIT 2
 
 -- YDB Ydb
-DECLARE operand Int32
-SET     operand = 200
-
 SELECT
-	SUM(g_1.Cents) + $operand as c1
+	SUM(g_1.Cents) as Sum_1
 FROM
 	ConvertedAmount g_1
 GROUP BY
@@ -59,11 +44,8 @@ GROUP BY
 LIMIT 2
 
 -- YDB Ydb
-DECLARE operand Int32
-SET     operand = 2
-
 SELECT
-	x.Cents * $operand as c1
+	x.Cents as Cents
 FROM
 	ConvertedAmount x
 WHERE
@@ -71,11 +53,8 @@ WHERE
 LIMIT 2
 
 -- YDB Ydb
-DECLARE operand Int32
-SET     operand = 200
-
 SELECT
-	x.Cents % $operand as c1
+	x.Cents as Cents
 FROM
 	ConvertedAmount x
 WHERE
@@ -83,11 +62,8 @@ WHERE
 LIMIT 2
 
 -- YDB Ydb
-DECLARE operand Int32
-SET     operand = 200
-
 SELECT
-	x.Cents + $operand as c1
+	x.Cents as Cents
 FROM
 	ConvertedAmount x
 WHERE
@@ -95,11 +71,8 @@ WHERE
 LIMIT 2
 
 -- YDB Ydb
-DECLARE operand Int32
-SET     operand = 200
-
 SELECT
-	x.Cents - $operand as c1
+	x.Cents as Cents
 FROM
 	ConvertedAmount x
 WHERE

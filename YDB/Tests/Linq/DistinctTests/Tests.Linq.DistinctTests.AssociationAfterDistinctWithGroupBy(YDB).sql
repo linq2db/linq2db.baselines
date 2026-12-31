@@ -1,20 +1,18 @@
 ﻿-- YDB Ydb
 SELECT
-	a_Parent_1.ParentID as ParentID,
+	a_Parent.ParentID as ParentID,
 	COUNT(*) as Count_1
 FROM
 	(
 		SELECT DISTINCT
 			g_1.ParentID as ParentID,
-			g_1.ChildID as ChildID,
-			a_Parent.Value1 as Value1
+			g_1.ChildID as ChildID
 		FROM
 			Child g_1
-				LEFT JOIN Parent a_Parent ON g_1.ParentID = a_Parent.ParentID
 	) t1
-		LEFT JOIN Parent a_Parent_1 ON t1.ParentID = a_Parent_1.ParentID
+		LEFT JOIN Parent a_Parent ON t1.ParentID = a_Parent.ParentID
 GROUP BY
-	a_Parent_1.ParentID
+	a_Parent.ParentID
 ORDER BY
 	ParentID
 

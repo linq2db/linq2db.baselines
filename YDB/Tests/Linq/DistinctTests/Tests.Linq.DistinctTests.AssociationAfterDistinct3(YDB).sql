@@ -2,18 +2,16 @@
 SELECT
 	ch_1.ChildID as ChildID,
 	ch_1.ParentID as ParentID,
-	a_Parent_1.Value1 as Value1
+	a_Parent.Value1 as Value1
 FROM
 	(
 		SELECT DISTINCT
 			ch.ParentID as ParentID,
-			ch.ChildID as ChildID,
-			a_Parent.Value1 as Value1
+			ch.ChildID as ChildID
 		FROM
 			Child ch
-				LEFT JOIN Parent a_Parent ON ch.ParentID = a_Parent.ParentID
 	) ch_1
-		LEFT JOIN Parent a_Parent_1 ON ch_1.ParentID = a_Parent_1.ParentID
+		LEFT JOIN Parent a_Parent ON ch_1.ParentID = a_Parent.ParentID
 
 -- YDB Ydb
 SELECT

@@ -20,44 +20,44 @@ VALUES
 )
 
 -- YDB Ydb
-DECLARE Ticks Int64
-SET     Ticks = 36002500000l
+DECLARE p Interval -- Object
+SET     p = Interval('PT1H0M0.25S')
 
 SELECT
-	Unwrap(CAST(Unwrap(CAST(r.StartedOn AS Timestamp)) + DateTime::IntervalFromMicroseconds(Unwrap(CAST($Ticks AS Int64)) / 10l) AS Timestamp)) as c1
+	Unwrap(CAST(Unwrap(CAST(r.StartedOn AS Timestamp)) + $p AS Timestamp)) as c1
 FROM
 	EventRow r
 LIMIT 2
 
 -- YDB Ydb
-DECLARE Ticks Int64
-SET     Ticks = 36002500000l
+DECLARE p Interval -- Object
+SET     p = Interval('PT1H0M0.25S')
 
 SELECT
-	Unwrap(CAST(Unwrap(CAST(r.FinishedOn AS Timestamp)) + DateTime::IntervalFromMicroseconds((Unwrap(CAST($Ticks AS Int64)) * -1l) / 10l) AS Timestamp)) as c1
+	Unwrap(CAST(Unwrap(CAST(r.FinishedOn AS Timestamp)) - $p AS Timestamp)) as c1
 FROM
 	EventRow r
 LIMIT 2
 
 -- YDB Ydb
-DECLARE Ticks Int64
-SET     Ticks = 36002500000l
+DECLARE p Interval -- Object
+SET     p = Interval('PT1H0M0.25S')
 
 SELECT
 	r.Id as Id
 FROM
 	EventRow r
 WHERE
-	Unwrap(CAST(Unwrap(CAST(r.StartedOn AS Timestamp)) + DateTime::IntervalFromMicroseconds(Unwrap(CAST($Ticks AS Int64)) / 10l) AS Timestamp)) < r.FinishedOn
+	Unwrap(CAST(Unwrap(CAST(r.StartedOn AS Timestamp)) + $p AS Timestamp)) < r.FinishedOn
 
 -- YDB Ydb
-DECLARE Ticks Int64
-SET     Ticks = 36002500000l
+DECLARE p Interval -- Object
+SET     p = Interval('PT1H0M0.25S')
 
 SELECT
 	r.Id as Id
 FROM
 	EventRow r
 WHERE
-	Unwrap(CAST(Unwrap(CAST(r.FinishedOn AS Timestamp)) + DateTime::IntervalFromMicroseconds((Unwrap(CAST($Ticks AS Int64)) * -1l) / 10l) AS Timestamp)) > r.StartedOn + DateTime::IntervalFromHours(Unwrap(CAST(Double('1') AS Int32)))
+	Unwrap(CAST(Unwrap(CAST(r.FinishedOn AS Timestamp)) - $p AS Timestamp)) > r.StartedOn + DateTime::IntervalFromHours(Unwrap(CAST(Double('1') AS Int32)))
 
