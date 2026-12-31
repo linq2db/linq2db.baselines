@@ -1,6 +1,6 @@
 ﻿-- PostgreSQL.16 PostgreSQL.15 PostgreSQL12
 SELECT DISTINCT
-	0,
+	1,
 	False
 FROM
 	"Person" p
