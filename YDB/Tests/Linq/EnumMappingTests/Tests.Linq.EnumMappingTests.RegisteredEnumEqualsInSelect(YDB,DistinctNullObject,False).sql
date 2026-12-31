@@ -1,6 +1,6 @@
 ﻿-- YDB Ydb
 SELECT DISTINCT
-	0 as ID,
+	1 as ID,
 	false as IsSame
 FROM
 	Person p
