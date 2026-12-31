@@ -1,6 +1,6 @@
 ﻿-- Informix.DB2 Informix
 SELECT DISTINCT
-	0,
+	1,
 	'f'::BOOLEAN
 FROM
 	Person p

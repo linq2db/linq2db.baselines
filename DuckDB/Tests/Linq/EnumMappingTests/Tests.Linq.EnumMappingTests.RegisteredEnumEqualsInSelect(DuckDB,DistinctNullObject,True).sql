@@ -1,6 +1,6 @@
 ﻿-- DuckDB
 SELECT DISTINCT
-	0,
+	1,
 	False
 FROM
 	Person p
