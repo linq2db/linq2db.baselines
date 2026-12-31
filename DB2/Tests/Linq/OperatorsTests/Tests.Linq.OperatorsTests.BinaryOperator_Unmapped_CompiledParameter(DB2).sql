@@ -6,12 +6,9 @@ FROM
 FETCH NEXT 2 ROWS ONLY
 
 -- DB2 DB2.LUW DB2LUW
-DECLARE @Id Integer(4) -- Int32
-SET     @Id = 3
-
 SELECT
 	"r"."Hour",
-	"r"."Id" * @Id
+	"r"."Id"
 FROM
 	"ClockTable" "r"
 FETCH NEXT 2 ROWS ONLY

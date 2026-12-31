@@ -9,6 +9,8 @@ DECLARE @Factor Double(8)
 SET     @Factor = 1.5
 DECLARE @Date Timestamp(20) -- DateTime
 SET     @Date = CAST('2026-05-04-10.00.00.000000' AS TIMESTAMP(6))
+DECLARE @Elapsed BigInt(8) -- Int64
+SET     @Elapsed = 90
 
 INSERT INTO "DurationRow"
 (
@@ -16,7 +18,8 @@ INSERT INTO "DurationRow"
 	"Ticks",
 	"Rest",
 	"Factor",
-	"Date"
+	"Date",
+	"Elapsed"
 )
 VALUES
 (
@@ -24,7 +27,8 @@ VALUES
 	@Ticks,
 	@Rest,
 	@Factor,
-	@Date
+	@Date,
+	@Elapsed
 )
 
 -- DB2 DB2.LUW DB2LUW
@@ -38,6 +42,8 @@ DECLARE @Factor Double(8)
 SET     @Factor = 2.5
 DECLARE @Date Timestamp(20) -- DateTime
 SET     @Date = CAST('2026-05-05-11.00.00.000000' AS TIMESTAMP(6))
+DECLARE @Elapsed BigInt(8) -- Int64
+SET     @Elapsed = 135
 
 INSERT INTO "DurationRow"
 (
@@ -45,7 +51,8 @@ INSERT INTO "DurationRow"
 	"Ticks",
 	"Rest",
 	"Factor",
-	"Date"
+	"Date",
+	"Elapsed"
 )
 VALUES
 (
@@ -53,7 +60,8 @@ VALUES
 	@Ticks,
 	@Rest,
 	@Factor,
-	@Date
+	@Date,
+	@Elapsed
 )
 
 -- DB2 DB2.LUW DB2LUW
@@ -64,13 +72,10 @@ FROM
 	"DurationRow" "r"
 
 -- DB2 DB2.LUW DB2LUW
-DECLARE @Value Double(8)
-SET     @Value = 2
-
 SELECT
 	"r"."Id",
 	"r"."Ticks",
-	"r"."Factor" * @Value
+	"r"."Factor"
 FROM
 	"DurationRow" "r"
 

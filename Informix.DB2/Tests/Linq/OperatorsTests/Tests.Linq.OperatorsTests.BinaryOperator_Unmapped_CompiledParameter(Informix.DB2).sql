@@ -5,12 +5,9 @@ FROM
 	ClockTable r
 
 -- Informix.DB2 Informix
-DECLARE @Id Integer(4) -- Int32
-SET     @Id = 3
-
 SELECT FIRST 2
 	r."Hour",
-	r.Id * @Id::Int
+	r.Id
 FROM
 	ClockTable r
 

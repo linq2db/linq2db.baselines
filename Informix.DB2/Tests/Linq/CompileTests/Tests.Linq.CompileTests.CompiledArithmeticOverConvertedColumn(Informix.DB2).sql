@@ -41,6 +41,18 @@ FROM
 	OffsetRow r
 
 -- Informix.DB2 Informix
+SELECT
+	r."Value"
+FROM
+	OffsetRow r
+
+-- Informix.DB2 Informix
+SELECT
+	r."Value"
+FROM
+	OffsetRow r
+
+-- Informix.DB2 Informix
 DECLARE @true_value VarChar(1) -- String
 SET     @true_value = 'Y'
 

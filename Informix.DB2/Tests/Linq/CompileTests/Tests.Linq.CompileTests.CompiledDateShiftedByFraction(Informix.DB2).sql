@@ -6,13 +6,9 @@ FROM
 	LinqDataTypes t
 
 -- Informix.DB2 Informix
-DECLARE @Days Double(8)
-SET     @Days = 0.5
-
 SELECT
 	t.ID,
-	t.DateTimeValue,
-	t.ID::Float * @Days::Float
+	t.DateTimeValue
 FROM
 	LinqDataTypes t
 

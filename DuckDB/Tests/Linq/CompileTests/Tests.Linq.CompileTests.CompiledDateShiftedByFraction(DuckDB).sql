@@ -6,13 +6,9 @@ FROM
 	LinqDataTypes t
 
 -- DuckDB
-DECLARE $Days DOUBLE -- Double
-SET     $Days = 0.5
-
 SELECT
 	t.ID,
-	t.DateTimeValue,
-	CAST(t.ID AS DOUBLE) * $Days
+	t.DateTimeValue
 FROM
 	LinqDataTypes t
 

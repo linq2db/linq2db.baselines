@@ -1,11 +1,14 @@
 ﻿-- DuckDB
-DECLARE $Sum  -- Object
-SET     $Sum = '00:30:00'::INTERVAL
-
 SELECT
 	r.Id,
-	r."Time" + CAST($Sum AS INTERVAL),
-	r."Time" - CAST($Sum AS INTERVAL)
+	r."Time"
+FROM
+	TimeRow r
+
+-- DuckDB
+SELECT
+	r.Id,
+	r."Time"
 FROM
 	TimeRow r
 

@@ -14,11 +14,8 @@ WHERE
 LIMIT 2
 
 -- DuckDB
-DECLARE $p  -- Object
-SET     $p = INTERVAL '1 days 02:03:04.250000'
-
 SELECT
-	CAST(r.Converted AS TIMESTAMP) + CAST($p AS INTERVAL)
+	r.Converted
 FROM
 	ShiftRow r
 WHERE
@@ -26,11 +23,8 @@ WHERE
 LIMIT 2
 
 -- DuckDB
-DECLARE $p  -- Object
-SET     $p = INTERVAL '1 days 03:03:04.250000'
-
 SELECT
-	CAST(r.Converted AS TIMESTAMP) + CAST($p AS INTERVAL)
+	r.Converted
 FROM
 	ShiftRow r
 WHERE

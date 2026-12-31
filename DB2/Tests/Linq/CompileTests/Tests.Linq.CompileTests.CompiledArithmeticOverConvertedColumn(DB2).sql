@@ -41,6 +41,18 @@ FROM
 	"OffsetRow" "r"
 
 -- DB2 DB2.LUW DB2LUW
+SELECT
+	"r"."Value"
+FROM
+	"OffsetRow" "r"
+
+-- DB2 DB2.LUW DB2LUW
+SELECT
+	"r"."Value"
+FROM
+	"OffsetRow" "r"
+
+-- DB2 DB2.LUW DB2LUW
 DECLARE @true_value VarChar(1) -- String
 SET     @true_value = 'Y'
 
