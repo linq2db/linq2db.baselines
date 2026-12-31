@@ -1,0 +1,96 @@
+﻿-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+DECLARE @Id Int32
+SET     @Id = 1
+DECLARE @Name VarChar(4) -- String
+SET     @Name = 'root'
+DECLARE @version Int32
+SET     @version = 5
+DECLARE @CreatedAt Datetime -- DateTime
+SET     @CreatedAt = NULL
+DECLARE @CreatedBy VarChar -- String
+SET     @CreatedBy = NULL
+DECLARE @UpdatedAt Datetime -- DateTime
+SET     @UpdatedAt = NULL
+DECLARE @UpdatedBy VarChar -- String
+SET     @UpdatedBy = NULL
+
+INSERT INTO `UpsertTest`
+(
+	`Id`,
+	`Name`,
+	`Version`,
+	`CreatedAt`,
+	`CreatedBy`,
+	`UpdatedAt`,
+	`UpdatedBy`
+)
+VALUES
+(
+	@Id,
+	@Name,
+	@version,
+	@CreatedAt,
+	@CreatedBy,
+	@UpdatedAt,
+	@UpdatedBy
+)
+ON DUPLICATE KEY UPDATE
+	`Name` = @Name,
+	`Version` = @version,
+	`CreatedAt` = @CreatedAt,
+	`CreatedBy` = @CreatedBy,
+	`UpdatedAt` = @UpdatedAt,
+	`UpdatedBy` = @UpdatedBy
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+DECLARE @Id Int32
+SET     @Id = 2
+DECLARE @Name VarChar(4) -- String
+SET     @Name = 'root'
+DECLARE @version Int32
+SET     @version = 5
+DECLARE @CreatedAt Datetime -- DateTime
+SET     @CreatedAt = NULL
+DECLARE @CreatedBy VarChar -- String
+SET     @CreatedBy = NULL
+DECLARE @UpdatedAt Datetime -- DateTime
+SET     @UpdatedAt = NULL
+DECLARE @UpdatedBy VarChar -- String
+SET     @UpdatedBy = NULL
+
+INSERT INTO `UpsertTest`
+(
+	`Id`,
+	`Name`,
+	`Version`,
+	`CreatedAt`,
+	`CreatedBy`,
+	`UpdatedAt`,
+	`UpdatedBy`
+)
+VALUES
+(
+	@Id,
+	@Name,
+	@version,
+	@CreatedAt,
+	@CreatedBy,
+	@UpdatedAt,
+	@UpdatedBy
+)
+ON DUPLICATE KEY UPDATE
+	`Name` = @Name,
+	`Version` = @version,
+	`CreatedAt` = @CreatedAt,
+	`CreatedBy` = @CreatedBy,
+	`UpdatedAt` = @UpdatedAt,
+	`UpdatedBy` = @UpdatedBy
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+SELECT
+	`r`.`Version`
+FROM
+	`UpsertTest` `r`
+ORDER BY
+	`r`.`Id`
+

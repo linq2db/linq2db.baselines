@@ -1,0 +1,94 @@
+﻿-- Access.Jet.OleDb AccessOleDb
+DECLARE @Name VarWChar(4) -- String
+SET     @Name = 'seed'
+DECLARE @UpdatedAt Date -- DateTime
+SET     @UpdatedAt = NULL
+DECLARE @UpdatedBy VarWChar -- String
+SET     @UpdatedBy = NULL
+DECLARE @Id Integer -- Int32
+SET     @Id = 1
+
+UPDATE
+	[EntityUpdateTest] [t]
+SET
+	[t].[Name] = @Name,
+	[t].[Version] = 5,
+	[t].[UpdatedAt] = @UpdatedAt,
+	[t].[UpdatedBy] = @UpdatedBy
+WHERE
+	[t].[Id] = @Id
+
+-- Access.Jet.OleDb AccessOleDb
+DECLARE @Name VarWChar(4) -- String
+SET     @Name = 'seed'
+DECLARE @version Integer -- Int32
+SET     @version = 5
+DECLARE @UpdatedAt Date -- DateTime
+SET     @UpdatedAt = NULL
+DECLARE @UpdatedBy VarWChar -- String
+SET     @UpdatedBy = NULL
+DECLARE @Id Integer -- Int32
+SET     @Id = 2
+
+UPDATE
+	[EntityUpdateTest] [t]
+SET
+	[t].[Name] = @Name,
+	[t].[Version] = @version,
+	[t].[UpdatedAt] = @UpdatedAt,
+	[t].[UpdatedBy] = @UpdatedBy
+WHERE
+	[t].[Id] = @Id
+
+-- Access.Jet.OleDb AccessOleDb
+DECLARE @Name VarWChar(4) -- String
+SET     @Name = 'seed'
+DECLARE @Version Integer -- Int32
+SET     @Version = 4
+DECLARE @UpdatedAt Date -- DateTime
+SET     @UpdatedAt = NULL
+DECLARE @UpdatedBy VarWChar -- String
+SET     @UpdatedBy = NULL
+DECLARE @Id Integer -- Int32
+SET     @Id = 3
+
+UPDATE
+	[EntityUpdateTest] [t]
+SET
+	[t].[Name] = @Name,
+	[t].[Version] = [t].[Version] + @Version,
+	[t].[UpdatedAt] = @UpdatedAt,
+	[t].[UpdatedBy] = @UpdatedBy
+WHERE
+	[t].[Id] = @Id
+
+-- Access.Jet.OleDb AccessOleDb
+DECLARE @Name VarWChar(4) -- String
+SET     @Name = 'seed'
+DECLARE @Version Integer -- Int32
+SET     @Version = 5
+DECLARE @UpdatedAt Date -- DateTime
+SET     @UpdatedAt = NULL
+DECLARE @UpdatedBy VarWChar -- String
+SET     @UpdatedBy = NULL
+DECLARE @Id Integer -- Int32
+SET     @Id = 4
+
+UPDATE
+	[EntityUpdateTest] [t]
+SET
+	[t].[Name] = @Name,
+	[t].[Version] = @Version,
+	[t].[UpdatedAt] = @UpdatedAt,
+	[t].[UpdatedBy] = @UpdatedBy
+WHERE
+	[t].[Id] = @Id
+
+-- Access.Jet.OleDb AccessOleDb
+SELECT
+	[r].[Version]
+FROM
+	[EntityUpdateTest] [r]
+ORDER BY
+	[r].[Id]
+

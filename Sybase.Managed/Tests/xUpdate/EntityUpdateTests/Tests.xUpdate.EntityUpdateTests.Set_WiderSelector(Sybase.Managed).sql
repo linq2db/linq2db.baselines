@@ -1,0 +1,52 @@
+﻿-- Sybase.Managed Sybase
+DECLARE @Name UniVarChar(4) -- String
+SET     @Name = 'seed'
+DECLARE @version Integer -- Int32
+SET     @version = 5
+DECLARE @UpdatedAt DateTime
+SET     @UpdatedAt = NULL
+DECLARE @UpdatedBy UniVarChar -- String
+SET     @UpdatedBy = NULL
+DECLARE @Id Integer -- Int32
+SET     @Id = 1
+
+UPDATE
+	[EntityUpdateTest]
+SET
+	[Name] = @Name,
+	[Version] = @version,
+	[UpdatedAt] = @UpdatedAt,
+	[UpdatedBy] = @UpdatedBy
+WHERE
+	[EntityUpdateTest].[Id] = @Id
+
+-- Sybase.Managed Sybase
+DECLARE @Name UniVarChar(4) -- String
+SET     @Name = 'seed'
+DECLARE @Version Integer -- Int32
+SET     @Version = 5
+DECLARE @UpdatedAt DateTime
+SET     @UpdatedAt = NULL
+DECLARE @UpdatedBy UniVarChar -- String
+SET     @UpdatedBy = NULL
+DECLARE @Id Integer -- Int32
+SET     @Id = 2
+
+UPDATE
+	[EntityUpdateTest]
+SET
+	[Name] = @Name,
+	[Version] = @Version,
+	[UpdatedAt] = @UpdatedAt,
+	[UpdatedBy] = @UpdatedBy
+WHERE
+	[EntityUpdateTest].[Id] = @Id
+
+-- Sybase.Managed Sybase
+SELECT
+	[r].[Version]
+FROM
+	[EntityUpdateTest] [r]
+ORDER BY
+	[r].[Id]
+

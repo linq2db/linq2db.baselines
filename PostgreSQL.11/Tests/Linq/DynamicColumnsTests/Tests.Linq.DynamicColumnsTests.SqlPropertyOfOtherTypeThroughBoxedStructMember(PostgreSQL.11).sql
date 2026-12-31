@@ -1,0 +1,24 @@
+﻿-- PostgreSQL.11 PostgreSQL
+SELECT
+	x."Id"
+FROM
+	"NestedExchangeRate" x
+WHERE
+	Floor(x."ValueUsd")::Int = 10
+
+-- PostgreSQL.11 PostgreSQL
+SELECT
+	x."Id"
+FROM
+	"NestedExchangeRate" x
+WHERE
+	Floor(x."ValueUsd")::Int = 10
+
+-- PostgreSQL.11 PostgreSQL
+SELECT
+	x."Id"
+FROM
+	"NestedExchangeRate" x
+WHERE
+	Floor(x."ValueUsd")::Int = 10
+

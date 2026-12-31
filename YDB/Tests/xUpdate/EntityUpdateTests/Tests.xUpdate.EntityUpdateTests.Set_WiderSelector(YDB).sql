@@ -1,0 +1,52 @@
+﻿-- YDB Ydb
+DECLARE Name Text(4) -- String
+SET     Name = 'seed'u
+DECLARE version Int32
+SET     version = 5
+DECLARE UpdatedAt Timestamp -- DateTime2
+SET     UpdatedAt = NULL
+DECLARE UpdatedBy Text -- String
+SET     UpdatedBy = NULL
+DECLARE Id Int32
+SET     Id = 1
+
+UPDATE
+	EntityUpdateTest
+SET
+	Name = $Name,
+	Version = $version,
+	UpdatedAt = $UpdatedAt,
+	UpdatedBy = $UpdatedBy
+WHERE
+	EntityUpdateTest.Id = $Id
+
+-- YDB Ydb
+DECLARE Name Text(4) -- String
+SET     Name = 'seed'u
+DECLARE Version Int32
+SET     Version = 5
+DECLARE UpdatedAt Timestamp -- DateTime2
+SET     UpdatedAt = NULL
+DECLARE UpdatedBy Text -- String
+SET     UpdatedBy = NULL
+DECLARE Id Int32
+SET     Id = 2
+
+UPDATE
+	EntityUpdateTest
+SET
+	Name = $Name,
+	Version = $Version,
+	UpdatedAt = $UpdatedAt,
+	UpdatedBy = $UpdatedBy
+WHERE
+	EntityUpdateTest.Id = $Id
+
+-- YDB Ydb
+SELECT
+	r.Version as Version_1
+FROM
+	EntityUpdateTest r
+ORDER BY
+	r.Id
+

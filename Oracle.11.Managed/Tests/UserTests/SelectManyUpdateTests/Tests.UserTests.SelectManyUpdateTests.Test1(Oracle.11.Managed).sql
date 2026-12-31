@@ -1,5 +1,5 @@
 ﻿-- Oracle.11.Managed Oracle11
-DECLARE @Value1 Int64
+DECLARE @Value1 Int32
 SET     @Value1 = NULL
 
 UPDATE

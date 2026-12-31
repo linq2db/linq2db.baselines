@@ -1,5 +1,5 @@
 ﻿-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
-DECLARE @Value1 Int64
+DECLARE @Value1 Int32
 SET     @Value1 = NULL
 
 UPDATE

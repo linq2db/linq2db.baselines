@@ -1,11 +1,11 @@
 ﻿-- Firebird.2.5 Firebird
-DECLARE @Value1 BigInt -- Int64
+DECLARE @Value1 Integer -- Int32
 SET     @Value1 = NULL
 
 UPDATE
 	"Parent"
 SET
-	"Value1" = CAST(@Value1 AS BigInt)
+	"Value1" = CAST(@Value1 AS Int)
 WHERE
 	EXISTS(
 		SELECT

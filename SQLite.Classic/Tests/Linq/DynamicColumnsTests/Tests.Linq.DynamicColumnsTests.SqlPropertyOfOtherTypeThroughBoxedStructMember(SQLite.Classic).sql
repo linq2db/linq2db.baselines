@@ -1,0 +1,24 @@
+﻿-- SQLite.Classic SQLite
+SELECT
+	[x].[Id]
+FROM
+	[NestedExchangeRate] [x]
+WHERE
+	CAST([x].[ValueUsd] AS INTEGER) = 10
+
+-- SQLite.Classic SQLite
+SELECT
+	[x].[Id]
+FROM
+	[NestedExchangeRate] [x]
+WHERE
+	CAST([x].[ValueUsd] AS INTEGER) = 10
+
+-- SQLite.Classic SQLite
+SELECT
+	[x].[Id]
+FROM
+	[NestedExchangeRate] [x]
+WHERE
+	CAST([x].[ValueUsd] AS INTEGER) = 10
+

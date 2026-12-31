@@ -1,0 +1,142 @@
+﻿-- Access.Ace.Odbc AccessODBC
+DECLARE @Usd VarChar(1, 0) -- AnsiString
+SET     @Usd = 5
+
+UPDATE
+	[ExchangeRate] [x]
+SET
+	[x].[Usd] = ?
+WHERE
+	[x].[Id] = 1
+
+-- Access.Ace.Odbc AccessODBC
+SELECT TOP 2
+	[x].[Usd]
+FROM
+	[ExchangeRate] [x]
+WHERE
+	[x].[Id] = 1
+
+-- Access.Ace.Odbc AccessODBC
+DECLARE @Usd VarChar(1, 0) -- AnsiString
+SET     @Usd = 6
+
+UPDATE
+	[ExchangeRate] [x]
+SET
+	[x].[Usd] = ?
+WHERE
+	[x].[Id] = 1
+
+-- Access.Ace.Odbc AccessODBC
+SELECT TOP 2
+	[x].[Usd]
+FROM
+	[ExchangeRate] [x]
+WHERE
+	[x].[Id] = 1
+
+-- Access.Ace.Odbc AccessODBC
+DECLARE @Usd VarChar(1, 0) -- AnsiString
+SET     @Usd = 7
+
+UPDATE
+	[ExchangeRate] [x]
+SET
+	[x].[Usd] = ?
+WHERE
+	[x].[Id] = 1
+
+-- Access.Ace.Odbc AccessODBC
+SELECT TOP 2
+	[x].[Usd]
+FROM
+	[ExchangeRate] [x]
+WHERE
+	[x].[Id] = 1
+
+-- Access.Ace.Odbc AccessODBC
+DECLARE @Usd VarChar(1, 0) -- AnsiString
+SET     @Usd = 8
+
+UPDATE
+	[ExchangeRate] [x]
+SET
+	[x].[Usd] = ?
+WHERE
+	[x].[Id] = 1
+
+-- Access.Ace.Odbc AccessODBC
+SELECT TOP 2
+	[x].[Usd]
+FROM
+	[ExchangeRate] [x]
+WHERE
+	[x].[Id] = 1
+
+-- Access.Ace.Odbc AccessODBC
+DECLARE @Usd VarChar(1, 0) -- AnsiString
+SET     @Usd = 9
+
+UPDATE
+	[ExchangeRate] [x]
+SET
+	[x].[Usd] = ?
+WHERE
+	[x].[Id] = 1
+
+-- Access.Ace.Odbc AccessODBC
+SELECT TOP 2
+	[x].[Usd]
+FROM
+	[ExchangeRate] [x]
+WHERE
+	[x].[Id] = 1
+
+-- Access.Ace.Odbc AccessODBC
+DECLARE @Rank Int -- Int32
+SET     @Rank = 6
+DECLARE @Usd VarChar(2, 0) -- AnsiString
+SET     @Usd = 11
+
+UPDATE
+	[ExchangeRate] [x]
+SET
+	[x].[Rank] = ?,
+	[x].[Usd] = ?
+WHERE
+	[x].[Id] = 1
+
+-- Access.Ace.Odbc AccessODBC
+DECLARE @Rank Int -- Int32
+SET     @Rank = 6
+
+UPDATE
+	[ExchangeRate] [x]
+SET
+	[x].[Rank] = ?
+WHERE
+	[x].[Id] = 1
+
+-- Access.Ace.Odbc AccessODBC
+DECLARE @Rank Int -- Int32
+SET     @Rank = NULL
+
+UPDATE
+	[ExchangeRate] [x]
+SET
+	[x].[Rank] = ?,
+	[x].[Usd] = [x].[Id]
+WHERE
+	[x].[Id] = 2
+
+-- Access.Ace.Odbc AccessODBC
+SELECT
+	[t1].[Id],
+	[t1].[Usd],
+	[t1].[Rank]
+FROM
+	[ExchangeRate] [t1]
+ORDER BY
+	[t1].[Id]
+

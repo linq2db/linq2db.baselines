@@ -1,0 +1,66 @@
+﻿-- SqlCe
+DECLARE @Id Int -- Int32
+SET     @Id = 1
+DECLARE @Name NVarChar(1) -- String
+SET     @Name = 'n'
+DECLARE @version Int -- Int32
+SET     @version = 5
+DECLARE @CreatedAt DateTime
+SET     @CreatedAt = NULL
+DECLARE @CreatedBy NVarChar -- String
+SET     @CreatedBy = NULL
+
+INSERT INTO [EntityInsertTest]
+(
+	[Id],
+	[Name],
+	[Version],
+	[CreatedAt],
+	[CreatedBy]
+)
+VALUES
+(
+	@Id,
+	@Name,
+	@version,
+	@CreatedAt,
+	@CreatedBy
+)
+
+-- SqlCe
+DECLARE @Id Int -- Int32
+SET     @Id = 2
+DECLARE @Name NVarChar(1) -- String
+SET     @Name = 'n'
+DECLARE @Version Int -- Int32
+SET     @Version = 5
+DECLARE @CreatedAt DateTime
+SET     @CreatedAt = NULL
+DECLARE @CreatedBy NVarChar -- String
+SET     @CreatedBy = NULL
+
+INSERT INTO [EntityInsertTest]
+(
+	[Id],
+	[Name],
+	[Version],
+	[CreatedAt],
+	[CreatedBy]
+)
+VALUES
+(
+	@Id,
+	@Name,
+	@Version,
+	@CreatedAt,
+	@CreatedBy
+)
+
+-- SqlCe
+SELECT
+	[r].[Version]
+FROM
+	[EntityInsertTest] [r]
+ORDER BY
+	[r].[Id]
+

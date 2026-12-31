@@ -1,0 +1,19 @@
+﻿-- SqlServer.2025.MS SqlServer.2025
+DECLARE @Rank Int -- Int32
+SET     @Rank = 6
+
+UPDATE
+	[ExchangeRate]
+SET
+	[Rank] = @Rank
+WHERE
+	[ExchangeRate].[Id] = 1
+
+-- SqlServer.2025.MS SqlServer.2025
+SELECT
+	[x].[Rank]
+FROM
+	[ExchangeRate] [x]
+ORDER BY
+	[x].[Id]
+
