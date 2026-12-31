@@ -1,6 +1,6 @@
 ﻿-- Oracle.19.Managed Oracle.Managed Oracle12
 SELECT DISTINCT
-	0,
+	1,
 	0
 FROM
 	"Person" p
