@@ -8,6 +8,6 @@ SELECT
 FROM
 	[Person] [p]
 WHERE
-	SUBSTRING([p].[FirstName], 1, 1) || SUBSTRING([p].[FirstName], MAX(LENGTH([p].[FirstName]) - (Length([p].[FirstName]) - 3) + 1, 1)) = 'Jn' AND
+	SUBSTRING([p].[FirstName], 1, 1) || Substr([p].[FirstName], 4, Length([p].[FirstName])) = 'Jn' AND
 	[p].[PersonID] = 1
 

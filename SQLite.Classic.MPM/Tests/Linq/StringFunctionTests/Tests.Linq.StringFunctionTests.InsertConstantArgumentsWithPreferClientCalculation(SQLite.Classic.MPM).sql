@@ -1,7 +1,7 @@
 ﻿-- SQLite.Classic.MPM SQLite.Classic SQLite
 SELECT
 	SUBSTRING('John', 1, 1),
-	SUBSTRING('John', MAX(LENGTH('John') - 2, 1))
+	Substr('John', 2, 4)
 FROM
 	[Person] [p]
 WHERE
