@@ -1,5 +1,5 @@
 ﻿-- PostgreSQL.9.2 PostgreSQL
-DECLARE @Value1 Bigint -- Int64
+DECLARE @Value1 Integer -- Int32
 SET     @Value1 = NULL
 
 UPDATE
