@@ -7,7 +7,7 @@ SELECT
 FROM
 	`Person` `p`
 WHERE
-	@api IN (`p`.`Gender`, 'O')
+	@api IN (`p`.`Gender`, 'M')
 
 -- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
 SELECT
@@ -28,7 +28,7 @@ SELECT
 FROM
 	`Person` `p`
 WHERE
-	@api IN (`p`.`Gender`, 'O')
+	@api IN (`p`.`Gender`, 'M')
 
 -- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
 SELECT

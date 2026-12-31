@@ -7,7 +7,7 @@ SELECT
 FROM
 	`Person` `p`
 WHERE
-	@api IN (`p`.`Gender`, 'O')
+	@api IN (`p`.`Gender`, 'M')
 
 -- MySql.5.7 MySql.5.7.MySql.Data MySql57
 SELECT
@@ -28,7 +28,7 @@ SELECT
 FROM
 	`Person` `p`
 WHERE
-	@api IN (`p`.`Gender`, 'O')
+	@api IN (`p`.`Gender`, 'M')
 
 -- MySql.5.7 MySql.5.7.MySql.Data MySql57
 SELECT

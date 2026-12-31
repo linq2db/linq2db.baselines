@@ -7,7 +7,7 @@ SELECT
 FROM
 	`Person` `p`
 WHERE
-	@api IN (`p`.`Gender`, 'O')
+	@api IN (`p`.`Gender`, 'M')
 
 -- MySqlConnector.8.0 MySql.8.0.MySqlConnector MySql80
 SELECT
@@ -28,7 +28,7 @@ SELECT
 FROM
 	`Person` `p`
 WHERE
-	@api IN (`p`.`Gender`, 'O')
+	@api IN (`p`.`Gender`, 'M')
 
 -- MySqlConnector.8.0 MySql.8.0.MySqlConnector MySql80
 SELECT
