@@ -1,5 +1,5 @@
 ﻿-- SqlCe
-DECLARE @Rank BigInt -- Int64
+DECLARE @Rank Int -- Int32
 SET     @Rank = 6
 
 UPDATE
