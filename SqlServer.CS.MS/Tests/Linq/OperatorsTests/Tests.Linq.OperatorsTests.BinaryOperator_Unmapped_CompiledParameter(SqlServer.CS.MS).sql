@@ -5,12 +5,9 @@ FROM
 	[ClockTable] [r]
 
 -- SqlServer.CS.MS SqlServer.2025
-DECLARE @Id Int -- Int32
-SET     @Id = 3
-
 SELECT TOP (2)
 	[r].[Hour],
-	[r].[Id] * @Id
+	[r].[Id]
 FROM
 	[ClockTable] [r]
 
