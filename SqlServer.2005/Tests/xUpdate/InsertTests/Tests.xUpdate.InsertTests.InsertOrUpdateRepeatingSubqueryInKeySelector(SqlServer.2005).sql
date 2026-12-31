@@ -5,22 +5,9 @@ SET
 	[Value] = 8
 FROM
 	[InsertFromWithConstantsTable] [t1]
+		LEFT JOIN [RepeatingSubquerySource] [r] ON [r].[Id] = 1
 WHERE
-	[t1].[Id] = (
-		SELECT
-			[r].[Value]
-		FROM
-			[RepeatingSubquerySource] [r]
-		WHERE
-			[r].[Id] = 1
-	) + (
-		SELECT
-			[r].[Value]
-		FROM
-			[RepeatingSubquerySource] [r]
-		WHERE
-			[r].[Id] = 1
-	)
+	[t1].[Id] = [r].[Value] + [r].[Value]
 
 IF @@ROWCOUNT = 0
 BEGIN
@@ -54,22 +41,9 @@ SET
 	[Value] = 8
 FROM
 	[InsertFromWithConstantsTable] [t1]
+		LEFT JOIN [RepeatingSubquerySource] [r] ON [r].[Id] = 1
 WHERE
-	[t1].[Id] = (
-		SELECT
-			[r].[Value]
-		FROM
-			[RepeatingSubquerySource] [r]
-		WHERE
-			[r].[Id] = 1
-	) + (
-		SELECT
-			[r].[Value]
-		FROM
-			[RepeatingSubquerySource] [r]
-		WHERE
-			[r].[Id] = 1
-	)
+	[t1].[Id] = [r].[Value] + [r].[Value]
 
 IF @@ROWCOUNT = 0
 BEGIN

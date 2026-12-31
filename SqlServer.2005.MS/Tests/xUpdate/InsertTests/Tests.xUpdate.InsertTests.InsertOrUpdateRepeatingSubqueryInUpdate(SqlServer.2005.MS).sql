@@ -7,39 +7,13 @@ SET     @id = 11
 UPDATE
 	[InsertFromWithConstantsTable]
 SET
-	[Value] = Coalesce((
-		SELECT
-			[r].[Value]
-		FROM
-			[RepeatingSubquerySource] [r]
-		WHERE
-			[r].[Id] = @sourceId
-	), 1) + Coalesce((
-		SELECT
-			[r].[Value]
-		FROM
-			[RepeatingSubquerySource] [r]
-		WHERE
-			[r].[Id] = @sourceId
-	), 1),
-	[Value1] = (
-		SELECT
-			[r_1].[Value1]
-		FROM
-			[RepeatingSubquerySource] [r_1]
-		WHERE
-			[r_1].[Id] = @sourceId
-	),
-	[Value2] = (
-		SELECT
-			[r_1].[Value1]
-		FROM
-			[RepeatingSubquerySource] [r_1]
-		WHERE
-			[r_1].[Id] = @sourceId
-	)
+	[Value] = Coalesce([r].[Value], 1) + Coalesce([r].[Value], 1),
+	[Value1] = [r_1].[Value1],
+	[Value2] = [r_1].[Value1]
 FROM
 	[InsertFromWithConstantsTable] [t1]
+		LEFT JOIN [RepeatingSubquerySource] [r] ON [r].[Id] = @sourceId
+		LEFT JOIN [RepeatingSubquerySource] [r_1] ON [r_1].[Id] = @sourceId
 WHERE
 	[t1].[Id] = @id
 
@@ -68,39 +42,13 @@ SET     @id = 12
 UPDATE
 	[InsertFromWithConstantsTable]
 SET
-	[Value] = Coalesce((
-		SELECT
-			[r].[Value]
-		FROM
-			[RepeatingSubquerySource] [r]
-		WHERE
-			[r].[Id] = @sourceId
-	), 1) + Coalesce((
-		SELECT
-			[r].[Value]
-		FROM
-			[RepeatingSubquerySource] [r]
-		WHERE
-			[r].[Id] = @sourceId
-	), 1),
-	[Value1] = (
-		SELECT
-			[r_1].[Value1]
-		FROM
-			[RepeatingSubquerySource] [r_1]
-		WHERE
-			[r_1].[Id] = @sourceId
-	),
-	[Value2] = (
-		SELECT
-			[r_1].[Value1]
-		FROM
-			[RepeatingSubquerySource] [r_1]
-		WHERE
-			[r_1].[Id] = @sourceId
-	)
+	[Value] = Coalesce([r].[Value], 1) + Coalesce([r].[Value], 1),
+	[Value1] = [r_1].[Value1],
+	[Value2] = [r_1].[Value1]
 FROM
 	[InsertFromWithConstantsTable] [t1]
+		LEFT JOIN [RepeatingSubquerySource] [r] ON [r].[Id] = @sourceId
+		LEFT JOIN [RepeatingSubquerySource] [r_1] ON [r_1].[Id] = @sourceId
 WHERE
 	[t1].[Id] = @id
 
@@ -140,39 +88,13 @@ SET     @id = 11
 UPDATE
 	[InsertFromWithConstantsTable]
 SET
-	[Value] = Coalesce((
-		SELECT
-			[r].[Value]
-		FROM
-			[RepeatingSubquerySource] [r]
-		WHERE
-			[r].[Id] = @sourceId
-	), 1) + Coalesce((
-		SELECT
-			[r].[Value]
-		FROM
-			[RepeatingSubquerySource] [r]
-		WHERE
-			[r].[Id] = @sourceId
-	), 1),
-	[Value1] = (
-		SELECT
-			[r_1].[Value1]
-		FROM
-			[RepeatingSubquerySource] [r_1]
-		WHERE
-			[r_1].[Id] = @sourceId
-	),
-	[Value2] = (
-		SELECT
-			[r_1].[Value1]
-		FROM
-			[RepeatingSubquerySource] [r_1]
-		WHERE
-			[r_1].[Id] = @sourceId
-	)
+	[Value] = Coalesce([r].[Value], 1) + Coalesce([r].[Value], 1),
+	[Value1] = [r_1].[Value1],
+	[Value2] = [r_1].[Value1]
 FROM
 	[InsertFromWithConstantsTable] [t1]
+		LEFT JOIN [RepeatingSubquerySource] [r] ON [r].[Id] = @sourceId
+		LEFT JOIN [RepeatingSubquerySource] [r_1] ON [r_1].[Id] = @sourceId
 WHERE
 	[t1].[Id] = @id
 
@@ -212,39 +134,13 @@ SET     @id = 12
 UPDATE
 	[InsertFromWithConstantsTable]
 SET
-	[Value] = Coalesce((
-		SELECT
-			[r].[Value]
-		FROM
-			[RepeatingSubquerySource] [r]
-		WHERE
-			[r].[Id] = @sourceId
-	), 1) + Coalesce((
-		SELECT
-			[r].[Value]
-		FROM
-			[RepeatingSubquerySource] [r]
-		WHERE
-			[r].[Id] = @sourceId
-	), 1),
-	[Value1] = (
-		SELECT
-			[r_1].[Value1]
-		FROM
-			[RepeatingSubquerySource] [r_1]
-		WHERE
-			[r_1].[Id] = @sourceId
-	),
-	[Value2] = (
-		SELECT
-			[r_1].[Value1]
-		FROM
-			[RepeatingSubquerySource] [r_1]
-		WHERE
-			[r_1].[Id] = @sourceId
-	)
+	[Value] = Coalesce([r].[Value], 1) + Coalesce([r].[Value], 1),
+	[Value1] = [r_1].[Value1],
+	[Value2] = [r_1].[Value1]
 FROM
 	[InsertFromWithConstantsTable] [t1]
+		LEFT JOIN [RepeatingSubquerySource] [r] ON [r].[Id] = @sourceId
+		LEFT JOIN [RepeatingSubquerySource] [r_1] ON [r_1].[Id] = @sourceId
 WHERE
 	[t1].[Id] = @id
 
@@ -279,24 +175,11 @@ FROM
 UPDATE
 	[InsertFromWithConstantsTable]
 SET
-	[Value] = (
-		SELECT
-			[r].[Value]
-		FROM
-			[RepeatingSubquerySource] [r]
-		WHERE
-			[r].[Id] = 1
-	),
-	[Value1] = (
-		SELECT
-			[r_1].[Value1]
-		FROM
-			[RepeatingSubquerySource] [r_1]
-		WHERE
-			[r_1].[Id] = 1
-	)
+	[Value] = [r].[Value],
+	[Value1] = [r].[Value1]
 FROM
 	[InsertFromWithConstantsTable] [t1]
+		LEFT JOIN [RepeatingSubquerySource] [r] ON [r].[Id] = 1
 WHERE
 	[t1].[Id] = 12
 
