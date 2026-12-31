@@ -1,5 +1,5 @@
 ﻿-- SqlServer.2022
-DECLARE @Value1 BigInt -- Int64
+DECLARE @Value1 Int -- Int32
 SET     @Value1 = NULL
 
 UPDATE
