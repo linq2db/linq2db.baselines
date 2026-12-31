@@ -1,6 +1,6 @@
 ﻿-- SqlServer.2019.MS SqlServer.2019
 SELECT DISTINCT
-	0,
+	1,
 	0
 FROM
 	[Person] [p]
