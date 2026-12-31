@@ -7,7 +7,7 @@ SELECT
 FROM
 	"Person" p
 WHERE
-	:api IN (p."Gender", 'O')
+	:api IN (p."Gender", 'M')
 
 -- PostgreSQL.17 PostgreSQL.15 PostgreSQL12
 SELECT
@@ -28,7 +28,7 @@ SELECT
 FROM
 	"Person" p
 WHERE
-	:api IN (p."Gender", 'O')
+	:api IN (p."Gender", 'M')
 
 -- PostgreSQL.17 PostgreSQL.15 PostgreSQL12
 SELECT
