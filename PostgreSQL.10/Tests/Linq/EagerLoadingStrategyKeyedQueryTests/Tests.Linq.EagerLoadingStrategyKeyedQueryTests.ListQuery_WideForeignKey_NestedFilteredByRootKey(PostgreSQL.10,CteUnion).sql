@@ -1,0 +1,84 @@
+﻿-- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
+WITH "CTE_1" ("Id", field)
+AS
+(
+	SELECT
+		m_1."Id",
+		ROW_NUMBER() OVER (ORDER BY m_1."Id")
+	FROM
+		"WideFkMaster" m_1
+	ORDER BY
+		m_1."Id"
+),
+"CTE_2" ("Detail_Id", "Key_1", field)
+AS
+(
+	SELECT
+		d."Id",
+		kd."v0Id",
+		0::BigInt
+	FROM
+		(
+			SELECT DISTINCT
+				t1."Id" as "v0Id"
+			FROM
+				"CTE_1" t1
+		) kd
+			INNER JOIN "WideFkDetail" d ON kd."v0Id"::BigInt = d."MasterId"
+),
+"CTE_3" ("Detail", field, "Key_1")
+AS
+(
+	SELECT
+		nd."Id",
+		0::BigInt,
+		pd."v1Key"
+	FROM
+		(
+			SELECT DISTINCT
+				t2."Key_1" as "v1Key"
+			FROM
+				"CTE_2" t2
+		) pd
+			INNER JOIN "WideFkDetail" nd ON nd."MasterId" = pd."v1Key"::BigInt
+)
+SELECT
+	t6."Item1",
+	t6."Item2",
+	t6."Item3",
+	t6."Item4",
+	t6."Item5"
+FROM
+	(
+		SELECT
+			0::Int as "Item1",
+			t3.field as "Item3",
+			t3."Key_1" as "Item2",
+			t3."Detail_Id" as "Item4",
+			t3."Key_1" as "Item5"
+		FROM
+			"CTE_2" t3
+		UNION ALL
+		SELECT
+			1::Int as "Item1",
+			t4.field as "Item3",
+			t4."Key_1" as "Item2",
+			t4."Detail" as "Item4",
+			NULL::Int as "Item5"
+		FROM
+			"CTE_3" t4
+		UNION ALL
+		SELECT
+			2::Int as "Item1",
+			t5.field as "Item3",
+			t5."Id" as "Item2",
+			t5."Id" as "Item4",
+			NULL::Int as "Item5"
+		FROM
+			"CTE_1" t5
+	) t6
+ORDER BY
+	t6."Item1",
+	t6."Item3",
+	t6."Item2"
+

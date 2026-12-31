@@ -1,15 +1,25 @@
 ﻿-- Access.LibRed.Accdb Access.LibRed AccessLibRed
 SELECT
-	[m_1].[Id],
-	[d].[Id] as [Id_1],
+	[p].[Id],
+	[p].[Name]
+FROM
+	[NullableParent] [p]
+ORDER BY
+	[p].[Id]
+
+-- Access.LibRed.Accdb Access.LibRed AccessLibRed
+SELECT
+	[k_1].[item],
+	[d].[Id],
 	[d].[ParentId],
 	[d].[Name]
 FROM
-	[NullableParent] [m_1]
-		INNER JOIN [NullableChild] [d] ON ([d].[ParentId] = [m_1].[Id])
+	(VALUES
+		(1), (2)
+	) [k_1]([item])
+		INNER JOIN [NullableChild] [d] ON ([d].[ParentId] = [k_1].[item])
 ORDER BY
-	[d].[Id],
-	[m_1].[Id]
+	[d].[Id]
 
 -- Access.LibRed.Accdb Access.LibRed AccessLibRed
 SELECT
@@ -22,23 +32,15 @@ ORDER BY
 
 -- Access.LibRed.Accdb Access.LibRed AccessLibRed
 SELECT
-	[m_1].[Id],
-	[d].[Id] as [Id_1],
+	[k_1].[item],
+	[d].[Id],
 	[d].[ParentId],
 	[d].[Name]
 FROM
-	[NullableParent] [m_1]
-		INNER JOIN [NullableChild] [d] ON ([d].[ParentId] = [m_1].[Id])
+	(VALUES
+		(1), (2)
+	) [k_1]([item])
+		INNER JOIN [NullableChild] [d] ON ([d].[ParentId] = [k_1].[item])
 ORDER BY
-	[d].[Id],
-	[m_1].[Id]
-
--- Access.LibRed.Accdb Access.LibRed AccessLibRed
-SELECT
-	[p].[Id],
-	[p].[Name]
-FROM
-	[NullableParent] [p]
-ORDER BY
-	[p].[Id]
+	[d].[Id]
 

@@ -1,24 +1,28 @@
 ﻿-- SQLite.Classic SQLite
 SELECT
-	[m_1].[Id],
-	[d].[Id],
-	[d].[ParentId],
-	[d].[Name]
-FROM
-	[NullableParent] [m_1]
-		INNER JOIN [NullableChild] [d] ON [d].[ParentId] = [m_1].[Id]
-ORDER BY
-	[d].[Id],
-	[m_1].[Id]
-
--- SQLite.Classic SQLite
-SELECT
 	[p].[Id],
 	[p].[Name]
 FROM
 	[NullableParent] [p]
 ORDER BY
 	[p].[Id]
+
+-- SQLite.Classic SQLite
+SELECT
+	[k_1].[item],
+	[d].[Id],
+	[d].[ParentId],
+	[d].[Name]
+FROM
+	(
+		SELECT NULL [item] WHERE 1 = 0
+		UNION ALL
+		VALUES
+			(1), (2)
+		) [k_1]
+		INNER JOIN [NullableChild] [d] ON [d].[ParentId] = [k_1].[item]
+ORDER BY
+	[d].[Id]
 
 -- SQLite.Classic SQLite
 WITH [CTE_1] ([Id], [field], [Name])

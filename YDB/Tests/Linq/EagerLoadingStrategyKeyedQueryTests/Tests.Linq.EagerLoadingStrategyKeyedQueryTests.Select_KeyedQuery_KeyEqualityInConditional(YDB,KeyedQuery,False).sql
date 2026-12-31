@@ -15,10 +15,7 @@ FROM
 		CROSS JOIN PkChild d
 WHERE
 	CASE
-		WHEN d.Id > 20 THEN CASE
-			WHEN d.ParentId = k_1.item THEN true
-			ELSE false
-		END
+		WHEN d.Id > 20 THEN d.ParentId = k_1.item
 		ELSE true
 	END
 

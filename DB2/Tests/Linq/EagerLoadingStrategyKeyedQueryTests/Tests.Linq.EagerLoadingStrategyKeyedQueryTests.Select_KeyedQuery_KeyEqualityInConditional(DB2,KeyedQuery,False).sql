@@ -13,10 +13,7 @@ FROM
 		(1), (2), (3), (4)
 	) "k_1"("item")
 		INNER JOIN "PkChild" "d" ON CASE
-			WHEN "d"."Id" > 20 THEN CASE
-				WHEN "d"."ParentId" = "k_1"."item" THEN 1
-				ELSE 0
-			END
+			WHEN "d"."Id" > 20 THEN "d"."ParentId" = "k_1"."item"
 			ELSE 1
 		END
 

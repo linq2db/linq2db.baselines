@@ -1,0 +1,56 @@
+﻿-- SqlServer.Contained SqlServer.2025
+DECLARE @detailId Int -- Int32
+SET     @detailId = 21
+
+SELECT TOP (1)
+	[d].[Id],
+	[d].[MasterId],
+	[a_Master].[Id]
+FROM
+	[ReqFkDetail] [d]
+		LEFT JOIN [ReqFkMaster] [a_Master] ON [d].[MasterId] = [a_Master].[Id]
+WHERE
+	[d].[Id] = @detailId
+
+-- SqlServer.Contained SqlServer.2025
+DECLARE @detailId Int -- Int32
+SET     @detailId = 21
+
+SELECT TOP (1)
+	[d].[Id],
+	[d].[MasterId],
+	[a_Master].[Id]
+FROM
+	[ReqFkDetail] [d]
+		LEFT JOIN [ReqFkMaster] [a_Master] ON [d].[MasterId] = [a_Master].[Id]
+WHERE
+	[d].[Id] = @detailId
+
+-- SqlServer.Contained SqlServer.2025
+DECLARE @detailId Int -- Int32
+SET     @detailId = 21
+
+SELECT TOP (1)
+	[d].[Id],
+	[d].[MasterId],
+	[a_Master].[Id]
+FROM
+	[ReqFkDetail] [d]
+		LEFT JOIN [ReqFkMaster] [a_Master] ON [d].[MasterId] = [a_Master].[Id]
+WHERE
+	[d].[Id] = @detailId
+
+-- SqlServer.Contained SqlServer.2025
+DECLARE @detailId Int -- Int32
+SET     @detailId = 21
+
+SELECT TOP (2)
+	[d].[Id],
+	[d].[MasterId],
+	[a_Master].[Id]
+FROM
+	[ReqFkDetail] [d]
+		LEFT JOIN [ReqFkMaster] [a_Master] ON [d].[MasterId] = [a_Master].[Id]
+WHERE
+	[d].[Id] = @detailId
+

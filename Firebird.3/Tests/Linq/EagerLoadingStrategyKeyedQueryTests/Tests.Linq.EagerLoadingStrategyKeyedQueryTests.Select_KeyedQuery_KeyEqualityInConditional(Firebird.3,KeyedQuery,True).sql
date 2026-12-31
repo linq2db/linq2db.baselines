@@ -18,10 +18,7 @@ FROM
 		UNION ALL
 		SELECT 4 FROM rdb$database) "k_1"
 		INNER JOIN "PkChild" "d" ON CASE
-			WHEN "d"."Id" > 20 THEN CASE
-				WHEN "d"."ParentId" = "k_1"."item" THEN TRUE
-				ELSE FALSE
-			END
+			WHEN "d"."Id" > 20 THEN "d"."ParentId" = "k_1"."item"
 			ELSE TRUE
 		END
 

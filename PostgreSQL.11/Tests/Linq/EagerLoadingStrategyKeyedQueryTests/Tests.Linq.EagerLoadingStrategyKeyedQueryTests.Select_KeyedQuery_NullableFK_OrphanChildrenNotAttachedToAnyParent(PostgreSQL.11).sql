@@ -1,24 +1,25 @@
 ﻿-- PostgreSQL.11 PostgreSQL
 SELECT
-	m_1."Id",
-	d."Id",
-	d."ParentId",
-	d."Name"
-FROM
-	"NullableParent" m_1
-		INNER JOIN "NullableChild" d ON d."ParentId" = m_1."Id"
-ORDER BY
-	d."Id",
-	m_1."Id"
-
--- PostgreSQL.11 PostgreSQL
-SELECT
 	p."Id",
 	p."Name"
 FROM
 	"NullableParent" p
 ORDER BY
 	p."Id"
+
+-- PostgreSQL.11 PostgreSQL
+SELECT
+	k_1.item,
+	d."Id",
+	d."ParentId",
+	d."Name"
+FROM
+	(VALUES
+		(1), (2)
+	) k_1(item)
+		INNER JOIN "NullableChild" d ON d."ParentId" = k_1.item
+ORDER BY
+	d."Id"
 
 -- PostgreSQL.11 PostgreSQL
 WITH "CTE_1" ("Id", field, "Name")

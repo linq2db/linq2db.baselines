@@ -8,25 +8,25 @@ WHERE
 
 -- Firebird.2.5 Firebird
 SELECT
-	"m_1".K_1,
-	"d"."GrandChildID"
-FROM
-	(
-		SELECT DISTINCT
-			"c_1"."ParentID" as K_1
-		FROM
-			"Child" "c_1"
-		WHERE
-			"c_1"."ParentID" IN (1, 2, 3, 4)
-	) "m_1"
-		INNER JOIN "GrandChild" "d" ON "d"."ParentID" = "m_1".K_1
-
--- Firebird.2.5 Firebird
-SELECT
 	"x"."ParentID",
 	"x"."ChildID"
 FROM
 	"Child" "x"
 WHERE
 	"x"."ParentID" IN (1, 2, 3, 4)
+
+-- Firebird.2.5 Firebird
+SELECT
+	"k_1"."item",
+	"d"."GrandChildID"
+FROM
+	(
+		SELECT 1 AS "item" FROM rdb$database
+		UNION ALL
+		SELECT 2 FROM rdb$database
+		UNION ALL
+		SELECT 3 FROM rdb$database
+		UNION ALL
+		SELECT 4 FROM rdb$database) "k_1"
+		INNER JOIN "GrandChild" "d" ON "d"."ParentID" = "k_1"."item"
 

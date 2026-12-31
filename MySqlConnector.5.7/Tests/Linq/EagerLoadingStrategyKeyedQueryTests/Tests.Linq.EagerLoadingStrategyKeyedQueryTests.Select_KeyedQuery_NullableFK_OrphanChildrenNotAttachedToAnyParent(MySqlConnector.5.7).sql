@@ -1,15 +1,26 @@
 ﻿-- MySqlConnector.5.7 MySql.5.7.MySqlConnector MySql57
 SELECT
-	`m_1`.`Id`,
+	`p`.`Id`,
+	`p`.`Name`
+FROM
+	`NullableParent` `p`
+ORDER BY
+	`p`.`Id`
+
+-- MySqlConnector.5.7 MySql.5.7.MySqlConnector MySql57
+SELECT
+	`k_1`.`item`,
 	`d`.`Id`,
 	`d`.`ParentId`,
 	`d`.`Name`
 FROM
-	`NullableParent` `m_1`
-		INNER JOIN `NullableChild` `d` ON `d`.`ParentId` = `m_1`.`Id`
+	(
+		SELECT 1 AS `item`
+		UNION ALL
+		SELECT 2) `k_1`
+		INNER JOIN `NullableChild` `d` ON `d`.`ParentId` = `k_1`.`item`
 ORDER BY
-	`d`.`Id`,
-	`m_1`.`Id`
+	`d`.`Id`
 
 -- MySqlConnector.5.7 MySql.5.7.MySqlConnector MySql57
 SELECT
@@ -22,23 +33,16 @@ ORDER BY
 
 -- MySqlConnector.5.7 MySql.5.7.MySqlConnector MySql57
 SELECT
-	`m_1`.`Id`,
+	`k_1`.`item`,
 	`d`.`Id`,
 	`d`.`ParentId`,
 	`d`.`Name`
 FROM
-	`NullableParent` `m_1`
-		INNER JOIN `NullableChild` `d` ON `d`.`ParentId` = `m_1`.`Id`
+	(
+		SELECT 1 AS `item`
+		UNION ALL
+		SELECT 2) `k_1`
+		INNER JOIN `NullableChild` `d` ON `d`.`ParentId` = `k_1`.`item`
 ORDER BY
-	`d`.`Id`,
-	`m_1`.`Id`
-
--- MySqlConnector.5.7 MySql.5.7.MySqlConnector MySql57
-SELECT
-	`p`.`Id`,
-	`p`.`Name`
-FROM
-	`NullableParent` `p`
-ORDER BY
-	`p`.`Id`
+	`d`.`Id`
 

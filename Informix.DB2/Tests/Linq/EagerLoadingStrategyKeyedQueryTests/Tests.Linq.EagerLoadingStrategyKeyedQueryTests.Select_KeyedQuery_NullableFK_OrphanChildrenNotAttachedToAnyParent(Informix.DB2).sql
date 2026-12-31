@@ -1,24 +1,26 @@
 ﻿-- Informix.DB2 Informix
 SELECT
-	m_1.Id,
-	d.Id,
-	d.ParentId,
-	d.Name
-FROM
-	NullableParent m_1
-		INNER JOIN NullableChild d ON d.ParentId = m_1.Id
-ORDER BY
-	d.Id,
-	m_1.Id
-
--- Informix.DB2 Informix
-SELECT
 	p.Id,
 	p.Name
 FROM
 	NullableParent p
 ORDER BY
 	p.Id
+
+-- Informix.DB2 Informix
+SELECT
+	k_1."item",
+	d.Id,
+	d.ParentId,
+	d.Name
+FROM
+	(
+		SELECT 1::Int AS "item" FROM table(set{1})
+		UNION ALL
+		SELECT 2::Int FROM table(set{1})) k_1
+		INNER JOIN NullableChild d ON d.ParentId = k_1."item"
+ORDER BY
+	d.Id
 
 -- Informix.DB2 Informix
 WITH CTE_1 (Id, field, Name)

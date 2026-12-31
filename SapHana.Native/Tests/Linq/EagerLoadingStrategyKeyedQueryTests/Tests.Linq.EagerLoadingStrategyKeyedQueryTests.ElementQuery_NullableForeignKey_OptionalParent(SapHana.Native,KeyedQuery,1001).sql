@@ -1,0 +1,58 @@
+﻿-- SapHana.Native SapHana
+DECLARE @detailId Integer -- Int32
+SET     @detailId = 1001
+
+SELECT
+	"d"."DetailId",
+	"d"."MasterId",
+	"d"."DetailValue",
+	"a_Master"."Id1",
+	"a_Master"."Id2",
+	"a_Master"."Value"
+FROM
+	"OptDetail" "d"
+		LEFT JOIN "OptMaster" "a_Master" ON "d"."MasterId" = "a_Master"."Id1"
+WHERE
+	"d"."DetailId" = :"detailId"
+LIMIT 1
+
+-- SapHana.Native SapHana
+SELECT
+	"k_1"."item",
+	"d"."DetailId",
+	"d"."MasterId",
+	"d"."DetailValue"
+FROM
+	(
+		SELECT 1 AS "item" FROM DUMMY) "k_1"
+		INNER JOIN "OptDetail" "d" ON "k_1"."item" = "d"."MasterId"
+
+-- SapHana.Native SapHana
+DECLARE @detailId Integer -- Int32
+SET     @detailId = 1001
+
+SELECT
+	"d"."DetailId",
+	"d"."MasterId",
+	"d"."DetailValue",
+	"a_Master"."Id1",
+	"a_Master"."Id2",
+	"a_Master"."Value"
+FROM
+	"OptDetail" "d"
+		LEFT JOIN "OptMaster" "a_Master" ON "d"."MasterId" = "a_Master"."Id1"
+WHERE
+	"d"."DetailId" = :"detailId"
+LIMIT 1
+
+-- SapHana.Native SapHana
+SELECT
+	"k_1"."item",
+	"d"."DetailId",
+	"d"."MasterId",
+	"d"."DetailValue"
+FROM
+	(
+		SELECT 1 AS "item" FROM DUMMY) "k_1"
+		INNER JOIN "OptDetail" "d" ON "k_1"."item" = "d"."MasterId"
+

@@ -1,0 +1,184 @@
+﻿-- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
+SELECT
+	"a_Master"."Id"
+FROM
+	"ReqFkDetail" d
+		LEFT JOIN "ReqFkMaster" "a_Master" ON d."MasterId" = "a_Master"."Id"
+ORDER BY
+	d."Id"
+
+-- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
+SELECT
+	k_1.item,
+	d."Id",
+	d."MasterId"
+FROM
+	(VALUES
+		(NULL), (1)
+	) k_1(item)
+		INNER JOIN "ReqFkDetail" d ON d."MasterId" <> k_1.item
+
+-- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
+DECLARE @Id Integer -- Int32
+SET     @Id = 10
+
+SELECT
+	"a_Master"."Id"
+FROM
+	"ReqFkDetail" d
+		LEFT JOIN "ReqFkMaster" "a_Master" ON d."MasterId" = "a_Master"."Id"
+WHERE
+	d."Id" = :Id
+LIMIT 1
+
+-- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
+SELECT
+	k_1.item,
+	d."Id",
+	d."MasterId"
+FROM
+	(VALUES
+		(1)
+	) k_1(item)
+		INNER JOIN "ReqFkDetail" d ON d."MasterId" <> k_1.item
+
+-- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
+DECLARE @Id Integer -- Int32
+SET     @Id = 11
+
+SELECT
+	"a_Master"."Id"
+FROM
+	"ReqFkDetail" d
+		LEFT JOIN "ReqFkMaster" "a_Master" ON d."MasterId" = "a_Master"."Id"
+WHERE
+	d."Id" = :Id
+LIMIT 1
+
+-- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
+SELECT
+	k_1.item,
+	d."Id",
+	d."MasterId"
+FROM
+	(VALUES
+		(1)
+	) k_1(item)
+		INNER JOIN "ReqFkDetail" d ON d."MasterId" <> k_1.item
+
+-- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
+DECLARE @Id Integer -- Int32
+SET     @Id = 21
+
+SELECT
+	"a_Master"."Id"
+FROM
+	"ReqFkDetail" d
+		LEFT JOIN "ReqFkMaster" "a_Master" ON d."MasterId" = "a_Master"."Id"
+WHERE
+	d."Id" = :Id
+LIMIT 1
+
+-- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
+SELECT
+	k_1.item,
+	d."Id",
+	d."MasterId"
+FROM
+	(VALUES
+		(NULL::Int)
+	) k_1(item)
+		INNER JOIN "ReqFkDetail" d ON d."MasterId" <> k_1.item
+
+-- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
+SELECT
+	"a_Master"."Id"
+FROM
+	"ReqFkDetail" d
+		LEFT JOIN "ReqFkMaster" "a_Master" ON d."MasterId" = "a_Master"."Id"
+ORDER BY
+	d."Id"
+
+-- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
+SELECT
+	k_1.item,
+	d."Id",
+	d."MasterId"
+FROM
+	(VALUES
+		(NULL), (1)
+	) k_1(item)
+		INNER JOIN "ReqFkDetail" d ON d."MasterId" <> k_1.item
+
+-- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
+DECLARE @Id Integer -- Int32
+SET     @Id = 10
+
+SELECT
+	"a_Master"."Id"
+FROM
+	"ReqFkDetail" d
+		LEFT JOIN "ReqFkMaster" "a_Master" ON d."MasterId" = "a_Master"."Id"
+WHERE
+	d."Id" = :Id
+LIMIT 1
+
+-- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
+SELECT
+	k_1.item,
+	d."Id",
+	d."MasterId"
+FROM
+	(VALUES
+		(1)
+	) k_1(item)
+		INNER JOIN "ReqFkDetail" d ON d."MasterId" <> k_1.item
+
+-- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
+DECLARE @Id Integer -- Int32
+SET     @Id = 11
+
+SELECT
+	"a_Master"."Id"
+FROM
+	"ReqFkDetail" d
+		LEFT JOIN "ReqFkMaster" "a_Master" ON d."MasterId" = "a_Master"."Id"
+WHERE
+	d."Id" = :Id
+LIMIT 1
+
+-- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
+SELECT
+	k_1.item,
+	d."Id",
+	d."MasterId"
+FROM
+	(VALUES
+		(1)
+	) k_1(item)
+		INNER JOIN "ReqFkDetail" d ON d."MasterId" <> k_1.item
+
+-- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
+DECLARE @Id Integer -- Int32
+SET     @Id = 21
+
+SELECT
+	"a_Master"."Id"
+FROM
+	"ReqFkDetail" d
+		LEFT JOIN "ReqFkMaster" "a_Master" ON d."MasterId" = "a_Master"."Id"
+WHERE
+	d."Id" = :Id
+LIMIT 1
+
+-- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
+SELECT
+	k_1.item,
+	d."Id",
+	d."MasterId"
+FROM
+	(VALUES
+		(NULL::Int)
+	) k_1(item)
+		INNER JOIN "ReqFkDetail" d ON d."MasterId" <> k_1.item
+

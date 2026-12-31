@@ -1,15 +1,26 @@
 ﻿-- SqlCe
 SELECT
-	[m_1].[Id],
-	[d].[Id] as [Id_1],
+	[p].[Id],
+	[p].[Name]
+FROM
+	[NullableParent] [p]
+ORDER BY
+	[p].[Id]
+
+-- SqlCe
+SELECT
+	[k_1].[item],
+	[d].[Id],
 	[d].[ParentId],
 	[d].[Name]
 FROM
-	[NullableParent] [m_1]
-		INNER JOIN [NullableChild] [d] ON [d].[ParentId] = [m_1].[Id]
+	(
+		SELECT 1 AS [item]
+		UNION ALL
+		SELECT 2 AS [item]) [k_1]
+		INNER JOIN [NullableChild] [d] ON [d].[ParentId] = [k_1].[item]
 ORDER BY
-	[d].[Id],
-	[m_1].[Id]
+	[d].[Id]
 
 -- SqlCe
 SELECT
@@ -22,23 +33,16 @@ ORDER BY
 
 -- SqlCe
 SELECT
-	[m_1].[Id],
-	[d].[Id] as [Id_1],
+	[k_1].[item],
+	[d].[Id],
 	[d].[ParentId],
 	[d].[Name]
 FROM
-	[NullableParent] [m_1]
-		INNER JOIN [NullableChild] [d] ON [d].[ParentId] = [m_1].[Id]
+	(
+		SELECT 1 AS [item]
+		UNION ALL
+		SELECT 2 AS [item]) [k_1]
+		INNER JOIN [NullableChild] [d] ON [d].[ParentId] = [k_1].[item]
 ORDER BY
-	[d].[Id],
-	[m_1].[Id]
-
--- SqlCe
-SELECT
-	[p].[Id],
-	[p].[Name]
-FROM
-	[NullableParent] [p]
-ORDER BY
-	[p].[Id]
+	[d].[Id]
 

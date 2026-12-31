@@ -1,0 +1,454 @@
+﻿-- PostgreSQL.9.2 PostgreSQL
+SELECT
+	m_1."Id",
+	d_1."Id",
+	d_1."MasterId"
+FROM
+	(
+		SELECT DISTINCT
+			"a_Master"."Id"
+		FROM
+			"ReqFkDetail" d
+				LEFT JOIN "ReqFkMaster" "a_Master" ON d."MasterId" = "a_Master"."Id"
+	) m_1
+		INNER JOIN "ReqFkDetail" d_1 ON NOT EXISTS(
+			SELECT
+				*
+			FROM
+				"ReqFkDetail" x
+			WHERE
+				x."MasterId" = m_1."Id"
+		)
+
+-- PostgreSQL.9.2 PostgreSQL
+SELECT
+	"a_Master"."Id"
+FROM
+	"ReqFkDetail" d
+		LEFT JOIN "ReqFkMaster" "a_Master" ON d."MasterId" = "a_Master"."Id"
+ORDER BY
+	d."Id"
+
+-- PostgreSQL.9.2 PostgreSQL
+DECLARE @Id Integer -- Int32
+SET     @Id = 10
+
+SELECT
+	m_1."Id",
+	d_1."Id",
+	d_1."MasterId"
+FROM
+	(
+		SELECT
+			"a_Master"."Id"
+		FROM
+			"ReqFkDetail" d
+				LEFT JOIN "ReqFkMaster" "a_Master" ON d."MasterId" = "a_Master"."Id"
+		WHERE
+			d."Id" = :Id
+		LIMIT 1
+	) m_1
+		INNER JOIN "ReqFkDetail" d_1 ON NOT EXISTS(
+			SELECT
+				*
+			FROM
+				"ReqFkDetail" x
+			WHERE
+				x."MasterId" = m_1."Id"
+		)
+
+-- PostgreSQL.9.2 PostgreSQL
+DECLARE @Id Integer -- Int32
+SET     @Id = 10
+
+SELECT
+	"a_Master"."Id"
+FROM
+	"ReqFkDetail" d
+		LEFT JOIN "ReqFkMaster" "a_Master" ON d."MasterId" = "a_Master"."Id"
+WHERE
+	d."Id" = :Id
+LIMIT 1
+
+-- PostgreSQL.9.2 PostgreSQL
+DECLARE @Id Integer -- Int32
+SET     @Id = 11
+
+SELECT
+	m_1."Id",
+	d_1."Id",
+	d_1."MasterId"
+FROM
+	(
+		SELECT
+			"a_Master"."Id"
+		FROM
+			"ReqFkDetail" d
+				LEFT JOIN "ReqFkMaster" "a_Master" ON d."MasterId" = "a_Master"."Id"
+		WHERE
+			d."Id" = :Id
+		LIMIT 1
+	) m_1
+		INNER JOIN "ReqFkDetail" d_1 ON NOT EXISTS(
+			SELECT
+				*
+			FROM
+				"ReqFkDetail" x
+			WHERE
+				x."MasterId" = m_1."Id"
+		)
+
+-- PostgreSQL.9.2 PostgreSQL
+DECLARE @Id Integer -- Int32
+SET     @Id = 11
+
+SELECT
+	"a_Master"."Id"
+FROM
+	"ReqFkDetail" d
+		LEFT JOIN "ReqFkMaster" "a_Master" ON d."MasterId" = "a_Master"."Id"
+WHERE
+	d."Id" = :Id
+LIMIT 1
+
+-- PostgreSQL.9.2 PostgreSQL
+DECLARE @Id Integer -- Int32
+SET     @Id = 21
+
+SELECT
+	m_1."Id",
+	d_1."Id",
+	d_1."MasterId"
+FROM
+	(
+		SELECT
+			"a_Master"."Id"
+		FROM
+			"ReqFkDetail" d
+				LEFT JOIN "ReqFkMaster" "a_Master" ON d."MasterId" = "a_Master"."Id"
+		WHERE
+			d."Id" = :Id
+		LIMIT 1
+	) m_1
+		INNER JOIN "ReqFkDetail" d_1 ON NOT EXISTS(
+			SELECT
+				*
+			FROM
+				"ReqFkDetail" x
+			WHERE
+				x."MasterId" = m_1."Id"
+		)
+
+-- PostgreSQL.9.2 PostgreSQL
+DECLARE @Id Integer -- Int32
+SET     @Id = 21
+
+SELECT
+	"a_Master"."Id"
+FROM
+	"ReqFkDetail" d
+		LEFT JOIN "ReqFkMaster" "a_Master" ON d."MasterId" = "a_Master"."Id"
+WHERE
+	d."Id" = :Id
+LIMIT 1
+
+-- PostgreSQL.9.2 PostgreSQL
+SELECT
+	m_1."Id",
+	d_1."Id"
+FROM
+	(
+		SELECT DISTINCT
+			"a_Master"."Id"
+		FROM
+			"ReqFkDetail" d
+				LEFT JOIN "ReqFkMaster" "a_Master" ON d."MasterId" = "a_Master"."Id"
+	) m_1
+		INNER JOIN "ReqFkDetail" d_1 ON NOT EXISTS(
+			SELECT
+				*
+			FROM
+				"ReqFkDetail" x
+			WHERE
+				x."MasterId" = m_1."Id"
+		)
+
+-- PostgreSQL.9.2 PostgreSQL
+SELECT
+	"a_Master"."Id"
+FROM
+	"ReqFkDetail" d
+		LEFT JOIN "ReqFkMaster" "a_Master" ON d."MasterId" = "a_Master"."Id"
+ORDER BY
+	d."Id"
+
+-- PostgreSQL.9.2 PostgreSQL
+DECLARE @Id Integer -- Int32
+SET     @Id = 10
+
+SELECT
+	m_1."Id",
+	d_1."Id"
+FROM
+	(
+		SELECT
+			"a_Master"."Id"
+		FROM
+			"ReqFkDetail" d
+				LEFT JOIN "ReqFkMaster" "a_Master" ON d."MasterId" = "a_Master"."Id"
+		WHERE
+			d."Id" = :Id
+		LIMIT 1
+	) m_1
+		INNER JOIN "ReqFkDetail" d_1 ON NOT EXISTS(
+			SELECT
+				*
+			FROM
+				"ReqFkDetail" x
+			WHERE
+				x."MasterId" = m_1."Id"
+		)
+
+-- PostgreSQL.9.2 PostgreSQL
+DECLARE @Id Integer -- Int32
+SET     @Id = 10
+
+SELECT
+	"a_Master"."Id"
+FROM
+	"ReqFkDetail" d
+		LEFT JOIN "ReqFkMaster" "a_Master" ON d."MasterId" = "a_Master"."Id"
+WHERE
+	d."Id" = :Id
+LIMIT 1
+
+-- PostgreSQL.9.2 PostgreSQL
+DECLARE @Id Integer -- Int32
+SET     @Id = 11
+
+SELECT
+	m_1."Id",
+	d_1."Id"
+FROM
+	(
+		SELECT
+			"a_Master"."Id"
+		FROM
+			"ReqFkDetail" d
+				LEFT JOIN "ReqFkMaster" "a_Master" ON d."MasterId" = "a_Master"."Id"
+		WHERE
+			d."Id" = :Id
+		LIMIT 1
+	) m_1
+		INNER JOIN "ReqFkDetail" d_1 ON NOT EXISTS(
+			SELECT
+				*
+			FROM
+				"ReqFkDetail" x
+			WHERE
+				x."MasterId" = m_1."Id"
+		)
+
+-- PostgreSQL.9.2 PostgreSQL
+DECLARE @Id Integer -- Int32
+SET     @Id = 11
+
+SELECT
+	"a_Master"."Id"
+FROM
+	"ReqFkDetail" d
+		LEFT JOIN "ReqFkMaster" "a_Master" ON d."MasterId" = "a_Master"."Id"
+WHERE
+	d."Id" = :Id
+LIMIT 1
+
+-- PostgreSQL.9.2 PostgreSQL
+DECLARE @Id Integer -- Int32
+SET     @Id = 21
+
+SELECT
+	m_1."Id",
+	d_1."Id"
+FROM
+	(
+		SELECT
+			"a_Master"."Id"
+		FROM
+			"ReqFkDetail" d
+				LEFT JOIN "ReqFkMaster" "a_Master" ON d."MasterId" = "a_Master"."Id"
+		WHERE
+			d."Id" = :Id
+		LIMIT 1
+	) m_1
+		INNER JOIN "ReqFkDetail" d_1 ON NOT EXISTS(
+			SELECT
+				*
+			FROM
+				"ReqFkDetail" x
+			WHERE
+				x."MasterId" = m_1."Id"
+		)
+
+-- PostgreSQL.9.2 PostgreSQL
+DECLARE @Id Integer -- Int32
+SET     @Id = 21
+
+SELECT
+	"a_Master"."Id"
+FROM
+	"ReqFkDetail" d
+		LEFT JOIN "ReqFkMaster" "a_Master" ON d."MasterId" = "a_Master"."Id"
+WHERE
+	d."Id" = :Id
+LIMIT 1
+
+-- PostgreSQL.9.2 PostgreSQL
+SELECT
+	m_1."Id",
+	d_1."Id"
+FROM
+	(
+		SELECT DISTINCT
+			"a_Master"."Id"
+		FROM
+			"ReqFkDetail" d
+				LEFT JOIN "ReqFkMaster" "a_Master" ON d."MasterId" = "a_Master"."Id"
+	) m_1
+		INNER JOIN "ReqFkDetail" d_1 ON (
+			SELECT
+				COUNT(*) as "Count_1"
+			FROM
+				"ReqFkDetail" x
+			WHERE
+				x."MasterId" = m_1."Id"
+		) = 0
+
+-- PostgreSQL.9.2 PostgreSQL
+SELECT
+	"a_Master"."Id"
+FROM
+	"ReqFkDetail" d
+		LEFT JOIN "ReqFkMaster" "a_Master" ON d."MasterId" = "a_Master"."Id"
+ORDER BY
+	d."Id"
+
+-- PostgreSQL.9.2 PostgreSQL
+DECLARE @Id Integer -- Int32
+SET     @Id = 10
+
+SELECT
+	m_1."Id",
+	d_1."Id"
+FROM
+	(
+		SELECT
+			"a_Master"."Id"
+		FROM
+			"ReqFkDetail" d
+				LEFT JOIN "ReqFkMaster" "a_Master" ON d."MasterId" = "a_Master"."Id"
+		WHERE
+			d."Id" = :Id
+		LIMIT 1
+	) m_1
+		INNER JOIN "ReqFkDetail" d_1 ON (
+			SELECT
+				COUNT(*) as "Count_1"
+			FROM
+				"ReqFkDetail" x
+			WHERE
+				x."MasterId" = m_1."Id"
+		) = 0
+
+-- PostgreSQL.9.2 PostgreSQL
+DECLARE @Id Integer -- Int32
+SET     @Id = 10
+
+SELECT
+	"a_Master"."Id"
+FROM
+	"ReqFkDetail" d
+		LEFT JOIN "ReqFkMaster" "a_Master" ON d."MasterId" = "a_Master"."Id"
+WHERE
+	d."Id" = :Id
+LIMIT 1
+
+-- PostgreSQL.9.2 PostgreSQL
+DECLARE @Id Integer -- Int32
+SET     @Id = 11
+
+SELECT
+	m_1."Id",
+	d_1."Id"
+FROM
+	(
+		SELECT
+			"a_Master"."Id"
+		FROM
+			"ReqFkDetail" d
+				LEFT JOIN "ReqFkMaster" "a_Master" ON d."MasterId" = "a_Master"."Id"
+		WHERE
+			d."Id" = :Id
+		LIMIT 1
+	) m_1
+		INNER JOIN "ReqFkDetail" d_1 ON (
+			SELECT
+				COUNT(*) as "Count_1"
+			FROM
+				"ReqFkDetail" x
+			WHERE
+				x."MasterId" = m_1."Id"
+		) = 0
+
+-- PostgreSQL.9.2 PostgreSQL
+DECLARE @Id Integer -- Int32
+SET     @Id = 11
+
+SELECT
+	"a_Master"."Id"
+FROM
+	"ReqFkDetail" d
+		LEFT JOIN "ReqFkMaster" "a_Master" ON d."MasterId" = "a_Master"."Id"
+WHERE
+	d."Id" = :Id
+LIMIT 1
+
+-- PostgreSQL.9.2 PostgreSQL
+DECLARE @Id Integer -- Int32
+SET     @Id = 21
+
+SELECT
+	m_1."Id",
+	d_1."Id"
+FROM
+	(
+		SELECT
+			"a_Master"."Id"
+		FROM
+			"ReqFkDetail" d
+				LEFT JOIN "ReqFkMaster" "a_Master" ON d."MasterId" = "a_Master"."Id"
+		WHERE
+			d."Id" = :Id
+		LIMIT 1
+	) m_1
+		INNER JOIN "ReqFkDetail" d_1 ON (
+			SELECT
+				COUNT(*) as "Count_1"
+			FROM
+				"ReqFkDetail" x
+			WHERE
+				x."MasterId" = m_1."Id"
+		) = 0
+
+-- PostgreSQL.9.2 PostgreSQL
+DECLARE @Id Integer -- Int32
+SET     @Id = 21
+
+SELECT
+	"a_Master"."Id"
+FROM
+	"ReqFkDetail" d
+		LEFT JOIN "ReqFkMaster" "a_Master" ON d."MasterId" = "a_Master"."Id"
+WHERE
+	d."Id" = :Id
+LIMIT 1
+

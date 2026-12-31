@@ -13,10 +13,7 @@ FROM
 		(1), (2), (3), (4)
 	) [k_1]([item])
 		INNER JOIN [PkChild] [d] ON (CASE
-			WHEN [d].[Id] > 20 THEN CASE
-				WHEN [d].[ParentId] = [k_1].[item] THEN True
-				ELSE False
-			END
+			WHEN [d].[Id] > 20 THEN [d].[ParentId] = [k_1].[item]
 			ELSE True
 		END)
 

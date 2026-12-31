@@ -1,0 +1,62 @@
+﻿-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+SELECT
+	`m_2`.`Id`,
+	`d`.`Id`,
+	`d`.`MasterId`
+FROM
+	(
+		SELECT
+			`m_1`.`Id`
+		FROM
+			`WideFkMaster` `m_1`
+		WHERE
+			`m_1`.`Id` = 1
+		LIMIT 1
+	) `m_2`
+		INNER JOIN `WideFkDetail` `d` ON CAST(`m_2`.`Id` AS SIGNED) = `d`.`MasterId`
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+SELECT
+	`m_1`.`Id`
+FROM
+	`WideFkMaster` `m_1`
+WHERE
+	`m_1`.`Id` = 1
+LIMIT 1
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+DECLARE @detailId Int32
+SET     @detailId = 21
+
+SELECT
+	`m_1`.`Id`,
+	`d_1`.`Id`,
+	`d_1`.`MasterId`
+FROM
+	(
+		SELECT
+			`a_Master`.`Id`
+		FROM
+			`WideFkDetail` `d`
+				LEFT JOIN `WideFkMaster` `a_Master` ON `d`.`MasterId` = CAST(`a_Master`.`Id` AS SIGNED)
+		WHERE
+			`d`.`Id` = @detailId
+		LIMIT 1
+	) `m_1`
+		INNER JOIN `WideFkDetail` `d_1` ON `m_1`.`Id` IS NOT NULL AND CAST(`m_1`.`Id` AS SIGNED) = `d_1`.`MasterId`
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+DECLARE @detailId Int32
+SET     @detailId = 21
+
+SELECT
+	`d`.`Id`,
+	`d`.`MasterId`,
+	`a_Master`.`Id`
+FROM
+	`WideFkDetail` `d`
+		LEFT JOIN `WideFkMaster` `a_Master` ON `d`.`MasterId` = CAST(`a_Master`.`Id` AS SIGNED)
+WHERE
+	`d`.`Id` = @detailId
+LIMIT 1
+

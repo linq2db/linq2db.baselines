@@ -19,7 +19,7 @@ FROM
 		(101), (102), (103), (201), (202), (203), (204), (301), (302), (303),
 		(304), (305)
 	) [k_1]([item])
-		INNER JOIN [Employee] [d] ON ([d].[DepartmentId] <> [k_1].[item] OR [k_1].[item] IS NULL)
+		INNER JOIN [Employee] [d] ON ([d].[DepartmentId] <> [k_1].[item])
 ORDER BY
 	[d].[Id]
 

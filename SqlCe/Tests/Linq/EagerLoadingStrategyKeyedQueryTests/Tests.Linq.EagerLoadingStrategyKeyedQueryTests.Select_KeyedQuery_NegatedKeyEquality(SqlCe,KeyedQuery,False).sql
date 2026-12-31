@@ -17,7 +17,7 @@ FROM
 		SELECT 3 AS [item]
 		UNION ALL
 		SELECT 4 AS [item]) [k_1]
-		INNER JOIN [PkChild] [d] ON [d].[ParentId] <> [k_1].[item] OR [k_1].[item] IS NULL
+		INNER JOIN [PkChild] [d] ON [d].[ParentId] <> [k_1].[item]
 WHERE
 	[d].[Id] < 22
 
