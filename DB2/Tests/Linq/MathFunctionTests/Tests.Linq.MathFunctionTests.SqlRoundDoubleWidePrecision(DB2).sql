@@ -1,0 +1,12 @@
+﻿-- DB2 DB2.LUW DB2LUW
+SELECT
+	CASE
+		WHEN abs("r".F) * power(CAST(10 AS Float), "r".P) - floor(abs("r".F) * power(CAST(10 AS Float), "r".P)) = 0.5
+			THEN (sign("r".F) * (floor(abs("r".F) * power(CAST(10 AS Float), "r".P)) + 1)) / power(CAST(10 AS Float), "r".P)
+		ELSE round("r".F, "r".P)
+	END
+FROM
+	"ResidueValues" "r"
+ORDER BY
+	"r"."Id"
+

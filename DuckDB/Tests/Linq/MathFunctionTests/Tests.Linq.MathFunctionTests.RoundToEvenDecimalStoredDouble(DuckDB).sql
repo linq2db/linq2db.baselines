@@ -1,0 +1,42 @@
+﻿-- DuckDB
+SELECT
+	CASE
+		WHEN r.D - FLOOR(r.D) = 0.5 THEN CASE
+			WHEN MOD(FLOOR(r.D), 2) = 0 THEN FLOOR(r.D)
+			ELSE FLOOR(r.D) + 1
+		END
+		ELSE ROUND(r.D, 0)
+	END,
+	CASE
+		WHEN r.D - FLOOR(r.D) = 0.5 THEN CASE
+			WHEN MOD(FLOOR(r.D), 2) = 0 THEN FLOOR(r.D)
+			ELSE FLOOR(r.D) + 1
+		END
+		ELSE ROUND(r.D, 0)
+	END,
+	CASE
+		WHEN r.D - FLOOR(r.D) = 0.5 THEN CASE
+			WHEN MOD(FLOOR(r.D), 2) = 0 THEN FLOOR(r.D)
+			ELSE FLOOR(r.D) + 1
+		END
+		ELSE ROUND(r.D, 0)
+	END,
+	CAST(Floor(CASE
+		WHEN r.D - FLOOR(r.D) = 0.5 THEN CASE
+			WHEN MOD(FLOOR(r.D), 2) = 0 THEN FLOOR(r.D)
+			ELSE FLOOR(r.D) + 1
+		END
+		ELSE ROUND(r.D, 0)
+	END) AS INTEGER),
+	CAST(Floor(CASE
+		WHEN r.D - FLOOR(r.D) = 0.5 THEN CASE
+			WHEN MOD(FLOOR(r.D), 2) = 0 THEN FLOOR(r.D)
+			ELSE FLOOR(r.D) + 1
+		END
+		ELSE ROUND(r.D, 0)
+	END) AS INTEGER)
+FROM
+	ScaleTenValues r
+ORDER BY
+	r.Id
+

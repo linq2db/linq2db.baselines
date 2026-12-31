@@ -1,0 +1,12 @@
+﻿-- SqlServer.2012
+SELECT
+	[r].[Id],
+	IIF([r].[D] - FLOOR([r].[D]) = 0.5, ROUND([r].[D] * 0.5, 0) * 2, ROUND([r].[D], 0)),
+	IIF([r].[D] - FLOOR([r].[D]) = 0.5, ROUND([r].[D] * 0.5, 0) * 2, ROUND([r].[D], 0)),
+	IIF([r].[F] - FLOOR([r].[F]) = 0.5, ROUND([r].[F] * 0.5, 0) * 2, ROUND([r].[F], 0)),
+	CAST(Floor(IIF([r].[D] - FLOOR([r].[D]) = 0.5, ROUND([r].[D] * 0.5, 0) * 2, ROUND([r].[D], 0))) AS Int)
+FROM
+	[MidpointValues] [r]
+ORDER BY
+	[r].[Id]
+
