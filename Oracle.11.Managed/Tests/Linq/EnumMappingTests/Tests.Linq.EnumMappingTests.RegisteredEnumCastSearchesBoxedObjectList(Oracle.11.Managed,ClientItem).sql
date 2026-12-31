@@ -7,7 +7,7 @@ SELECT
 FROM
 	"Person" p
 WHERE
-	:api IN (p."Gender", 'O')
+	:api IN (p."Gender", 'M')
 
 -- Oracle.11.Managed Oracle11
 SELECT
@@ -28,7 +28,7 @@ SELECT
 FROM
 	"Person" p
 WHERE
-	:api IN (p."Gender", 'O')
+	:api IN (p."Gender", 'M')
 
 -- Oracle.11.Managed Oracle11
 SELECT

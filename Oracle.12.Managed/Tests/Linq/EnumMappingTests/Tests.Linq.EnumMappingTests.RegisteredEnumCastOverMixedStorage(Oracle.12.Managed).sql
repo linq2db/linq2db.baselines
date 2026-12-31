@@ -8,7 +8,7 @@ FROM
 	"NumberAndTextLevelRow" r
 WHERE
 	CASE
-		WHEN r."Id" > 2 THEN r."Number"
+		WHEN r."Id" > 1 THEN r."Number"
 		ELSE NULL
 	END = :level_1
 
