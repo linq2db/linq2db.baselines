@@ -1,0 +1,86 @@
+﻿-- Firebird.2.5 Firebird
+SELECT
+	"r"."Id"
+FROM
+	"FixedParameterRow" "r"
+WHERE
+	"r"."Value" IS NULL
+ORDER BY
+	"r"."Id"
+
+-- Firebird.2.5 Firebird
+SELECT FIRST 1
+	"r"."Id"
+FROM
+	"FixedParameterRow" "r"
+WHERE
+	"r"."Value" IS NULL
+ORDER BY
+	"r"."Id"
+
+-- Firebird.2.5 Firebird
+SELECT
+	"r"."Id"
+FROM
+	"FixedParameterRow" "r"
+WHERE
+	"r"."Value" IS NOT NULL
+ORDER BY
+	"r"."Id"
+
+-- Firebird.2.5 Firebird
+DECLARE @fixed Integer -- Int32
+SET     @fixed = 5
+
+SELECT
+	"r"."Id"
+FROM
+	"FixedParameterRow" "r"
+WHERE
+	"r"."Value" = @fixed
+ORDER BY
+	"r"."Id"
+
+-- Firebird.2.5 Firebird
+SELECT
+	"r"."Id"
+FROM
+	"FixedParameterRow" "r"
+WHERE
+	"r"."Value" IS NULL
+ORDER BY
+	"r"."Id"
+
+-- Firebird.2.5 Firebird
+SELECT FIRST 1
+	"r"."Id"
+FROM
+	"FixedParameterRow" "r"
+WHERE
+	"r"."Value" IS NULL
+ORDER BY
+	"r"."Id"
+
+-- Firebird.2.5 Firebird
+SELECT
+	"r"."Id"
+FROM
+	"FixedParameterRow" "r"
+WHERE
+	"r"."Value" IS NOT NULL
+ORDER BY
+	"r"."Id"
+
+-- Firebird.2.5 Firebird
+DECLARE @fixed Integer -- Int32
+SET     @fixed = 5
+
+SELECT
+	"r"."Id"
+FROM
+	"FixedParameterRow" "r"
+WHERE
+	"r"."Value" = @fixed
+ORDER BY
+	"r"."Id"
+
