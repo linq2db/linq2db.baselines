@@ -41,6 +41,18 @@ FROM
 	[OffsetRow] [r]
 
 -- SqlCe
+SELECT
+	[r].[Value]
+FROM
+	[OffsetRow] [r]
+
+-- SqlCe
+SELECT
+	[r].[Value]
+FROM
+	[OffsetRow] [r]
+
+-- SqlCe
 DECLARE @true_value NVarChar(1) -- String
 SET     @true_value = 'Y'
 
