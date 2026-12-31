@@ -1,5 +1,5 @@
 ﻿-- SapHana.Native SapHana
-DECLARE @Value1 BigInt -- Int64
+DECLARE @Value1 Integer -- Int32
 SET     @Value1 = NULL
 
 UPDATE
