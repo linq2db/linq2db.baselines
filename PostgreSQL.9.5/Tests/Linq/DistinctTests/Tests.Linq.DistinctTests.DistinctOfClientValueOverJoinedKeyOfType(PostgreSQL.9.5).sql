@@ -12,11 +12,9 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			c_1."Guid",
-			"a_Parent"."Guid" as "Guid_1"
+			c_1."Guid"
 		FROM
 			"KeyedChild" c_1
-				LEFT JOIN "KeyedParent" "a_Parent" ON c_1."Guid" = "a_Parent"."Guid"
 	) t1
 
 -- PostgreSQL.9.5 PostgreSQL
@@ -33,7 +31,6 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			c_1."Date" as "Date_1",
 			p."Date" as "N"
 		FROM
 			"KeyedChild" c_1
@@ -54,7 +51,6 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			c_1."Kind",
 			p."Kind" as "N"
 		FROM
 			"KeyedChild" c_1
@@ -75,7 +71,6 @@ SELECT
 FROM
 	(
 		SELECT DISTINCT
-			c_1."Typed",
 			p."Typed" as "N"
 		FROM
 			"KeyedChild" c_1
