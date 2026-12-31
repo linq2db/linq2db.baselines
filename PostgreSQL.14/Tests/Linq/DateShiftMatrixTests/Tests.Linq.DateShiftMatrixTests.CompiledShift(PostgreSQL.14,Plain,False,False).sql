@@ -14,11 +14,8 @@ WHERE
 LIMIT 2
 
 -- PostgreSQL.14 PostgreSQL.13 PostgreSQL12
-DECLARE @p Interval -- Object
-SET     @p = 1.02:03:04.2500000
-
 SELECT
-	r."Plain" + :p
+	r."Plain"
 FROM
 	"ShiftRow" r
 WHERE
@@ -26,11 +23,8 @@ WHERE
 LIMIT 2
 
 -- PostgreSQL.14 PostgreSQL.13 PostgreSQL12
-DECLARE @p Interval -- Object
-SET     @p = 1.03:03:04.2500000
-
 SELECT
-	r."Plain" + :p
+	r."Plain"
 FROM
 	"ShiftRow" r
 WHERE

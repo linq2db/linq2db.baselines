@@ -1,11 +1,14 @@
 ﻿-- PostgreSQL.17 PostgreSQL.15 PostgreSQL12
-DECLARE @Sum Interval -- Object
-SET     @Sum = 00:30:00
-
 SELECT
 	r."Id",
-	r."Time" + :Sum,
-	r."Time" - :Sum
+	r."Time"
+FROM
+	"TimeRow" r
+
+-- PostgreSQL.17 PostgreSQL.15 PostgreSQL12
+SELECT
+	r."Id",
+	r."Time"
 FROM
 	"TimeRow" r
 

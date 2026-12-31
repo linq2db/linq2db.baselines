@@ -9,6 +9,8 @@ DECLARE @Factor Double
 SET     @Factor = 1.5
 DECLARE @Date Timestamp -- DateTime2
 SET     @Date = '2026-05-04 10:00:00'::timestamp
+DECLARE @Elapsed Bigint -- Int64
+SET     @Elapsed = 90
 
 INSERT INTO "DurationRow"
 (
@@ -16,7 +18,8 @@ INSERT INTO "DurationRow"
 	"Ticks",
 	"Rest",
 	"Factor",
-	"Date"
+	"Date",
+	"Elapsed"
 )
 VALUES
 (
@@ -24,7 +27,8 @@ VALUES
 	:Ticks,
 	:Rest,
 	:Factor,
-	:Date
+	:Date,
+	:Elapsed
 )
 
 -- PostgreSQL.19 PostgreSQL12
@@ -38,6 +42,8 @@ DECLARE @Factor Double
 SET     @Factor = 2.5
 DECLARE @Date Timestamp -- DateTime2
 SET     @Date = '2026-05-05 11:00:00'::timestamp
+DECLARE @Elapsed Bigint -- Int64
+SET     @Elapsed = 135
 
 INSERT INTO "DurationRow"
 (
@@ -45,7 +51,8 @@ INSERT INTO "DurationRow"
 	"Ticks",
 	"Rest",
 	"Factor",
-	"Date"
+	"Date",
+	"Elapsed"
 )
 VALUES
 (
@@ -53,7 +60,8 @@ VALUES
 	:Ticks,
 	:Rest,
 	:Factor,
-	:Date
+	:Date,
+	:Elapsed
 )
 
 -- PostgreSQL.19 PostgreSQL12

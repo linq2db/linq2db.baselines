@@ -6,13 +6,9 @@ FROM
 	"LinqDataTypes" t
 
 -- PostgreSQL.19 PostgreSQL12
-DECLARE @Days Double
-SET     @Days = 0.5
-
 SELECT
 	t."ID",
-	t."DateTimeValue",
-	t."ID"::Float * :Days
+	t."DateTimeValue"
 FROM
 	"LinqDataTypes" t
 

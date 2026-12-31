@@ -6,12 +6,9 @@ FROM
 LIMIT 2
 
 -- PostgreSQL.15 PostgreSQL12
-DECLARE @Id Integer -- Int32
-SET     @Id = 3
-
 SELECT
 	r."Hour",
-	r."Id" * :Id
+	r."Id"
 FROM
 	"ClockTable" r
 LIMIT 2

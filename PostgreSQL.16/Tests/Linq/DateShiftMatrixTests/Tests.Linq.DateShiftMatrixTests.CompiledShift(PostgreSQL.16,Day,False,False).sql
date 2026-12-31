@@ -14,11 +14,8 @@ WHERE
 LIMIT 2
 
 -- PostgreSQL.16 PostgreSQL.15 PostgreSQL12
-DECLARE @p Interval -- Object
-SET     @p = 1.02:03:04.2500000
-
 SELECT
-	r."Day" + :p
+	r."Day"
 FROM
 	"ShiftRow" r
 WHERE
@@ -26,11 +23,8 @@ WHERE
 LIMIT 2
 
 -- PostgreSQL.16 PostgreSQL.15 PostgreSQL12
-DECLARE @p Interval -- Object
-SET     @p = 1.03:03:04.2500000
-
 SELECT
-	r."Day" + :p
+	r."Day"
 FROM
 	"ShiftRow" r
 WHERE

@@ -41,6 +41,18 @@ FROM
 	"OffsetRow" r
 
 -- PostgreSQL.13 PostgreSQL12
+SELECT
+	r."Value"
+FROM
+	"OffsetRow" r
+
+-- PostgreSQL.13 PostgreSQL12
+SELECT
+	r."Value"
+FROM
+	"OffsetRow" r
+
+-- PostgreSQL.13 PostgreSQL12
 DECLARE @true_value Varchar(1) -- String
 SET     @true_value = 'Y'
 
