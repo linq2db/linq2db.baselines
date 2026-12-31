@@ -6,13 +6,9 @@ FROM
 	"LinqDataTypes" t
 
 -- Oracle.11.Managed Oracle11
-DECLARE @Days BinaryDouble -- Double
-SET     @Days = 0.5D
-
 SELECT
 	t.ID,
-	t."DateTimeValue",
-	CAST(t.ID AS Float) * :Days
+	t."DateTimeValue"
 FROM
 	"LinqDataTypes" t
 

@@ -41,6 +41,18 @@ FROM
 	"OffsetRow" r
 
 -- Oracle.11.Managed Oracle11
+SELECT
+	r."Value"
+FROM
+	"OffsetRow" r
+
+-- Oracle.11.Managed Oracle11
+SELECT
+	r."Value"
+FROM
+	"OffsetRow" r
+
+-- Oracle.11.Managed Oracle11
 DECLARE @true_value Varchar2(1) -- String
 SET     @true_value = 'Y'
 

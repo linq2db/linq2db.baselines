@@ -9,6 +9,8 @@ DECLARE @Factor BinaryDouble -- Double
 SET     @Factor = 1.5D
 DECLARE @Date_1 TimeStamp -- DateTime
 SET     @Date_1 = TIMESTAMP '2026-05-04 10:00:00.000000'
+DECLARE @Elapsed Int64
+SET     @Elapsed = 90
 
 INSERT INTO "DurationRow"
 (
@@ -16,7 +18,8 @@ INSERT INTO "DurationRow"
 	"Ticks",
 	"Rest",
 	"Factor",
-	"Date"
+	"Date",
+	"Elapsed"
 )
 VALUES
 (
@@ -24,7 +27,8 @@ VALUES
 	:Ticks,
 	:Rest,
 	:Factor,
-	:Date_1
+	:Date_1,
+	:Elapsed
 )
 
 -- Oracle.12.Managed Oracle.Managed Oracle12
@@ -38,6 +42,8 @@ DECLARE @Factor BinaryDouble -- Double
 SET     @Factor = 2.5D
 DECLARE @Date_1 TimeStamp -- DateTime
 SET     @Date_1 = TIMESTAMP '2026-05-05 11:00:00.000000'
+DECLARE @Elapsed Int64
+SET     @Elapsed = 135
 
 INSERT INTO "DurationRow"
 (
@@ -45,7 +51,8 @@ INSERT INTO "DurationRow"
 	"Ticks",
 	"Rest",
 	"Factor",
-	"Date"
+	"Date",
+	"Elapsed"
 )
 VALUES
 (
@@ -53,7 +60,8 @@ VALUES
 	:Ticks,
 	:Rest,
 	:Factor,
-	:Date_1
+	:Date_1,
+	:Elapsed
 )
 
 -- Oracle.12.Managed Oracle.Managed Oracle12

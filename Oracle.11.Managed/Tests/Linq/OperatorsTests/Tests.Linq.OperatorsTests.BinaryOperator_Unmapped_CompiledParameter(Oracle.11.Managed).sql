@@ -7,12 +7,9 @@ WHERE
 	ROWNUM <= 2
 
 -- Oracle.11.Managed Oracle11
-DECLARE @Id Int32
-SET     @Id = 3
-
 SELECT
 	r."Hour",
-	r."Id" * :Id
+	r."Id"
 FROM
 	"ClockTable" r
 WHERE
