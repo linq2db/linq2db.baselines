@@ -11,7 +11,8 @@ SELECT
 	strftime('%Y-%m-%d %H:%M:%f', [r].[Value], CAST(@days AS NVarChar(22)) || ' Day'),
 	strftime('%Y-%m-%d %H:%M:%f', [r].[Value], CAST(@minutes AS NVarChar(22)) || ' Minute'),
 	strftime('%Y-%m-%d %H:%M:%f', [r].[Value], '0.5 Hour'),
-	strftime('%Y-%m-%d %H:%M:%f', [r].[Value], CAST(@days AS NVarChar(22)) || ' Day')
+	strftime('%Y-%m-%d %H:%M:%f', [r].[Value], CAST(@days AS NVarChar(22)) || ' Day'),
+	strftime('%Y-%m-%d %H:%M:%f', [r].[Value], CAST(@days * 7 AS NVarChar(22)) || ' Day')
 FROM
 	[DatedRow] [r]
 LIMIT 2
