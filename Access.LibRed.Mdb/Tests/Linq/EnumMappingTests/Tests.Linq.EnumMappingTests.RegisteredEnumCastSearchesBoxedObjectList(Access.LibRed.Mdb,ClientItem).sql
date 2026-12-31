@@ -7,7 +7,7 @@ SELECT
 FROM
 	[Person] [p]
 WHERE
-	@api IN ([p].[Gender], 'O')
+	@api IN ([p].[Gender], 'M')
 
 -- Access.LibRed.Mdb Access.LibRed AccessLibRed
 SELECT
@@ -28,7 +28,7 @@ SELECT
 FROM
 	[Person] [p]
 WHERE
-	@api IN ([p].[Gender], 'O')
+	@api IN ([p].[Gender], 'M')
 
 -- Access.LibRed.Mdb Access.LibRed AccessLibRed
 SELECT
