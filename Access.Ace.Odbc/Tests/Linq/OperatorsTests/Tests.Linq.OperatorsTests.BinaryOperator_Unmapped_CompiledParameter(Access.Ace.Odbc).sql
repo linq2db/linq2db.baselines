@@ -5,12 +5,9 @@ FROM
 	[ClockTable] [r]
 
 -- Access.Ace.Odbc AccessODBC
-DECLARE @Id Int -- Int32
-SET     @Id = 3
-
 SELECT TOP 2
 	[r].[Hour],
-	[r].[Id] * ?
+	[r].[Id]
 FROM
 	[ClockTable] [r]
 

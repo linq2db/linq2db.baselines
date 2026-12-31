@@ -43,6 +43,18 @@ FROM
 	[OffsetRow] [r]
 
 -- Access.Ace.Odbc AccessODBC
+SELECT
+	[r].[Value]
+FROM
+	[OffsetRow] [r]
+
+-- Access.Ace.Odbc AccessODBC
+SELECT
+	[r].[Value]
+FROM
+	[OffsetRow] [r]
+
+-- Access.Ace.Odbc AccessODBC
 DECLARE @true_value VarChar(1) -- AnsiString
 SET     @true_value = 'Y'
 
