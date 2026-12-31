@@ -32,6 +32,22 @@ WHERE
 
 -- PostgreSQL.18 PostgreSQL12
 SELECT
+	l."Id"
+FROM
+	"OppositeRow" l
+WHERE
+	l."Id" > 0 AND NOT (l."A" = 3 AND l."A" <> 3)
+
+-- PostgreSQL.18 PostgreSQL12
+SELECT
+	l."Id"
+FROM
+	"OppositeRow" l
+WHERE
+	NOT (l."A" = 3 AND l."A" <> 3) AND l."Id" > 0
+
+-- PostgreSQL.18 PostgreSQL12
+SELECT
 	r_1."Id"
 FROM
 	"OppositeRow" r_1
