@@ -1,6 +1,6 @@
 ﻿-- SQLite.MS SQLite
 SELECT DISTINCT
-	0,
+	1,
 	0
 FROM
 	[Person] [p]
