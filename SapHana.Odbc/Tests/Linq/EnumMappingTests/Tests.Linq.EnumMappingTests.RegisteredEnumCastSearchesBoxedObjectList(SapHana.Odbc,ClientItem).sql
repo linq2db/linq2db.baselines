@@ -7,7 +7,7 @@ SELECT
 FROM
 	"Person" "p"
 WHERE
-	? IN ("p"."Gender", 'O')
+	? IN ("p"."Gender", 'M')
 
 -- SapHana.Odbc SapHanaOdbc
 SELECT
@@ -28,7 +28,7 @@ SELECT
 FROM
 	"Person" "p"
 WHERE
-	? IN ("p"."Gender", 'O')
+	? IN ("p"."Gender", 'M')
 
 -- SapHana.Odbc SapHanaOdbc
 SELECT
