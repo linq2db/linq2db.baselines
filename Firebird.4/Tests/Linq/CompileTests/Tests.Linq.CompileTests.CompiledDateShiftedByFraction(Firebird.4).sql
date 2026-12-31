@@ -6,13 +6,9 @@ FROM
 	"LinqDataTypes" "t"
 
 -- Firebird.4 Firebird4
-DECLARE @Days Double
-SET     @Days = 0.5
-
 SELECT
 	"t".ID,
-	"t"."DateTimeValue",
-	CAST("t".ID AS DOUBLE PRECISION) * CAST(@Days AS DOUBLE PRECISION)
+	"t"."DateTimeValue"
 FROM
 	"LinqDataTypes" "t"
 

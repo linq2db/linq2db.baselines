@@ -6,12 +6,9 @@ FROM
 FETCH NEXT 2 ROWS ONLY
 
 -- Firebird.3 Firebird3
-DECLARE @Id Integer -- Int32
-SET     @Id = 3
-
 SELECT
 	"r"."Hour",
-	"r"."Id" * CAST(@Id AS Int)
+	"r"."Id"
 FROM
 	"ClockTable" "r"
 FETCH NEXT 2 ROWS ONLY

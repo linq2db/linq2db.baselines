@@ -14,11 +14,8 @@ WHERE
 FETCH NEXT 2 ROWS ONLY
 
 -- Firebird.5 Firebird4
-DECLARE @Ticks BigInt -- Int64
-SET     @Ticks = 937842500000
-
 SELECT
-	DateAdd(millisecond, CAST(Mod(CAST(@Ticks AS BigInt), 864000000000) / 1000 AS Decimal(18, 1)) / 10, DateAdd(day, CAST(@Ticks AS BigInt) / 864000000000, CAST("r"."Converted" AS TimeStamp)))
+	"r"."Converted"
 FROM
 	"ShiftRow" "r"
 WHERE
@@ -26,11 +23,8 @@ WHERE
 FETCH NEXT 2 ROWS ONLY
 
 -- Firebird.5 Firebird4
-DECLARE @Ticks BigInt -- Int64
-SET     @Ticks = 973842500000
-
 SELECT
-	DateAdd(millisecond, CAST(Mod(CAST(@Ticks AS BigInt), 864000000000) / 1000 AS Decimal(18, 1)) / 10, DateAdd(day, CAST(@Ticks AS BigInt) / 864000000000, CAST("r"."Converted" AS TimeStamp)))
+	"r"."Converted"
 FROM
 	"ShiftRow" "r"
 WHERE

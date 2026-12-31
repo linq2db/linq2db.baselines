@@ -5,12 +5,9 @@ FROM
 	"ClockTable" "r"
 
 -- Firebird.2.5 Firebird
-DECLARE @Id Integer -- Int32
-SET     @Id = 3
-
 SELECT FIRST 2
 	"r"."Hour",
-	"r"."Id" * CAST(@Id AS Int)
+	"r"."Id"
 FROM
 	"ClockTable" "r"
 

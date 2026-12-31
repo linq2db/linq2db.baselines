@@ -41,6 +41,18 @@ FROM
 	"OffsetRow" "r"
 
 -- Firebird.2.5 Firebird
+SELECT
+	"r"."Value"
+FROM
+	"OffsetRow" "r"
+
+-- Firebird.2.5 Firebird
+SELECT
+	"r"."Value"
+FROM
+	"OffsetRow" "r"
+
+-- Firebird.2.5 Firebird
 DECLARE @true_value VarChar(1) -- String
 SET     @true_value = 'Y'
 
