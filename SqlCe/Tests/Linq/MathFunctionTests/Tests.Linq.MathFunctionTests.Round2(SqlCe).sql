@@ -5,8 +5,8 @@ FROM
 	(
 		SELECT
 			CASE
-				WHEN CAST([p].[MoneyValue] AS Float) - FLOOR(CAST([p].[MoneyValue] AS Float)) = 0.5
-					THEN ROUND(CAST([p].[MoneyValue] AS Float) * 0.5, 0) * 2
+				WHEN CAST([p].[MoneyValue] AS Float) - FLOOR(CAST([p].[MoneyValue] AS Float)) = 0.5 AND CAST(FLOOR(CAST([p].[MoneyValue] AS Float)) AS Int) % 2 = 0
+					THEN FLOOR(CAST([p].[MoneyValue] AS Float))
 				ELSE ROUND(CAST([p].[MoneyValue] AS Float), 0)
 			END as [c1]
 		FROM
