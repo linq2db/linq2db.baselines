@@ -1,6 +1,6 @@
 ﻿-- Oracle.11.Managed Oracle11
 SELECT DISTINCT
-	0,
+	1,
 	0
 FROM
 	"Person" p
