@@ -7,7 +7,7 @@ SELECT
 FROM
 	[Person] [p]
 WHERE
-	@api IN ([p].[Gender], 'O')
+	@api IN ([p].[Gender], 'M')
 
 -- Access.Ace.OleDb AccessOleDb
 SELECT
@@ -28,7 +28,7 @@ SELECT
 FROM
 	[Person] [p]
 WHERE
-	@api IN ([p].[Gender], 'O')
+	@api IN ([p].[Gender], 'M')
 
 -- Access.Ace.OleDb AccessOleDb
 SELECT
