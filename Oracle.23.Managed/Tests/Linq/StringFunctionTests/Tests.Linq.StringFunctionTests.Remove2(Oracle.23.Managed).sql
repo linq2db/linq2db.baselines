@@ -8,6 +8,6 @@ SELECT
 FROM
 	"Person" p
 WHERE
-	(Substr(p."FirstName", 1, 1) || Substr(p."FirstName", GREATEST(Length(p."FirstName") - (Length(p."FirstName") - 3) + 1, 1), Length(p."FirstName") - 3)) = 'Jn' AND
+	(Substr(p."FirstName", 1, 1) || Substr(p."FirstName", 4, Length(p."FirstName"))) = 'Jn' AND
 	p."PersonID" = 1
 
