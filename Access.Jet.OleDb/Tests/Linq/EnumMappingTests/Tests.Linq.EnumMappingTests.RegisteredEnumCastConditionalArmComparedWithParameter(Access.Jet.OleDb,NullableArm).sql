@@ -9,7 +9,7 @@ SELECT
 FROM
 	[NullableGenderCastRow] [r]
 WHERE
-	IIF([r].[Id] > 2, [r].[Gender], @nullable) = @api
+	IIF([r].[Id] > 1, [r].[Gender], @nullable) = @api
 
 -- Access.Jet.OleDb AccessOleDb
 SELECT
@@ -29,7 +29,7 @@ SELECT
 FROM
 	[NullableGenderCastRow] [r]
 WHERE
-	IIF([r].[Id] > 2, [r].[Gender], @nullable) = @api
+	IIF([r].[Id] > 1, [r].[Gender], @nullable) = @api
 
 -- Access.Jet.OleDb AccessOleDb
 SELECT
