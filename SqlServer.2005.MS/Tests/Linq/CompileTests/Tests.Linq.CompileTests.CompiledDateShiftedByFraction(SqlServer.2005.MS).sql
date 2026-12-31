@@ -6,13 +6,9 @@ FROM
 	[LinqDataTypes] [t]
 
 -- SqlServer.2005.MS SqlServer.2005
-DECLARE @Days Float -- Double
-SET     @Days = 0.5
-
 SELECT
 	[t].[ID],
-	[t].[DateTimeValue],
-	CAST([t].[ID] AS Float) * @Days
+	[t].[DateTimeValue]
 FROM
 	[LinqDataTypes] [t]
 
