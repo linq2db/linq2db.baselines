@@ -1,6 +1,6 @@
 ﻿-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
 SELECT DISTINCT
-	0,
+	1,
 	0
 FROM
 	`Person` `p`

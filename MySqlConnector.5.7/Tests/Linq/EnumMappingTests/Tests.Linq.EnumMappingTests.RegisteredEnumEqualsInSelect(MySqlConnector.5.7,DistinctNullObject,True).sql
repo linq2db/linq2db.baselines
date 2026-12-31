@@ -1,6 +1,6 @@
 ﻿-- MySqlConnector.5.7 MySql.5.7.MySqlConnector MySql57
 SELECT DISTINCT
-	0,
+	1,
 	0
 FROM
 	`Person` `p`

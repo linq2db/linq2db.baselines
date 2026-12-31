@@ -1,6 +1,6 @@
 ﻿-- MySql.8.0 MySql.8.0.MySql.Data MySql80
 SELECT DISTINCT
-	0,
+	1,
 	0
 FROM
 	`Person` `p`
