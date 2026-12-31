@@ -6,13 +6,9 @@ FROM
 	"LinqDataTypes" "t"
 
 -- SapHana.Odbc SapHanaOdbc
-DECLARE @Days Double
-SET     @Days = 0.5
-
 SELECT
 	"t"."ID",
-	"t"."DateTimeValue",
-	CAST("t"."ID" AS Double) * ?
+	"t"."DateTimeValue"
 FROM
 	"LinqDataTypes" "t"
 

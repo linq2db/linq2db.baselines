@@ -43,6 +43,18 @@ FROM
 	"OffsetRow" "r"
 
 -- SapHana.Native SapHana
+SELECT
+	"r"."Value"
+FROM
+	"OffsetRow" "r"
+
+-- SapHana.Native SapHana
+SELECT
+	"r"."Value"
+FROM
+	"OffsetRow" "r"
+
+-- SapHana.Native SapHana
 DECLARE @true_value VarChar(1) -- AnsiString
 SET     @true_value = 'Y'
 
