@@ -4,7 +4,7 @@ SELECT
 FROM
 	Person p
 WHERE
-	'F' IN (p.Gender, 'O')
+	'F' IN (p.Gender, 'M')
 
 -- ClickHouse.MySql ClickHouse
 SELECT
@@ -22,7 +22,7 @@ SELECT
 FROM
 	Person p
 WHERE
-	'M' IN (p.Gender, 'O')
+	'M' IN (p.Gender, 'M')
 
 -- ClickHouse.MySql ClickHouse
 SELECT

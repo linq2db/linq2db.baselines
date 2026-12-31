@@ -4,7 +4,7 @@ SELECT
 FROM
 	NullableGenderCastRow r
 WHERE
-	r.Id <= 2 OR r.Gender = 'F'
+	r.Id <= 1 OR r.Gender = 'F'
 
 -- ClickHouse.Driver ClickHouse
 SELECT
@@ -19,7 +19,7 @@ SELECT
 FROM
 	NullableGenderCastRow r
 WHERE
-	r.Id <= 2 OR r.Gender = 'M'
+	r.Id <= 1 OR r.Gender = 'M'
 
 -- ClickHouse.Driver ClickHouse
 SELECT

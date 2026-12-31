@@ -4,7 +4,7 @@ SELECT
 FROM
 	NumberAndTextLevelRow r
 WHERE
-	r.Number = 2 AND r.Id > 2
+	r.Number = 2 AND r.Id > 1
 
 -- ClickHouse.MySql ClickHouse
 SELECT
