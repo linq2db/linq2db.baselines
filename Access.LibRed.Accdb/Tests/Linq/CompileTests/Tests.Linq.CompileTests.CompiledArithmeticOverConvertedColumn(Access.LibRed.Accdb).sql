@@ -41,6 +41,18 @@ FROM
 	[OffsetRow] [r]
 
 -- Access.LibRed.Accdb Access.LibRed AccessLibRed
+SELECT
+	[r].[Value]
+FROM
+	[OffsetRow] [r]
+
+-- Access.LibRed.Accdb Access.LibRed AccessLibRed
+SELECT
+	[r].[Value]
+FROM
+	[OffsetRow] [r]
+
+-- Access.LibRed.Accdb Access.LibRed AccessLibRed
 DECLARE @true_value VarChar(1) -- AnsiString
 SET     @true_value = 'Y'
 

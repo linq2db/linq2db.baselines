@@ -6,13 +6,9 @@ FROM
 	[LinqDataTypes] [t]
 
 -- Access.LibRed.Mdb Access.LibRed AccessLibRed
-DECLARE @Days  -- Double
-SET     @Days = 0.5
-
 SELECT
 	[t].[ID],
-	[t].[DateTimeValue],
-	[t].[ID] * @Days
+	[t].[DateTimeValue]
 FROM
 	[LinqDataTypes] [t]
 

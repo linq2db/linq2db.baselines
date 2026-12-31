@@ -5,12 +5,9 @@ FROM
 	[ClockTable] [r]
 
 -- Access.LibRed.Mdb Access.LibRed AccessLibRed
-DECLARE @Id  -- Int32
-SET     @Id = 3
-
 SELECT TOP 2
 	[r].[Hour],
-	[r].[Id] * @Id
+	[r].[Id]
 FROM
 	[ClockTable] [r]
 
