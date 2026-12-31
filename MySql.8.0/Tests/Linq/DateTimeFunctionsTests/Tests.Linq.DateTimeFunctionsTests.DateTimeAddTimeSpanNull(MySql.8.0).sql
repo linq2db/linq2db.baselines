@@ -1,17 +1,14 @@
 ﻿-- MySql.8.0 MySql.8.0.MySql.Data MySql80
-DECLARE @ts Time
-SET     @ts = NULL
-
 SELECT
 	`t`.`Id`,
-	`t`.`DateTime` + @ts,
-	`t`.`DateTimeNullable` + @ts,
-	`t`.`DateTime2` + @ts,
-	`t`.`DateTime2Nullable` + @ts,
-	`t`.`DateTime` - @ts,
-	`t`.`DateTimeNullable` - @ts,
-	`t`.`DateTime2` - @ts,
-	`t`.`DateTime2Nullable` - @ts,
+	Date_Add(`t`.`DateTime`, Interval (CAST(NULL AS SIGNED) DIV 10) Microsecond),
+	Date_Add(`t`.`DateTimeNullable`, Interval (CAST(NULL AS SIGNED) DIV 10) Microsecond),
+	Date_Add(`t`.`DateTime2`, Interval (CAST(NULL AS SIGNED) DIV 10) Microsecond),
+	Date_Add(`t`.`DateTime2Nullable`, Interval (CAST(NULL AS SIGNED) DIV 10) Microsecond),
+	Date_Sub(`t`.`DateTime`, Interval (CAST(NULL AS SIGNED) DIV 10) Microsecond),
+	Date_Sub(`t`.`DateTimeNullable`, Interval (CAST(NULL AS SIGNED) DIV 10) Microsecond),
+	Date_Sub(`t`.`DateTime2`, Interval (CAST(NULL AS SIGNED) DIV 10) Microsecond),
+	Date_Sub(`t`.`DateTime2Nullable`, Interval (CAST(NULL AS SIGNED) DIV 10) Microsecond),
 	CAST(NULL AS DATETIME),
 	CAST(NULL AS DATETIME),
 	CAST(NULL AS DATETIME),
@@ -21,14 +18,14 @@ FROM
 UNION ALL
 SELECT
 	`t_1`.`Id`,
-	`t_1`.`DateTime` + @ts,
-	`t_1`.`DateTimeNullable` + @ts,
-	`t_1`.`DateTime2` + @ts,
-	`t_1`.`DateTime2Nullable` + @ts,
-	`t_1`.`DateTime` - @ts,
-	`t_1`.`DateTimeNullable` - @ts,
-	`t_1`.`DateTime2` - @ts,
-	`t_1`.`DateTime2Nullable` - @ts,
+	Date_Add(`t_1`.`DateTime`, Interval (CAST(NULL AS SIGNED) DIV 10) Microsecond),
+	Date_Add(`t_1`.`DateTimeNullable`, Interval (CAST(NULL AS SIGNED) DIV 10) Microsecond),
+	Date_Add(`t_1`.`DateTime2`, Interval (CAST(NULL AS SIGNED) DIV 10) Microsecond),
+	Date_Add(`t_1`.`DateTime2Nullable`, Interval (CAST(NULL AS SIGNED) DIV 10) Microsecond),
+	Date_Sub(`t_1`.`DateTime`, Interval (CAST(NULL AS SIGNED) DIV 10) Microsecond),
+	Date_Sub(`t_1`.`DateTimeNullable`, Interval (CAST(NULL AS SIGNED) DIV 10) Microsecond),
+	Date_Sub(`t_1`.`DateTime2`, Interval (CAST(NULL AS SIGNED) DIV 10) Microsecond),
+	Date_Sub(`t_1`.`DateTime2Nullable`, Interval (CAST(NULL AS SIGNED) DIV 10) Microsecond),
 	NULL,
 	NULL,
 	NULL,

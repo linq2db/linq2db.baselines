@@ -1,0 +1,28 @@
+﻿-- MySql.5.7 MySql.5.7.MySql.Data MySql57
+SELECT
+	`r`.`Id`,
+	`r`.`Plain`,
+	`r`.`Typed`,
+	`r`.`Day`,
+	`r`.`Converted`,
+	`r`.`Start`,
+	`r`.`End`
+FROM
+	`ShiftRow` `r`
+WHERE
+	`r`.`Id` = 1
+LIMIT 2
+
+-- MySql.5.7 MySql.5.7.MySql.Data MySql57
+DECLARE @Ticks Int64
+SET     @Ticks = 937842500000
+DECLARE @Bound Datetime -- DateTime
+SET     @Bound = '2026-05-06 00:13:15.250'
+
+SELECT
+	COUNT(*)
+FROM
+	`ShiftRow` `r`
+WHERE
+	Date_Add(`r`.`Plain`, Interval (CAST(@Ticks AS SIGNED) DIV 10) Microsecond) = @Bound
+
