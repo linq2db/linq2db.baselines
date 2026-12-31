@@ -1,0 +1,39 @@
+﻿-- SqlServer.Contained.MS SqlServer.2025
+SELECT TOP (2)
+	MAX(CASE
+		WHEN [t1].[Value_1] IS NULL OR [t1].[Group_1] <> 1 THEN NULL
+		WHEN [t1].[Value_1] = 1 AND [t1].[Group_1] = 1 THEN 1
+		ELSE 0
+	END),
+	MAX(CASE
+		WHEN [t1].[Value_1] IS NULL OR [t1].[Group_1] <> 2 THEN NULL
+		WHEN [t1].[Value_1] = 1 AND [t1].[Group_1] = 2 THEN 1
+		ELSE 0
+	END),
+	MAX(CASE
+		WHEN [t1].[Value_1] IS NULL OR [t1].[Group_1] <> 3 THEN NULL
+		WHEN [t1].[Value_1] = 1 AND [t1].[Group_1] = 3 THEN 1
+		ELSE 0
+	END),
+	MAX(CASE
+		WHEN [t1].[Value_1] IS NULL OR [t1].[Group_1] <> 4 THEN NULL
+		WHEN [t1].[Value_1] = 1 AND [t1].[Group_1] = 4 THEN 1
+		ELSE 0
+	END),
+	MAX(CASE
+		WHEN [t1].[Value_1] IS NULL OR [t1].[Group_1] <> 5 THEN NULL
+		WHEN [t1].[Value_1] = 1 AND [t1].[Group_1] = 5 THEN 1
+		ELSE 0
+	END)
+FROM
+	(
+		SELECT
+			IIF([g_1].[Id] > 0, 1, 0) as [Key_1],
+			[g_1].[Group] as [Group_1],
+			[g_1].[Value] as [Value_1]
+		FROM
+			[NullableBoolTable] [g_1]
+	) [t1]
+GROUP BY
+	[t1].[Key_1]
+
