@@ -9,6 +9,8 @@ DECLARE @Factor Float -- Double
 SET     @Factor = 1.5
 DECLARE @Date DateTime2
 SET     @Date = DATETIME2FROMPARTS(2026, 5, 4, 10, 0, 0, 0, 7)
+DECLARE @Elapsed BigInt -- Int64
+SET     @Elapsed = 90
 
 INSERT INTO [DurationRow]
 (
@@ -16,7 +18,8 @@ INSERT INTO [DurationRow]
 	[Ticks],
 	[Rest],
 	[Factor],
-	[Date]
+	[Date],
+	[Elapsed]
 )
 VALUES
 (
@@ -24,7 +27,8 @@ VALUES
 	@Ticks,
 	@Rest,
 	@Factor,
-	@Date
+	@Date,
+	@Elapsed
 )
 
 -- SqlServer.2025
@@ -38,6 +42,8 @@ DECLARE @Factor Float -- Double
 SET     @Factor = 2.5
 DECLARE @Date DateTime2
 SET     @Date = DATETIME2FROMPARTS(2026, 5, 5, 11, 0, 0, 0, 7)
+DECLARE @Elapsed BigInt -- Int64
+SET     @Elapsed = 135
 
 INSERT INTO [DurationRow]
 (
@@ -45,7 +51,8 @@ INSERT INTO [DurationRow]
 	[Ticks],
 	[Rest],
 	[Factor],
-	[Date]
+	[Date],
+	[Elapsed]
 )
 VALUES
 (
@@ -53,7 +60,8 @@ VALUES
 	@Ticks,
 	@Rest,
 	@Factor,
-	@Date
+	@Date,
+	@Elapsed
 )
 
 -- SqlServer.2025
