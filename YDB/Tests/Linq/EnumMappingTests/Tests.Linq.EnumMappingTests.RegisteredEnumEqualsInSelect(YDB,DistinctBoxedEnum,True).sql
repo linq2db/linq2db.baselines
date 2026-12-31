@@ -1,0 +1,23 @@
+﻿-- YDB Ydb
+DECLARE boxed Text(1) -- AnsiStringFixedLength
+SET     boxed = 'F'u
+
+SELECT DISTINCT
+	0 as ID,
+	CASE
+		WHEN p.Gender = $boxed THEN true
+		ELSE false
+	END as IsSame
+FROM
+	Person p
+
+-- YDB Ydb
+SELECT
+	t1.FirstName as FirstName,
+	t1.PersonID as PersonID,
+	t1.LastName as LastName,
+	t1.MiddleName as MiddleName,
+	t1.Gender as Gender
+FROM
+	Person t1
+

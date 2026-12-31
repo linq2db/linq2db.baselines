@@ -7,7 +7,7 @@ SELECT
 FROM
 	Person p
 WHERE
-	$api IN (p.Gender, 'O'u)
+	$api IN (p.Gender, 'M'u)
 
 -- YDB Ydb
 SELECT
@@ -28,7 +28,7 @@ SELECT
 FROM
 	Person p
 WHERE
-	$api IN (p.Gender, 'O'u)
+	$api IN (p.Gender, 'M'u)
 
 -- YDB Ydb
 SELECT
