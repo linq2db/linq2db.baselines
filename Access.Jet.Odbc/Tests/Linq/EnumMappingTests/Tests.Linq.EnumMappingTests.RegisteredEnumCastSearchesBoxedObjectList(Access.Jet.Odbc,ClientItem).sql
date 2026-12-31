@@ -7,7 +7,7 @@ SELECT
 FROM
 	[Person] [p]
 WHERE
-	? IN ([p].[Gender], 'O')
+	? IN ([p].[Gender], 'M')
 
 -- Access.Jet.Odbc AccessODBC
 SELECT
@@ -28,7 +28,7 @@ SELECT
 FROM
 	[Person] [p]
 WHERE
-	? IN ([p].[Gender], 'O')
+	? IN ([p].[Gender], 'M')
 
 -- Access.Jet.Odbc AccessODBC
 SELECT

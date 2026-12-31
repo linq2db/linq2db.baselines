@@ -7,7 +7,7 @@ SELECT
 FROM
 	[NumberAndTextLevelRow] [r]
 WHERE
-	IIF([r].[Id] > 2, [r].[Number], NULL) = ?
+	IIF([r].[Id] > 1, [r].[Number], NULL) = ?
 
 -- Access.Jet.Odbc AccessODBC
 SELECT

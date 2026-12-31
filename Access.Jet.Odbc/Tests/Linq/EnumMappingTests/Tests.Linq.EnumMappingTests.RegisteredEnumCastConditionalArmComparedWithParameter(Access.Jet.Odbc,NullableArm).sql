@@ -9,7 +9,7 @@ SELECT
 FROM
 	[NullableGenderCastRow] [r]
 WHERE
-	IIF([r].[Id] > 2, [r].[Gender], ?) = ?
+	IIF([r].[Id] > 1, [r].[Gender], ?) = ?
 
 -- Access.Jet.Odbc AccessODBC
 SELECT
@@ -29,7 +29,7 @@ SELECT
 FROM
 	[NullableGenderCastRow] [r]
 WHERE
-	IIF([r].[Id] > 2, [r].[Gender], ?) = ?
+	IIF([r].[Id] > 1, [r].[Gender], ?) = ?
 
 -- Access.Jet.Odbc AccessODBC
 SELECT
