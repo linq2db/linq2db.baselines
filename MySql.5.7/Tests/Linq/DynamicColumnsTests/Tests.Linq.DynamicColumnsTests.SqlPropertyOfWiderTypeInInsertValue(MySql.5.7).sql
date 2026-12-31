@@ -1,0 +1,30 @@
+﻿-- MySql.5.7 MySql.5.7.MySql.Data MySql57
+DECLARE @Id Int32
+SET     @Id = 1
+DECLARE @Code Int16
+SET     @Code = 5
+DECLARE @Scaled Int32
+SET     @Scaled = 70
+
+INSERT INTO `CodedRate`
+(
+	`Id`,
+	`Code`,
+	`Scaled`
+)
+VALUES
+(
+	@Id,
+	@Code,
+	@Scaled
+)
+
+-- MySql.5.7 MySql.5.7.MySql.Data MySql57
+SELECT
+	`t1`.`Id`,
+	`t1`.`Code`,
+	`t1`.`Scaled`
+FROM
+	`CodedRate` `t1`
+LIMIT 2
+
