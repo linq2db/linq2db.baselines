@@ -1,0 +1,35 @@
+﻿-- PostgreSQL.19 PostgreSQL12
+SELECT
+	p."ParentID",
+	id_1."ChildID"
+FROM
+	"Parent" p
+		INNER JOIN LATERAL (
+			SELECT
+				d."ChildID"
+			FROM
+				(
+					SELECT
+						1 as c1
+				) id
+					LEFT JOIN "Child" d ON d."ParentID" = p."ParentID"
+			WHERE
+				d."ParentID" IS NULL OR d."ChildID" > 30
+		) id_1 ON 1=1
+ORDER BY
+	id_1."ChildID"
+
+-- PostgreSQL.19 PostgreSQL12
+SELECT
+	t1."ParentID",
+	t1."Value1"
+FROM
+	"Parent" t1
+
+-- PostgreSQL.19 PostgreSQL12
+SELECT
+	t1."ParentID",
+	t1."ChildID"
+FROM
+	"Child" t1
+

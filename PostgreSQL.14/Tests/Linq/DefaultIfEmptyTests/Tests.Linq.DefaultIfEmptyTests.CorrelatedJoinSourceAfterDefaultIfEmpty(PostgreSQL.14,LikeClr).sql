@@ -1,0 +1,24 @@
+﻿-- PostgreSQL.14 PostgreSQL.13 PostgreSQL12
+SELECT
+	p."ParentID",
+	c_1."ChildID",
+	p2."ParentID"
+FROM
+	"Parent" p
+		INNER JOIN "Child" c_1 ON c_1."ParentID" = p."ParentID"
+		INNER JOIN "Parent" p2 ON p2."ParentID" <= p."ParentID" AND c_1."ParentID" = p2."Value1"
+
+-- PostgreSQL.14 PostgreSQL.13 PostgreSQL12
+SELECT
+	t1."ParentID",
+	t1."Value1"
+FROM
+	"Parent" t1
+
+-- PostgreSQL.14 PostgreSQL.13 PostgreSQL12
+SELECT
+	t1."ParentID",
+	t1."ChildID"
+FROM
+	"Child" t1
+

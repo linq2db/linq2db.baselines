@@ -1,0 +1,283 @@
+﻿-- SqlServer.2016
+DECLARE @Id Int -- Int32
+SET     @Id = 1
+DECLARE @DealNumber Int -- Int32
+SET     @DealNumber = 2
+DECLARE @ParcelGroupID Int -- Int32
+SET     @ParcelGroupID = 3
+DECLARE @ParcelID Int -- Int32
+SET     @ParcelID = 4
+
+INSERT INTO [TradeValid]
+(
+	[Id],
+	[DealNumber],
+	[ParcelGroupID],
+	[ParcelID]
+)
+VALUES
+(
+	@Id,
+	@DealNumber,
+	@ParcelGroupID,
+	@ParcelID
+)
+
+-- SqlServer.2016
+DECLARE @Id Int -- Int32
+SET     @Id = 2
+DECLARE @DealNumber Int -- Int32
+SET     @DealNumber = 3
+DECLARE @ParcelGroupID Int -- Int32
+SET     @ParcelGroupID = 4
+DECLARE @ParcelID Int -- Int32
+SET     @ParcelID = 5
+
+INSERT INTO [TradeValid]
+(
+	[Id],
+	[DealNumber],
+	[ParcelGroupID],
+	[ParcelID]
+)
+VALUES
+(
+	@Id,
+	@DealNumber,
+	@ParcelGroupID,
+	@ParcelID
+)
+
+-- SqlServer.2016
+DECLARE @Id Int -- Int32
+SET     @Id = 3
+DECLARE @DealNumber Int -- Int32
+SET     @DealNumber = 5
+DECLARE @ParcelGroupID Int -- Int32
+SET     @ParcelGroupID = 6
+DECLARE @ParcelID Int -- Int32
+SET     @ParcelID = 7
+
+INSERT INTO [TradeValid]
+(
+	[Id],
+	[DealNumber],
+	[ParcelGroupID],
+	[ParcelID]
+)
+VALUES
+(
+	@Id,
+	@DealNumber,
+	@ParcelGroupID,
+	@ParcelID
+)
+
+-- SqlServer.2016
+DECLARE @Id Int -- Int32
+SET     @Id = 4
+DECLARE @DealNumber Int -- Int32
+SET     @DealNumber = 8
+DECLARE @ParcelGroupID Int -- Int32
+SET     @ParcelGroupID = 6
+DECLARE @ParcelID Int -- Int32
+SET     @ParcelID = 9
+
+INSERT INTO [TradeValid]
+(
+	[Id],
+	[DealNumber],
+	[ParcelGroupID],
+	[ParcelID]
+)
+VALUES
+(
+	@Id,
+	@DealNumber,
+	@ParcelGroupID,
+	@ParcelID
+)
+
+-- SqlServer.2016
+DECLARE @Id Int -- Int32
+SET     @Id = 1
+DECLARE @DeliveryDealNumber Int -- Int32
+SET     @DeliveryDealNumber = 2
+DECLARE @DeliveryParcelGroup Int -- Int32
+SET     @DeliveryParcelGroup = 3
+DECLARE @DeliveryParcelID Int -- Int32
+SET     @DeliveryParcelID = 4
+DECLARE @ReceiptDealNumber Int -- Int32
+SET     @ReceiptDealNumber = 9
+DECLARE @ReceiptParcelGroup Int -- Int32
+SET     @ReceiptParcelGroup = 9
+DECLARE @ReceiptParcelID Int -- Int32
+SET     @ReceiptParcelID = 9
+
+INSERT INTO [NominationValid]
+(
+	[Id],
+	[DeliveryDealNumber],
+	[DeliveryParcelGroup],
+	[DeliveryParcelID],
+	[ReceiptDealNumber],
+	[ReceiptParcelGroup],
+	[ReceiptParcelID]
+)
+VALUES
+(
+	@Id,
+	@DeliveryDealNumber,
+	@DeliveryParcelGroup,
+	@DeliveryParcelID,
+	@ReceiptDealNumber,
+	@ReceiptParcelGroup,
+	@ReceiptParcelID
+)
+
+-- SqlServer.2016
+DECLARE @Id Int -- Int32
+SET     @Id = 2
+DECLARE @DeliveryDealNumber Int -- Int32
+SET     @DeliveryDealNumber = 9
+DECLARE @DeliveryParcelGroup Int -- Int32
+SET     @DeliveryParcelGroup = 9
+DECLARE @DeliveryParcelID Int -- Int32
+SET     @DeliveryParcelID = 9
+DECLARE @ReceiptDealNumber Int -- Int32
+SET     @ReceiptDealNumber = 3
+DECLARE @ReceiptParcelGroup Int -- Int32
+SET     @ReceiptParcelGroup = 4
+DECLARE @ReceiptParcelID Int -- Int32
+SET     @ReceiptParcelID = 5
+
+INSERT INTO [NominationValid]
+(
+	[Id],
+	[DeliveryDealNumber],
+	[DeliveryParcelGroup],
+	[DeliveryParcelID],
+	[ReceiptDealNumber],
+	[ReceiptParcelGroup],
+	[ReceiptParcelID]
+)
+VALUES
+(
+	@Id,
+	@DeliveryDealNumber,
+	@DeliveryParcelGroup,
+	@DeliveryParcelID,
+	@ReceiptDealNumber,
+	@ReceiptParcelGroup,
+	@ReceiptParcelID
+)
+
+-- SqlServer.2016
+DECLARE @Id Int -- Int32
+SET     @Id = 3
+DECLARE @DeliveryDealNumber Int -- Int32
+SET     @DeliveryDealNumber = 8
+DECLARE @DeliveryParcelGroup Int -- Int32
+SET     @DeliveryParcelGroup = 6
+DECLARE @DeliveryParcelID Int -- Int32
+SET     @DeliveryParcelID = 9
+DECLARE @ReceiptDealNumber Int -- Int32
+SET     @ReceiptDealNumber = 3
+DECLARE @ReceiptParcelGroup Int -- Int32
+SET     @ReceiptParcelGroup = 4
+DECLARE @ReceiptParcelID Int -- Int32
+SET     @ReceiptParcelID = 5
+
+INSERT INTO [NominationValid]
+(
+	[Id],
+	[DeliveryDealNumber],
+	[DeliveryParcelGroup],
+	[DeliveryParcelID],
+	[ReceiptDealNumber],
+	[ReceiptParcelGroup],
+	[ReceiptParcelID]
+)
+VALUES
+(
+	@Id,
+	@DeliveryDealNumber,
+	@DeliveryParcelGroup,
+	@DeliveryParcelID,
+	@ReceiptDealNumber,
+	@ReceiptParcelGroup,
+	@ReceiptParcelID
+)
+
+-- SqlServer.2016
+DECLARE @Id Int -- Int32
+SET     @Id = 4
+DECLARE @DeliveryDealNumber Int -- Int32
+SET     @DeliveryDealNumber = 2
+DECLARE @DeliveryParcelGroup Int -- Int32
+SET     @DeliveryParcelGroup = 3
+DECLARE @DeliveryParcelID Int -- Int32
+SET     @DeliveryParcelID = 4
+DECLARE @ReceiptDealNumber Int -- Int32
+SET     @ReceiptDealNumber = 8
+DECLARE @ReceiptParcelGroup Int -- Int32
+SET     @ReceiptParcelGroup = 6
+DECLARE @ReceiptParcelID Int -- Int32
+SET     @ReceiptParcelID = 9
+
+INSERT INTO [NominationValid]
+(
+	[Id],
+	[DeliveryDealNumber],
+	[DeliveryParcelGroup],
+	[DeliveryParcelID],
+	[ReceiptDealNumber],
+	[ReceiptParcelGroup],
+	[ReceiptParcelID]
+)
+VALUES
+(
+	@Id,
+	@DeliveryDealNumber,
+	@DeliveryParcelGroup,
+	@DeliveryParcelID,
+	@ReceiptDealNumber,
+	@ReceiptParcelGroup,
+	@ReceiptParcelID
+)
+
+-- SqlServer.2016
+DECLARE @take Int -- Int32
+SET     @take = 90
+
+SELECT TOP (@take)
+	[after_1].[Id],
+	[after_1].[DealNumber],
+	[after_1].[ParcelGroupID],
+	[after_1].[ParcelID],
+	[x].[Id],
+	[x].[DeliveryDealNumber],
+	[x].[DeliveryParcelGroup],
+	[x].[DeliveryParcelID],
+	[x].[ReceiptDealNumber],
+	[x].[ReceiptParcelGroup],
+	[x].[ReceiptParcelID],
+	[y].[Id],
+	[y].[DeliveryDealNumber],
+	[y].[DeliveryParcelGroup],
+	[y].[DeliveryParcelID],
+	[y].[ReceiptDealNumber],
+	[y].[ReceiptParcelGroup],
+	[y].[ReceiptParcelID],
+	[tr2].[Id],
+	[tr2].[DealNumber],
+	[tr2].[ParcelGroupID],
+	[tr2].[ParcelID]
+FROM
+	[TradeValid] [after_1]
+		LEFT JOIN [NominationValid] [x] ON [after_1].[DealNumber] = [x].[DeliveryDealNumber] AND [after_1].[ParcelGroupID] = [x].[DeliveryParcelGroup] AND [after_1].[ParcelID] = [x].[DeliveryParcelID]
+		LEFT JOIN [NominationValid] [y] ON [after_1].[DealNumber] = [y].[ReceiptDealNumber] AND [after_1].[ParcelGroupID] = [y].[ReceiptParcelGroup] AND [after_1].[ParcelID] = [y].[ReceiptParcelID]
+		INNER JOIN [TradeValid] [tr2] ON [after_1].[DealNumber] = [tr2].[Id]
+ORDER BY
+	[after_1].[Id]
+

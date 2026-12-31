@@ -1,0 +1,185 @@
+﻿-- ClickHouse.Octonica ClickHouse
+INSERT INTO TradeValid
+(
+	Id,
+	DealNumber,
+	ParcelGroupID,
+	ParcelID
+)
+VALUES
+(
+	1,
+	2,
+	3,
+	4
+)
+
+-- ClickHouse.Octonica ClickHouse
+INSERT INTO TradeValid
+(
+	Id,
+	DealNumber,
+	ParcelGroupID,
+	ParcelID
+)
+VALUES
+(
+	2,
+	3,
+	4,
+	5
+)
+
+-- ClickHouse.Octonica ClickHouse
+INSERT INTO TradeValid
+(
+	Id,
+	DealNumber,
+	ParcelGroupID,
+	ParcelID
+)
+VALUES
+(
+	3,
+	5,
+	6,
+	7
+)
+
+-- ClickHouse.Octonica ClickHouse
+INSERT INTO TradeValid
+(
+	Id,
+	DealNumber,
+	ParcelGroupID,
+	ParcelID
+)
+VALUES
+(
+	4,
+	8,
+	6,
+	9
+)
+
+-- ClickHouse.Octonica ClickHouse
+INSERT INTO NominationValid
+(
+	Id,
+	DeliveryDealNumber,
+	DeliveryParcelGroup,
+	DeliveryParcelID,
+	ReceiptDealNumber,
+	ReceiptParcelGroup,
+	ReceiptParcelID
+)
+VALUES
+(
+	1,
+	2,
+	3,
+	4,
+	9,
+	9,
+	9
+)
+
+-- ClickHouse.Octonica ClickHouse
+INSERT INTO NominationValid
+(
+	Id,
+	DeliveryDealNumber,
+	DeliveryParcelGroup,
+	DeliveryParcelID,
+	ReceiptDealNumber,
+	ReceiptParcelGroup,
+	ReceiptParcelID
+)
+VALUES
+(
+	2,
+	9,
+	9,
+	9,
+	3,
+	4,
+	5
+)
+
+-- ClickHouse.Octonica ClickHouse
+INSERT INTO NominationValid
+(
+	Id,
+	DeliveryDealNumber,
+	DeliveryParcelGroup,
+	DeliveryParcelID,
+	ReceiptDealNumber,
+	ReceiptParcelGroup,
+	ReceiptParcelID
+)
+VALUES
+(
+	3,
+	8,
+	6,
+	9,
+	3,
+	4,
+	5
+)
+
+-- ClickHouse.Octonica ClickHouse
+INSERT INTO NominationValid
+(
+	Id,
+	DeliveryDealNumber,
+	DeliveryParcelGroup,
+	DeliveryParcelID,
+	ReceiptDealNumber,
+	ReceiptParcelGroup,
+	ReceiptParcelID
+)
+VALUES
+(
+	4,
+	2,
+	3,
+	4,
+	8,
+	6,
+	9
+)
+
+-- ClickHouse.Octonica ClickHouse
+SELECT
+	after_1.Id,
+	after_1.DealNumber,
+	after_1.ParcelGroupID,
+	after_1.ParcelID,
+	x.Id,
+	x.DeliveryDealNumber,
+	x.DeliveryParcelGroup,
+	x.DeliveryParcelID,
+	x.ReceiptDealNumber,
+	x.ReceiptParcelGroup,
+	x.ReceiptParcelID,
+	y.Id,
+	y.DeliveryDealNumber,
+	y.DeliveryParcelGroup,
+	y.DeliveryParcelID,
+	y.ReceiptDealNumber,
+	y.ReceiptParcelGroup,
+	y.ReceiptParcelID,
+	tr2.Id,
+	tr2.DealNumber,
+	tr2.ParcelGroupID,
+	tr2.ParcelID
+FROM
+	TradeValid after_1
+		LEFT JOIN NominationValid x ON after_1.DealNumber = x.DeliveryDealNumber AND after_1.ParcelGroupID = x.DeliveryParcelGroup AND after_1.ParcelID = x.DeliveryParcelID
+		LEFT JOIN NominationValid y ON after_1.DealNumber = y.ReceiptDealNumber AND after_1.ParcelGroupID = y.ReceiptParcelGroup AND after_1.ParcelID = y.ReceiptParcelID
+		INNER JOIN TradeValid tr2 ON after_1.DealNumber = tr2.Id
+ORDER BY
+	after_1.Id
+LIMIT 90
+
