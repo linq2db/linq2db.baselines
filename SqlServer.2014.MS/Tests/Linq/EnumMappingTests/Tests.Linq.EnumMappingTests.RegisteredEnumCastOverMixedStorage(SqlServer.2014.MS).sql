@@ -7,7 +7,7 @@ SELECT
 FROM
 	[NumberAndTextLevelRow] [r]
 WHERE
-	IIF([r].[Id] > 2, [r].[Number], NULL) = @level
+	IIF([r].[Id] > 1, [r].[Number], NULL) = @level
 
 -- SqlServer.2014.MS SqlServer.2014
 SELECT
