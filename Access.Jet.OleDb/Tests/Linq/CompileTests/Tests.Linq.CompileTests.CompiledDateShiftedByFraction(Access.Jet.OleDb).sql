@@ -6,13 +6,9 @@ FROM
 	[LinqDataTypes] [t]
 
 -- Access.Jet.OleDb AccessOleDb
-DECLARE @Days Double
-SET     @Days = 0.5
-
 SELECT
 	[t].[ID],
-	[t].[DateTimeValue],
-	[t].[ID] * @Days
+	[t].[DateTimeValue]
 FROM
 	[LinqDataTypes] [t]
 
