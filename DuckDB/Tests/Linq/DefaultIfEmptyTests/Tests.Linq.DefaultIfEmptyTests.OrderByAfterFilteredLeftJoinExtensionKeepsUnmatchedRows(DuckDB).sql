@@ -1,0 +1,29 @@
+﻿-- DuckDB
+SELECT
+	p.ParentID,
+	id_1.ChildID
+FROM
+	Parent p
+		INNER JOIN LATERAL (
+			SELECT
+				d_1.ChildID
+			FROM
+				(
+					SELECT
+						1 as c1
+				) id
+					LEFT JOIN (
+						SELECT
+							d.ChildID,
+							d.ParentID
+						FROM
+							Child d
+						WHERE
+							d.ParentID = p.ParentID
+					) d_1 ON 1=1
+			WHERE
+				d_1.ParentID IS NULL OR d_1.ChildID > 30
+		) id_1 ON 1=1
+ORDER BY
+	id_1.ChildID
+
