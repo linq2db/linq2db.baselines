@@ -18,7 +18,7 @@ SELECT
 FROM
 	(
 		SELECT 1 AS item) k_1
-		INNER JOIN OptDetail d ON k_1.item = d.MasterId OR k_1.item IS NULL AND d.MasterId IS NULL
+		INNER JOIN OptDetail d ON k_1.item = d.MasterId
 
 -- ClickHouse.MySql ClickHouse
 SELECT
@@ -40,7 +40,7 @@ SELECT
 FROM
 	(
 		SELECT 1 AS item) k_1
-		INNER JOIN OptDetail d ON k_1.item = d.MasterId OR k_1.item IS NULL AND d.MasterId IS NULL
+		INNER JOIN OptDetail d ON k_1.item = d.MasterId
 
 -- ClickHouse.MySql ClickHouse
 SELECT
@@ -60,7 +60,7 @@ SELECT
 FROM
 	(
 		SELECT 1 AS item) k_1
-		INNER JOIN OptDetail d ON k_1.item = d.MasterId OR k_1.item IS NULL AND d.MasterId IS NULL
+		INNER JOIN OptDetail d ON k_1.item = d.MasterId
 
 -- ClickHouse.MySql ClickHouse
 SELECT
@@ -78,5 +78,5 @@ SELECT
 FROM
 	(
 		SELECT 1 AS item) k_1
-		INNER JOIN OptDetail d ON k_1.item = d.MasterId OR k_1.item IS NULL AND d.MasterId IS NULL
+		INNER JOIN OptDetail d ON k_1.item = d.MasterId
 
