@@ -1,9 +1,25 @@
 ﻿-- MySql.5.7 MySql.5.7.MySql.Data MySql57
+DECLARE @Id Int32
+SET     @Id = 1
+DECLARE @Component_Column1 Int32
+SET     @Component_Column1 = 2
+
+INSERT INTO `testparams`
+(
+	`Id`,
+	`qu"ote``d]name`
+)
+VALUES
+(
+	@Id,
+	@Component_Column1
+)
+
+-- MySql.5.7 MySql.5.7.MySql.Data MySql57
 SELECT
-	`t`.`Id`,
 	`t`.`qu"ote``d]name`
 FROM
 	`testparams` `t`
 WHERE
-	`t`.`qu"ote``d]name` = 1
+	`t`.`qu"ote``d]name` = 2
 
