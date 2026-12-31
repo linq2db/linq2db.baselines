@@ -7,7 +7,7 @@ SELECT
 FROM
 	[Person] [p]
 WHERE
-	@api IN ([p].[Gender], 'O')
+	@api IN ([p].[Gender], 'M')
 
 -- SqlServer.2019.MS SqlServer.2019
 SELECT
@@ -28,7 +28,7 @@ SELECT
 FROM
 	[Person] [p]
 WHERE
-	@api IN ([p].[Gender], 'O')
+	@api IN ([p].[Gender], 'M')
 
 -- SqlServer.2019.MS SqlServer.2019
 SELECT
