@@ -1,0 +1,20 @@
+﻿-- Access.Ace.Odbc AccessODBC
+DECLARE @boxed Char(1) -- AnsiStringFixedLength
+SET     @boxed = 'F'
+
+SELECT DISTINCT
+	0,
+	IIF([p].[Gender] = CVar(?), True, False)
+FROM
+	[Person] [p]
+
+-- Access.Ace.Odbc AccessODBC
+SELECT
+	[t1].[FirstName],
+	[t1].[PersonID],
+	[t1].[LastName],
+	[t1].[MiddleName],
+	[t1].[Gender]
+FROM
+	[Person] [t1]
+
