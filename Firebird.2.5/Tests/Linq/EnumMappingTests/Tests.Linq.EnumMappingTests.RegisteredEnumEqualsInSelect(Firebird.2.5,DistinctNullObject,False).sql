@@ -1,6 +1,6 @@
 ﻿-- Firebird.2.5 Firebird
 SELECT DISTINCT
-	0,
+	1,
 	'0'
 FROM
 	"Person" "p"

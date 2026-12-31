@@ -1,6 +1,6 @@
 ﻿-- Firebird.3 Firebird3
 SELECT DISTINCT
-	0,
+	1,
 	FALSE
 FROM
 	"Person" "p"
