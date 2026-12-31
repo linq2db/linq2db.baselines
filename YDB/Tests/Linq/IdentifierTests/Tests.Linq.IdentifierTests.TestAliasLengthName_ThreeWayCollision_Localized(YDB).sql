@@ -12,3 +12,25 @@ FROM
 WHERE
 	`long親Long子Long孫LongVeryLongVeryVeryLongVeryVeryLongLongAliasNameTestParent`.ParentID = $parentId
 
+-- YDB Ydb
+SELECT
+	t1.ParentID as ParentID,
+	t1.Value1 as Value1
+FROM
+	Parent t1
+
+-- YDB Ydb
+SELECT
+	t1.ParentID as ParentID,
+	t1.ChildID as ChildID
+FROM
+	Child t1
+
+-- YDB Ydb
+SELECT
+	t1.ParentID as ParentID,
+	t1.ChildID as ChildID,
+	t1.GrandChildID as GrandChildID
+FROM
+	GrandChild t1
+
