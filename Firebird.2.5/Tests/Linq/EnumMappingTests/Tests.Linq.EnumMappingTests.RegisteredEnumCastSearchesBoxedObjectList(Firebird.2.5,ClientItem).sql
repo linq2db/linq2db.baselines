@@ -7,7 +7,7 @@ SELECT
 FROM
 	"Person" "p"
 WHERE
-	@api IN ("p"."Gender", 'O')
+	@api IN ("p"."Gender", 'M')
 
 -- Firebird.2.5 Firebird
 SELECT
@@ -28,7 +28,7 @@ SELECT
 FROM
 	"Person" "p"
 WHERE
-	@api IN ("p"."Gender", 'O')
+	@api IN ("p"."Gender", 'M')
 
 -- Firebird.2.5 Firebird
 SELECT
