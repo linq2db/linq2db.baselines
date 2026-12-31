@@ -15,7 +15,7 @@ LIMIT 2
 
 -- ClickHouse.MySql ClickHouse
 SELECT
-	toDateTime64(r.Day, 7) + toIntervalNanosecond(toInt64(93784250000000))
+	r.Day
 FROM
 	ShiftRow r
 WHERE
@@ -24,7 +24,7 @@ LIMIT 2
 
 -- ClickHouse.MySql ClickHouse
 SELECT
-	toDateTime64(r.Day, 7) + toIntervalNanosecond(toInt64(97384250000000))
+	r.Day
 FROM
 	ShiftRow r
 WHERE

@@ -38,6 +38,18 @@ FROM
 	OffsetRow r
 
 -- ClickHouse.Octonica ClickHouse
+SELECT
+	r.Value
+FROM
+	OffsetRow r
+
+-- ClickHouse.Octonica ClickHouse
+SELECT
+	r.Value
+FROM
+	OffsetRow r
+
+-- ClickHouse.Octonica ClickHouse
 SELECT DISTINCT
 	r.Flag = 'Y',
 	true

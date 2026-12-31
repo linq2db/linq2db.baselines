@@ -8,7 +8,7 @@ LIMIT 2
 -- ClickHouse.MySql ClickHouse
 SELECT
 	r.Hour,
-	r.Id * 3
+	r.Id
 FROM
 	ClockTable r
 LIMIT 2

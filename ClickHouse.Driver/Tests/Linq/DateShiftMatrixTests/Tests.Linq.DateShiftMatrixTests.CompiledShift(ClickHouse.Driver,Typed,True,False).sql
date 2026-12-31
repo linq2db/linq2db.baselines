@@ -15,7 +15,7 @@ LIMIT 2
 
 -- ClickHouse.Driver ClickHouse
 SELECT
-	toDateTime64(r.Typed, 7) + toIntervalNanosecond(toInt64(93784250000000))
+	r.Typed
 FROM
 	ShiftRow r
 WHERE
@@ -24,7 +24,7 @@ LIMIT 2
 
 -- ClickHouse.Driver ClickHouse
 SELECT
-	toDateTime64(r.Typed, 7) + toIntervalNanosecond(toInt64(97384250000000))
+	r.Typed
 FROM
 	ShiftRow r
 WHERE

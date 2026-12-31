@@ -38,6 +38,18 @@ FROM
 	OffsetRow r
 
 -- ClickHouse.Driver ClickHouse
+SELECT
+	r.Value
+FROM
+	OffsetRow r
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	r.Value
+FROM
+	OffsetRow r
+
+-- ClickHouse.Driver ClickHouse
 SELECT DISTINCT
 	r.Flag = 'Y',
 	true

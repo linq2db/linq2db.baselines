@@ -5,7 +5,8 @@ INSERT INTO DurationRow
 	Ticks,
 	Rest,
 	Factor,
-	Date
+	Date,
+	Elapsed
 )
 VALUES
 (
@@ -13,7 +14,8 @@ VALUES
 	toInt64(37230000000),
 	NULL,
 	toFloat64(1.5),
-	toDateTime64('2026-05-04 10:00:00.0000000', 7)
+	toDateTime64('2026-05-04 10:00:00.0000000', 7),
+	toInt64(90)
 )
 
 -- ClickHouse.Driver ClickHouse
@@ -23,7 +25,8 @@ INSERT INTO DurationRow
 	Ticks,
 	Rest,
 	Factor,
-	Date
+	Date,
+	Elapsed
 )
 VALUES
 (
@@ -31,7 +34,8 @@ VALUES
 	toInt64(1838450000000),
 	toInt64(108000000000),
 	toFloat64(2.5),
-	toDateTime64('2026-05-05 11:00:00.0000000', 7)
+	toDateTime64('2026-05-05 11:00:00.0000000', 7),
+	toInt64(135)
 )
 
 -- ClickHouse.Driver ClickHouse

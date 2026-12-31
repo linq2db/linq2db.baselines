@@ -15,7 +15,7 @@ LIMIT 2
 
 -- ClickHouse.Octonica ClickHouse
 SELECT
-	toDateTime64(r.Plain, 7) + toIntervalNanosecond(toInt64(93784250000000))
+	r.Plain
 FROM
 	ShiftRow r
 WHERE
@@ -24,7 +24,7 @@ LIMIT 2
 
 -- ClickHouse.Octonica ClickHouse
 SELECT
-	toDateTime64(r.Plain, 7) + toIntervalNanosecond(toInt64(97384250000000))
+	r.Plain
 FROM
 	ShiftRow r
 WHERE
