@@ -10,7 +10,7 @@ FROM
 	NullableGenderCastRow r
 WHERE
 	CASE
-		WHEN r.Id > 2 THEN r.Gender
+		WHEN r.Id > 1 THEN r.Gender
 		ELSE $nullable
 	END = $api
 
@@ -33,7 +33,7 @@ FROM
 	NullableGenderCastRow r
 WHERE
 	CASE
-		WHEN r.Id > 2 THEN r.Gender
+		WHEN r.Id > 1 THEN r.Gender
 		ELSE $nullable
 	END = $api
 

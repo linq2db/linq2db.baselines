@@ -7,7 +7,7 @@ SELECT
 FROM
 	"Person" "p"
 WHERE
-	@api IN ("p"."Gender", 'O')
+	@api IN ("p"."Gender", 'M')
 
 -- DB2 DB2.LUW DB2LUW
 SELECT
@@ -28,7 +28,7 @@ SELECT
 FROM
 	"Person" "p"
 WHERE
-	@api IN ("p"."Gender", 'O')
+	@api IN ("p"."Gender", 'M')
 
 -- DB2 DB2.LUW DB2LUW
 SELECT
