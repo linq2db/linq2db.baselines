@@ -1,9 +1,20 @@
 ﻿-- ClickHouse.Driver ClickHouse
+INSERT INTO testparams
+(
+	Id,
+	`qu"ote``d]name`
+)
+VALUES
+(
+	1,
+	2
+)
+
+-- ClickHouse.Driver ClickHouse
 SELECT
-	t.Id,
 	t.`qu"ote``d]name`
 FROM
 	testparams t
 WHERE
-	t.`qu"ote``d]name` = 1
+	t.`qu"ote``d]name` = 2
 
