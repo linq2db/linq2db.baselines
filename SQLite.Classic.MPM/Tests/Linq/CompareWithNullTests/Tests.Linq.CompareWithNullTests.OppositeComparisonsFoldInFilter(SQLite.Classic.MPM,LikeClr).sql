@@ -108,6 +108,16 @@ ORDER BY
 
 -- SQLite.Classic.MPM SQLite.Classic SQLite
 SELECT
+	[r].[Id]
+FROM
+	[OppositeRow] [r]
+WHERE
+	1 = 0
+ORDER BY
+	[r].[Id]
+
+-- SQLite.Classic.MPM SQLite.Classic SQLite
+SELECT
 	[r_1].[Id]
 FROM
 	[OppositeRow] [r_1]
@@ -116,6 +126,16 @@ WHERE
 	[r].[Id] IS NULL
 ORDER BY
 	[r_1].[Id]
+
+-- SQLite.Classic.MPM SQLite.Classic SQLite
+SELECT
+	[r].[Id]
+FROM
+	[OppositeRow] [r]
+WHERE
+	[r].[Id] = 2 OR [r].[A] = 3 AND ([r].[A] <> 3 OR [r].[A] IS NULL)
+ORDER BY
+	[r].[Id]
 
 -- SQLite.Classic.MPM SQLite.Classic SQLite
 SELECT
