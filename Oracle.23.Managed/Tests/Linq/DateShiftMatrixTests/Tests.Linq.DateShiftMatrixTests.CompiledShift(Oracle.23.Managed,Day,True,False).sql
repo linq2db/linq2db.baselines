@@ -14,11 +14,8 @@ WHERE
 FETCH NEXT 2 ROWS ONLY
 
 -- Oracle.23.Managed Oracle.Managed Oracle12
-DECLARE @p IntervalDS -- Object
-SET     @p = 1.02:03:04.2500000
-
 SELECT
-	CAST(r."Day" AS timestamp(7)) + :p as "c1"
+	r."Day" as "Day_1"
 FROM
 	"ShiftRow" r
 WHERE
@@ -26,11 +23,8 @@ WHERE
 FETCH NEXT 2 ROWS ONLY
 
 -- Oracle.23.Managed Oracle.Managed Oracle12
-DECLARE @p IntervalDS -- Object
-SET     @p = 1.03:03:04.2500000
-
 SELECT
-	CAST(r."Day" AS timestamp(7)) + :p as "c1"
+	r."Day" as "Day_1"
 FROM
 	"ShiftRow" r
 WHERE
