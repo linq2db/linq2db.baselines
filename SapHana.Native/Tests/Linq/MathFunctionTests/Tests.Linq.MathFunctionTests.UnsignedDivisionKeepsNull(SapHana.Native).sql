@@ -1,0 +1,32 @@
+﻿-- SapHana.Native SapHana
+SELECT
+	Floor(CAST("p"."Value1" AS Decimal) / 2)
+FROM
+	"Parent" "p"
+ORDER BY
+	"p"."ParentID"
+
+-- SapHana.Native SapHana
+SELECT
+	"t1"."ParentID",
+	"t1"."Value1"
+FROM
+	"Parent" "t1"
+
+-- SapHana.Native SapHana
+SELECT
+	"p"."ParentID"
+FROM
+	"Parent" "p"
+WHERE
+	Floor(CAST("p"."Value1" AS Decimal) / 2) <> 1 OR "p"."Value1" IS NULL
+ORDER BY
+	"p"."ParentID"
+
+-- SapHana.Native SapHana
+SELECT
+	"t1"."ParentID",
+	"t1"."Value1"
+FROM
+	"Parent" "t1"
+

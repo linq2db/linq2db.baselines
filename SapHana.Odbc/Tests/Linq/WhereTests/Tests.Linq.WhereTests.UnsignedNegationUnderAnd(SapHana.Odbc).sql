@@ -1,6 +1,6 @@
 ﻿-- SapHana.Odbc SapHanaOdbc
 SELECT
-	BITAND(CAST("p"."ID" AS BigInt), CAST((4294967295 - CAST("p"."ID" + 4 AS BigInt)) AS BigInt))
+	BITAND(CAST("p"."ID" AS BigInt), (BITAND(BITNOT(CAST("p"."ID" + 4 AS BigInt)), CAST(4294967295 AS BigInt))))
 FROM
 	"LinqDataTypes" "p"
 ORDER BY
