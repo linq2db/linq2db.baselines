@@ -10,10 +10,14 @@ FROM
 			FROM
 				Child d
 		) d_1 ON m_1.ParentID = d_1.Key_1
+ORDER BY
+	m_1.ParentID
 
 -- YDB Ydb
 SELECT
 	p.ParentID as ParentID
 FROM
 	Parent p
+ORDER BY
+	p.ParentID
 
