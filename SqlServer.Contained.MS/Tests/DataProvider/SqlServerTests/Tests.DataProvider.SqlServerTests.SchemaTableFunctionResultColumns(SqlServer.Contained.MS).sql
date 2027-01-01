@@ -240,15 +240,9 @@ sp_describe_first_result_set
 DECLARE @tsql NVarChar(4000) -- String
 SET     @tsql = N'exec [TestDataMSContained].[dbo].[TableTypeTestProc] @table'
 DECLARE @params NVarChar(4000) -- String
-SET     @params = N'@table [dbo].[TestTableType]'
+SET     @params = N'@table [dbo].[TestTableType] READONLY'
 
 sp_describe_first_result_set
-
--- SqlServer.Contained.MS SqlServer.2025
-DECLARE @table [dbo].[TestTableType] -- Structured -- Object
-SET     @table = NULL
-
-[TestDataMSContained].[dbo].[TableTypeTestProc]
 
 -- SqlServer.Contained.MS SqlServer.2025
 DECLARE @tsql NVarChar(4000) -- String
