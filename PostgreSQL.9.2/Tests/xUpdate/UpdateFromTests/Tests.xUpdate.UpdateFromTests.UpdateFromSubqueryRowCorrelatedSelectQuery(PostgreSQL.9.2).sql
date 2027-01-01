@@ -2,20 +2,28 @@
 UPDATE
 	"UpdateRowDiagnostic"
 SET
-	("Status", "ErrorMessage") = (CASE
-		WHEN t1."Field1" IS DISTINCT FROM d."Field1" OR t1."Field2" IS DISTINCT FROM d."Field2"
-			THEN 5
-		ELSE 3
-	END, CASE
-		WHEN t1."Field1" IS DISTINCT FROM d."Field1" OR t1."Field2" IS DISTINCT FROM d."Field2"
-			THEN 'bad'
-		ELSE NULL
-	END)
-FROM
-	"UpdateRowDiagnostic" d
-		LEFT JOIN "UpdateRowCheck" t1 ON 1=1
+	"Status" = (
+		SELECT
+			CASE
+				WHEN t1."Field1" IS DISTINCT FROM "UpdateRowDiagnostic"."Field1" OR t1."Field2" IS DISTINCT FROM "UpdateRowDiagnostic"."Field2"
+					THEN 5
+				ELSE 3
+			END
+		FROM
+			"UpdateRowCheck" t1
+	),
+	"ErrorMessage" = (
+		SELECT
+			CASE
+				WHEN t2."Field1" IS DISTINCT FROM "UpdateRowDiagnostic"."Field1" OR t2."Field2" IS DISTINCT FROM "UpdateRowDiagnostic"."Field2"
+					THEN 'bad'
+				ELSE NULL
+			END
+		FROM
+			"UpdateRowCheck" t2
+	)
 WHERE
-	d."Status" = 0 AND "UpdateRowDiagnostic"."Id" = d."Id"
+	"UpdateRowDiagnostic"."Status" = 0
 
 -- PostgreSQL.9.2 PostgreSQL
 SELECT
