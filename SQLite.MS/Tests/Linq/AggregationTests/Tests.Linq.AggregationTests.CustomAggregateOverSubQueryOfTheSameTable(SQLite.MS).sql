@@ -1,0 +1,32 @@
+﻿-- SQLite.MS SQLite
+SELECT
+	[p].[ParentID],
+	(
+		SELECT
+			Sum((
+				SELECT
+					COUNT(*)
+				FROM
+					[Child] [x]
+				WHERE
+					[x].[ParentID] = [t1].[ParentID]
+			))
+		FROM
+			[Child] [t1]
+	)
+FROM
+	[Parent] [p]
+
+-- SQLite.MS SQLite
+SELECT
+	Sum((
+		SELECT
+			COUNT(*)
+		FROM
+			[Child] [x]
+		WHERE
+			[x].[ParentID] = [t1].[ParentID]
+	))
+FROM
+	[Child] [t1]
+
