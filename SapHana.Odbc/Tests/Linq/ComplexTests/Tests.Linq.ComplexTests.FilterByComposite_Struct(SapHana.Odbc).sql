@@ -1,11 +1,4 @@
 ﻿-- SapHana.Odbc SapHanaOdbc
-DECLARE @City NVarChar(10) -- String
-SET     @City = 'Springwood'
-DECLARE @Street NVarChar(10) -- String
-SET     @Street = 'Elm Street'
-DECLARE @Building Int -- Int32
-SET     @Building = 13
-
 SELECT
 	"u"."Id",
 	"u"."user_name",
@@ -15,6 +8,7 @@ SELECT
 FROM
 	"UserStruct" "u"
 WHERE
-	"u"."city" = ? AND "u"."street" = ? AND "u"."building_number" = ?
+	"u"."city" = 'Springwood' AND "u"."street" = 'Elm Street' AND
+	"u"."building_number" = 13
 LIMIT 2
 
