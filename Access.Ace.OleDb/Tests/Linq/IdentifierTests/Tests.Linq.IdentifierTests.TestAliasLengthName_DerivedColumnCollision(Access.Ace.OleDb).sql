@@ -14,3 +14,10 @@ WHERE
 	[x].[abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij] > 0 AND
 	[x].[abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij_1] > 0
 
+-- Access.Ace.OleDb AccessOleDb
+SELECT
+	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
+
