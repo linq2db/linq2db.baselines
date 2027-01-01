@@ -1,6 +1,6 @@
 ﻿-- SqlServer.2012.MS SqlServer.2012
 SELECT DISTINCT
-	0,
+	1,
 	0
 FROM
 	[Person] [p]
