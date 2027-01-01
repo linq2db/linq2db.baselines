@@ -1,8 +1,13 @@
 ﻿-- PostgreSQL.13 PostgreSQL12
 SELECT
-	Trunc((-t."MoneyValue")::Float::decimal, 0)
+	t."Value_1"
 FROM
-	"LinqDataTypes" t
+	(
+		SELECT
+			Trunc((-p."MoneyValue")::Float) as "Value_1"
+		FROM
+			"LinqDataTypes" p
+	) t
 WHERE
-	Trunc((-t."MoneyValue")::Float::decimal, 0)::Float <> 0.10000000000000001
+	t."Value_1" <> 0.10000000000000001
 
