@@ -1,52 +1,10 @@
 ﻿-- SQLite.MS SQLite
 SELECT
 	[t].[Id],
-	CASE
-		WHEN MIN(CASE
-			WHEN [t].[BoolValue] THEN 1
-			ELSE 0
-		END) OVER (PARTITION BY [t].[CategoryId]) = 1
-			THEN 1
-		ELSE 0
-	END,
-	CASE
-		WHEN MAX(CASE
-			WHEN [t].[BoolValue] THEN 1
-			ELSE 0
-		END) OVER (PARTITION BY [t].[CategoryId]) = 1
-			THEN 1
-		ELSE 0
-	END,
-	CASE
-		WHEN MIN(CASE
-			WHEN [t].[NullableBoolValue] IS NULL THEN NULL
-			WHEN [t].[NullableBoolValue] THEN 1
-			ELSE 0
-		END) OVER (PARTITION BY [t].[CategoryId]) = 1
-			THEN 1
-		WHEN MIN(CASE
-			WHEN [t].[NullableBoolValue] IS NULL THEN NULL
-			WHEN [t].[NullableBoolValue] THEN 1
-			ELSE 0
-		END) OVER (PARTITION BY [t].[CategoryId]) = 0
-			THEN 0
-		ELSE NULL
-	END,
-	CASE
-		WHEN MAX(CASE
-			WHEN [t].[NullableBoolValue] IS NULL THEN NULL
-			WHEN [t].[NullableBoolValue] THEN 1
-			ELSE 0
-		END) OVER (PARTITION BY [t].[CategoryId]) = 1
-			THEN 1
-		WHEN MAX(CASE
-			WHEN [t].[NullableBoolValue] IS NULL THEN NULL
-			WHEN [t].[NullableBoolValue] THEN 1
-			ELSE 0
-		END) OVER (PARTITION BY [t].[CategoryId]) = 0
-			THEN 0
-		ELSE NULL
-	END
+	MIN([t].[BoolValue]) OVER (PARTITION BY [t].[CategoryId]),
+	MAX([t].[BoolValue]) OVER (PARTITION BY [t].[CategoryId]),
+	MIN([t].[NullableBoolValue]) OVER (PARTITION BY [t].[CategoryId]),
+	MAX([t].[NullableBoolValue]) OVER (PARTITION BY [t].[CategoryId])
 FROM
 	[WindowFunctionTestEntity] [t]
 
