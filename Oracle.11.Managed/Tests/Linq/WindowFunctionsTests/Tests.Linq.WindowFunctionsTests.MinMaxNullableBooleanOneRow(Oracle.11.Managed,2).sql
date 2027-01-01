@@ -10,62 +10,10 @@ SELECT
 FROM
 	(
 		SELECT
-			CASE
-				WHEN MIN(CASE
-					WHEN t."Flag" = 1 THEN 1
-					ELSE 0
-				END) OVER (PARTITION BY t."CategoryId") = 1
-					THEN 1
-				WHEN MIN(CASE
-					WHEN t."Flag" = 1 THEN 1
-					ELSE 0
-				END) OVER (PARTITION BY t."CategoryId") = 0
-					THEN 0
-				ELSE NULL
-			END as "Min_1",
-			CASE
-				WHEN MAX(CASE
-					WHEN t."Flag" = 1 THEN 1
-					ELSE 0
-				END) OVER (PARTITION BY t."CategoryId") = 1
-					THEN 1
-				WHEN MAX(CASE
-					WHEN t."Flag" = 1 THEN 1
-					ELSE 0
-				END) OVER (PARTITION BY t."CategoryId") = 0
-					THEN 0
-				ELSE NULL
-			END as "Max_1",
-			CASE
-				WHEN MIN(CASE
-					WHEN t."NullableFlag" IS NULL THEN NULL
-					WHEN t."NullableFlag" = 1 THEN 1
-					ELSE 0
-				END) OVER (PARTITION BY t."CategoryId") = 1
-					THEN 1
-				WHEN MIN(CASE
-					WHEN t."NullableFlag" IS NULL THEN NULL
-					WHEN t."NullableFlag" = 1 THEN 1
-					ELSE 0
-				END) OVER (PARTITION BY t."CategoryId") = 0
-					THEN 0
-				ELSE NULL
-			END as "NullableMin",
-			CASE
-				WHEN MAX(CASE
-					WHEN t."NullableFlag" IS NULL THEN NULL
-					WHEN t."NullableFlag" = 1 THEN 1
-					ELSE 0
-				END) OVER (PARTITION BY t."CategoryId") = 1
-					THEN 1
-				WHEN MAX(CASE
-					WHEN t."NullableFlag" IS NULL THEN NULL
-					WHEN t."NullableFlag" = 1 THEN 1
-					ELSE 0
-				END) OVER (PARTITION BY t."CategoryId") = 0
-					THEN 0
-				ELSE NULL
-			END as "NullableMax"
+			MIN(t."Flag") OVER (PARTITION BY t."CategoryId") as "Min_1",
+			MAX(t."Flag") OVER (PARTITION BY t."CategoryId") as "Max_1",
+			MIN(t."NullableFlag") OVER (PARTITION BY t."CategoryId") as "NullableMin",
+			MAX(t."NullableFlag") OVER (PARTITION BY t."CategoryId") as "NullableMax"
 		FROM
 			"MinMaxBoolOneRowEntity" t
 		WHERE
