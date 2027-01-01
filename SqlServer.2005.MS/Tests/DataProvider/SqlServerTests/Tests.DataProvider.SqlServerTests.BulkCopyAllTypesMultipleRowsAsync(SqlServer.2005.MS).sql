@@ -1,12 +1,9 @@
 ﻿-- SqlServer.2005.MS SqlServer.2005
-DECLARE @ID Int -- Int32
-SET     @ID = 700
-
 DELETE [p]
 FROM
 	[AllTypes] [p]
 WHERE
-	[p].[ID] >= @ID
+	[p].[ID] >= 700
 
 -- SqlServer.2005.MS SqlServer.2005
 SET IDENTITY_INSERT [AllTypes] ON
@@ -114,12 +111,9 @@ ORDER BY
 	[t].[ID]
 
 -- SqlServer.2005.MS SqlServer.2005
-DECLARE @ID Int -- Int32
-SET     @ID = 700
-
 DELETE [p]
 FROM
 	[AllTypes] [p]
 WHERE
-	[p].[ID] >= @ID
+	[p].[ID] >= 700
 
