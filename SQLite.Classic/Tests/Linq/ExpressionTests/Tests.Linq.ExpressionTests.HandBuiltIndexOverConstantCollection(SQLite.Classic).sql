@@ -43,46 +43,34 @@ WHERE
 	[p].[PersonID] = @p
 
 -- SQLite.Classic SQLite
-DECLARE @p Integer -- Int32
-SET     @p = 2
-
 SELECT
 	[p].[PersonID]
 FROM
 	[Person] [p]
 WHERE
-	[p].[PersonID] = @p
+	[p].[PersonID] = 2
 
 -- SQLite.Classic SQLite
-DECLARE @p Integer -- Int32
-SET     @p = 3
-
 SELECT
 	[p].[PersonID]
 FROM
 	[Person] [p]
 WHERE
-	[p].[PersonID] = @p
+	[p].[PersonID] = 3
 
 -- SQLite.Classic SQLite
-DECLARE @p Integer -- Int32
-SET     @p = 2
-
 SELECT
 	[p].[PersonID]
 FROM
 	[Person] [p]
 WHERE
-	[p].[PersonID] = @p
+	[p].[PersonID] = 2
 
 -- SQLite.Classic SQLite
-DECLARE @p Integer -- Int32
-SET     @p = 3
-
 SELECT
 	[p].[PersonID]
 FROM
 	[Person] [p]
 WHERE
-	[p].[PersonID] = @p
+	[p].[PersonID] = 3
 

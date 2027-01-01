@@ -1,55 +1,40 @@
 ﻿-- SQLite.MS SQLite
-DECLARE @p Integer -- Int32
-SET     @p = 1
-
 SELECT
 	[p].[PersonID]
 FROM
 	[Person] [p]
 WHERE
-	[p].[PersonID] >= @p AND [p].[PersonID] = 3
+	[p].[PersonID] >= 1 AND [p].[PersonID] = 3
 
 -- SQLite.MS SQLite
-DECLARE @p Integer -- Int32
-SET     @p = 1
-
 SELECT
 	[p].[PersonID]
 FROM
 	[Person] [p]
 WHERE
-	[p].[PersonID] >= @p AND [p].[PersonID] = 3
+	[p].[PersonID] >= 1 AND [p].[PersonID] = 3
 
 -- SQLite.MS SQLite
-DECLARE @p Integer -- Int32
-SET     @p = 1
-
 SELECT
 	[p].[PersonID]
 FROM
 	[Person] [p]
 WHERE
-	[p].[PersonID] >= @p AND [p].[PersonID] = 2
+	[p].[PersonID] >= 1 AND [p].[PersonID] = 2
 
 -- SQLite.MS SQLite
-DECLARE @p Integer -- Int32
-SET     @p = 1
-
 SELECT
 	[p].[PersonID]
 FROM
 	[Person] [p]
 WHERE
-	[p].[PersonID] >= @p AND [p].[PersonID] = 4
+	[p].[PersonID] >= 1 AND [p].[PersonID] = 4
 
 -- SQLite.MS SQLite
-DECLARE @p Integer -- Int32
-SET     @p = 1
-
 SELECT
 	[p].[PersonID]
 FROM
 	[Person] [p]
 WHERE
-	[p].[PersonID] >= @p AND [p].[PersonID] = 1
+	[p].[PersonID] >= 1 AND [p].[PersonID] = 1
 

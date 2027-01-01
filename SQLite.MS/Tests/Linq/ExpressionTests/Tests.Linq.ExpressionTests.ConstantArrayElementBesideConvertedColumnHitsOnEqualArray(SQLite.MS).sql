@@ -1,22 +1,16 @@
 ﻿-- SQLite.MS SQLite
-DECLARE @Gender Char(1) -- AnsiStringFixedLength
-SET     @Gender = 'M'
-
 SELECT
 	[p].[PersonID]
 FROM
 	[Person] [p]
 WHERE
-	[p].[Gender] = @Gender AND [p].[PersonID] = 1
+	[p].[Gender] = 'M' AND [p].[PersonID] = 1
 
 -- SQLite.MS SQLite
-DECLARE @Gender Char(1) -- AnsiStringFixedLength
-SET     @Gender = 'M'
-
 SELECT
 	[p].[PersonID]
 FROM
 	[Person] [p]
 WHERE
-	[p].[Gender] = @Gender AND [p].[PersonID] = 1
+	[p].[Gender] = 'M' AND [p].[PersonID] = 1
 
