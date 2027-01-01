@@ -1,13 +1,21 @@
 ﻿-- Access.Jet.OleDb AccessOleDb
 SELECT
-	[c_1].[ChildID],
-	IIF([c_1].[ChildID] <> [p].[ParentID] * 10 + 1 OR [p].[Value1] IS NULL OR [p].[Value1] <> [c_1].[ParentID], 5, 3),
-	IIF([c_1].[ChildID] <> [p].[ParentID] * 10 + 1 OR [p].[Value1] IS NULL OR [p].[Value1] <> [c_1].[ParentID], 'bad', NULL)
+	[t1].[ChildID],
+	IIF([t1].[c1] IS NOT NULL, 5, 3),
+	[t1].[c1]
 FROM
-	[Parent] [p],
-	[Child] [c_1]
+	(
+		SELECT
+			[c_1].[ChildID],
+			IIF([c_1].[ChildID] <> [p].[ParentID] * 10 + 1 OR [p].[Value1] IS NULL OR [p].[Value1] <> [c_1].[ParentID], 'bad', NULL) as [c1],
+			[c_1].[ParentID],
+			[p].[ParentID] as [ParentID_1]
+		FROM
+			[Parent] [p],
+			[Child] [c_1]
+	) [t1]
 WHERE
-	[c_1].[ParentID] = [p].[ParentID]
+	[t1].[ParentID] = [t1].[ParentID_1]
 
 -- Access.Jet.OleDb AccessOleDb
 SELECT
