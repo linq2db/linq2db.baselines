@@ -1,0 +1,72 @@
+﻿-- Firebird.2.5 Firebird
+DECLARE @api Char(1) -- String
+SET     @api = 'F'
+DECLARE @api_1 Char(1) -- String
+SET     @api_1 = 'F'
+
+SELECT
+	"p_1".ID
+FROM
+	(
+		SELECT DISTINCT
+			CASE
+				WHEN "p"."PersonID" > 2 THEN "p"."Gender"
+				ELSE CAST(@api AS Char(1))
+			END as "Gender",
+			"p"."PersonID" as ID,
+			CASE
+				WHEN "p"."PersonID" > 2 THEN "p"."Gender"
+				ELSE CAST(@api AS Char(1))
+			END as "Gender_1"
+		FROM
+			"Person" "p"
+	) "p_1"
+WHERE
+	"p_1"."Gender_1" = @api_1
+
+-- Firebird.2.5 Firebird
+SELECT
+	"t1"."FirstName",
+	"t1"."PersonID",
+	"t1"."LastName",
+	"t1"."MiddleName",
+	"t1"."Gender"
+FROM
+	"Person" "t1"
+
+-- Firebird.2.5 Firebird
+DECLARE @api Char(1) -- String
+SET     @api = 'M'
+DECLARE @api_1 Char(1) -- String
+SET     @api_1 = 'M'
+
+SELECT
+	"p_1".ID
+FROM
+	(
+		SELECT DISTINCT
+			CASE
+				WHEN "p"."PersonID" > 2 THEN "p"."Gender"
+				ELSE CAST(@api AS Char(1))
+			END as "Gender",
+			"p"."PersonID" as ID,
+			CASE
+				WHEN "p"."PersonID" > 2 THEN "p"."Gender"
+				ELSE CAST(@api AS Char(1))
+			END as "Gender_1"
+		FROM
+			"Person" "p"
+	) "p_1"
+WHERE
+	"p_1"."Gender_1" = @api_1
+
+-- Firebird.2.5 Firebird
+SELECT
+	"t1"."FirstName",
+	"t1"."PersonID",
+	"t1"."LastName",
+	"t1"."MiddleName",
+	"t1"."Gender"
+FROM
+	"Person" "t1"
+

@@ -1,0 +1,32 @@
+﻿-- PostgreSQL.18 PostgreSQL12
+SELECT DISTINCT
+	r."Id",
+	r."Id" > 2,
+	r."Level",
+	2
+FROM
+	"NullableNamedLevelRow" r
+
+-- PostgreSQL.18 PostgreSQL12
+SELECT
+	t1."Id",
+	t1."Level"
+FROM
+	"NullableNamedLevelRow" t1
+
+-- PostgreSQL.18 PostgreSQL12
+SELECT DISTINCT
+	r."Id",
+	r."Id" > 2,
+	r."Level",
+	'High'
+FROM
+	"NullableNamedLevelRow" r
+
+-- PostgreSQL.18 PostgreSQL12
+SELECT
+	t1."Id",
+	t1."Level"
+FROM
+	"NullableNamedLevelRow" t1
+

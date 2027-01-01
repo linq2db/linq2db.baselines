@@ -1,0 +1,23 @@
+﻿-- Firebird.2.5 Firebird
+DECLARE @api Char(1) -- String
+SET     @api = 'F'
+
+SELECT
+	"p"."PersonID",
+	CASE
+		WHEN "p"."Gender" = CAST(@api AS Char(1)) THEN '1'
+		ELSE '0'
+	END
+FROM
+	"Person" "p"
+
+-- Firebird.2.5 Firebird
+SELECT
+	"t1"."FirstName",
+	"t1"."PersonID",
+	"t1"."LastName",
+	"t1"."MiddleName",
+	"t1"."Gender"
+FROM
+	"Person" "t1"
+

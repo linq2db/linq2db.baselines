@@ -1,0 +1,30 @@
+﻿-- PostgreSQL.11 PostgreSQL
+SELECT
+	r."Id"
+FROM
+	"NamedLevelRow" r
+WHERE
+	(r."Level" IN ('Low') OR r."Level" IS NULL)
+
+-- PostgreSQL.11 PostgreSQL
+SELECT
+	t1."Id",
+	t1."Level"
+FROM
+	"NamedLevelRow" t1
+
+-- PostgreSQL.11 PostgreSQL
+SELECT
+	r."Id"
+FROM
+	"NamedLevelRow" r
+WHERE
+	(r."Level" IN ('Low') OR r."Level" IS NULL)
+
+-- PostgreSQL.11 PostgreSQL
+SELECT
+	t1."Id",
+	t1."Level"
+FROM
+	"NamedLevelRow" t1
+

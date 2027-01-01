@@ -1,0 +1,32 @@
+﻿-- PostgreSQL.9.3 PostgreSQL
+SELECT DISTINCT
+	r."Id",
+	r."Id" > 2,
+	r."Level",
+	2
+FROM
+	"NullableNamedLevelRow" r
+
+-- PostgreSQL.9.3 PostgreSQL
+SELECT
+	t1."Id",
+	t1."Level"
+FROM
+	"NullableNamedLevelRow" t1
+
+-- PostgreSQL.9.3 PostgreSQL
+SELECT DISTINCT
+	r."Id",
+	r."Id" > 2,
+	r."Level",
+	'High'
+FROM
+	"NullableNamedLevelRow" r
+
+-- PostgreSQL.9.3 PostgreSQL
+SELECT
+	t1."Id",
+	t1."Level"
+FROM
+	"NullableNamedLevelRow" t1
+
