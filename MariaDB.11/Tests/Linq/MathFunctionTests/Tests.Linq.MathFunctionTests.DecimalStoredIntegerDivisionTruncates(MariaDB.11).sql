@@ -133,6 +133,44 @@ FROM
 
 -- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
 SELECT
+	`t`.`Id`
+FROM
+	`DecimalStoredIntegerTable` `t`
+WHERE
+	CAST(CASE
+		WHEN `t`.`Id` > 1 THEN `t`.`X`
+		ELSE `t`.`X2`
+	END AS SIGNED) DIV 2 = 3
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+SELECT
+	`t1`.`Id`,
+	`t1`.`X`,
+	`t1`.`X2`
+FROM
+	`DecimalStoredIntegerTable` `t1`
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+SELECT
+	`t`.`Id`
+FROM
+	`DecimalStoredIntegerTable` `t`
+WHERE
+	CAST(Coalesce(CASE
+		WHEN `t`.`Id` > 1 THEN `t`.`X`
+		ELSE NULL
+	END, `t`.`X2`) AS SIGNED) DIV 2 = 3
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+SELECT
+	`t1`.`Id`,
+	`t1`.`X`,
+	`t1`.`X2`
+FROM
+	`DecimalStoredIntegerTable` `t1`
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+SELECT
 	CAST(SUM(`g_1`.`X`) AS SIGNED) DIV 2
 FROM
 	`DecimalStoredIntegerTable` `g_1`

@@ -1,6 +1,6 @@
 ﻿-- MySqlConnector.8.0 MySql.8.0.MySqlConnector MySql80
 SELECT
-	CAST((4294967295 - CAST(`p`.`ID` AS UNSIGNED)) AS UNSIGNED)
+	((~CAST(`p`.`ID` AS UNSIGNED) & CAST(4294967295 AS UNSIGNED)))
 FROM
 	`LinqDataTypes` `p`
 ORDER BY
@@ -21,7 +21,7 @@ FROM
 
 -- MySqlConnector.8.0 MySql.8.0.MySqlConnector MySql80
 SELECT
-	CAST((4294967295 - CAST(`p`.`ID` AS UNSIGNED)) AS UNSIGNED)
+	((~CAST(`p`.`ID` AS UNSIGNED) & CAST(4294967295 AS UNSIGNED)))
 FROM
 	`LinqDataTypes` `p`
 ORDER BY
