@@ -48,3 +48,31 @@ SELECT
 FROM
 	`Child` `t1`
 
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+SELECT
+	`p`.`ParentID`,
+	(
+		SELECT
+			MAX(`x`.`Value1`)
+		FROM
+			`Parent` `x`
+		WHERE
+			`x`.`ParentID` <= `p`.`ParentID` AND `x`.`ParentID` > (
+				SELECT
+					COUNT(*)
+				FROM
+					`Parent` `y`
+				WHERE
+					`y`.`ParentID` = `x`.`ParentID`
+			)
+	)
+FROM
+	`Parent` `p`
+
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+SELECT
+	`t1`.`ParentID`,
+	`t1`.`Value1`
+FROM
+	`Parent` `t1`
+

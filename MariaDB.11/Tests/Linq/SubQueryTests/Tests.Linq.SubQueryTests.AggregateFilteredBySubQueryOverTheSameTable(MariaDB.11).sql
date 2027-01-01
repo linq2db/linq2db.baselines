@@ -48,3 +48,31 @@ SELECT
 FROM
 	`Child` `t1`
 
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+SELECT
+	`p`.`ParentID`,
+	(
+		SELECT
+			MAX(`x`.`Value1`)
+		FROM
+			`Parent` `x`
+		WHERE
+			`x`.`ParentID` <= `p`.`ParentID` AND `x`.`ParentID` > (
+				SELECT
+					COUNT(*)
+				FROM
+					`Parent` `y`
+				WHERE
+					`y`.`ParentID` = `x`.`ParentID`
+			)
+	)
+FROM
+	`Parent` `p`
+
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+SELECT
+	`t1`.`ParentID`,
+	`t1`.`Value1`
+FROM
+	`Parent` `t1`
+
