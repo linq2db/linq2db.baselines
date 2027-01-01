@@ -133,6 +133,44 @@ FROM
 
 -- Oracle.21.Managed Oracle.Managed Oracle12
 SELECT
+	t."Id"
+FROM
+	"DecimalStoredIntegerTable" t
+WHERE
+	Trunc(CAST(CASE
+		WHEN t."Id" > 1 THEN t.X
+		ELSE t.X2
+	END AS Int) / 2) = 3
+
+-- Oracle.21.Managed Oracle.Managed Oracle12
+SELECT
+	t1."Id",
+	t1.X,
+	t1.X2
+FROM
+	"DecimalStoredIntegerTable" t1
+
+-- Oracle.21.Managed Oracle.Managed Oracle12
+SELECT
+	t."Id"
+FROM
+	"DecimalStoredIntegerTable" t
+WHERE
+	Trunc(CAST(Coalesce(CASE
+		WHEN t."Id" > 1 THEN t.X
+		ELSE NULL
+	END, t.X2) AS Int) / 2) = 3
+
+-- Oracle.21.Managed Oracle.Managed Oracle12
+SELECT
+	t1."Id",
+	t1.X,
+	t1.X2
+FROM
+	"DecimalStoredIntegerTable" t1
+
+-- Oracle.21.Managed Oracle.Managed Oracle12
+SELECT
 	Trunc(CAST(SUM(g_1.X) AS Int) / 2) as "c1"
 FROM
 	"DecimalStoredIntegerTable" g_1

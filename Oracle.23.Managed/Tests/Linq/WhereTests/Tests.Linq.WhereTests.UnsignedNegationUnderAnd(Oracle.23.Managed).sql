@@ -1,6 +1,6 @@
 ﻿-- Oracle.23.Managed Oracle.Managed Oracle12
 SELECT
-	BITAND(CAST(p.ID AS Number(19)), CAST((4294967295 - CAST(p.ID + 4 AS Number(19))) AS Number(19)))
+	BITAND(CAST(p.ID AS Number(19)), (BITAND(-1 - CAST(p.ID + 4 AS Number(19)), CAST(4294967295 AS Number(19)))))
 FROM
 	"LinqDataTypes" p
 ORDER BY
