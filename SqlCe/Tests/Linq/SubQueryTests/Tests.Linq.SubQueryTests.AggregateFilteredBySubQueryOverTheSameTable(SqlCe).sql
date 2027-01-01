@@ -52,3 +52,33 @@ SELECT
 FROM
 	[Child] [t1]
 
+-- SqlCe
+SELECT
+	[p].[ParentID],
+	[t2].[Max_1]
+FROM
+	[Parent] [p]
+		OUTER APPLY (
+			SELECT
+				MAX([x].[Value1]) as [Max_1]
+			FROM
+				[Parent] [x]
+					OUTER APPLY (
+						SELECT
+							COUNT(*) as [Count_1]
+						FROM
+							[Parent] [y]
+						WHERE
+							[y].[ParentID] = [x].[ParentID]
+					) [t1]
+			WHERE
+				[x].[ParentID] <= [p].[ParentID] AND [x].[ParentID] > [t1].[Count_1]
+		) [t2]
+
+-- SqlCe
+SELECT
+	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
+
