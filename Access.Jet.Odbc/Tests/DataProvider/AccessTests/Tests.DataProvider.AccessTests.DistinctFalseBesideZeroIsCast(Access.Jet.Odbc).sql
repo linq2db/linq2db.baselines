@@ -1,0 +1,33 @@
+﻿-- Access.Jet.Odbc AccessODBC
+SELECT DISTINCT
+	CBool(False),
+	0
+FROM
+	[Parent] [p]
+
+-- Access.Jet.Odbc AccessODBC
+SELECT DISTINCT
+	[t1].[B],
+	[t1].[A]
+FROM
+	(
+		SELECT TOP 2
+			CBool(False) as [B],
+			0 as [A]
+		FROM
+			[Parent] [p]
+	) [t1]
+
+-- Access.Jet.Odbc AccessODBC
+SELECT DISTINCT
+	[t1].[B],
+	[t1].[A]
+FROM
+	(
+		SELECT TOP 2
+			CBool(False) as [B],
+			0 as [A]
+		FROM
+			[Parent] [p]
+	) [t1]
+
