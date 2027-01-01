@@ -5,7 +5,8 @@ FROM
 	(
 		SELECT
 			CASE
-				WHEN t.MoneyValue - FLOOR(t.MoneyValue) = 0.5 THEN ROUND(t.MoneyValue * 0.5, 0) * 2
+				WHEN t.MoneyValue - FLOOR(t.MoneyValue) = 0.5 AND Mod(FLOOR(t.MoneyValue), 2) = 0
+					THEN FLOOR(t.MoneyValue)
 				ELSE ROUND(t.MoneyValue, 0)
 			END::Int as c1
 		FROM

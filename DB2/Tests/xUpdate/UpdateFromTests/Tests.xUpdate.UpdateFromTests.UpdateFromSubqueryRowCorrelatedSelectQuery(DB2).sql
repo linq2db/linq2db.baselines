@@ -1,16 +1,16 @@
 ﻿-- DB2 DB2.LUW DB2LUW
 UPDATE
-	"UpdateRowDiagnostic"
+	"UpdateRowDiagnostic" "d"
 SET
 	("Status", "ErrorMessage") = (
 		SELECT
 			CASE
-				WHEN "t1"."Field1" IS DISTINCT FROM "UpdateRowDiagnostic"."Field1" OR "t1"."Field2" IS DISTINCT FROM "UpdateRowDiagnostic"."Field2"
+				WHEN "t1"."Field1" IS DISTINCT FROM "d"."Field1" OR "t1"."Field2" IS DISTINCT FROM "d"."Field2"
 					THEN 5
 				ELSE 3
 			END,
 			CASE
-				WHEN "t1"."Field1" IS DISTINCT FROM "UpdateRowDiagnostic"."Field1" OR "t1"."Field2" IS DISTINCT FROM "UpdateRowDiagnostic"."Field2"
+				WHEN "t1"."Field1" IS DISTINCT FROM "d"."Field1" OR "t1"."Field2" IS DISTINCT FROM "d"."Field2"
 					THEN 'bad'
 				ELSE NULL
 			END
@@ -18,7 +18,7 @@ SET
 			"UpdateRowCheck" "t1"
 	)
 WHERE
-	"UpdateRowDiagnostic"."Status" = 0
+	"d"."Status" = 0
 
 -- DB2 DB2.LUW DB2LUW
 SELECT
