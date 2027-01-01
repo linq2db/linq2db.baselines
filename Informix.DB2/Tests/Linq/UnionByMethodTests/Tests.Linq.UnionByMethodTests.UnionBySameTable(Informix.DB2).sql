@@ -15,20 +15,20 @@ FROM
 		FROM
 			(
 				SELECT
-					e.Id,
 					e."Key" as Key_1,
+					0::Int as SourceIndex,
+					e.Id,
 					e."Value" as Value_1,
-					e.Priority,
-					0::Int as SourceIndex
+					e.Priority
 				FROM
 					UnionByTable e
 				UNION ALL
 				SELECT
-					e_1.Id,
 					e_1."Key" as Key_1,
+					1::Int as SourceIndex,
+					e_1.Id,
 					e_1."Value" as Value_1,
-					e_1.Priority,
-					1::Int as SourceIndex
+					e_1.Priority
 				FROM
 					UnionByTable e_1
 			) e_2
