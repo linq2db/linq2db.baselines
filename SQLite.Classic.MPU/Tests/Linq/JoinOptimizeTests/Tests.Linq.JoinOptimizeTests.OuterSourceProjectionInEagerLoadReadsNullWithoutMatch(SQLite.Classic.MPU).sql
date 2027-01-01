@@ -1,29 +1,19 @@
 ﻿-- SQLite.Classic.MPU SQLite.Classic SQLite
 SELECT
 	[m_1].[ChildID],
-	[m_1].[Value1],
-	CASE
-		WHEN [d_1].[not_null] IS NOT NULL THEN [m_1].[Value1]
-		ELSE NULL
-	END
+	[m_1].[Value1]
 FROM
 	(
 		SELECT DISTINCT
-			[p].[Value1],
-			[c_1].[ChildID]
+			[c_1].[ChildID],
+			[p].[Value1]
 		FROM
 			[Parent] [p],
 			[Child] [c_1]
 		WHERE
 			[c_1].[ParentID] = [p].[ParentID]
 	) [m_1]
-		LEFT JOIN (
-			SELECT
-				1 as [not_null],
-				[d].[ChildID]
-			FROM
-				[GrandChild] [d]
-		) [d_1] ON [d_1].[ChildID] = [m_1].[ChildID]
+		INNER JOIN [GrandChild] [d] ON [d].[ChildID] = [m_1].[ChildID]
 
 -- SQLite.Classic.MPU SQLite.Classic SQLite
 SELECT
