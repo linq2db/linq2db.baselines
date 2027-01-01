@@ -13,3 +13,10 @@ FROM
 WHERE
 	"x"."abcdefghijabcdefghijabcdefg" > 0 AND "x"."abcdefghijabcdefghijabcdefg_1" > 0
 
+-- Firebird.2.5 Firebird
+SELECT
+	"t1"."ParentID",
+	"t1"."Value1"
+FROM
+	"Parent" "t1"
+
