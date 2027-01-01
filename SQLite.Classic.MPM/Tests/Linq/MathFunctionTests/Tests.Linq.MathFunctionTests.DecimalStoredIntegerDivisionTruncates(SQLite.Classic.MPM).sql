@@ -133,6 +133,44 @@ FROM
 
 -- SQLite.Classic.MPM SQLite.Classic SQLite
 SELECT
+	[t].[Id]
+FROM
+	[DecimalStoredIntegerTable] [t]
+WHERE
+	CAST(CASE
+		WHEN [t].[Id] > 1 THEN [t].[X]
+		ELSE [t].[X2]
+	END AS INTEGER) / 2 = 3
+
+-- SQLite.Classic.MPM SQLite.Classic SQLite
+SELECT
+	[t1].[Id],
+	[t1].[X],
+	[t1].[X2]
+FROM
+	[DecimalStoredIntegerTable] [t1]
+
+-- SQLite.Classic.MPM SQLite.Classic SQLite
+SELECT
+	[t].[Id]
+FROM
+	[DecimalStoredIntegerTable] [t]
+WHERE
+	CAST(Coalesce(CASE
+		WHEN [t].[Id] > 1 THEN [t].[X]
+		ELSE NULL
+	END, [t].[X2]) AS INTEGER) / 2 = 3
+
+-- SQLite.Classic.MPM SQLite.Classic SQLite
+SELECT
+	[t1].[Id],
+	[t1].[X],
+	[t1].[X2]
+FROM
+	[DecimalStoredIntegerTable] [t1]
+
+-- SQLite.Classic.MPM SQLite.Classic SQLite
+SELECT
 	CAST(SUM([g_1].[X]) AS INTEGER) / 2
 FROM
 	[DecimalStoredIntegerTable] [g_1]
