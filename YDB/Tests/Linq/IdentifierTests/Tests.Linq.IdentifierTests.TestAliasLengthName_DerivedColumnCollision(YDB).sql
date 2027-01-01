@@ -14,3 +14,10 @@ WHERE
 	x.abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcd > 0 AND
 	x.abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcd_1 > 0
 
+-- YDB Ydb
+SELECT
+	t1.ParentID as ParentID,
+	t1.Value1 as Value1
+FROM
+	Parent t1
+
