@@ -1,63 +1,48 @@
 ﻿-- SqlServer.2022
 SELECT
-	CAST(Floor([p].[MoneyValue]) AS Int) / 2
+	CAST([t].[X] AS BigInt) / 2
 FROM
-	[LinqDataTypes] [p]
+	[DecimalStoredIntegerTable] [t]
 ORDER BY
-	[p].[ID]
+	[t].[Id]
 
 -- SqlServer.2022
 SELECT
-	[t1].[ID],
-	[t1].[MoneyValue],
-	[t1].[DateTimeValue],
-	[t1].[BoolValue],
-	[t1].[GuidValue],
-	[t1].[BinaryValue],
-	[t1].[SmallIntValue],
-	[t1].[StringValue]
+	[t1].[Id],
+	[t1].[X],
+	[t1].[X2]
 FROM
-	[LinqDataTypes] [t1]
+	[DecimalStoredIntegerTable] [t1]
 
 -- SqlServer.2022
 SELECT
-	IIF([p].[MoneyValue] > 5, 1, 2) / 2
+	IIF([t].[X] > 5, 1, 2) / 2
 FROM
-	[LinqDataTypes] [p]
+	[DecimalStoredIntegerTable] [t]
 ORDER BY
-	[p].[ID]
+	[t].[Id]
 
 -- SqlServer.2022
 SELECT
-	[t1].[ID],
-	[t1].[MoneyValue],
-	[t1].[DateTimeValue],
-	[t1].[BoolValue],
-	[t1].[GuidValue],
-	[t1].[BinaryValue],
-	[t1].[SmallIntValue],
-	[t1].[StringValue]
+	[t1].[Id],
+	[t1].[X],
+	[t1].[X2]
 FROM
-	[LinqDataTypes] [t1]
+	[DecimalStoredIntegerTable] [t1]
 
 -- SqlServer.2022
 SELECT
-	COUNT(IIF([g_1].[MoneyValue] > 0, 1, NULL)) / 2
+	COUNT(IIF([g_1].[X] > 0, 1, NULL)) / 2
 FROM
-	[LinqDataTypes] [g_1]
+	[DecimalStoredIntegerTable] [g_1]
 GROUP BY
-	[g_1].[BoolValue]
+	[g_1].[X2]
 
 -- SqlServer.2022
 SELECT
-	[t1].[ID],
-	[t1].[MoneyValue],
-	[t1].[DateTimeValue],
-	[t1].[BoolValue],
-	[t1].[GuidValue],
-	[t1].[BinaryValue],
-	[t1].[SmallIntValue],
-	[t1].[StringValue]
+	[t1].[Id],
+	[t1].[X],
+	[t1].[X2]
 FROM
-	[LinqDataTypes] [t1]
+	[DecimalStoredIntegerTable] [t1]
 
