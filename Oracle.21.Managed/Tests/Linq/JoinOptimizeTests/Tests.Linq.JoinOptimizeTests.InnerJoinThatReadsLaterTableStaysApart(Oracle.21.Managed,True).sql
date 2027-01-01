@@ -1,0 +1,36 @@
+﻿-- Oracle.21.Managed Oracle.Managed Oracle12
+SELECT
+	p."ParentID",
+	a."FirstName",
+	b."LastName",
+	c_1."ChildID"
+FROM
+	"Parent" p
+		INNER JOIN "Person" a ON a."PersonID" = p."Value1"
+		INNER JOIN "Child" c_1 ON c_1."ParentID" = p."ParentID"
+		INNER JOIN "Person" b ON b."PersonID" = p."Value1" AND b."PersonID" * 10 + 1 <> c_1."ChildID"
+
+-- Oracle.21.Managed Oracle.Managed Oracle12
+SELECT
+	t1."ParentID",
+	t1."Value1"
+FROM
+	"Parent" t1
+
+-- Oracle.21.Managed Oracle.Managed Oracle12
+SELECT
+	t1."FirstName",
+	t1."PersonID",
+	t1."LastName",
+	t1."MiddleName",
+	t1."Gender"
+FROM
+	"Person" t1
+
+-- Oracle.21.Managed Oracle.Managed Oracle12
+SELECT
+	t1."ParentID",
+	t1."ChildID"
+FROM
+	"Child" t1
+
