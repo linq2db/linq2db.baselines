@@ -48,6 +48,70 @@ SELECT
 	END
 FROM
 	"Parent" p
+		LEFT JOIN "Child" c_1 ON c_1."ParentID" = p."ParentID" AND c_1."ChildID" - ((
+			SELECT
+				MIN(x."ChildID") as "Min_1"
+			FROM
+				"Child" x
+			WHERE
+				x."ParentID" = p."ParentID"
+		) + 1) = 0
+
+-- Oracle.21.Managed Oracle.Managed Oracle12
+SELECT
+	t1."ParentID",
+	t1."Value1"
+FROM
+	"Parent" t1
+
+-- Oracle.21.Managed Oracle.Managed Oracle12
+SELECT
+	t1."ParentID",
+	t1."ChildID"
+FROM
+	"Child" t1
+
+-- Oracle.21.Managed Oracle.Managed Oracle12
+SELECT
+	p."ParentID",
+	CASE
+		WHEN c_1."ParentID" IS NULL THEN NULL
+		ELSE c_1."ChildID"
+	END
+FROM
+	"Parent" p
+		LEFT JOIN "Child" c_1 ON c_1."ParentID" = p."ParentID" AND c_1."ChildID" - (c_1."ChildID" - (
+			SELECT
+				MAX(x."ChildID") as "Max_1"
+			FROM
+				"Child" x
+			WHERE
+				x."ParentID" = p."ParentID"
+		)) > 100
+
+-- Oracle.21.Managed Oracle.Managed Oracle12
+SELECT
+	t1."ParentID",
+	t1."Value1"
+FROM
+	"Parent" t1
+
+-- Oracle.21.Managed Oracle.Managed Oracle12
+SELECT
+	t1."ParentID",
+	t1."ChildID"
+FROM
+	"Child" t1
+
+-- Oracle.21.Managed Oracle.Managed Oracle12
+SELECT
+	p."ParentID",
+	CASE
+		WHEN c_1."ParentID" IS NULL THEN NULL
+		ELSE c_1."ChildID"
+	END
+FROM
+	"Parent" p
 		LEFT JOIN "Child" c_1 ON c_1."ParentID" = p."ParentID" AND c_1."ChildID" - (
 			SELECT
 				MAX(x."ChildID") as "Max_1"
