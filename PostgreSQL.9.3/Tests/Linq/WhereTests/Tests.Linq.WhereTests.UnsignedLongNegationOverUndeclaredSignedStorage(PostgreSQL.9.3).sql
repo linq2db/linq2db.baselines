@@ -1,0 +1,16 @@
+﻿-- PostgreSQL.9.3 PostgreSQL
+SELECT
+	t."A" & ~t."B"
+FROM
+	"SignedStoredUnsignedTable" t
+ORDER BY
+	t."Id"
+
+-- PostgreSQL.9.3 PostgreSQL
+SELECT
+	t1."Id",
+	t1."A",
+	t1."B"
+FROM
+	"SignedStoredUnsignedTable" t1
+

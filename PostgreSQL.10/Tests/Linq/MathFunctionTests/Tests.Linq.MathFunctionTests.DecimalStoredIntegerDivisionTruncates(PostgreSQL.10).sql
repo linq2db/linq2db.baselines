@@ -133,6 +133,44 @@ FROM
 
 -- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
 SELECT
+	t."Id"
+FROM
+	"DecimalStoredIntegerTable" t
+WHERE
+	CASE
+		WHEN t."Id" > 1 THEN t."X"
+		ELSE t."X2"
+	END::Int / 2 = 3
+
+-- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
+SELECT
+	t1."Id",
+	t1."X",
+	t1."X2"
+FROM
+	"DecimalStoredIntegerTable" t1
+
+-- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
+SELECT
+	t."Id"
+FROM
+	"DecimalStoredIntegerTable" t
+WHERE
+	Coalesce(CASE
+		WHEN t."Id" > 1 THEN t."X"
+		ELSE NULL
+	END, t."X2")::Int / 2 = 3
+
+-- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
+SELECT
+	t1."Id",
+	t1."X",
+	t1."X2"
+FROM
+	"DecimalStoredIntegerTable" t1
+
+-- PostgreSQL.10 PostgreSQL.9.5 PostgreSQL
+SELECT
 	SUM(g_1."X")::Int / 2
 FROM
 	"DecimalStoredIntegerTable" g_1

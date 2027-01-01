@@ -105,7 +105,7 @@ FROM
 
 -- PostgreSQL.12 PostgreSQL12
 SELECT
-	Floor((p."ID"::decimal(20) * 9 + 2) / 4)
+	DIV(p."ID"::decimal(20) * 9 + 2, 4)
 FROM
 	"LinqDataTypes" p
 ORDER BY
@@ -130,7 +130,30 @@ SELECT
 FROM
 	"LinqDataTypes" p
 WHERE
-	Floor((p."ID"::decimal(20) * 9 + 2) / 4) * 4 = p."ID"::decimal(20) * 9 + 2
+	DIV(p."ID"::decimal(20) * 9 + 2, 4) * 4 = p."ID"::decimal(20) * 9 + 2
+ORDER BY
+	p."ID"
+
+-- PostgreSQL.12 PostgreSQL12
+SELECT
+	t1."ID",
+	t1."MoneyValue",
+	t1."DateTimeValue",
+	t1."BoolValue",
+	t1."GuidValue",
+	t1."BinaryValue",
+	t1."SmallIntValue",
+	t1."StringValue"
+FROM
+	"LinqDataTypes" t1
+
+-- PostgreSQL.12 PostgreSQL12
+SELECT
+	p."ID"
+FROM
+	"LinqDataTypes" p
+WHERE
+	DIV(p."ID"::decimal(20), 4) * 4 = p."ID"::decimal(20)
 ORDER BY
 	p."ID"
 

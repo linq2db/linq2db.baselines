@@ -1,6 +1,6 @@
 ﻿-- PostgreSQL.11 PostgreSQL
 SELECT
-	(4294967295 - p."ID"::BigInt)::BigInt
+	((~p."ID"::BigInt & 4294967295::BigInt))
 FROM
 	"LinqDataTypes" p
 ORDER BY
@@ -21,7 +21,7 @@ FROM
 
 -- PostgreSQL.11 PostgreSQL
 SELECT
-	(4294967295 - p."ID"::BigInt)::BigInt
+	((~p."ID"::BigInt & 4294967295::BigInt))
 FROM
 	"LinqDataTypes" p
 ORDER BY
