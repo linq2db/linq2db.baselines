@@ -1,0 +1,51 @@
+﻿-- Firebird.5 Firebird4
+SELECT
+	"p"."PersonID"
+FROM
+	"Person" "p"
+WHERE
+	"p"."PersonID" = 2
+
+-- Firebird.5 Firebird4
+SELECT
+	"p"."PersonID"
+FROM
+	"Person" "p"
+WHERE
+	"p"."PersonID" = 3
+FETCH NEXT 2 ROWS ONLY
+
+-- Firebird.5 Firebird4
+SELECT
+	"p"."PersonID"
+FROM
+	"Person" "p"
+WHERE
+	"p"."PersonID" = 1
+
+-- Firebird.5 Firebird4
+SELECT
+	"p"."PersonID"
+FROM
+	"Person" "p"
+WHERE
+	"p"."PersonID" = 3
+FETCH NEXT 2 ROWS ONLY
+
+-- Firebird.5 Firebird4
+SELECT
+	"p"."PersonID"
+FROM
+	"Person" "p"
+WHERE
+	"p"."PersonID" = 2
+
+-- Firebird.5 Firebird4
+SELECT
+	"p"."PersonID"
+FROM
+	"Person" "p"
+WHERE
+	"p"."PersonID" = 3
+FETCH NEXT 2 ROWS ONLY
+

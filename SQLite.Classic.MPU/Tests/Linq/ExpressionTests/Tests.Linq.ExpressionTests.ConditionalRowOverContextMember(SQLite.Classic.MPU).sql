@@ -1,0 +1,96 @@
+﻿-- SQLite.Classic.MPU SQLite.Classic SQLite
+SELECT
+	[p].[PersonID]
+FROM
+	[Person] [p]
+WHERE
+	[p].[PersonID] = (
+		SELECT
+			[p_1].[PersonID]
+		FROM
+			[Person] [p_1]
+		WHERE
+			[p_1].[PersonID] = 1
+		LIMIT 1
+	)
+
+-- SQLite.Classic.MPU SQLite.Classic SQLite
+SELECT
+	[p].[PersonID]
+FROM
+	[Person] [p]
+WHERE
+	[p].[PersonID] = (
+		SELECT
+			[p_1].[PersonID]
+		FROM
+			[Person] [p_1]
+		WHERE
+			[p_1].[PersonID] = 1
+		LIMIT 1
+	)
+
+-- SQLite.Classic.MPU SQLite.Classic SQLite
+SELECT
+	[p].[PersonID]
+FROM
+	[Person] [p]
+WHERE
+	[p].[PersonID] = (
+		SELECT
+			[p_1].[PersonID]
+		FROM
+			[Person] [p_1]
+		WHERE
+			[p_1].[PersonID] = 2
+		LIMIT 1
+	)
+
+-- SQLite.Classic.MPU SQLite.Classic SQLite
+SELECT
+	[p].[PersonID]
+FROM
+	[Person] [p]
+WHERE
+	[p].[PersonID] = (
+		SELECT
+			[p_1].[PersonID]
+		FROM
+			[Person] [p_1]
+		WHERE
+			[p_1].[PersonID] = 2
+		LIMIT 1
+	)
+
+-- SQLite.Classic.MPU SQLite.Classic SQLite
+SELECT
+	[p].[PersonID]
+FROM
+	[Person] [p]
+WHERE
+	[p].[PersonID] = (
+		SELECT
+			[p_1].[PersonID]
+		FROM
+			[Person] [p_1]
+		WHERE
+			[p_1].[PersonID] = 1
+		LIMIT 1
+	)
+
+-- SQLite.Classic.MPU SQLite.Classic SQLite
+SELECT
+	[p].[PersonID]
+FROM
+	[Person] [p]
+WHERE
+	[p].[PersonID] = (
+		SELECT
+			[p_1].[PersonID]
+		FROM
+			[Person] [p_1]
+		WHERE
+			[p_1].[PersonID] = 1
+		LIMIT 1
+	)
+
