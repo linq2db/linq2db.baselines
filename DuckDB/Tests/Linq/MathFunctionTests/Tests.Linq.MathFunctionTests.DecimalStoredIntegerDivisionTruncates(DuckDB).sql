@@ -37,7 +37,7 @@ DECLARE $two Decimal
 SET     $two = 2
 
 SELECT
-	CAST(t.X AS INTEGER) // CAST($two AS DECIMAL(10))
+	CAST(t.X AS INTEGER) // CAST($two AS INTEGER)
 FROM
 	DecimalStoredIntegerTable t
 ORDER BY
@@ -122,6 +122,44 @@ FROM
 	DecimalStoredIntegerTable t
 ORDER BY
 	t.Id
+
+-- DuckDB
+SELECT
+	t1.Id,
+	t1.X,
+	t1.X2
+FROM
+	DecimalStoredIntegerTable t1
+
+-- DuckDB
+SELECT
+	t.Id
+FROM
+	DecimalStoredIntegerTable t
+WHERE
+	CAST(CASE
+		WHEN t.Id > 1 THEN t.X
+		ELSE t.X2
+	END AS INTEGER) // 2 = 3
+
+-- DuckDB
+SELECT
+	t1.Id,
+	t1.X,
+	t1.X2
+FROM
+	DecimalStoredIntegerTable t1
+
+-- DuckDB
+SELECT
+	t.Id
+FROM
+	DecimalStoredIntegerTable t
+WHERE
+	CAST(Coalesce(CASE
+		WHEN t.Id > 1 THEN t.X
+		ELSE NULL
+	END, t.X2) AS INTEGER) // 2 = 3
 
 -- DuckDB
 SELECT

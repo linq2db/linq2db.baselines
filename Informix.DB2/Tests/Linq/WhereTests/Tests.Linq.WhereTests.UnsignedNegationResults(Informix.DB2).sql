@@ -1,6 +1,6 @@
 ﻿-- Informix.DB2 Informix
 SELECT
-	(4294967295 - p.ID::BigInt)::BigInt
+	(BitAnd(BITNOT(p.ID::BigInt), 4294967295::BigInt))
 FROM
 	LinqDataTypes p
 ORDER BY
@@ -21,7 +21,7 @@ FROM
 
 -- Informix.DB2 Informix
 SELECT
-	(4294967295 - p.ID::BigInt)::BigInt
+	(BitAnd(BITNOT(p.ID::BigInt), 4294967295::BigInt))
 FROM
 	LinqDataTypes p
 ORDER BY

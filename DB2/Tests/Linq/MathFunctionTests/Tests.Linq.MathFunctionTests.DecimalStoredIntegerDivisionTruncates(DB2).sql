@@ -133,6 +133,44 @@ FROM
 
 -- DB2 DB2.LUW DB2LUW
 SELECT
+	"t"."Id"
+FROM
+	"DecimalStoredIntegerTable" "t"
+WHERE
+	CAST(CASE
+		WHEN "t"."Id" > 1 THEN "t".X
+		ELSE "t".X2
+	END AS Int) / 2 = 3
+
+-- DB2 DB2.LUW DB2LUW
+SELECT
+	"t1"."Id",
+	"t1".X,
+	"t1".X2
+FROM
+	"DecimalStoredIntegerTable" "t1"
+
+-- DB2 DB2.LUW DB2LUW
+SELECT
+	"t"."Id"
+FROM
+	"DecimalStoredIntegerTable" "t"
+WHERE
+	CAST(Coalesce(CASE
+		WHEN "t"."Id" > 1 THEN "t".X
+		ELSE NULL
+	END, "t".X2) AS Int) / 2 = 3
+
+-- DB2 DB2.LUW DB2LUW
+SELECT
+	"t1"."Id",
+	"t1".X,
+	"t1".X2
+FROM
+	"DecimalStoredIntegerTable" "t1"
+
+-- DB2 DB2.LUW DB2LUW
+SELECT
 	CAST(SUM("g_1".X) AS Int) / 2
 FROM
 	"DecimalStoredIntegerTable" "g_1"

@@ -1,6 +1,6 @@
 ﻿-- DB2 DB2.LUW DB2LUW
 SELECT
-	BitAnd(CAST("p".ID AS BigInt), CAST((4294967295 - CAST("p".ID + 4 AS BigInt)) AS BigInt))
+	BitAnd(CAST("p".ID AS BigInt), (BitAnd(BITNOT(CAST("p".ID + 4 AS BigInt)), CAST(4294967295 AS BigInt))))
 FROM
 	"LinqDataTypes" "p"
 ORDER BY
