@@ -4,7 +4,10 @@ SELECT
 FROM
 	(
 		SELECT
-			Sgn([p].[MoneyValue]) * ((Int(Abs([p].[MoneyValue]) * CDec(10 ^ 1)) + Int((Abs([p].[MoneyValue]) * CDec(10 ^ 1) - Int(Abs([p].[MoneyValue]) * CDec(10 ^ 1))) * 2)) / CDec(10 ^ 1)) as [c1]
+			Int([p].[MoneyValue] * 10 ^ 1 + CASE
+				WHEN [p].[MoneyValue] >= 0 THEN 0.5
+				ELSE -0.5
+			END) / 10 ^ 1 as [c1]
 		FROM
 			[LinqDataTypes] [p]
 	) [t]
