@@ -48,3 +48,31 @@ SELECT
 FROM
 	Child t1
 
+-- Informix.DB2 Informix
+SELECT
+	p.ParentID,
+	(
+		SELECT
+			MAX(x.Value1)
+		FROM
+			Parent x
+		WHERE
+			x.ParentID <= p.ParentID AND x.ParentID > (
+				SELECT
+					COUNT(*)
+				FROM
+					Parent y
+				WHERE
+					y.ParentID = x.ParentID
+			)
+	)
+FROM
+	Parent p
+
+-- Informix.DB2 Informix
+SELECT
+	t1.ParentID,
+	t1.Value1
+FROM
+	Parent t1
+
