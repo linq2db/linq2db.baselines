@@ -77,10 +77,10 @@ FROM
 		) c_1(ParentID, ChildID) ON c_1.ParentID = $ParentID
 		LEFT JOIN (
 			SELECT
-				1 as not_null,
-				g_1.GrandChildID,
+				g_1.ParentID,
 				g_1.ChildID,
-				g_1.ParentID
+				g_1.GrandChildID,
+				1 as not_null
 			FROM
 				(VALUES
 					(11,1,111), (21,2,211), (21,2,212), (22,2,221), (22,2,222),
@@ -112,10 +112,10 @@ FROM
 		) c_1(ParentID, ChildID) ON c_1.ParentID = $ParentID
 		LEFT JOIN (
 			SELECT
-				1 as not_null,
-				g_1.GrandChildID,
+				g_1.ParentID,
 				g_1.ChildID,
-				g_1.ParentID
+				g_1.GrandChildID,
+				1 as not_null
 			FROM
 				(VALUES
 					(11,1,111), (21,2,211), (21,2,212), (22,2,221), (22,2,222),
@@ -149,10 +149,10 @@ FROM
 		) c_1(ParentID, ChildID) ON c_1.ParentID = $ParentID
 		LEFT JOIN (
 			SELECT
-				1 as not_null,
-				g_1.GrandChildID,
+				g_1.ParentID,
 				g_1.ChildID,
-				g_1.ParentID
+				g_1.GrandChildID,
+				1 as not_null
 			FROM
 				(VALUES
 					(11,1,111), (21,2,211), (21,2,212), (22,2,221), (22,2,222),
@@ -184,10 +184,10 @@ FROM
 		) c_1(ParentID, ChildID) ON c_1.ParentID = $ParentID
 		LEFT JOIN (
 			SELECT
-				1 as not_null,
-				g_1.GrandChildID,
+				g_1.ParentID,
 				g_1.ChildID,
-				g_1.ParentID
+				g_1.GrandChildID,
+				1 as not_null
 			FROM
 				(VALUES
 					(11,1,111), (21,2,211), (21,2,212), (22,2,221), (22,2,222),
@@ -221,10 +221,10 @@ FROM
 		) c_1(ParentID, ChildID) ON c_1.ParentID = $ParentID
 		LEFT JOIN (
 			SELECT
-				1 as not_null,
-				g_1.GrandChildID,
+				g_1.ParentID,
 				g_1.ChildID,
-				g_1.ParentID
+				g_1.GrandChildID,
+				1 as not_null
 			FROM
 				(VALUES
 					(11,1,111), (21,2,211), (21,2,212), (22,2,221), (22,2,222),
@@ -258,10 +258,10 @@ FROM
 		) c_1(ParentID, ChildID) ON c_1.ParentID = $ParentID
 		LEFT JOIN (
 			SELECT
-				1 as not_null,
-				g_1.GrandChildID,
+				g_1.ParentID,
 				g_1.ChildID,
-				g_1.ParentID
+				g_1.GrandChildID,
+				1 as not_null
 			FROM
 				(VALUES
 					(11,1,111), (21,2,211), (21,2,212), (22,2,221), (22,2,222),
@@ -295,10 +295,10 @@ FROM
 		) c_1(ParentID, ChildID) ON c_1.ParentID = $ParentID
 		LEFT JOIN (
 			SELECT
-				1 as not_null,
-				g_1.GrandChildID,
+				g_1.ParentID,
 				g_1.ChildID,
-				g_1.ParentID
+				g_1.GrandChildID,
+				1 as not_null
 			FROM
 				(VALUES
 					(11,1,111), (21,2,211), (21,2,212), (22,2,221), (22,2,222),

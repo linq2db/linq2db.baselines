@@ -14,9 +14,9 @@ SET
 			) t1
 				OUTER APPLY (
 					SELECT
-						n2."Value2",
 						n2."id",
-						n2."Value3"
+						n2."Value3",
+						n2."Value2"
 					FROM
 						"UpdatedEntities" n2
 					WHERE
