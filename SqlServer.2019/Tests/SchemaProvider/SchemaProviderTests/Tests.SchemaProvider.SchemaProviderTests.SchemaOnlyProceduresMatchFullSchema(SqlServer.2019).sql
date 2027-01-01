@@ -485,15 +485,9 @@ sp_describe_first_result_set
 DECLARE @tsql NVarChar(4000) -- String
 SET     @tsql = N'exec [TestData].[dbo].[TableTypeTestProc] @table'
 DECLARE @params NVarChar(4000) -- String
-SET     @params = N'@table [dbo].[TestTableType]'
+SET     @params = N'@table [dbo].[TestTableType] READONLY'
 
 sp_describe_first_result_set
-
--- SqlServer.2019
-DECLARE @table [dbo].[TestTableType] -- Structured -- Object
-SET     @table = NULL
-
-[TestData].[dbo].[TableTypeTestProc]
 
 -- SqlServer.2019
 DECLARE @tsql NVarChar(4000) -- String
