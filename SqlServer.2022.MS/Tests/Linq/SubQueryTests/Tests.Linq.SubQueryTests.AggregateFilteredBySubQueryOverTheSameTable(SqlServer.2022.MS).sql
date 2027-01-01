@@ -48,3 +48,31 @@ SELECT
 FROM
 	[Child] [t1]
 
+-- SqlServer.2022.MS SqlServer.2022
+SELECT
+	[p].[ParentID],
+	(
+		SELECT
+			MAX([x].[Value1])
+		FROM
+			[Parent] [x]
+		WHERE
+			[x].[ParentID] <= [p].[ParentID] AND [x].[ParentID] > (
+				SELECT
+					COUNT(*)
+				FROM
+					[Parent] [y]
+				WHERE
+					[y].[ParentID] = [x].[ParentID]
+			)
+	)
+FROM
+	[Parent] [p]
+
+-- SqlServer.2022.MS SqlServer.2022
+SELECT
+	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
+
