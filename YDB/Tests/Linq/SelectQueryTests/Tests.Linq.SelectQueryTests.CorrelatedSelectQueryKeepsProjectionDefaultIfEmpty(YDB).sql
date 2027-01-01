@@ -252,8 +252,8 @@ SELECT
 -- YDB Ydb
 SELECT
 	c_1.ChildID as ChildID,
-	c_1.ChildID + p.ParentID * 10 + 1 as Twice,
-	(c_1.ChildID + p.ParentID * 10 + 1) * 2 as Twice_1
+	c_1.ChildID + p.ParentID * 10 + 1 as E,
+	(c_1.ChildID + p.ParentID * 10 + 1) * 2 as Twice
 FROM
 	Parent p
 		CROSS JOIN Child c_1
