@@ -1,6 +1,6 @@
 ﻿-- SqlCe
 SELECT
-	CAST((4294967295 - CAST([p].[ID] AS BigInt)) AS BigInt)
+	((~CAST([p].[ID] AS BigInt) & CAST(4294967295 AS BigInt)))
 FROM
 	[LinqDataTypes] [p]
 ORDER BY
@@ -21,7 +21,7 @@ FROM
 
 -- SqlCe
 SELECT
-	CAST((4294967295 - CAST([p].[ID] AS BigInt)) AS BigInt)
+	((~CAST([p].[ID] AS BigInt) & CAST(4294967295 AS BigInt)))
 FROM
 	[LinqDataTypes] [p]
 ORDER BY
