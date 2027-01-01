@@ -84,7 +84,7 @@ FROM
 
 -- ClickHouse.Octonica ClickHouse
 SELECT
-	bitXor(toInt64(p.ID), -6)
+	bitXor(toInt64(p.ID), toInt64(-6))
 FROM
 	LinqDataTypes p
 ORDER BY
@@ -189,7 +189,7 @@ FROM
 
 -- ClickHouse.Octonica ClickHouse
 SELECT
-	bitNot(toInt64(p.ID) - 10)
+	bitNot(toInt64(p.ID) - toInt64(10))
 FROM
 	LinqDataTypes p
 ORDER BY
