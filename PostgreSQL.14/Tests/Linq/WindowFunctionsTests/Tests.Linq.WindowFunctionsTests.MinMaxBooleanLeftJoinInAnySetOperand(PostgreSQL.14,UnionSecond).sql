@@ -1,0 +1,107 @@
+﻿-- PostgreSQL.14 PostgreSQL.13 PostgreSQL12
+DECLARE @YesNoMin Text(1) -- String
+SET     @YesNoMin = 'Y'
+
+WITH "CTE_1"
+(
+	"Id",
+	"CategoryId",
+	"Flag",
+	"YesNo"
+)
+AS
+(
+	SELECT
+		t."Id",
+		t."CategoryId",
+		d."Flag",
+		d."YesNo"
+	FROM
+		"MinMaxBoolEntity" t
+			LEFT JOIN "MinMaxBoolJoinEntity" d ON d."Id" = t."Id"
+)
+SELECT
+	r_1."CategoryId",
+	CASE
+		WHEN MIN(CASE
+			WHEN r_1."Flag" IS NULL THEN NULL
+			WHEN r_1."Flag" THEN 1
+			ELSE 0
+		END) OVER (PARTITION BY r_1."CategoryId") = 1
+			THEN True
+		ELSE False
+	END,
+	CASE
+		WHEN MIN(CASE
+			WHEN r_1."YesNo" IS NULL THEN NULL
+			WHEN r_1."YesNo" = :YesNoMin THEN 1
+			ELSE 0
+		END) OVER (PARTITION BY r_1."CategoryId") = 1
+			THEN True
+		ELSE False
+	END,
+	CASE
+		WHEN MIN(CASE
+			WHEN r_1."Flag" IS NULL THEN NULL
+			WHEN r_1."Flag" THEN 1
+			ELSE 0
+		END) OVER (PARTITION BY r_1."CategoryId") = 1
+			THEN True
+		WHEN MIN(CASE
+			WHEN r_1."Flag" IS NULL THEN NULL
+			WHEN r_1."Flag" THEN 1
+			ELSE 0
+		END) OVER (PARTITION BY r_1."CategoryId") = 0
+			THEN False
+		ELSE NULL
+	END,
+	CASE
+		WHEN MAX(CASE
+			WHEN r_1."Flag" IS NULL THEN NULL
+			WHEN r_1."Flag" THEN 1
+			ELSE 0
+		END) OVER (PARTITION BY r_1."CategoryId") = 1
+			THEN True
+		WHEN MAX(CASE
+			WHEN r_1."Flag" IS NULL THEN NULL
+			WHEN r_1."Flag" THEN 1
+			ELSE 0
+		END) OVER (PARTITION BY r_1."CategoryId") = 0
+			THEN False
+		ELSE NULL
+	END,
+	CASE
+		WHEN MIN(CASE
+			WHEN r_1."YesNo" IS NULL THEN NULL
+			WHEN r_1."YesNo" = :YesNoMin THEN 1
+			ELSE 0
+		END) OVER (PARTITION BY r_1."CategoryId") = 1
+			THEN True
+		WHEN MIN(CASE
+			WHEN r_1."YesNo" IS NULL THEN NULL
+			WHEN r_1."YesNo" = :YesNoMin THEN 1
+			ELSE 0
+		END) OVER (PARTITION BY r_1."CategoryId") = 0
+			THEN False
+		ELSE NULL
+	END
+FROM
+	(
+		SELECT
+			r."Id",
+			r."CategoryId",
+			d_1."Flag",
+			d_1."YesNo"
+		FROM
+			"MinMaxBoolEntity" r
+				INNER JOIN "MinMaxBoolJoinEntity" d_1 ON r."Id" = d_1."Id"
+		UNION
+		SELECT
+			t1."Id",
+			t1."CategoryId",
+			t1."Flag",
+			t1."YesNo"
+		FROM
+			"CTE_1" t1
+	) r_1
+
