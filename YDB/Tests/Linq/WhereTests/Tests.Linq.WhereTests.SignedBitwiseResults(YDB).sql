@@ -84,7 +84,7 @@ FROM
 
 -- YDB Ydb
 SELECT
-	BitCast((BitCast(Unwrap(CAST(p.ID AS Int64)) AS Uint64) ^ BitCast(-6 AS Uint64)) AS Int64) as c1
+	BitCast((BitCast(Unwrap(CAST(p.ID AS Int64)) AS Uint64) ^ BitCast(-6l AS Uint64)) AS Int64) as c1
 FROM
 	LinqDataTypes p
 ORDER BY
@@ -189,7 +189,7 @@ FROM
 
 -- YDB Ydb
 SELECT
-	BitCast((~BitCast((Unwrap(CAST(p.ID AS Int64)) - 10) AS Uint64)) AS Int64) as c1
+	BitCast((~BitCast((Unwrap(CAST(p.ID AS Int64)) - 10l) AS Uint64)) AS Int64) as c1
 FROM
 	LinqDataTypes p
 ORDER BY

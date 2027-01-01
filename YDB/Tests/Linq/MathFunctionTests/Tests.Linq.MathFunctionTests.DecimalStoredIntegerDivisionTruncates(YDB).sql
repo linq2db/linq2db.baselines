@@ -133,6 +133,44 @@ FROM
 
 -- YDB Ydb
 SELECT
+	t.Id as Id
+FROM
+	DecimalStoredIntegerTable t
+WHERE
+	Unwrap(CAST(CASE
+		WHEN t.Id > 1 THEN t.X
+		ELSE t.X2
+	END AS Int32)) / 2 = 3
+
+-- YDB Ydb
+SELECT
+	t1.Id as Id,
+	t1.X as X,
+	t1.X2 as X2
+FROM
+	DecimalStoredIntegerTable t1
+
+-- YDB Ydb
+SELECT
+	t.Id as Id
+FROM
+	DecimalStoredIntegerTable t
+WHERE
+	Unwrap(CAST(Coalesce(CASE
+		WHEN t.Id > 1 THEN t.X
+		ELSE NULL
+	END, t.X2) AS Int32)) / 2 = 3
+
+-- YDB Ydb
+SELECT
+	t1.Id as Id,
+	t1.X as X,
+	t1.X2 as X2
+FROM
+	DecimalStoredIntegerTable t1
+
+-- YDB Ydb
+SELECT
 	CAST(SUM(g_1.X) AS Int32) / 2 as c1
 FROM
 	DecimalStoredIntegerTable g_1

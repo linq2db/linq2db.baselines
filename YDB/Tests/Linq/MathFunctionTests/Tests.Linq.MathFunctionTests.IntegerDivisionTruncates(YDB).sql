@@ -63,7 +63,7 @@ FROM
 
 -- YDB Ydb
 SELECT
-	(Unwrap(CAST(p.ID AS Int64)) * 9 + 2l) / 4l as c1
+	(Unwrap(CAST(p.ID AS Int64)) * 9l + 2l) / 4l as c1
 FROM
 	LinqDataTypes p
 ORDER BY
@@ -84,7 +84,7 @@ FROM
 
 -- YDB Ydb
 SELECT
-	(Unwrap(CAST(p.ID AS Uint32)) * 7 + 1u) / 2u as c1
+	(Unwrap(CAST(p.ID AS Uint32)) * 7u + 1u) / 2u as c1
 FROM
 	LinqDataTypes p
 ORDER BY
@@ -105,7 +105,7 @@ FROM
 
 -- YDB Ydb
 SELECT
-	(Unwrap(CAST(p.ID AS Uint64)) * 9 + 2ul) / 4ul as c1
+	(Unwrap(CAST(p.ID AS Uint64)) * 9ul + 2ul) / 4ul as c1
 FROM
 	LinqDataTypes p
 ORDER BY
@@ -130,7 +130,30 @@ SELECT
 FROM
 	LinqDataTypes p
 WHERE
-	((Unwrap(CAST(p.ID AS Uint64)) * 9 + 2ul) / 4ul) * 4ul = Unwrap(CAST(p.ID AS Uint64)) * 9 + 2ul
+	((Unwrap(CAST(p.ID AS Uint64)) * 9ul + 2ul) / 4ul) * 4ul = Unwrap(CAST(p.ID AS Uint64)) * 9ul + 2ul
+ORDER BY
+	p.ID
+
+-- YDB Ydb
+SELECT
+	t1.ID as ID,
+	t1.MoneyValue as MoneyValue,
+	t1.DateTimeValue as DateTimeValue,
+	t1.BoolValue as BoolValue,
+	t1.GuidValue as GuidValue,
+	t1.BinaryValue as BinaryValue,
+	t1.SmallIntValue as SmallIntValue,
+	t1.StringValue as StringValue
+FROM
+	LinqDataTypes t1
+
+-- YDB Ydb
+SELECT
+	p.ID as ID
+FROM
+	LinqDataTypes p
+WHERE
+	(Unwrap(CAST(p.ID AS Uint64)) / 4ul) * 4ul = Unwrap(CAST(p.ID AS Uint64))
 ORDER BY
 	p.ID
 
@@ -259,7 +282,7 @@ FROM
 
 -- YDB Ydb
 SELECT
-	Unwrap(CAST(p.ID AS Double)) / 2 as c1
+	Unwrap(CAST(p.ID AS Double)) / Double('2') as c1
 FROM
 	LinqDataTypes p
 ORDER BY
@@ -280,7 +303,7 @@ FROM
 
 -- YDB Ydb
 SELECT
-	Unwrap(CAST(p.ID AS Decimal(22,9))) / 2 as c1
+	Unwrap(CAST(p.ID AS Decimal(22,9))) / Decimal('2', 22, 9) as c1
 FROM
 	LinqDataTypes p
 ORDER BY
