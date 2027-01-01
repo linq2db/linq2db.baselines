@@ -1,11 +1,4 @@
 ﻿-- YDB Ydb
-DECLARE City Text(10) -- String
-SET     City = 'Springwood'u
-DECLARE Street Text(10) -- String
-SET     Street = 'Elm Street'u
-DECLARE Building Int32
-SET     Building = 13
-
 SELECT
 	u.Id as Id,
 	u.user_name as user_name,
@@ -15,6 +8,7 @@ SELECT
 FROM
 	UserStruct u
 WHERE
-	u.city = $City AND u.street = $Street AND u.building_number = $Building
+	u.city = 'Springwood'u AND u.street = 'Elm Street'u AND
+	u.building_number = 13
 LIMIT 2
 

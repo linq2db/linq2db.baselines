@@ -1,12 +1,9 @@
 ﻿-- Sybase.Managed Sybase
-DECLARE @ID Integer -- Int32
-SET     @ID = 700
-
 DELETE FROM [AllTypes]
 FROM
 	[AllTypes] [p]
 WHERE
-	[p].[ID] >= @ID
+	[p].[ID] >= 700
 
 -- Sybase.Managed Sybase
 INSERT INTO [AllTypes]
@@ -85,12 +82,9 @@ ORDER BY
 	[t].[ID]
 
 -- Sybase.Managed Sybase
-DECLARE @ID Integer -- Int32
-SET     @ID = 700
-
 DELETE FROM [AllTypes]
 FROM
 	[AllTypes] [p]
 WHERE
-	[p].[ID] >= @ID
+	[p].[ID] >= 700
 
