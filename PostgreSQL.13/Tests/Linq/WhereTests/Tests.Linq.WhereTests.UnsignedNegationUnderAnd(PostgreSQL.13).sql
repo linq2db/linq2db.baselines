@@ -1,6 +1,6 @@
 ﻿-- PostgreSQL.13 PostgreSQL12
 SELECT
-	p."ID"::BigInt & (4294967295 - (p."ID" + 4)::BigInt)::BigInt
+	p."ID"::BigInt & ((~(p."ID" + 4)::BigInt & 4294967295::BigInt))
 FROM
 	"LinqDataTypes" p
 ORDER BY

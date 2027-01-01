@@ -1,66 +1,51 @@
 ﻿-- PostgreSQL.16 PostgreSQL.15 PostgreSQL12
 SELECT
-	Floor(p."MoneyValue")::Int / 2
+	t."X"::BigInt / 2
 FROM
-	"LinqDataTypes" p
+	"DecimalStoredIntegerTable" t
 ORDER BY
-	p."ID"
+	t."Id"
 
 -- PostgreSQL.16 PostgreSQL.15 PostgreSQL12
 SELECT
-	t1."ID",
-	t1."MoneyValue",
-	t1."DateTimeValue",
-	t1."BoolValue",
-	t1."GuidValue",
-	t1."BinaryValue",
-	t1."SmallIntValue",
-	t1."StringValue"
+	t1."Id",
+	t1."X",
+	t1."X2"
 FROM
-	"LinqDataTypes" t1
+	"DecimalStoredIntegerTable" t1
 
 -- PostgreSQL.16 PostgreSQL.15 PostgreSQL12
 SELECT
 	CASE
-		WHEN p."MoneyValue" > 5 THEN 1
+		WHEN t."X" > 5 THEN 1
 		ELSE 2
 	END / 2
 FROM
-	"LinqDataTypes" p
+	"DecimalStoredIntegerTable" t
 ORDER BY
-	p."ID"
+	t."Id"
 
 -- PostgreSQL.16 PostgreSQL.15 PostgreSQL12
 SELECT
-	t1."ID",
-	t1."MoneyValue",
-	t1."DateTimeValue",
-	t1."BoolValue",
-	t1."GuidValue",
-	t1."BinaryValue",
-	t1."SmallIntValue",
-	t1."StringValue"
+	t1."Id",
+	t1."X",
+	t1."X2"
 FROM
-	"LinqDataTypes" t1
+	"DecimalStoredIntegerTable" t1
 
 -- PostgreSQL.16 PostgreSQL.15 PostgreSQL12
 SELECT
-	COUNT(*) FILTER (WHERE g_1."MoneyValue" > 0) / 2
+	COUNT(*) FILTER (WHERE g_1."X" > 0) / 2
 FROM
-	"LinqDataTypes" g_1
+	"DecimalStoredIntegerTable" g_1
 GROUP BY
-	g_1."BoolValue"
+	g_1."X2"
 
 -- PostgreSQL.16 PostgreSQL.15 PostgreSQL12
 SELECT
-	t1."ID",
-	t1."MoneyValue",
-	t1."DateTimeValue",
-	t1."BoolValue",
-	t1."GuidValue",
-	t1."BinaryValue",
-	t1."SmallIntValue",
-	t1."StringValue"
+	t1."Id",
+	t1."X",
+	t1."X2"
 FROM
-	"LinqDataTypes" t1
+	"DecimalStoredIntegerTable" t1
 
