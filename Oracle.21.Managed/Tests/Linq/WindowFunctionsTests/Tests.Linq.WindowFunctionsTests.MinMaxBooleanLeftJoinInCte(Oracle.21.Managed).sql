@@ -22,15 +22,7 @@ AS
 )
 SELECT
 	c_1."Id",
-	CASE
-		WHEN MIN(CASE
-			WHEN c_1."Flag" IS NULL THEN NULL
-			WHEN c_1."Flag" = 1 THEN 1
-			ELSE 0
-		END) OVER (PARTITION BY c_1."CategoryId") = 1
-			THEN 1
-		ELSE 0
-	END,
+	MIN(c_1."Flag") OVER (PARTITION BY c_1."CategoryId"),
 	CASE
 		WHEN MIN(CASE
 			WHEN c_1."YesNo" IS NULL THEN NULL

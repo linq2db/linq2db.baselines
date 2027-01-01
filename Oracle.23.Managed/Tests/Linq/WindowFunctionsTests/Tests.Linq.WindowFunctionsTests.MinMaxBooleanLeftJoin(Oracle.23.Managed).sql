@@ -4,24 +4,8 @@ SET     @YesNoMin = 'Y'
 
 SELECT
 	t."Id",
-	CASE
-		WHEN MIN(CASE
-			WHEN d."Flag" IS NULL THEN NULL
-			WHEN d."Flag" = 1 THEN 1
-			ELSE 0
-		END) OVER (PARTITION BY t."CategoryId") = 1
-			THEN 1
-		ELSE 0
-	END,
-	CASE
-		WHEN MAX(CASE
-			WHEN d."Flag" IS NULL THEN NULL
-			WHEN d."Flag" = 1 THEN 1
-			ELSE 0
-		END) OVER (PARTITION BY t."CategoryId") = 1
-			THEN 1
-		ELSE 0
-	END,
+	MIN(d."Flag") OVER (PARTITION BY t."CategoryId"),
+	MAX(d."Flag") OVER (PARTITION BY t."CategoryId"),
 	CASE
 		WHEN MIN(CASE
 			WHEN d."YesNo" IS NULL THEN NULL
