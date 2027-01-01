@@ -1,0 +1,18 @@
+﻿-- SQLite.MS SQLite
+SELECT
+	[r].[Id],
+	[r].[Submitted],
+	[r].[EmbargoHours],
+	[r].[EmbargoHours] / 2,
+	strftime('%Y-%m-%d %H:%M:%f', [r].[Submitted], '6 Day')
+FROM
+	[EmbargoedReport] [r]
+
+-- SQLite.MS SQLite
+SELECT
+	[t1].[Id],
+	[t1].[Submitted],
+	[t1].[EmbargoHours]
+FROM
+	[EmbargoedReport] [t1]
+
