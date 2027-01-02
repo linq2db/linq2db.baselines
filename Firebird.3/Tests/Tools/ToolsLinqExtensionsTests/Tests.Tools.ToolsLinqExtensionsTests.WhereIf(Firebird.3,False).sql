@@ -1,0 +1,8 @@
+﻿-- Firebird.3 Firebird3
+SELECT
+	"o"."Id"
+FROM
+	"ToolsLinqOrder" "o"
+ORDER BY
+	"o"."Id"
+
