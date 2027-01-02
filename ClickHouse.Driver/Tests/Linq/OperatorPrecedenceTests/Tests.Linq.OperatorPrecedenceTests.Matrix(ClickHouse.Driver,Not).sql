@@ -29,3 +29,12 @@ FROM
 ORDER BY
 	r.Id
 
+-- ClickHouse.Driver ClickHouse
+SELECT
+	bitNot(r.A % r.B),
+	bitNot(r.A % r.B)
+FROM
+	PrecedenceRow r
+ORDER BY
+	r.Id
+

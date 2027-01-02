@@ -25,7 +25,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN startsWith(concat(Coalesce(r.S, ''), toString(r.A + r.B)), 'x5')
+		WHEN startsWith(concat(Coalesce(r.S, ''), toString(r.A + r.B)), 'x52')
 			THEN 1
 		ELSE 0
 	END,
@@ -90,7 +90,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN startsWith(concat(Coalesce(r.S, ''), toString(r.A - r.B)), 'x5')
+		WHEN startsWith(concat(Coalesce(r.S, ''), toString(r.A - r.B)), 'x44')
 			THEN 1
 		ELSE 0
 	END,
@@ -155,7 +155,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN startsWith(concat(Coalesce(r.S, ''), toString(r.A * r.B)), 'x5')
+		WHEN startsWith(concat(Coalesce(r.S, ''), toString(r.A * r.B)), 'x192')
 			THEN 1
 		ELSE 0
 	END,
@@ -221,7 +221,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN startsWith(concat(Coalesce(r.S, ''), toString(intDiv(r.A, r.B))), 'x5')
+		WHEN startsWith(concat(Coalesce(r.S, ''), toString(intDiv(r.A, r.B))), 'x12')
 			THEN 1
 		ELSE 0
 	END,
@@ -278,7 +278,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN startsWith(concat(Coalesce(r.S, ''), toString(r.A % r.B)), 'x5')
+		WHEN startsWith(concat(Coalesce(r.S, ''), toString(r.A % r.B)), 'x0')
 			THEN 1
 		ELSE 0
 	END,
@@ -344,7 +344,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN startsWith(concat(Coalesce(r.S, ''), toString(bitAnd(r.A, r.B))), 'x5')
+		WHEN startsWith(concat(Coalesce(r.S, ''), toString(bitAnd(r.A, r.B))), 'x0')
 			THEN 1
 		ELSE 0
 	END,
@@ -410,7 +410,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN startsWith(concat(Coalesce(r.S, ''), toString(bitOr(r.A, r.B))), 'x5')
+		WHEN startsWith(concat(Coalesce(r.S, ''), toString(bitOr(r.A, r.B))), 'x52')
 			THEN 1
 		ELSE 0
 	END,
@@ -476,7 +476,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN startsWith(concat(Coalesce(r.S, ''), toString(bitXor(r.A, r.B))), 'x5')
+		WHEN startsWith(concat(Coalesce(r.S, ''), toString(bitXor(r.A, r.B))), 'x52')
 			THEN 1
 		ELSE 0
 	END,
@@ -561,6 +561,21 @@ SELECT
 	END,
 	CASE
 		WHEN r.C = -5 THEN 1
+		ELSE 0
+	END
+FROM
+	PrecedenceRow r
+ORDER BY
+	r.Id
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	CASE
+		WHEN intDiv(r.A, bitNot(r.B)) BETWEEN r.C AND r.A THEN 1
+		ELSE 0
+	END,
+	CASE
+		WHEN r.C BETWEEN intDiv(r.A, bitNot(r.B)) AND r.A THEN 1
 		ELSE 0
 	END
 FROM

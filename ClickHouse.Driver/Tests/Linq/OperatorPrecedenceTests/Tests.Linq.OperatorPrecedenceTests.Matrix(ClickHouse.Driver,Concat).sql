@@ -97,3 +97,20 @@ FROM
 ORDER BY
 	r.Id
 
+-- ClickHouse.Driver ClickHouse
+SELECT
+	arrayStringConcat([Coalesce(r.S, ''), intDiv(r.A, bitNot(r.B)), r.C], ','),
+	arrayStringConcat([Coalesce(r.S, ''), intDiv(r.A, -5), r.C], ',')
+FROM
+	PrecedenceRow r
+ORDER BY
+	r.Id
+
+-- ClickHouse.Driver ClickHouse
+SELECT
+	arrayStringConcat([Coalesce(r.S, ''), intDiv(r.A, -5), r.C], ',')
+FROM
+	PrecedenceRow r
+ORDER BY
+	r.Id
+
