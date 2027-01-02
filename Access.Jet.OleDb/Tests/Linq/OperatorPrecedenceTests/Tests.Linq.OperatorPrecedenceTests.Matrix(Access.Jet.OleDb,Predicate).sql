@@ -6,7 +6,7 @@ SELECT
 	IIF([r].[A] BETWEEN ([r].[B] + [r].[C]) AND [r].[A], 1, 0),
 	IIF([r].[A] + [r].[B] IN (52, 96, 2, 192, 15, 12, 0, 4, 1), 1, 0),
 	IIF([r].[N] IS NULL, 1, 0),
-	IIF((IIF([r].[S] IS NULL, '', [r].[S]) + CStr([r].[A] + [r].[B])) LIKE 'x5%', 1, 0),
+	IIF((IIF([r].[S] IS NULL, '', [r].[S]) + CStr([r].[A] + [r].[B])) LIKE 'x52%', 1, 0),
 	IIF([r].[A] + [r].[B] <= [r].[C] AND [r].[B] < [r].[A], 1, 0),
 	IIF([r].[N] IS NULL OR [r].[A] + [r].[B] <> [r].[N], 1, 0),
 	IIF([r].[N] IS NULL OR [r].[N] <> [r].[A] + [r].[B], 1, 0),
@@ -22,7 +22,7 @@ SELECT
 	IIF([r].[A] BETWEEN ([r].[B] - [r].[C]) AND [r].[A], 1, 0),
 	IIF([r].[A] - [r].[B] IN (52, 96, 2, 192, 15, 12, 0, 4, 1), 1, 0),
 	IIF([r].[N] IS NULL, 1, 0),
-	IIF((IIF([r].[S] IS NULL, '', [r].[S]) + CStr([r].[A] - [r].[B])) LIKE 'x5%', 1, 0),
+	IIF((IIF([r].[S] IS NULL, '', [r].[S]) + CStr([r].[A] - [r].[B])) LIKE 'x44%', 1, 0),
 	IIF([r].[A] - [r].[B] <= [r].[C] AND [r].[B] < [r].[A], 1, 0),
 	IIF([r].[N] IS NULL OR [r].[A] - [r].[B] <> [r].[N], 1, 0),
 	IIF([r].[N] IS NULL OR [r].[N] <> [r].[A] - [r].[B], 1, 0),
@@ -38,7 +38,7 @@ SELECT
 	IIF([r].[A] BETWEEN ([r].[B] * [r].[C]) AND [r].[A], 1, 0),
 	IIF([r].[A] * [r].[B] IN (52, 96, 2, 192, 15, 12, 0, 4, 1), 1, 0),
 	IIF([r].[N] IS NULL, 1, 0),
-	IIF((IIF([r].[S] IS NULL, '', [r].[S]) + CStr([r].[A] * [r].[B])) LIKE 'x5%', 1, 0),
+	IIF((IIF([r].[S] IS NULL, '', [r].[S]) + CStr([r].[A] * [r].[B])) LIKE 'x192%', 1, 0),
 	IIF([r].[A] * [r].[B] <= [r].[C] AND [r].[B] < [r].[A], 1, 0),
 	IIF([r].[N] IS NULL OR [r].[A] * [r].[B] <> [r].[N], 1, 0),
 	IIF([r].[N] IS NULL OR [r].[N] <> [r].[A] * [r].[B], 1, 0),
@@ -54,7 +54,7 @@ SELECT
 	IIF([r].[A] BETWEEN Fix([r].[B] / [r].[C]) AND [r].[A], 1, 0),
 	IIF(Fix([r].[A] / [r].[B]) IN (52, 96, 2, 192, 15, 12, 0, 4, 1), 1, 0),
 	IIF([r].[N] IS NULL, 1, 0),
-	IIF((IIF([r].[S] IS NULL, '', [r].[S]) + CStr(Fix([r].[A] / [r].[B]))) LIKE 'x5%', 1, 0),
+	IIF((IIF([r].[S] IS NULL, '', [r].[S]) + CStr(Fix([r].[A] / [r].[B]))) LIKE 'x12%', 1, 0),
 	IIF(Fix([r].[A] / [r].[B]) <= [r].[C] AND [r].[B] < [r].[A], 1, 0),
 	IIF([r].[N] IS NULL OR Fix([r].[A] / [r].[B]) <> [r].[N], 1, 0),
 	IIF([r].[N] IS NULL OR [r].[N] <> Fix([r].[A] / [r].[B]), 1, 0),
@@ -68,7 +68,7 @@ SELECT
 	IIF([r].[A] BETWEEN ([r].[B] MOD [r].[C]) AND [r].[A], 1, 0),
 	IIF([r].[A] MOD [r].[B] IN (52, 96, 2, 192, 15, 12, 0, 4, 1), 1, 0),
 	IIF([r].[N] IS NULL, 1, 0),
-	IIF((IIF([r].[S] IS NULL, '', [r].[S]) + CStr([r].[A] MOD [r].[B])) LIKE 'x5%', 1, 0),
+	IIF((IIF([r].[S] IS NULL, '', [r].[S]) + CStr([r].[A] MOD [r].[B])) LIKE 'x0%', 1, 0),
 	IIF([r].[A] MOD [r].[B] <= [r].[C] AND [r].[B] < [r].[A], 1, 0),
 	IIF([r].[N] IS NULL OR [r].[A] MOD [r].[B] <> [r].[N], 1, 0),
 	IIF([r].[N] IS NULL OR [r].[N] <> [r].[A] MOD [r].[B], 1, 0),
@@ -84,7 +84,7 @@ SELECT
 	IIF([r].[A] BETWEEN ([r].[B] BAND [r].[C]) AND [r].[A], 1, 0),
 	IIF(([r].[A] BAND [r].[B]) IN (52, 96, 2, 192, 15, 12, 0, 4, 1), 1, 0),
 	IIF([r].[N] IS NULL, 1, 0),
-	IIF((IIF([r].[S] IS NULL, '', [r].[S]) + CStr([r].[A] BAND [r].[B])) LIKE 'x5%', 1, 0),
+	IIF((IIF([r].[S] IS NULL, '', [r].[S]) + CStr([r].[A] BAND [r].[B])) LIKE 'x0%', 1, 0),
 	IIF(([r].[A] BAND [r].[B]) <= [r].[C] AND [r].[B] < [r].[A], 1, 0),
 	IIF([r].[N] IS NULL OR ([r].[A] BAND [r].[B]) <> [r].[N], 1, 0),
 	IIF([r].[N] IS NULL OR [r].[N] <> ([r].[A] BAND [r].[B]), 1, 0),
@@ -100,7 +100,7 @@ SELECT
 	IIF([r].[A] BETWEEN ([r].[B] BOR [r].[C]) AND [r].[A], 1, 0),
 	IIF(([r].[A] BOR [r].[B]) IN (52, 96, 2, 192, 15, 12, 0, 4, 1), 1, 0),
 	IIF(([r].[A] BOR [r].[N]) IS NULL, 1, 0),
-	IIF((IIF([r].[S] IS NULL, '', [r].[S]) + CStr([r].[A] BOR [r].[B])) LIKE 'x5%', 1, 0),
+	IIF((IIF([r].[S] IS NULL, '', [r].[S]) + CStr([r].[A] BOR [r].[B])) LIKE 'x52%', 1, 0),
 	IIF(([r].[A] BOR [r].[B]) <= [r].[C] AND [r].[B] < [r].[A], 1, 0),
 	IIF([r].[N] IS NULL OR ([r].[A] BOR [r].[B]) <> [r].[N], 1, 0),
 	IIF([r].[N] IS NULL OR [r].[N] <> ([r].[A] BOR [r].[B]), 1, 0),
@@ -116,7 +116,7 @@ SELECT
 	IIF([r].[A] BETWEEN ([r].[B] BXOR [r].[C]) AND [r].[A], 1, 0),
 	IIF(([r].[A] BXOR [r].[B]) IN (52, 96, 2, 192, 15, 12, 0, 4, 1), 1, 0),
 	IIF(([r].[A] BXOR [r].[N]) IS NULL, 1, 0),
-	IIF((IIF([r].[S] IS NULL, '', [r].[S]) + CStr([r].[A] BXOR [r].[B])) LIKE 'x5%', 1, 0),
+	IIF((IIF([r].[S] IS NULL, '', [r].[S]) + CStr([r].[A] BXOR [r].[B])) LIKE 'x52%', 1, 0),
 	IIF(([r].[A] BXOR [r].[B]) <= [r].[C] AND [r].[B] < [r].[A], 1, 0),
 	IIF([r].[N] IS NULL OR ([r].[A] BXOR [r].[B]) <> [r].[N], 1, 0),
 	IIF([r].[N] IS NULL OR [r].[N] <> ([r].[A] BXOR [r].[B]), 1, 0),
@@ -149,6 +149,15 @@ ORDER BY
 SELECT
 	IIF(-5 = [r].[C], 1, 0),
 	IIF([r].[C] = -5, 1, 0)
+FROM
+	[PrecedenceRow] [r]
+ORDER BY
+	[r].[Id]
+
+-- Access.Jet.OleDb AccessOleDb
+SELECT
+	IIF(Fix([r].[A] / (-1 - [r].[B])) BETWEEN [r].[C] AND [r].[A], 1, 0),
+	IIF([r].[C] BETWEEN Fix([r].[A] / (-1 - [r].[B])) AND [r].[A], 1, 0)
 FROM
 	[PrecedenceRow] [r]
 ORDER BY
