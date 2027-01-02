@@ -25,7 +25,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN r.S || CAST(r.A + r.B AS VarChar(255)) LIKE 'x5%' ESCAPE '~'
+		WHEN r.S || CAST(r.A + r.B AS VarChar(255)) LIKE 'x52%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -90,7 +90,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN r.S || CAST(r.A - r.B AS VarChar(255)) LIKE 'x5%' ESCAPE '~'
+		WHEN r.S || CAST(r.A - r.B AS VarChar(255)) LIKE 'x44%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -155,7 +155,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN r.S || CAST(r.A * r.B AS VarChar(255)) LIKE 'x5%' ESCAPE '~'
+		WHEN r.S || CAST(r.A * r.B AS VarChar(255)) LIKE 'x192%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -221,7 +221,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN r.S || CAST(Trunc(r.A / r.B) AS VarChar(255)) LIKE 'x5%' ESCAPE '~'
+		WHEN r.S || CAST(Trunc(r.A / r.B) AS VarChar(255)) LIKE 'x12%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -278,7 +278,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN r.S || CAST(MOD(r.A, r.B) AS VarChar(255)) LIKE 'x5%' ESCAPE '~'
+		WHEN r.S || CAST(MOD(r.A, r.B) AS VarChar(255)) LIKE 'x0%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -344,7 +344,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN r.S || CAST(BITAND(r.A, r.B) AS VarChar(255)) LIKE 'x5%' ESCAPE '~'
+		WHEN r.S || CAST(BITAND(r.A, r.B) AS VarChar(255)) LIKE 'x0%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -410,7 +410,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN r.S || CAST(r.A + r.B - BITAND(r.A, r.B) AS VarChar(255)) LIKE 'x5%' ESCAPE '~'
+		WHEN r.S || CAST(r.A + r.B - BITAND(r.A, r.B) AS VarChar(255)) LIKE 'x52%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -482,7 +482,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN r.S || CAST(r.A + r.B - BITAND(r.A, r.B) * 2 AS VarChar(255)) LIKE 'x5%' ESCAPE '~'
+		WHEN r.S || CAST(r.A + r.B - BITAND(r.A, r.B) * 2 AS VarChar(255)) LIKE 'x52%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -574,6 +574,21 @@ SELECT
 	END,
 	CASE
 		WHEN r.C = -5 THEN 1
+		ELSE 0
+	END
+FROM
+	"PrecedenceRow" r
+ORDER BY
+	r."Id"
+
+-- Oracle.18.Managed Oracle.Managed Oracle12
+SELECT
+	CASE
+		WHEN Trunc(r.A / (-1 - r.B)) BETWEEN r.C AND r.A THEN 1
+		ELSE 0
+	END,
+	CASE
+		WHEN r.C BETWEEN Trunc(r.A / (-1 - r.B)) AND r.A THEN 1
 		ELSE 0
 	END
 FROM
