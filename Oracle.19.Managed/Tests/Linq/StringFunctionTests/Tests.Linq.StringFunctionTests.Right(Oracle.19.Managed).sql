@@ -8,6 +8,6 @@ SELECT
 FROM
 	"Person" p
 WHERE
-	Substr(p."FirstName", Length(p."FirstName") - 2, 3) = 'ohn' AND
+	Substr(p."FirstName", GREATEST(Length(p."FirstName") - 2, 1), 3) = 'ohn' AND
 	p."PersonID" = 1
 
