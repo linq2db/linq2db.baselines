@@ -1,0 +1,28 @@
+﻿-- Access.LibRed.Mdb Access.LibRed AccessLibRed
+DECLARE @Id  -- Int32
+SET     @Id = 1
+
+SELECT
+	[e].[Id],
+	[e].[GuidValue],
+	[e].[GuidNullableValue],
+	[e].[StringValue]
+FROM
+	[TestConstantsData] [e]
+WHERE
+	[e].[Id] = @Id
+
+-- Access.LibRed.Mdb Access.LibRed AccessLibRed
+DECLARE @Id  -- Int32
+SET     @Id = 2
+
+SELECT
+	[e].[Id],
+	[e].[GuidValue],
+	[e].[GuidNullableValue],
+	[e].[StringValue]
+FROM
+	[TestConstantsData] [e]
+WHERE
+	[e].[Id] = @Id
+
