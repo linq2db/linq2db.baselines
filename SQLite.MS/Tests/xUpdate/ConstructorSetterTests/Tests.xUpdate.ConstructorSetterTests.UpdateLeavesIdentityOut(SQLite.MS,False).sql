@@ -4,7 +4,7 @@ SET     @Name = 'one'
 DECLARE @Price Integer -- Int32
 SET     @Price = 10
 
-INSERT INTO [ConstructorSetterIdentity]
+INSERT INTO [CtorSetterIdentity]
 (
 	[Name],
 	[Price]
@@ -17,10 +17,10 @@ VALUES
 
 -- SQLite.MS SQLite
 UPDATE
-	[ConstructorSetterIdentity]
+	[CtorSetterIdentity]
 SET
-	[Name] = [ConstructorSetterIdentity].[Name],
-	[Price] = [ConstructorSetterIdentity].[Price]
+	[Name] = [CtorSetterIdentity].[Name],
+	[Price] = [CtorSetterIdentity].[Price]
 
 -- SQLite.MS SQLite
 SELECT
@@ -28,6 +28,6 @@ SELECT
 	[t1].[Name],
 	[t1].[Price]
 FROM
-	[ConstructorSetterIdentity] [t1]
+	[CtorSetterIdentity] [t1]
 LIMIT 2
 

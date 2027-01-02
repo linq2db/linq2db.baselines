@@ -4,7 +4,7 @@ SET     @Number = 5
 DECLARE @Text NVarChar(3) -- String
 SET     @Text = 'one'
 
-INSERT INTO [MutableIdentityRecord]
+INSERT INTO [MutableIdentity]
 (
 	[Number],
 	[Text]
@@ -17,7 +17,7 @@ VALUES
 
 -- SQLite.MS SQLite
 UPDATE
-	[MutableIdentityRecord]
+	[MutableIdentity]
 SET
 	[Number] = 7
 
@@ -27,6 +27,6 @@ SELECT
 	[t1].[Number],
 	[t1].[Text]
 FROM
-	[MutableIdentityRecord] [t1]
+	[MutableIdentity] [t1]
 LIMIT 2
 
