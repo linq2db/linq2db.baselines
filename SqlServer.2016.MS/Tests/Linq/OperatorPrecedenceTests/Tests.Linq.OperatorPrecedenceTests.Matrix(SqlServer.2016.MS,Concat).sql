@@ -97,3 +97,20 @@ FROM
 ORDER BY
 	[r].[Id]
 
+-- SqlServer.2016.MS SqlServer.2016
+SELECT
+	Coalesce([r].[S], N'') + N',' + CAST([r].[A] / ~[r].[B] AS VarChar(11)) + N',' + CAST([r].[C] AS VarChar(11)),
+	Coalesce([r].[S], N'') + N',' + CAST([r].[A] / -5 AS VarChar(11)) + N',' + CAST([r].[C] AS VarChar(11))
+FROM
+	[PrecedenceRow] [r]
+ORDER BY
+	[r].[Id]
+
+-- SqlServer.2016.MS SqlServer.2016
+SELECT
+	Coalesce([r].[S], N'') + N',' + CAST([r].[A] / -5 AS VarChar(11)) + N',' + CAST([r].[C] AS VarChar(11))
+FROM
+	[PrecedenceRow] [r]
+ORDER BY
+	[r].[Id]
+

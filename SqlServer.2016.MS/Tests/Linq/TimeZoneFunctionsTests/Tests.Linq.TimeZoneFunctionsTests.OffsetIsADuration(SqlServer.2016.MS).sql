@@ -7,7 +7,7 @@ FROM
 -- SqlServer.2016.MS SqlServer.2016
 SELECT TOP (2)
 	CAST(CAST(DatePart(tz, [r].[Dto]) AS BigInt) * 600000000 AS Float) / 600000000,
-	-(CAST(DatePart(tz, [r].[Dto]) AS BigInt) * 600000000)
+	-CAST(DatePart(tz, [r].[Dto]) AS BigInt) * 600000000
 FROM
 	[ZonedRow] [r]
 
