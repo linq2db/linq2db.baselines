@@ -40,6 +40,13 @@ SELECT
 	([r].[A] + -6) BOR [r].[C],
 	[r].[A] BOR (-[r].[B]),
 	(-[r].[B]) BOR [r].[C],
+	[r].[A] BOR (-([r].[B] + [r].[C])),
+	[r].[A] BOR (-([r].[B] - [r].[C])),
+	[r].[A] BOR (-([r].[B] * [r].[C])),
+	[r].[A] BOR (-([r].[B] MOD [r].[C])),
+	[r].[A] BOR (-([r].[B] BAND [r].[C])),
+	[r].[A] BOR (-([r].[B] BOR [r].[C])),
+	[r].[A] BOR (-([r].[B] BXOR [r].[C])),
 	([r].[A] - [r].[B]) BOR [r].[C],
 	([r].[A] + [r].[B]) BOR [r].[C],
 	([r].[A] * -[r].[B]) BOR [r].[C],
@@ -50,6 +57,14 @@ SELECT
 	([r].[A] BXOR (-[r].[B])) BOR [r].[C],
 	[r].[A] BOR (-1 - [r].[B]),
 	(-1 - [r].[B]) BOR [r].[C],
+	[r].[A] BOR (-1 - ([r].[B] + [r].[C])),
+	[r].[A] BOR (-1 - ([r].[B] - [r].[C])),
+	[r].[A] BOR (-1 - [r].[B] * [r].[C]),
+	[r].[A] BOR (-1 - Fix([r].[B] / [r].[C])),
+	[r].[A] BOR (-1 - [r].[B] MOD [r].[C]),
+	[r].[A] BOR (-1 - ([r].[B] BAND [r].[C])),
+	[r].[A] BOR (-1 - ([r].[B] BOR [r].[C])),
+	[r].[A] BOR (-1 - ([r].[B] BXOR [r].[C])),
 	([r].[A] + (-1 - [r].[B])) BOR [r].[C],
 	([r].[A] - (-1 - [r].[B])) BOR [r].[C],
 	([r].[A] * (-1 - [r].[B])) BOR [r].[C],
@@ -82,6 +97,40 @@ SELECT
 	[r].[A] BAND (-5) BOR [r].[C],
 	[r].[A] BOR (-5) BOR [r].[C],
 	([r].[A] BXOR (-5)) BOR [r].[C]
+FROM
+	[PrecedenceRow] [r]
+ORDER BY
+	[r].[Id]
+
+-- Access.Ace.Odbc AccessODBC
+SELECT
+	[r].[A] BOR ([r].[B] - [r].[C]),
+	[r].[A] BOR ([r].[B] - [r].[C])
+FROM
+	[PrecedenceRow] [r]
+ORDER BY
+	[r].[Id]
+
+-- Access.Ace.Odbc AccessODBC
+SELECT
+	Fix([r].[A] / (-1 - [r].[B])) BOR [r].[C],
+	Fix([r].[A] / -5) BOR [r].[C]
+FROM
+	[PrecedenceRow] [r]
+ORDER BY
+	[r].[Id]
+
+-- Access.Ace.Odbc AccessODBC
+SELECT
+	Fix([r].[A] / -5) BOR [r].[C]
+FROM
+	[PrecedenceRow] [r]
+ORDER BY
+	[r].[Id]
+
+-- Access.Ace.Odbc AccessODBC
+SELECT
+	[r].[A] BOR (-Fix([r].[B] / [r].[C]))
 FROM
 	[PrecedenceRow] [r]
 ORDER BY
