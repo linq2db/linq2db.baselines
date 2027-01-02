@@ -1,0 +1,16 @@
+﻿-- ClickHouse.MySql ClickHouse
+WITH `qu"ote``d]cte` AS
+(
+	SELECT
+		t1.ParentID as ParentID
+	FROM
+		Parent t1
+)
+SELECT
+	b.ParentID
+FROM
+	`qu"ote``d]cte` t2
+		INNER JOIN `qu"ote``d]cte` b ON t2.ParentID = b.ParentID
+WHERE
+	t2.ParentID = 2
+

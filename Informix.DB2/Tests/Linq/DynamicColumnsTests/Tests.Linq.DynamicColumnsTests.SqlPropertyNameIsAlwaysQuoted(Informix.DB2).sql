@@ -6,7 +6,7 @@ FROM
 
 -- Informix.DB2 Informix
 SELECT
-	x.""Id" + 100"
+	x."""Id"" + 100"
 FROM
 	QuotedNameRow x
 

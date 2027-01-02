@@ -1,0 +1,18 @@
+﻿-- DB2 DB2.LUW DB2LUW
+INSERT INTO "MY-TABLE"
+(
+	"ParentID",
+	"Value1"
+)
+VALUES
+(
+	1,
+	2
+)
+
+-- DB2 DB2.LUW DB2LUW
+SELECT
+	"t"."Value1"
+FROM
+	"MY-TABLE" "t"
+
