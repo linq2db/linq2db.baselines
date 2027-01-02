@@ -1,0 +1,24 @@
+﻿-- DuckDB
+DECLARE $take INTEGER -- Int32
+SET     $take = 4
+DECLARE $skip INTEGER -- Int32
+SET     $skip = 2
+
+SELECT
+	o.Id,
+	o.Code
+FROM
+	ToolsLinqOrder o
+ORDER BY
+	o.Code DESC,
+	o.Id
+LIMIT $take OFFSET $skip 
+
+-- DuckDB
+SELECT
+	t1.Id,
+	t1.CustomerId,
+	t1.Code
+FROM
+	ToolsLinqOrder t1
+

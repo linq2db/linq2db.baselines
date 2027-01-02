@@ -1,0 +1,8 @@
+﻿-- SqlServer.2017
+SELECT
+	[o].[Id]
+FROM
+	[ToolsLinqOrder] [o]
+ORDER BY
+	[o].[Id]
+

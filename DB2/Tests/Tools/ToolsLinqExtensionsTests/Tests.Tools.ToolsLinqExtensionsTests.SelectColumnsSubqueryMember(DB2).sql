@@ -1,0 +1,17 @@
+﻿-- DB2 DB2.LUW DB2LUW
+SELECT
+	"o"."Id",
+	Coalesce((
+		SELECT
+			SUM("a_Lines"."Qty" * "a_Lines"."Price")
+		FROM
+			"ToolsLinqOrderLine" "a_Lines"
+		WHERE
+			"o"."Id" = "a_Lines"."OrderId"
+	), 0)
+FROM
+	"ToolsLinqOrder" "o"
+WHERE
+	"o"."Id" = 5
+FETCH NEXT 2 ROWS ONLY
+
