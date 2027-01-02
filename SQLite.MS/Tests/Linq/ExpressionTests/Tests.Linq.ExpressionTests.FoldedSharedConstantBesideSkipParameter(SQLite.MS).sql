@@ -1,0 +1,18 @@
+﻿-- SQLite.MS SQLite
+SELECT
+	[x].[PersonID]
+FROM
+	[Person] [x]
+ORDER BY
+	[x].[PersonID]
+
+-- SQLite.MS SQLite
+SELECT
+	[x].[PersonID]
+FROM
+	[Person] [x]
+WHERE
+	[x].[PersonID] = 4
+ORDER BY
+	[x].[PersonID]
+
