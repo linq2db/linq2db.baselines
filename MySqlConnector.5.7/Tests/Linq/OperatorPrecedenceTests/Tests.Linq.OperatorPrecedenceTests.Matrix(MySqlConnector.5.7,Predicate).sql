@@ -26,7 +26,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN CONCAT(Coalesce(`r`.`S`, ''), CAST(`r`.`A` + `r`.`B` AS CHAR(10))) LIKE 'x5%' ESCAPE '~'
+		WHEN CONCAT(Coalesce(`r`.`S`, ''), CAST(`r`.`A` + `r`.`B` AS CHAR(10))) LIKE 'x52%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -94,7 +94,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN CONCAT(Coalesce(`r`.`S`, ''), CAST(`r`.`A` - `r`.`B` AS CHAR(10))) LIKE 'x5%' ESCAPE '~'
+		WHEN CONCAT(Coalesce(`r`.`S`, ''), CAST(`r`.`A` - `r`.`B` AS CHAR(10))) LIKE 'x44%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -162,7 +162,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN CONCAT(Coalesce(`r`.`S`, ''), CAST(`r`.`A` * `r`.`B` AS CHAR(10))) LIKE 'x5%' ESCAPE '~'
+		WHEN CONCAT(Coalesce(`r`.`S`, ''), CAST(`r`.`A` * `r`.`B` AS CHAR(10))) LIKE 'x192%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -230,7 +230,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN CONCAT(Coalesce(`r`.`S`, ''), CAST(`r`.`A` DIV `r`.`B` AS CHAR(10))) LIKE 'x5%' ESCAPE '~'
+		WHEN CONCAT(Coalesce(`r`.`S`, ''), CAST(`r`.`A` DIV `r`.`B` AS CHAR(10))) LIKE 'x12%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -289,7 +289,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN CONCAT(Coalesce(`r`.`S`, ''), CAST(`r`.`A` % `r`.`B` AS CHAR(10))) LIKE 'x5%' ESCAPE '~'
+		WHEN CONCAT(Coalesce(`r`.`S`, ''), CAST(`r`.`A` % `r`.`B` AS CHAR(10))) LIKE 'x0%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -359,7 +359,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN CONCAT(Coalesce(`r`.`S`, ''), CAST(CAST(`r`.`A` & `r`.`B` AS SIGNED) AS CHAR(10))) LIKE 'x5%' ESCAPE '~'
+		WHEN CONCAT(Coalesce(`r`.`S`, ''), CAST(CAST(`r`.`A` & `r`.`B` AS SIGNED) AS CHAR(10))) LIKE 'x0%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -432,7 +432,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN CONCAT(Coalesce(`r`.`S`, ''), CAST(CAST(`r`.`A` | `r`.`B` AS SIGNED) AS CHAR(10))) LIKE 'x5%' ESCAPE '~'
+		WHEN CONCAT(Coalesce(`r`.`S`, ''), CAST(CAST(`r`.`A` | `r`.`B` AS SIGNED) AS CHAR(10))) LIKE 'x52%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -505,7 +505,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN CONCAT(Coalesce(`r`.`S`, ''), CAST(CAST(`r`.`A` ^ `r`.`B` AS SIGNED) AS CHAR(10))) LIKE 'x5%' ESCAPE '~'
+		WHEN CONCAT(Coalesce(`r`.`S`, ''), CAST(CAST(`r`.`A` ^ `r`.`B` AS SIGNED) AS CHAR(10))) LIKE 'x52%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -595,6 +595,23 @@ SELECT
 	END,
 	CASE
 		WHEN `r`.`C` = -5 THEN 1
+		ELSE 0
+	END
+FROM
+	`PrecedenceRow` `r`
+ORDER BY
+	`r`.`Id`
+
+-- MySqlConnector.5.7 MySql.5.7.MySqlConnector MySql57
+SELECT
+	CASE
+		WHEN `r`.`A` DIV CAST(~`r`.`B` AS SIGNED) BETWEEN `r`.`C` AND `r`.`A`
+			THEN 1
+		ELSE 0
+	END,
+	CASE
+		WHEN `r`.`C` BETWEEN `r`.`A` DIV CAST(~`r`.`B` AS SIGNED) AND `r`.`A`
+			THEN 1
 		ELSE 0
 	END
 FROM

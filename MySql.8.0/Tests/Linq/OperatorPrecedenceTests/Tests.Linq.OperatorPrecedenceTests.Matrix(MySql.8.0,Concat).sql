@@ -97,3 +97,20 @@ FROM
 ORDER BY
 	`r`.`Id`
 
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+SELECT
+	CONCAT_WS(',', Coalesce(`r`.`S`, ''), `r`.`A` DIV CAST(~`r`.`B` AS SIGNED), `r`.`C`),
+	CONCAT_WS(',', Coalesce(`r`.`S`, ''), `r`.`A` DIV -5, `r`.`C`)
+FROM
+	`PrecedenceRow` `r`
+ORDER BY
+	`r`.`Id`
+
+-- MySql.8.0 MySql.8.0.MySql.Data MySql80
+SELECT
+	CONCAT_WS(',', Coalesce(`r`.`S`, ''), `r`.`A` DIV -5, `r`.`C`)
+FROM
+	`PrecedenceRow` `r`
+ORDER BY
+	`r`.`Id`
+

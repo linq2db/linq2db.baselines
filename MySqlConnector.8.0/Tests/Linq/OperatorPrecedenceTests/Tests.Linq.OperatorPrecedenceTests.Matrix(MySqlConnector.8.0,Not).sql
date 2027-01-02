@@ -29,3 +29,12 @@ FROM
 ORDER BY
 	`r`.`Id`
 
+-- MySqlConnector.8.0 MySql.8.0.MySqlConnector MySql80
+SELECT
+	CAST(~(`r`.`A` % `r`.`B`) AS SIGNED),
+	CAST(~(`r`.`A` % `r`.`B`) AS SIGNED)
+FROM
+	`PrecedenceRow` `r`
+ORDER BY
+	`r`.`Id`
+

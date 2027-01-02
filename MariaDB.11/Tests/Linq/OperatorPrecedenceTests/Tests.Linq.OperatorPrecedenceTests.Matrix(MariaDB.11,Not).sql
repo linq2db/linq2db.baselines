@@ -29,3 +29,12 @@ FROM
 ORDER BY
 	`r`.`Id`
 
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+SELECT
+	CAST(~(`r`.`A` % `r`.`B`) AS SIGNED),
+	CAST(~(`r`.`A` % `r`.`B`) AS SIGNED)
+FROM
+	`PrecedenceRow` `r`
+ORDER BY
+	`r`.`Id`
+

@@ -10,3 +10,14 @@ FROM
 ORDER BY
 	`r`.`Id`
 
+-- MariaDB.11 MariaDB.10.MySqlConnector MariaDB
+SELECT
+	`t1`.`Id`,
+	`t1`.`A`,
+	`t1`.`B`,
+	`t1`.`C`,
+	`t1`.`N`,
+	`t1`.`S`
+FROM
+	`PrecedenceRow` `t1`
+
