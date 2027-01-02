@@ -1,0 +1,21 @@
+﻿-- Oracle.11.Managed Oracle11
+MERGE INTO "ConstructorSetterRow" Target
+USING (
+	SELECT 1 AS "Id", 5 AS "Price" FROM sys.dual) "Source"
+ON (Target."Id" = "Source"."Id")
+
+WHEN MATCHED THEN
+UPDATE
+SET
+	"Price" = "Source"."Price"
+
+-- Oracle.11.Managed Oracle11
+SELECT
+	t1."Id",
+	t1."Name",
+	t1."Price"
+FROM
+	"ConstructorSetterRow" t1
+ORDER BY
+	t1."Id"
+

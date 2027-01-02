@@ -1,0 +1,19 @@
+﻿-- PostgreSQL.9.2 PostgreSQL
+UPDATE
+	"NameParts"
+SET
+	"LastName" = 'x'
+WHERE
+	"NameParts"."ID" = 1
+
+-- PostgreSQL.9.2 PostgreSQL
+SELECT
+	t1."ID",
+	t1."FirstName",
+	t1."LastName",
+	t1."Title"
+FROM
+	"NameParts" t1
+ORDER BY
+	t1."ID"
+

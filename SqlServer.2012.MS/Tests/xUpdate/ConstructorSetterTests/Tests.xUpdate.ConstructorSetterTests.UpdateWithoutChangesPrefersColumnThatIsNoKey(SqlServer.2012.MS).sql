@@ -1,0 +1,18 @@
+﻿-- SqlServer.2012.MS SqlServer.2012
+UPDATE
+	[ConstructorSetterRow]
+SET
+	[Price] = [ConstructorSetterRow].[Price]
+WHERE
+	[ConstructorSetterRow].[Id] = 1
+
+-- SqlServer.2012.MS SqlServer.2012
+SELECT
+	[t1].[Id],
+	[t1].[Name],
+	[t1].[Price]
+FROM
+	[ConstructorSetterRow] [t1]
+ORDER BY
+	[t1].[Id]
+

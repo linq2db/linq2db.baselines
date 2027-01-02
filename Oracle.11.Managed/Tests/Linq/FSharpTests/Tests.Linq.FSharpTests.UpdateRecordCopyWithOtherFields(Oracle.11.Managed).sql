@@ -1,0 +1,18 @@
+﻿-- Oracle.11.Managed Oracle11
+UPDATE
+	"RecordSetterTable" row_1
+SET
+	"Number" = 7
+WHERE
+	row_1."Id" = 1
+
+-- Oracle.11.Managed Oracle11
+SELECT
+	t1."Id",
+	t1."Number",
+	t1."Text"
+FROM
+	"RecordSetterTable" t1
+ORDER BY
+	t1."Id"
+

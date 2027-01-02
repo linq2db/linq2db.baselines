@@ -1,0 +1,31 @@
+﻿-- SqlServer.2019
+DECLARE @Number Int -- Int32
+SET     @Number = 5
+DECLARE @Text NVarChar(50) -- String
+SET     @Text = N'one'
+
+INSERT INTO [MutableIdentity]
+(
+	[Number],
+	[Text]
+)
+VALUES
+(
+	@Number,
+	@Text
+)
+
+-- SqlServer.2019
+UPDATE
+	[MutableIdentity]
+SET
+	[Number] = 7
+
+-- SqlServer.2019
+SELECT TOP (2)
+	[t1].[Id],
+	[t1].[Number],
+	[t1].[Text]
+FROM
+	[MutableIdentity] [t1]
+
