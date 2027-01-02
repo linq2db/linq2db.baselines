@@ -29,3 +29,12 @@ FROM
 ORDER BY
 	[r].[Id]
 
+-- SqlServer.2022
+SELECT
+	~([r].[A] % [r].[B]),
+	~([r].[A] % [r].[B])
+FROM
+	[PrecedenceRow] [r]
+ORDER BY
+	[r].[Id]
+
