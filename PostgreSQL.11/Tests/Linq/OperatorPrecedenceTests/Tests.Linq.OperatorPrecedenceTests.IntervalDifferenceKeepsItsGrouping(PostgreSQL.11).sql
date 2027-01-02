@@ -12,6 +12,17 @@ ORDER BY
 	r."Id"
 
 -- PostgreSQL.11 PostgreSQL
+SELECT
+	t1."Id",
+	t1."A",
+	t1."B",
+	t1."C",
+	t1."N",
+	t1."S"
+FROM
+	"PrecedenceRow" t1
+
+-- PostgreSQL.11 PostgreSQL
 DECLARE @start Timestamp -- DateTime2
 SET     @start = '2020-01-01'::date
 DECLARE @end Timestamp -- DateTime2
@@ -23,4 +34,15 @@ FROM
 	"PrecedenceRow" r
 ORDER BY
 	r."Id"
+
+-- PostgreSQL.11 PostgreSQL
+SELECT
+	t1."Id",
+	t1."A",
+	t1."B",
+	t1."C",
+	t1."N",
+	t1."S"
+FROM
+	"PrecedenceRow" t1
 

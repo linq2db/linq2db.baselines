@@ -29,3 +29,12 @@ FROM
 ORDER BY
 	r."Id"
 
+-- PostgreSQL.11 PostgreSQL
+SELECT
+	~Floor(r."A"::decimal % r."B")::Int,
+	~Floor(r."A"::decimal % r."B")::Int
+FROM
+	"PrecedenceRow" r
+ORDER BY
+	r."Id"
+

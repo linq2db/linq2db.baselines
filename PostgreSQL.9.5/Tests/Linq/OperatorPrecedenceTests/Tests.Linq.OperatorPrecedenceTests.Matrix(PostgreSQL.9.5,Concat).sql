@@ -97,3 +97,20 @@ FROM
 ORDER BY
 	r."Id"
 
+-- PostgreSQL.9.5 PostgreSQL
+SELECT
+	CONCAT_WS(',', Coalesce(r."S", ''), r."A" / ~r."B", r."C"),
+	CONCAT_WS(',', Coalesce(r."S", ''), r."A" / -5, r."C")
+FROM
+	"PrecedenceRow" r
+ORDER BY
+	r."Id"
+
+-- PostgreSQL.9.5 PostgreSQL
+SELECT
+	CONCAT_WS(',', Coalesce(r."S", ''), r."A" / -5, r."C")
+FROM
+	"PrecedenceRow" r
+ORDER BY
+	r."Id"
+
