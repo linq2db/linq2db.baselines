@@ -3,9 +3,19 @@ DECLARE @value NVarChar(1) -- String
 SET     @value = 'x'
 
 SELECT
-	[r].[Id]
+	[p].[PersonID]
 FROM
-	[ConcatRow] [r]
+	[Person] [p]
 WHERE
-	Coalesce([r].[S], '') || 'x' = @value
+	Coalesce([p].[MiddleName], '') || 'x' = @value
+
+-- SQLite.MS SQLite
+SELECT
+	[t1].[FirstName],
+	[t1].[PersonID],
+	[t1].[LastName],
+	[t1].[MiddleName],
+	[t1].[Gender]
+FROM
+	[Person] [t1]
 

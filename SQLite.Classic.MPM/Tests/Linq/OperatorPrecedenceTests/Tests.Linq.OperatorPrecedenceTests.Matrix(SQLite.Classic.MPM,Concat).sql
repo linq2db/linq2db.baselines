@@ -97,3 +97,20 @@ FROM
 ORDER BY
 	[r].[Id]
 
+-- SQLite.Classic.MPM SQLite.Classic SQLite
+SELECT
+	Coalesce([r].[S], '') || ',' || ([r].[A] / ~[r].[B]) || ',' || [r].[C],
+	Coalesce([r].[S], '') || ',' || ([r].[A] / -5) || ',' || [r].[C]
+FROM
+	[PrecedenceRow] [r]
+ORDER BY
+	[r].[Id]
+
+-- SQLite.Classic.MPM SQLite.Classic SQLite
+SELECT
+	Coalesce([r].[S], '') || ',' || ([r].[A] / -5) || ',' || [r].[C]
+FROM
+	[PrecedenceRow] [r]
+ORDER BY
+	[r].[Id]
+
