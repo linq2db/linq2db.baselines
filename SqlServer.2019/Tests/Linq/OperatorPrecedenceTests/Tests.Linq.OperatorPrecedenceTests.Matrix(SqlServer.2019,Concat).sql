@@ -97,3 +97,20 @@ FROM
 ORDER BY
 	[r].[Id]
 
+-- SqlServer.2019
+SELECT
+	CONCAT_WS(N',', Coalesce([r].[S], N''), [r].[A] / ~[r].[B], [r].[C]),
+	CONCAT_WS(N',', Coalesce([r].[S], N''), [r].[A] / -5, [r].[C])
+FROM
+	[PrecedenceRow] [r]
+ORDER BY
+	[r].[Id]
+
+-- SqlServer.2019
+SELECT
+	CONCAT_WS(N',', Coalesce([r].[S], N''), [r].[A] / -5, [r].[C])
+FROM
+	[PrecedenceRow] [r]
+ORDER BY
+	[r].[Id]
+
