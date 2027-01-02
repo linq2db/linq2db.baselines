@@ -43,6 +43,14 @@ SELECT
 	("r".A + -6) + "r".C,
 	"r".A - "r".B,
 	-"r".B + "r".C,
+	"r".A - ("r".B + "r".C),
+	"r".A - ("r".B - "r".C),
+	"r".A - "r".B * "r".C,
+	"r".A - "r".B / "r".C,
+	"r".A - Mod("r".B, "r".C),
+	"r".A - BitAnd("r".B, "r".C),
+	"r".A - BitOr("r".B, "r".C),
+	"r".A - BitXor("r".B, "r".C),
 	"r".A - "r".B + "r".C,
 	"r".A * -"r".B + "r".C,
 	"r".A / -"r".B + "r".C,
@@ -52,6 +60,14 @@ SELECT
 	BitXor("r".A, -"r".B) + "r".C,
 	"r".A + BITNOT("r".B),
 	BITNOT("r".B) + "r".C,
+	"r".A + BITNOT("r".B + "r".C),
+	"r".A + BITNOT("r".B - "r".C),
+	"r".A + BITNOT("r".B * "r".C),
+	"r".A + BITNOT("r".B / "r".C),
+	"r".A + BITNOT(Mod("r".B, "r".C)),
+	"r".A + BITNOT(BitAnd("r".B, "r".C)),
+	"r".A + BITNOT(BitOr("r".B, "r".C)),
+	"r".A + BITNOT(BitXor("r".B, "r".C)),
 	"r".A + BITNOT("r".B) + "r".C,
 	"r".A * BITNOT("r".B) + "r".C,
 	Mod("r".A, BITNOT("r".B)) + "r".C,
@@ -83,6 +99,23 @@ SELECT
 	BitAnd("r".A, -5) + "r".C,
 	BitOr("r".A, -5) + "r".C,
 	BitXor("r".A, -5) + "r".C
+FROM
+	"PrecedenceRow" "r"
+ORDER BY
+	"r"."Id"
+
+-- DB2 DB2.LUW DB2LUW
+SELECT
+	"r".A / BITNOT("r".B) + "r".C,
+	"r".A / -5 + "r".C
+FROM
+	"PrecedenceRow" "r"
+ORDER BY
+	"r"."Id"
+
+-- DB2 DB2.LUW DB2LUW
+SELECT
+	"r".A / -5 + "r".C
 FROM
 	"PrecedenceRow" "r"
 ORDER BY

@@ -42,6 +42,13 @@ SELECT
 	r.A + -6 & r."C",
 	r.A & -r.B,
 	-r.B & r."C",
+	r.A & -(r.B + r."C"),
+	r.A & -(r.B - r."C"),
+	r.A & -(r.B * r."C"),
+	r.A & -(r.B // r."C"),
+	r.A & -(r.B & r."C"),
+	r.A & -(r.B | r."C"),
+	r.A & -xor(r.B, r."C"),
 	r.A - r.B & r."C",
 	r.A + r.B & r."C",
 	r.A * -r.B & r."C",
@@ -49,16 +56,24 @@ SELECT
 	r.A % -r.B & r."C",
 	r.A & -r.B & r."C",
 	r.A | -r.B & r."C",
-	xor(r.A, (-r.B)) & r."C",
+	xor(r.A, -r.B) & r."C",
 	r.A & ~r.B,
 	(~r.B) & r."C",
+	r.A & ~r.B + r."C",
+	r.A & ~r.B - r."C",
+	r.A & ~r.B * r."C",
+	r.A & ~r.B // r."C",
+	r.A & ~r.B % r."C",
+	r.A & ~(r.B & r."C"),
+	r.A & ~(r.B | r."C"),
+	r.A & ~xor(r.B, r."C"),
 	(r.A + ~r.B) & r."C",
 	(r.A - ~r.B) & r."C",
 	(r.A * ~r.B) & r."C",
 	(r.A % ~r.B) & r."C",
 	(r.A & ~r.B) & r."C",
 	(r.A | ~r.B) & r."C",
-	xor(r.A, (~r.B)) & r."C",
+	xor(r.A, ~r.B) & r."C",
 	r.A & -5,
 	-5 & r."C",
 	r.A + -5 & r."C",
@@ -84,6 +99,31 @@ SELECT
 	r.A & -5 & r."C",
 	r.A | -5 & r."C",
 	xor(r.A, -5) & r."C"
+FROM
+	PrecedenceRow r
+ORDER BY
+	r.Id
+
+-- DuckDB
+SELECT
+	r.A & -(r.B % r."C")
+FROM
+	PrecedenceRow r
+ORDER BY
+	r.Id
+
+-- DuckDB
+SELECT
+	(r.A // ~r.B) & r."C",
+	r.A // -5 & r."C"
+FROM
+	PrecedenceRow r
+ORDER BY
+	r.Id
+
+-- DuckDB
+SELECT
+	r.A // -5 & r."C"
 FROM
 	PrecedenceRow r
 ORDER BY

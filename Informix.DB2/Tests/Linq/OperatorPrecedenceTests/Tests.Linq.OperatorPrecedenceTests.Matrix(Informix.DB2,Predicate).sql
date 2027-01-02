@@ -25,7 +25,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN (Nvl(r.S, '') || To_Char(r.A + r.B)) LIKE 'x5%' ESCAPE '~'
+		WHEN (Nvl(r.S, '') || To_Char(r.A + r.B)) LIKE 'x52%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -108,7 +108,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN (Nvl(r.S, '') || To_Char(r.A - r.B)) LIKE 'x5%' ESCAPE '~'
+		WHEN (Nvl(r.S, '') || To_Char(r.A - r.B)) LIKE 'x44%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -191,7 +191,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN (Nvl(r.S, '') || To_Char(r.A * r.B)) LIKE 'x5%' ESCAPE '~'
+		WHEN (Nvl(r.S, '') || To_Char(r.A * r.B)) LIKE 'x192%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -275,7 +275,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN (Nvl(r.S, '') || To_Char((r.A / r.B)::Int)) LIKE 'x5%' ESCAPE '~'
+		WHEN (Nvl(r.S, '') || To_Char((r.A / r.B)::Int)) LIKE 'x12%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -350,7 +350,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN (Nvl(r.S, '') || To_Char(Mod(r.A, r.B))) LIKE 'x5%' ESCAPE '~'
+		WHEN (Nvl(r.S, '') || To_Char(Mod(r.A, r.B))) LIKE 'x0%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -434,7 +434,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN (Nvl(r.S, '') || To_Char(BitAnd(r.A, r.B))) LIKE 'x5%' ESCAPE '~'
+		WHEN (Nvl(r.S, '') || To_Char(BitAnd(r.A, r.B))) LIKE 'x0%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -518,7 +518,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN (Nvl(r.S, '') || To_Char(BitOr(r.A, r.B))) LIKE 'x5%' ESCAPE '~'
+		WHEN (Nvl(r.S, '') || To_Char(BitOr(r.A, r.B))) LIKE 'x52%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -602,7 +602,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN (Nvl(r.S, '') || To_Char(BitXor(r.A, r.B))) LIKE 'x5%' ESCAPE '~'
+		WHEN (Nvl(r.S, '') || To_Char(BitXor(r.A, r.B))) LIKE 'x52%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -705,6 +705,21 @@ SELECT
 	END,
 	CASE
 		WHEN r.C = -5 THEN 1
+		ELSE 0
+	END
+FROM
+	PrecedenceRow r
+ORDER BY
+	r.Id
+
+-- Informix.DB2 Informix
+SELECT
+	CASE
+		WHEN (r.A / BITNOT(r.B))::Int BETWEEN r.C AND r.A THEN 1
+		ELSE 0
+	END,
+	CASE
+		WHEN r.C BETWEEN (r.A / BITNOT(r.B))::Int AND r.A THEN 1
 		ELSE 0
 	END
 FROM

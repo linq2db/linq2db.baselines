@@ -1,0 +1,25 @@
+﻿-- Informix.DB2 Informix
+WITH CTE_1 (X, Id)
+AS
+(
+	SELECT
+		t.X,
+		t.Id
+	FROM
+		DecimalStoredIntegerTable t
+)
+SELECT
+	t_1.Id
+FROM
+	CTE_1 t_1
+WHERE
+	(t_1.X::Int / 2)::Int = 3
+
+-- Informix.DB2 Informix
+SELECT
+	t1.Id,
+	t1.X,
+	t1.X2
+FROM
+	DecimalStoredIntegerTable t1
+

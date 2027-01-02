@@ -97,3 +97,20 @@ FROM
 ORDER BY
 	r.Id
 
+-- Informix.DB2 Informix
+SELECT
+	Nvl(r.S, '') || ',' || (r.A / BITNOT(r.B))::Int || ',' || r.C,
+	Nvl(r.S, '') || ',' || (r.A / -5)::Int || ',' || r.C
+FROM
+	PrecedenceRow r
+ORDER BY
+	r.Id
+
+-- Informix.DB2 Informix
+SELECT
+	Nvl(r.S, '') || ',' || (r.A / -5)::Int || ',' || r.C
+FROM
+	PrecedenceRow r
+ORDER BY
+	r.Id
+

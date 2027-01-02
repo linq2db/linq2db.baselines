@@ -29,3 +29,12 @@ FROM
 ORDER BY
 	"r"."Id"
 
+-- DB2 DB2.LUW DB2LUW
+SELECT
+	BITNOT(Mod("r".A, "r".B)),
+	BITNOT(Mod("r".A, "r".B))
+FROM
+	"PrecedenceRow" "r"
+ORDER BY
+	"r"."Id"
+

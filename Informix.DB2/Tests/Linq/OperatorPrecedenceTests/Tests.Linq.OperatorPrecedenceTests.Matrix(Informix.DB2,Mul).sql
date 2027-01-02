@@ -38,6 +38,11 @@ SELECT
 	r.A * (r.B + r.C),
 	(r.A + -6) * r.C,
 	r.A * -r.B,
+	r.A * -(r.B + r.C),
+	r.A * -(r.B - r.C),
+	r.A * -BitAnd(r.B, r.C),
+	r.A * -BitOr(r.B, r.C),
+	r.A * -BitXor(r.B, r.C),
 	(r.A - r.B) * r.C,
 	(r.A + r.B) * r.C,
 	(r.A / -r.B)::Int * r.C,
@@ -46,6 +51,14 @@ SELECT
 	BitXor(r.A, -r.B) * r.C,
 	r.A * BITNOT(r.B),
 	BITNOT(r.B) * r.C,
+	r.A * BITNOT(r.B + r.C),
+	r.A * BITNOT(r.B - r.C),
+	r.A * BITNOT(r.B * r.C),
+	r.A * BITNOT((r.B / r.C)::Int),
+	r.A * BITNOT(Mod(r.B, r.C)),
+	r.A * BITNOT(BitAnd(r.B, r.C)),
+	r.A * BITNOT(BitOr(r.B, r.C)),
+	r.A * BITNOT(BitXor(r.B, r.C)),
 	(r.A + BITNOT(r.B)) * r.C,
 	(r.A - BITNOT(r.B)) * r.C,
 	r.A * BITNOT(r.B) * r.C,
@@ -78,6 +91,36 @@ SELECT
 	BitAnd(r.A, -5) * r.C,
 	BitOr(r.A, -5) * r.C,
 	BitXor(r.A, -5) * r.C
+FROM
+	PrecedenceRow r
+ORDER BY
+	r.Id
+
+-- Informix.DB2 Informix
+SELECT
+	Mod(r.A, r.B) * r.C,
+	r.A * Mod(r.B, r.C),
+	Mod(r.A, r.B) * r.C,
+	r.A * Mod(r.B, r.C),
+	r.A * -Mod(r.B, r.C),
+	Mod(r.A, -r.B) * r.C
+FROM
+	PrecedenceRow r
+ORDER BY
+	r.Id
+
+-- Informix.DB2 Informix
+SELECT
+	(r.A / BITNOT(r.B))::Int * r.C,
+	(r.A / -5)::Int * r.C
+FROM
+	PrecedenceRow r
+ORDER BY
+	r.Id
+
+-- Informix.DB2 Informix
+SELECT
+	(r.A / -5)::Int * r.C
 FROM
 	PrecedenceRow r
 ORDER BY

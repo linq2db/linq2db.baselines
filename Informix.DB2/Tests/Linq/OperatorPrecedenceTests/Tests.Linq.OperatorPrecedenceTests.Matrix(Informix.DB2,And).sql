@@ -42,6 +42,13 @@ SELECT
 	BitAnd(r.A + -6, r.C),
 	BitAnd(r.A, -r.B),
 	BitAnd(-r.B, r.C),
+	BitAnd(r.A, -(r.B + r.C)),
+	BitAnd(r.A, -(r.B - r.C)),
+	BitAnd(r.A, -(r.B * r.C)),
+	BitAnd(r.A, -(r.B / r.C)::Int),
+	BitAnd(r.A, -BitAnd(r.B, r.C)),
+	BitAnd(r.A, -BitOr(r.B, r.C)),
+	BitAnd(r.A, -BitXor(r.B, r.C)),
 	BitAnd(r.A - r.B, r.C),
 	BitAnd(r.A + r.B, r.C),
 	BitAnd(r.A * -r.B, r.C),
@@ -52,6 +59,14 @@ SELECT
 	BitAnd(BitXor(r.A, -r.B), r.C),
 	BitAnd(r.A, BITNOT(r.B)),
 	BitAnd(BITNOT(r.B), r.C),
+	BitAnd(r.A, BITNOT(r.B + r.C)),
+	BitAnd(r.A, BITNOT(r.B - r.C)),
+	BitAnd(r.A, BITNOT(r.B * r.C)),
+	BitAnd(r.A, BITNOT((r.B / r.C)::Int)),
+	BitAnd(r.A, BITNOT(Mod(r.B, r.C))),
+	BitAnd(r.A, BITNOT(BitAnd(r.B, r.C))),
+	BitAnd(r.A, BITNOT(BitOr(r.B, r.C))),
+	BitAnd(r.A, BITNOT(BitXor(r.B, r.C))),
 	BitAnd(r.A + BITNOT(r.B), r.C),
 	BitAnd(r.A - BITNOT(r.B), r.C),
 	BitAnd(r.A * BITNOT(r.B), r.C),
@@ -84,6 +99,31 @@ SELECT
 	BitAnd(BitAnd(r.A, -5), r.C),
 	BitAnd(BitOr(r.A, -5), r.C),
 	BitAnd(BitXor(r.A, -5), r.C)
+FROM
+	PrecedenceRow r
+ORDER BY
+	r.Id
+
+-- Informix.DB2 Informix
+SELECT
+	BitAnd(r.A, -Mod(r.B, r.C))
+FROM
+	PrecedenceRow r
+ORDER BY
+	r.Id
+
+-- Informix.DB2 Informix
+SELECT
+	BitAnd((r.A / BITNOT(r.B))::Int, r.C),
+	BitAnd((r.A / -5)::Int, r.C)
+FROM
+	PrecedenceRow r
+ORDER BY
+	r.Id
+
+-- Informix.DB2 Informix
+SELECT
+	BitAnd((r.A / -5)::Int, r.C)
 FROM
 	PrecedenceRow r
 ORDER BY

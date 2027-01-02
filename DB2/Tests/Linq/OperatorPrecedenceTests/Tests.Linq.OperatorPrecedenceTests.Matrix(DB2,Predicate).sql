@@ -25,7 +25,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN Coalesce("r".S, '') || RTrim(Char("r".A + "r".B)) LIKE 'x5%' ESCAPE '~'
+		WHEN Coalesce("r".S, '') || RTrim(Char("r".A + "r".B)) LIKE 'x52%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -90,7 +90,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN Coalesce("r".S, '') || RTrim(Char("r".A - "r".B)) LIKE 'x5%' ESCAPE '~'
+		WHEN Coalesce("r".S, '') || RTrim(Char("r".A - "r".B)) LIKE 'x44%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -155,7 +155,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN Coalesce("r".S, '') || RTrim(Char("r".A * "r".B)) LIKE 'x5%' ESCAPE '~'
+		WHEN Coalesce("r".S, '') || RTrim(Char("r".A * "r".B)) LIKE 'x192%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -220,7 +220,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN Coalesce("r".S, '') || RTrim(Char("r".A / "r".B)) LIKE 'x5%' ESCAPE '~'
+		WHEN Coalesce("r".S, '') || RTrim(Char("r".A / "r".B)) LIKE 'x12%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -278,7 +278,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN Coalesce("r".S, '') || RTrim(Char(Mod("r".A, "r".B))) LIKE 'x5%' ESCAPE '~'
+		WHEN Coalesce("r".S, '') || RTrim(Char(Mod("r".A, "r".B))) LIKE 'x0%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -344,7 +344,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN Coalesce("r".S, '') || RTrim(Char(BitAnd("r".A, "r".B))) LIKE 'x5%' ESCAPE '~'
+		WHEN Coalesce("r".S, '') || RTrim(Char(BitAnd("r".A, "r".B))) LIKE 'x0%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -412,7 +412,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN Coalesce("r".S, '') || RTrim(Char(BitOr("r".A, "r".B))) LIKE 'x5%' ESCAPE '~'
+		WHEN Coalesce("r".S, '') || RTrim(Char(BitOr("r".A, "r".B))) LIKE 'x52%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -480,7 +480,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN Coalesce("r".S, '') || RTrim(Char(BitXor("r".A, "r".B))) LIKE 'x5%' ESCAPE '~'
+		WHEN Coalesce("r".S, '') || RTrim(Char(BitXor("r".A, "r".B))) LIKE 'x52%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -567,6 +567,21 @@ SELECT
 	END,
 	CASE
 		WHEN "r".C = -5 THEN 1
+		ELSE 0
+	END
+FROM
+	"PrecedenceRow" "r"
+ORDER BY
+	"r"."Id"
+
+-- DB2 DB2.LUW DB2LUW
+SELECT
+	CASE
+		WHEN "r".A / BITNOT("r".B) BETWEEN "r".C AND "r".A THEN 1
+		ELSE 0
+	END,
+	CASE
+		WHEN "r".C BETWEEN "r".A / BITNOT("r".B) AND "r".A THEN 1
 		ELSE 0
 	END
 FROM

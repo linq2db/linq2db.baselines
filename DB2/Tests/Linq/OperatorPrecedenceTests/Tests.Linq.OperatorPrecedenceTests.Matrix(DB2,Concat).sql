@@ -97,3 +97,20 @@ FROM
 ORDER BY
 	"r"."Id"
 
+-- DB2 DB2.LUW DB2LUW
+SELECT
+	Coalesce("r".S, '') || ',' || ("r".A / BITNOT("r".B)) || ',' || "r".C,
+	Coalesce("r".S, '') || ',' || ("r".A / -5) || ',' || "r".C
+FROM
+	"PrecedenceRow" "r"
+ORDER BY
+	"r"."Id"
+
+-- DB2 DB2.LUW DB2LUW
+SELECT
+	Coalesce("r".S, '') || ',' || ("r".A / -5) || ',' || "r".C
+FROM
+	"PrecedenceRow" "r"
+ORDER BY
+	"r"."Id"
+

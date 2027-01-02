@@ -29,3 +29,12 @@ FROM
 ORDER BY
 	r.Id
 
+-- Informix.DB2 Informix
+SELECT
+	BITNOT(Mod(r.A, r.B)),
+	BITNOT(Mod(r.A, r.B))
+FROM
+	PrecedenceRow r
+ORDER BY
+	r.Id
+
