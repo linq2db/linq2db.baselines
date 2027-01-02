@@ -4,7 +4,7 @@ SET     @Name = N'one'
 DECLARE @Price Int -- Int32
 SET     @Price = 10
 
-INSERT INTO [ConstructorSetterIdentity]
+INSERT INTO [CtorSetterIdentity]
 (
 	[Name],
 	[Price]
@@ -17,10 +17,10 @@ VALUES
 
 -- SqlServer.2022.MS SqlServer.2022
 UPDATE
-	[ConstructorSetterIdentity]
+	[CtorSetterIdentity]
 SET
-	[Name] = [ConstructorSetterIdentity].[Name],
-	[Price] = [ConstructorSetterIdentity].[Price]
+	[Name] = [CtorSetterIdentity].[Name],
+	[Price] = [CtorSetterIdentity].[Price]
 
 -- SqlServer.2022.MS SqlServer.2022
 SELECT TOP (2)
@@ -28,5 +28,5 @@ SELECT TOP (2)
 	[t1].[Name],
 	[t1].[Price]
 FROM
-	[ConstructorSetterIdentity] [t1]
+	[CtorSetterIdentity] [t1]
 

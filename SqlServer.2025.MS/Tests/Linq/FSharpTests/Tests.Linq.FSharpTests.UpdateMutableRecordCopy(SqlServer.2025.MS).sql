@@ -4,7 +4,7 @@ SET     @Number = 5
 DECLARE @Text NVarChar(50) -- String
 SET     @Text = N'one'
 
-INSERT INTO [MutableIdentityRecord]
+INSERT INTO [MutableIdentity]
 (
 	[Number],
 	[Text]
@@ -17,7 +17,7 @@ VALUES
 
 -- SqlServer.2025.MS SqlServer.2025
 UPDATE
-	[MutableIdentityRecord]
+	[MutableIdentity]
 SET
 	[Number] = 7
 
@@ -27,5 +27,5 @@ SELECT TOP (2)
 	[t1].[Number],
 	[t1].[Text]
 FROM
-	[MutableIdentityRecord] [t1]
+	[MutableIdentity] [t1]
 
