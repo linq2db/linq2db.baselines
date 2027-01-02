@@ -1,0 +1,28 @@
+﻿-- PostgreSQL.9.3 PostgreSQL
+SELECT
+	t_2."Key_1"
+FROM
+	(
+		SELECT
+			t."Id" as "Value_1",
+			t."Id" as "Key_1"
+		FROM
+			"DecimalStoredIntegerTable" t
+		UNION ALL
+		SELECT
+			t_1."X" as "Value_1",
+			t_1."Id" + 100 as "Key_1"
+		FROM
+			"DecimalStoredIntegerTable" t_1
+	) t_2
+WHERE
+	t_2."Value_1"::Int / 2 = 3
+
+-- PostgreSQL.9.3 PostgreSQL
+SELECT
+	t1."Id",
+	t1."X",
+	t1."X2"
+FROM
+	"DecimalStoredIntegerTable" t1
+
