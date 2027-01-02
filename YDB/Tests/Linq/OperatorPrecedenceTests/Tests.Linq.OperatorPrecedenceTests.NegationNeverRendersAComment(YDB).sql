@@ -10,3 +10,14 @@ FROM
 ORDER BY
 	r.Id
 
+-- YDB Ydb
+SELECT
+	t1.Id as Id,
+	t1.A as A,
+	t1.B as B,
+	t1.C as C_1,
+	t1.N as N,
+	t1.S as S
+FROM
+	PrecedenceRow t1
+

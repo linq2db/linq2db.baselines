@@ -29,3 +29,12 @@ FROM
 ORDER BY
 	r.Id
 
+-- YDB Ydb
+SELECT
+	BitCast((~BitCast((r.A % r.B) AS Uint32)) AS Int32) as c1,
+	BitCast((~BitCast((r.A % r.B) AS Uint32)) AS Int32) as c2
+FROM
+	PrecedenceRow r
+ORDER BY
+	r.Id
+

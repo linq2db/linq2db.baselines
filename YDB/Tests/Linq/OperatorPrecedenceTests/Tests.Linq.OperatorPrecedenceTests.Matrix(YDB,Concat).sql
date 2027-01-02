@@ -97,3 +97,20 @@ FROM
 ORDER BY
 	r.Id
 
+-- YDB Ydb
+SELECT
+	ListConcat(ListNotNull(AsList(Coalesce(r.S, ''u), Unwrap(CAST(r.A / BitCast((~BitCast(r.B AS Uint32)) AS Int32) AS Text)), Unwrap(CAST(r.C AS Text)))), ','u) as c1,
+	ListConcat(ListNotNull(AsList(Coalesce(r.S, ''u), Unwrap(CAST(r.A / -5 AS Text)), Unwrap(CAST(r.C AS Text)))), ','u) as c2
+FROM
+	PrecedenceRow r
+ORDER BY
+	r.Id
+
+-- YDB Ydb
+SELECT
+	ListConcat(ListNotNull(AsList(Coalesce(r.S, ''u), Unwrap(CAST(r.A / -5 AS Text)), Unwrap(CAST(r.C AS Text)))), ','u) as c1
+FROM
+	PrecedenceRow r
+ORDER BY
+	r.Id
+

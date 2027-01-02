@@ -171,7 +171,7 @@ SELECT
 		ELSE 0
 	END as c6,
 	CASE
-		WHEN Coalesce(r.S, ''u) || Unwrap(CAST(r.A + r.B AS Text)) LIKE 'x5%'u ESCAPE '~'s
+		WHEN Coalesce(r.S, ''u) || Unwrap(CAST(r.A + r.B AS Text)) LIKE 'x52%'u ESCAPE '~'s
 			THEN 1
 		ELSE 0
 	END as c7,
@@ -239,7 +239,7 @@ SELECT
 		ELSE 0
 	END as c22,
 	CASE
-		WHEN Coalesce(r.S, ''u) || Unwrap(CAST(r.A - r.B AS Text)) LIKE 'x5%'u ESCAPE '~'s
+		WHEN Coalesce(r.S, ''u) || Unwrap(CAST(r.A - r.B AS Text)) LIKE 'x44%'u ESCAPE '~'s
 			THEN 1
 		ELSE 0
 	END as c23,
@@ -307,7 +307,7 @@ SELECT
 		ELSE 0
 	END as c38,
 	CASE
-		WHEN Coalesce(r.S, ''u) || Unwrap(CAST(r.A * r.B AS Text)) LIKE 'x5%'u ESCAPE '~'s
+		WHEN Coalesce(r.S, ''u) || Unwrap(CAST(r.A * r.B AS Text)) LIKE 'x192%'u ESCAPE '~'s
 			THEN 1
 		ELSE 0
 	END as c39,
@@ -375,7 +375,7 @@ SELECT
 		ELSE 0
 	END as c54,
 	CASE
-		WHEN Coalesce(r.S, ''u) || Unwrap(CAST(r.A / r.B AS Text)) LIKE 'x5%'u ESCAPE '~'s
+		WHEN Coalesce(r.S, ''u) || Unwrap(CAST(r.A / r.B AS Text)) LIKE 'x12%'u ESCAPE '~'s
 			THEN 1
 		ELSE 0
 	END as c55,
@@ -433,7 +433,7 @@ SELECT
 		ELSE 0
 	END as c68,
 	CASE
-		WHEN Coalesce(r.S, ''u) || Unwrap(CAST(r.A % r.B AS Text)) LIKE 'x5%'u ESCAPE '~'s
+		WHEN Coalesce(r.S, ''u) || Unwrap(CAST(r.A % r.B AS Text)) LIKE 'x0%'u ESCAPE '~'s
 			THEN 1
 		ELSE 0
 	END as c69,
@@ -505,7 +505,7 @@ SELECT
 		ELSE 0
 	END as c84,
 	CASE
-		WHEN Coalesce(r.S, ''u) || Unwrap(CAST(BitCast((BitCast(r.A AS Uint32) & BitCast(r.B AS Uint32)) AS Int32) AS Text)) LIKE 'x5%'u ESCAPE '~'s
+		WHEN Coalesce(r.S, ''u) || Unwrap(CAST(BitCast((BitCast(r.A AS Uint32) & BitCast(r.B AS Uint32)) AS Int32) AS Text)) LIKE 'x0%'u ESCAPE '~'s
 			THEN 1
 		ELSE 0
 	END as c85,
@@ -583,7 +583,7 @@ SELECT
 		ELSE 0
 	END as c100,
 	CASE
-		WHEN Coalesce(r.S, ''u) || Unwrap(CAST(BitCast((BitCast(r.A AS Uint32) | BitCast(r.B AS Uint32)) AS Int32) AS Text)) LIKE 'x5%'u ESCAPE '~'s
+		WHEN Coalesce(r.S, ''u) || Unwrap(CAST(BitCast((BitCast(r.A AS Uint32) | BitCast(r.B AS Uint32)) AS Int32) AS Text)) LIKE 'x52%'u ESCAPE '~'s
 			THEN 1
 		ELSE 0
 	END as c101,
@@ -663,7 +663,7 @@ SELECT
 		ELSE 0
 	END as c116,
 	CASE
-		WHEN Coalesce(r.S, ''u) || Unwrap(CAST(BitCast((BitCast(r.A AS Uint32) ^ BitCast(r.B AS Uint32)) AS Int32) AS Text)) LIKE 'x5%'u ESCAPE '~'s
+		WHEN Coalesce(r.S, ''u) || Unwrap(CAST(BitCast((BitCast(r.A AS Uint32) ^ BitCast(r.B AS Uint32)) AS Int32) AS Text)) LIKE 'x52%'u ESCAPE '~'s
 			THEN 1
 		ELSE 0
 	END as c117,
@@ -757,6 +757,23 @@ SELECT
 	END as c1,
 	CASE
 		WHEN r.C = -5 THEN 1
+		ELSE 0
+	END as c2
+FROM
+	PrecedenceRow r
+ORDER BY
+	r.Id
+
+-- YDB Ydb
+SELECT
+	CASE
+		WHEN r.A / BitCast((~BitCast(r.B AS Uint32)) AS Int32) BETWEEN r.C AND r.A
+			THEN 1
+		ELSE 0
+	END as c1,
+	CASE
+		WHEN r.C BETWEEN r.A / BitCast((~BitCast(r.B AS Uint32)) AS Int32) AND r.A
+			THEN 1
 		ELSE 0
 	END as c2
 FROM

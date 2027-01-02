@@ -19,7 +19,7 @@ FROM
 
 -- Sybase.Managed Sybase
 SELECT
-	(-(-5.5)) * [r].[B]
+	-(-5.5) * [r].[B]
 FROM
 	[PrecedenceRow] [r]
 ORDER BY
