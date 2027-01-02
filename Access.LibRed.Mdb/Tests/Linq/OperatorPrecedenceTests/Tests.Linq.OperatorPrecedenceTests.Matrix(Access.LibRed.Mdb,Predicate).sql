@@ -29,7 +29,7 @@ SELECT
 		WHEN (CASE
 			WHEN [r].[S] IS NULL THEN ''
 			ELSE [r].[S]
-		END + CStr([r].[A] + [r].[B])) LIKE 'x5%'
+		END + CStr([r].[A] + [r].[B])) LIKE 'x52%'
 			THEN 1
 		ELSE 0
 	END,
@@ -100,7 +100,7 @@ SELECT
 		WHEN (CASE
 			WHEN [r].[S] IS NULL THEN ''
 			ELSE [r].[S]
-		END + CStr([r].[A] - [r].[B])) LIKE 'x5%'
+		END + CStr([r].[A] - [r].[B])) LIKE 'x44%'
 			THEN 1
 		ELSE 0
 	END,
@@ -171,7 +171,7 @@ SELECT
 		WHEN (CASE
 			WHEN [r].[S] IS NULL THEN ''
 			ELSE [r].[S]
-		END + CStr([r].[A] * [r].[B])) LIKE 'x5%'
+		END + CStr([r].[A] * [r].[B])) LIKE 'x192%'
 			THEN 1
 		ELSE 0
 	END,
@@ -242,7 +242,7 @@ SELECT
 		WHEN (CASE
 			WHEN [r].[S] IS NULL THEN ''
 			ELSE [r].[S]
-		END + CStr(Fix([r].[A] / [r].[B]))) LIKE 'x5%'
+		END + CStr(Fix([r].[A] / [r].[B]))) LIKE 'x12%'
 			THEN 1
 		ELSE 0
 	END,
@@ -306,7 +306,7 @@ SELECT
 		WHEN (CASE
 			WHEN [r].[S] IS NULL THEN ''
 			ELSE [r].[S]
-		END + CStr([r].[A] MOD [r].[B])) LIKE 'x5%'
+		END + CStr([r].[A] MOD [r].[B])) LIKE 'x0%'
 			THEN 1
 		ELSE 0
 	END,
@@ -378,7 +378,7 @@ SELECT
 		WHEN (CASE
 			WHEN [r].[S] IS NULL THEN ''
 			ELSE [r].[S]
-		END + CStr([r].[A] BAND [r].[B])) LIKE 'x5%'
+		END + CStr([r].[A] BAND [r].[B])) LIKE 'x0%'
 			THEN 1
 		ELSE 0
 	END,
@@ -452,7 +452,7 @@ SELECT
 		WHEN (CASE
 			WHEN [r].[S] IS NULL THEN ''
 			ELSE [r].[S]
-		END + CStr([r].[A] BOR [r].[B])) LIKE 'x5%'
+		END + CStr([r].[A] BOR [r].[B])) LIKE 'x52%'
 			THEN 1
 		ELSE 0
 	END,
@@ -526,7 +526,7 @@ SELECT
 		WHEN (CASE
 			WHEN [r].[S] IS NULL THEN ''
 			ELSE [r].[S]
-		END + CStr([r].[A] BXOR [r].[B])) LIKE 'x5%'
+		END + CStr([r].[A] BXOR [r].[B])) LIKE 'x52%'
 			THEN 1
 		ELSE 0
 	END,
@@ -616,6 +616,23 @@ SELECT
 	END,
 	CASE
 		WHEN [r].[C] = -5 THEN 1
+		ELSE 0
+	END
+FROM
+	[PrecedenceRow] [r]
+ORDER BY
+	[r].[Id]
+
+-- Access.LibRed.Mdb Access.LibRed AccessLibRed
+SELECT
+	CASE
+		WHEN Fix([r].[A] / (-1 - [r].[B])) BETWEEN [r].[C] AND [r].[A]
+			THEN 1
+		ELSE 0
+	END,
+	CASE
+		WHEN [r].[C] BETWEEN Fix([r].[A] / (-1 - [r].[B])) AND [r].[A]
+			THEN 1
 		ELSE 0
 	END
 FROM

@@ -13,3 +13,14 @@ FROM
 ORDER BY
 	[r].[Id]
 
+-- Access.LibRed.Mdb Access.LibRed AccessLibRed
+SELECT
+	[t1].[Id],
+	[t1].[A],
+	[t1].[B],
+	[t1].[C],
+	[t1].[N],
+	[t1].[S]
+FROM
+	[PrecedenceRow] [t1]
+

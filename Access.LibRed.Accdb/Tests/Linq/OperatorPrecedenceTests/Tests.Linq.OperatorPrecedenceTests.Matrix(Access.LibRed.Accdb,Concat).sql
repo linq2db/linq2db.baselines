@@ -376,3 +376,29 @@ FROM
 ORDER BY
 	[r].[Id]
 
+-- Access.LibRed.Accdb Access.LibRed AccessLibRed
+SELECT
+	CONCAT_WS(',', CASE
+		WHEN [r].[S] IS NULL THEN ''
+		ELSE [r].[S]
+	END, Fix([r].[A] / (-1 - [r].[B])), [r].[C]),
+	CONCAT_WS(',', CASE
+		WHEN [r].[S] IS NULL THEN ''
+		ELSE [r].[S]
+	END, Fix([r].[A] / -5), [r].[C])
+FROM
+	[PrecedenceRow] [r]
+ORDER BY
+	[r].[Id]
+
+-- Access.LibRed.Accdb Access.LibRed AccessLibRed
+SELECT
+	CONCAT_WS(',', CASE
+		WHEN [r].[S] IS NULL THEN ''
+		ELSE [r].[S]
+	END, Fix([r].[A] / -5), [r].[C])
+FROM
+	[PrecedenceRow] [r]
+ORDER BY
+	[r].[Id]
+
