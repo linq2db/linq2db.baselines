@@ -97,3 +97,20 @@ FROM
 ORDER BY
 	[r].[Id]
 
+-- Access.Ace.OleDb AccessOleDb
+SELECT
+	IIF([r].[S] IS NULL, '', [r].[S]) + ',' + CStr(Fix([r].[A] / (-1 - [r].[B]))) + ',' + CStr([r].[C]),
+	IIF([r].[S] IS NULL, '', [r].[S]) + ',' + CStr(Fix([r].[A] / -5)) + ',' + CStr([r].[C])
+FROM
+	[PrecedenceRow] [r]
+ORDER BY
+	[r].[Id]
+
+-- Access.Ace.OleDb AccessOleDb
+SELECT
+	IIF([r].[S] IS NULL, '', [r].[S]) + ',' + CStr(Fix([r].[A] / -5)) + ',' + CStr([r].[C])
+FROM
+	[PrecedenceRow] [r]
+ORDER BY
+	[r].[Id]
+

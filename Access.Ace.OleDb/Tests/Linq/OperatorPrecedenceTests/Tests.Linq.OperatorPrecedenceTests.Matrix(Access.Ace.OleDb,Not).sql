@@ -29,3 +29,12 @@ FROM
 ORDER BY
 	[r].[Id]
 
+-- Access.Ace.OleDb AccessOleDb
+SELECT
+	-1 - [r].[A] MOD [r].[B],
+	-1 - [r].[A] MOD [r].[B]
+FROM
+	[PrecedenceRow] [r]
+ORDER BY
+	[r].[Id]
+
