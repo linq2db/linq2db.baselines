@@ -1,0 +1,25 @@
+﻿-- Access.LibRed.Mdb Access.LibRed AccessLibRed
+INSERT INTO [InsertedGroup]
+(
+	[LastChildID],
+	[FirstChildID]
+)
+SELECT
+	MAX([g_1].[ChildID]),
+	MIN([g_1].[ChildID])
+FROM
+	[Child] [g_1]
+GROUP BY
+	[g_1].[ParentID]
+ORDER BY
+	[g_1].[ParentID] DESC
+
+-- Access.LibRed.Mdb Access.LibRed AccessLibRed
+SELECT
+	[r].[LastChildID],
+	[r].[FirstChildID]
+FROM
+	[InsertedGroup] [r]
+ORDER BY
+	[r].[LastChildID]
+
