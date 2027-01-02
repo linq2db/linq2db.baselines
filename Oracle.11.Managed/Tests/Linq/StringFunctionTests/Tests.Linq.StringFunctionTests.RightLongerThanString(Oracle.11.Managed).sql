@@ -1,0 +1,17 @@
+﻿-- Oracle.11.Managed Oracle11
+SELECT
+	r."Id",
+	Substr(r.S, GREATEST(Length(r.S) - r.N + 1, 1), r.N)
+FROM
+	"RightValues" r
+ORDER BY
+	r."Id"
+
+-- Oracle.11.Managed Oracle11
+SELECT
+	t1."Id",
+	t1.S,
+	t1.N
+FROM
+	"RightValues" t1
+
