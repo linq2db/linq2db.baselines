@@ -5,11 +5,8 @@ FROM
 	(
 		SELECT
 			CASE
-				WHEN CAST("p"."MoneyValue" AS Float) - FLOOR(CAST("p"."MoneyValue" AS Float)) = 0.5
-					THEN CASE
-					WHEN MOD(FLOOR(CAST("p"."MoneyValue" AS Float)), 2) = 0 THEN FLOOR(CAST("p"."MoneyValue" AS Float))
-					ELSE FLOOR(CAST("p"."MoneyValue" AS Float)) + 1
-				END
+				WHEN CAST("p"."MoneyValue" AS Float) - FLOOR(CAST("p"."MoneyValue" AS Float)) = 0.5 AND Mod(Int(FLOOR(CAST("p"."MoneyValue" AS Float))), 2) = 0
+					THEN FLOOR(CAST("p"."MoneyValue" AS Float))
 				ELSE ROUND(CAST("p"."MoneyValue" AS Float), 0)
 			END as "c1"
 		FROM
