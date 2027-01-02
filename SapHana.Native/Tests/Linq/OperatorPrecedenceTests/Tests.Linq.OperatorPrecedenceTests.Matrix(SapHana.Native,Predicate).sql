@@ -26,7 +26,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN (Coalesce("r"."S", '') || CAST("r"."A" + "r"."B" AS NVarChar(10))) LIKE 'x5%' ESCAPE '~'
+		WHEN (Coalesce("r"."S", '') || CAST("r"."A" + "r"."B" AS NVarChar(10))) LIKE 'x52%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -112,7 +112,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN (Coalesce("r"."S", '') || CAST("r"."A" - "r"."B" AS NVarChar(10))) LIKE 'x5%' ESCAPE '~'
+		WHEN (Coalesce("r"."S", '') || CAST("r"."A" - "r"."B" AS NVarChar(10))) LIKE 'x44%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -198,7 +198,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN (Coalesce("r"."S", '') || CAST("r"."A" * "r"."B" AS NVarChar(10))) LIKE 'x5%' ESCAPE '~'
+		WHEN (Coalesce("r"."S", '') || CAST("r"."A" * "r"."B" AS NVarChar(10))) LIKE 'x192%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -286,7 +286,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN (Coalesce("r"."S", '') || CAST(CAST("r"."A" / "r"."B" AS Integer) AS NVarChar(10))) LIKE 'x5%' ESCAPE '~'
+		WHEN (Coalesce("r"."S", '') || CAST(CAST("r"."A" / "r"."B" AS Integer) AS NVarChar(10))) LIKE 'x12%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -365,7 +365,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN (Coalesce("r"."S", '') || CAST(MOD("r"."A", "r"."B") AS NVarChar(10))) LIKE 'x5%' ESCAPE '~'
+		WHEN (Coalesce("r"."S", '') || CAST(MOD("r"."A", "r"."B") AS NVarChar(10))) LIKE 'x0%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -454,7 +454,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN (Coalesce("r"."S", '') || CAST(BITAND("r"."A", "r"."B") AS NVarChar(10))) LIKE 'x5%' ESCAPE '~'
+		WHEN (Coalesce("r"."S", '') || CAST(BITAND("r"."A", "r"."B") AS NVarChar(10))) LIKE 'x0%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -547,7 +547,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN (Coalesce("r"."S", '') || CAST("r"."A" + "r"."B" - BITAND("r"."A", "r"."B") AS NVarChar(10))) LIKE 'x5%' ESCAPE '~'
+		WHEN (Coalesce("r"."S", '') || CAST("r"."A" + "r"."B" - BITAND("r"."A", "r"."B") AS NVarChar(10))) LIKE 'x52%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -640,7 +640,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN (Coalesce("r"."S", '') || CAST("r"."A" + "r"."B" - BITAND("r"."A", "r"."B") * 2 AS NVarChar(10))) LIKE 'x5%' ESCAPE '~'
+		WHEN (Coalesce("r"."S", '') || CAST("r"."A" + "r"."B" - BITAND("r"."A", "r"."B") * 2 AS NVarChar(10))) LIKE 'x52%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -748,6 +748,23 @@ SELECT
 	END,
 	CASE
 		WHEN "r"."C" = -5 THEN 1
+		ELSE 0
+	END
+FROM
+	"PrecedenceRow" "r"
+ORDER BY
+	"r"."Id"
+
+-- SapHana.Native SapHana
+SELECT
+	CASE
+		WHEN CAST("r"."A" / BITNOT("r"."B") AS Integer) BETWEEN "r"."C" AND "r"."A"
+			THEN 1
+		ELSE 0
+	END,
+	CASE
+		WHEN "r"."C" BETWEEN CAST("r"."A" / BITNOT("r"."B") AS Integer) AND "r"."A"
+			THEN 1
 		ELSE 0
 	END
 FROM

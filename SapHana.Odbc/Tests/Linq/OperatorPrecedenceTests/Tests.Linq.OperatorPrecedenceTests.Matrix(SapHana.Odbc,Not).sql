@@ -29,3 +29,12 @@ FROM
 ORDER BY
 	"r"."Id"
 
+-- SapHana.Odbc SapHanaOdbc
+SELECT
+	BITNOT(MOD("r"."A", "r"."B")),
+	BITNOT(MOD("r"."A", "r"."B"))
+FROM
+	"PrecedenceRow" "r"
+ORDER BY
+	"r"."Id"
+

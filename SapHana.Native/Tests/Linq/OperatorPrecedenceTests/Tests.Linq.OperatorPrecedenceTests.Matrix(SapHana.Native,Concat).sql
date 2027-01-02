@@ -97,3 +97,20 @@ FROM
 ORDER BY
 	"r"."Id"
 
+-- SapHana.Native SapHana
+SELECT
+	Coalesce("r"."S", '') || ',' || CAST("r"."A" / BITNOT("r"."B") AS Integer) || ',' || "r"."C",
+	Coalesce("r"."S", '') || ',' || CAST("r"."A" / -5 AS Integer) || ',' || "r"."C"
+FROM
+	"PrecedenceRow" "r"
+ORDER BY
+	"r"."Id"
+
+-- SapHana.Native SapHana
+SELECT
+	Coalesce("r"."S", '') || ',' || CAST("r"."A" / -5 AS Integer) || ',' || "r"."C"
+FROM
+	"PrecedenceRow" "r"
+ORDER BY
+	"r"."Id"
+
