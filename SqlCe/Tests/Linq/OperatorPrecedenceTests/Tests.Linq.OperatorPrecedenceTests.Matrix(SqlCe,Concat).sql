@@ -97,3 +97,20 @@ FROM
 ORDER BY
 	[r].[Id]
 
+-- SqlCe
+SELECT
+	Coalesce([r].[S], '') + ',' + CAST([r].[A] / ~[r].[B] AS NVarChar(11)) + ',' + CAST([r].[C] AS NVarChar(11)),
+	Coalesce([r].[S], '') + ',' + CAST([r].[A] / -5 AS NVarChar(11)) + ',' + CAST([r].[C] AS NVarChar(11))
+FROM
+	[PrecedenceRow] [r]
+ORDER BY
+	[r].[Id]
+
+-- SqlCe
+SELECT
+	Coalesce([r].[S], '') + ',' + CAST([r].[A] / -5 AS NVarChar(11)) + ',' + CAST([r].[C] AS NVarChar(11))
+FROM
+	[PrecedenceRow] [r]
+ORDER BY
+	[r].[Id]
+
