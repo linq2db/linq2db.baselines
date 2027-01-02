@@ -8,6 +8,5 @@ SELECT
 FROM
 	Person p
 WHERE
-	Substr(p.FirstName, CHAR_LENGTH(p.FirstName || '.') - 3, 3) = 'ohn' AND
-	p.PersonID = 1
+	RIGHT(p.FirstName, 3) = 'ohn' AND p.PersonID = 1
 
