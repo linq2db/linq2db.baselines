@@ -4,7 +4,7 @@ SELECT
 FROM
 	(
 		SELECT
-			Truncate((-`p`.`MoneyValue`), 0) as `Value_1`
+			Truncate(-`p`.`MoneyValue`, 0) as `Value_1`
 		FROM
 			`LinqDataTypes` `p`
 	) `t`

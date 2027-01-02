@@ -11,7 +11,7 @@ LIMIT 2
 -- SQLite.MS SQLite
 SELECT
 	COUNT([j].[Value1] + 1),
-	COUNT(([j].[Value1] + 1)),
+	COUNT([j].[Value1] + 1),
 	Coalesce(SUM([j].[Value1]), 0) + 1,
 	Coalesce(AVG([j].[Value1]), 0) + 1
 FROM

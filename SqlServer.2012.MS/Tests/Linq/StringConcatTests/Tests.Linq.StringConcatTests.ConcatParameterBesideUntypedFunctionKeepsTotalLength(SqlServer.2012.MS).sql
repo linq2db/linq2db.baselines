@@ -39,7 +39,7 @@ DECLARE @suffix NVarChar(4000) -- String
 SET     @suffix = N'x'
 
 SELECT TOP (2)
-	Coalesce(@suffix, N'') + Coalesce(CAST(IsNull([t].[Notes], (Coalesce(@suffix, N'') + CAST([t].[Notes] AS NVarChar(Max)))) AS NVarChar(Max)), N'')
+	Coalesce(@suffix, N'') + Coalesce(CAST(IsNull([t].[Notes], Coalesce(@suffix, N'') + CAST([t].[Notes] AS NVarChar(Max))) AS NVarChar(Max)), N'')
 FROM
 	[SplitVarCharRow] [t]
 

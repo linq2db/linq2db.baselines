@@ -11,7 +11,7 @@ LIMIT 2
 -- SQLite.Classic.MPM SQLite.Classic SQLite
 SELECT
 	COUNT([j].[Value1] + 1),
-	COUNT(([j].[Value1] + 1)),
+	COUNT([j].[Value1] + 1),
 	SUM([j].[Value1]),
 	AVG([j].[Value1])
 FROM

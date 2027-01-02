@@ -1,0 +1,32 @@
+﻿-- SQLite.MS SQLite
+SELECT
+	CAST([p].[Value1] AS Decimal) / 2
+FROM
+	[Parent] [p]
+ORDER BY
+	[p].[ParentID]
+
+-- SQLite.MS SQLite
+SELECT
+	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
+
+-- SQLite.MS SQLite
+SELECT
+	[p].[ParentID]
+FROM
+	[Parent] [p]
+WHERE
+	CAST([p].[Value1] AS Decimal) / 2 <> 1 OR [p].[Value1] IS NULL
+ORDER BY
+	[p].[ParentID]
+
+-- SQLite.MS SQLite
+SELECT
+	[t1].[ParentID],
+	[t1].[Value1]
+FROM
+	[Parent] [t1]
+

@@ -16,7 +16,7 @@ FROM
 			(
 				SELECT
 					IIF([g_2].[Year_1] > 0, 1, 0) as [c1],
-					(CAST(DateDiff(day, @baseDate, [g_2].[Key_1]) AS BigInt) * 86400) * 10000000 + CAST(DateDiff(second, CAST(DateAdd(day, CAST(CAST(DateDiff(day, @baseDate, [g_2].[Key_1]) AS BigInt) AS Int), @baseDate) AS DateTime2), [g_2].[Key_1]) AS BigInt) * 10000000 + CAST(DateDiff(nanosecond, DateAdd(second, CAST(CAST(DateDiff(second, CAST(DateAdd(day, CAST(CAST(DateDiff(day, @baseDate, [g_2].[Key_1]) AS BigInt) AS Int), @baseDate) AS DateTime2), [g_2].[Key_1]) AS BigInt) AS Int), CAST(DateAdd(day, CAST(CAST(DateDiff(day, @baseDate, [g_2].[Key_1]) AS BigInt) AS Int), @baseDate) AS DateTime2)), [g_2].[Key_1]) AS BigInt) / 100 as [c2],
+					CAST(DateDiff(day, @baseDate, [g_2].[Key_1]) AS BigInt) * 86400 * 10000000 + CAST(DateDiff(second, CAST(DateAdd(day, CAST(CAST(DateDiff(day, @baseDate, [g_2].[Key_1]) AS BigInt) AS Int), @baseDate) AS DateTime2), [g_2].[Key_1]) AS BigInt) * 10000000 + CAST(DateDiff(nanosecond, DateAdd(second, CAST(CAST(DateDiff(second, CAST(DateAdd(day, CAST(CAST(DateDiff(day, @baseDate, [g_2].[Key_1]) AS BigInt) AS Int), @baseDate) AS DateTime2), [g_2].[Key_1]) AS BigInt) AS Int), CAST(DateAdd(day, CAST(CAST(DateDiff(day, @baseDate, [g_2].[Key_1]) AS BigInt) AS Int), @baseDate) AS DateTime2)), [g_2].[Key_1]) AS BigInt) / 100 as [c2],
 					[g_2].[Key_1],
 					COUNT(*) as [Count_1]
 				FROM

@@ -8,6 +8,6 @@ SELECT
 FROM
 	Person p
 WHERE
-	Unicode::Substring(p.FirstName, 2 - 1, (Unwrap(CAST(Unicode::GetLength(p.FirstName) AS Int32)) - 1)) = 'ohn'u AND
+	Unicode::Substring(p.FirstName, 2 - 1, Unwrap(CAST(Unicode::GetLength(p.FirstName) AS Int32)) - 1) = 'ohn'u AND
 	p.PersonID = 1
 

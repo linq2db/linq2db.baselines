@@ -8,7 +8,7 @@ FROM
 SELECT
 	[x].[ParentId],
 	[x].[Id],
-	([x].[Id] % 10) * 2
+	[x].[Id] % 10 * 2
 FROM
 	[PkChild] [x]
 WHERE

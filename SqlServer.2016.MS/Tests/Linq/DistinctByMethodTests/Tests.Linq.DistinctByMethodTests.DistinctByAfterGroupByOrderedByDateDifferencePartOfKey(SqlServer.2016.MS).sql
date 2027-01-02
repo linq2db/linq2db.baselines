@@ -16,7 +16,7 @@ FROM
 			(
 				SELECT
 					IIF([g_2].[Year_1] > 0, 1, 0) as [c1],
-					CAST((DateDiff_Big(day, @baseDate, [g_2].[Key_1]) * 86400) * 10000000 + DateDiff_Big(nanosecond, DateAdd(day, CAST(DateDiff_Big(day, @baseDate, [g_2].[Key_1]) AS Int), @baseDate), [g_2].[Key_1]) / 100 AS Float) / 864000000000 as [TotalDays],
+					CAST(DateDiff_Big(day, @baseDate, [g_2].[Key_1]) * 86400 * 10000000 + DateDiff_Big(nanosecond, DateAdd(day, CAST(DateDiff_Big(day, @baseDate, [g_2].[Key_1]) AS Int), @baseDate), [g_2].[Key_1]) / 100 AS Float) / 864000000000 as [TotalDays],
 					[g_2].[Key_1],
 					COUNT(*) as [Count_1]
 				FROM

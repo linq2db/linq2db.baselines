@@ -1,0 +1,6 @@
+﻿-- SqlServer.2025.MS SqlServer.2025
+SELECT TOP (2)
+	Coalesce([t].[U], N'')
+FROM
+	[LargeDecimalStoredItemTable] [t]
+

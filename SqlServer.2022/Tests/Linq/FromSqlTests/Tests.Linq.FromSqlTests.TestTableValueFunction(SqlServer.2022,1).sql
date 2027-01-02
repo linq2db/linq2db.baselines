@@ -9,7 +9,7 @@ SELECT
 	[p].[Value1]
 FROM
 	[Child] [t]
-		CROSS APPLY GetParentByID(([t].[ParentID] + @offset)) [p]
+		CROSS APPLY GetParentByID([t].[ParentID] + @offset) [p]
 
 -- SqlServer.2022
 DECLARE @offset Int -- Int32
