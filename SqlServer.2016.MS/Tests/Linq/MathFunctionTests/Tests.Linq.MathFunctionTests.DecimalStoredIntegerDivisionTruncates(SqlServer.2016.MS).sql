@@ -132,6 +132,38 @@ FROM
 	[DecimalStoredIntegerTable] [t1]
 
 -- SqlServer.2016.MS SqlServer.2016
+SELECT
+	[t].[Id]
+FROM
+	[DecimalStoredIntegerTable] [t]
+WHERE
+	CAST(IIF([t].[Id] > 1, [t].[X], [t].[X2]) AS Int) / 2 = 3
+
+-- SqlServer.2016.MS SqlServer.2016
+SELECT
+	[t1].[Id],
+	[t1].[X],
+	[t1].[X2]
+FROM
+	[DecimalStoredIntegerTable] [t1]
+
+-- SqlServer.2016.MS SqlServer.2016
+SELECT
+	[t].[Id]
+FROM
+	[DecimalStoredIntegerTable] [t]
+WHERE
+	CAST(Coalesce(IIF([t].[Id] > 1, [t].[X], NULL), [t].[X2]) AS Int) / 2 = 3
+
+-- SqlServer.2016.MS SqlServer.2016
+SELECT
+	[t1].[Id],
+	[t1].[X],
+	[t1].[X2]
+FROM
+	[DecimalStoredIntegerTable] [t1]
+
+-- SqlServer.2016.MS SqlServer.2016
 SELECT TOP (2)
 	CAST(SUM([g_1].[X]) AS Int) / 2
 FROM
