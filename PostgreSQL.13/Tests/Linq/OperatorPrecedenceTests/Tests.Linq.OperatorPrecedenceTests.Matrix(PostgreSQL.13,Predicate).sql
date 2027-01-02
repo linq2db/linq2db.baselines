@@ -25,7 +25,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN Coalesce(r."S", '') || (r."A" + r."B")::text LIKE 'x5%' ESCAPE '~'
+		WHEN Coalesce(r."S", '') || (r."A" + r."B")::text LIKE 'x52%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -90,7 +90,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN Coalesce(r."S", '') || (r."A" - r."B")::text LIKE 'x5%' ESCAPE '~'
+		WHEN Coalesce(r."S", '') || (r."A" - r."B")::text LIKE 'x44%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -155,7 +155,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN Coalesce(r."S", '') || (r."A" * r."B")::text LIKE 'x5%' ESCAPE '~'
+		WHEN Coalesce(r."S", '') || (r."A" * r."B")::text LIKE 'x192%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -220,7 +220,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN Coalesce(r."S", '') || (r."A" / r."B")::text LIKE 'x5%' ESCAPE '~'
+		WHEN Coalesce(r."S", '') || (r."A" / r."B")::text LIKE 'x12%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -280,7 +280,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN Coalesce(r."S", '') || Floor(r."A"::decimal % r."B")::Int::text LIKE 'x5%' ESCAPE '~'
+		WHEN Coalesce(r."S", '') || Floor(r."A"::decimal % r."B")::Int::text LIKE 'x0%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -352,7 +352,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN Coalesce(r."S", '') || (r."A" & r."B")::text LIKE 'x5%' ESCAPE '~'
+		WHEN Coalesce(r."S", '') || (r."A" & r."B")::text LIKE 'x0%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -417,7 +417,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN Coalesce(r."S", '') || (r."A" | r."B")::text LIKE 'x5%' ESCAPE '~'
+		WHEN Coalesce(r."S", '') || (r."A" | r."B")::text LIKE 'x52%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -482,7 +482,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN Coalesce(r."S", '') || (r."A" # r."B")::text LIKE 'x5%' ESCAPE '~'
+		WHEN Coalesce(r."S", '') || (r."A" # r."B")::text LIKE 'x52%' ESCAPE '~'
 			THEN 1
 		ELSE 0
 	END,
@@ -567,6 +567,21 @@ SELECT
 	END,
 	CASE
 		WHEN r."C" = -5 THEN 1
+		ELSE 0
+	END
+FROM
+	"PrecedenceRow" r
+ORDER BY
+	r."Id"
+
+-- PostgreSQL.13 PostgreSQL12
+SELECT
+	CASE
+		WHEN r."A" / ~r."B" BETWEEN r."C" AND r."A" THEN 1
+		ELSE 0
+	END,
+	CASE
+		WHEN r."C" BETWEEN r."A" / ~r."B" AND r."A" THEN 1
 		ELSE 0
 	END
 FROM
