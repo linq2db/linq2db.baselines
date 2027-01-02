@@ -29,3 +29,12 @@ FROM
 ORDER BY
 	r."Id"
 
+-- Oracle.11.Managed Oracle11
+SELECT
+	-1 - MOD(r.A, r.B),
+	-1 - MOD(r.A, r.B)
+FROM
+	"PrecedenceRow" r
+ORDER BY
+	r."Id"
+

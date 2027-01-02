@@ -97,3 +97,20 @@ FROM
 ORDER BY
 	r."Id"
 
+-- Oracle.11.Managed Oracle11
+SELECT
+	r.S || ',' || Trunc(r.A / (-1 - r.B)) || ',' || r.C,
+	r.S || ',' || Trunc(r.A / -5) || ',' || r.C
+FROM
+	"PrecedenceRow" r
+ORDER BY
+	r."Id"
+
+-- Oracle.11.Managed Oracle11
+SELECT
+	r.S || ',' || Trunc(r.A / -5) || ',' || r.C
+FROM
+	"PrecedenceRow" r
+ORDER BY
+	r."Id"
+
