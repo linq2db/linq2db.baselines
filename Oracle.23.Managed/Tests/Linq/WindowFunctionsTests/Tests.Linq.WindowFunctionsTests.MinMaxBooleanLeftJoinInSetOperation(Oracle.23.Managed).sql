@@ -1,0 +1,44 @@
+﻿-- Oracle.23.Managed Oracle.Managed Oracle12
+DECLARE @YesNoMin Varchar2(1) -- String
+SET     @YesNoMin = 'Y'
+
+WITH CTE_1 ("CategoryId", "Flag", "YesNo")
+AS
+(
+	SELECT
+		t."CategoryId",
+		d."Flag",
+		d."YesNo"
+	FROM
+		"MinMaxBoolEntity" t
+			LEFT JOIN "MinMaxBoolJoinEntity" d ON d."Id" = t."Id"
+)
+SELECT
+	MIN(r_1."Flag") OVER (PARTITION BY r_1."CategoryId"),
+	CASE
+		WHEN MIN(CASE
+			WHEN r_1."YesNo" IS NULL THEN NULL
+			WHEN r_1."YesNo" = :YesNoMin THEN 1
+			ELSE 0
+		END) OVER (PARTITION BY r_1."CategoryId") = 1
+			THEN 1
+		ELSE 0
+	END
+FROM
+	(
+		SELECT
+			d_1."Flag",
+			r."CategoryId",
+			d_1."YesNo"
+		FROM
+			"MinMaxBoolEntity" r
+				INNER JOIN "MinMaxBoolJoinEntity" d_1 ON r."Id" = d_1."Id"
+		UNION ALL
+		SELECT
+			t1."Flag",
+			t1."CategoryId",
+			t1."YesNo"
+		FROM
+			CTE_1 t1
+	) r_1
+

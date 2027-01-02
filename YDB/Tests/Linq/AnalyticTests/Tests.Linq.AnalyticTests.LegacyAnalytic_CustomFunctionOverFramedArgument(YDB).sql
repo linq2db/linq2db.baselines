@@ -1,0 +1,8 @@
+﻿-- YDB Ydb
+SELECT
+	ABS(MAX(t.Id) OVER (ORDER BY t.Id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)) as c1
+FROM
+	WindowFunctionTestEntity t
+ORDER BY
+	t.Id
+

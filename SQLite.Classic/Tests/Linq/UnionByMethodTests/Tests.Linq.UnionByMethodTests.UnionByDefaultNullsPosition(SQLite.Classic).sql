@@ -10,18 +10,18 @@ FROM
 		FROM
 			(
 				SELECT
-					[e].[Id],
 					[e].[Key] as [Key_1],
+					CAST(0 AS INTEGER) as [SourceIndex],
 					[e].[Priority],
-					CAST(0 AS INTEGER) as [SourceIndex]
+					[e].[Id]
 				FROM
 					[UnionByLeft] [e]
 				UNION ALL
 				SELECT
-					[e_1].[Id],
 					[e_1].[Key] as [Key_1],
+					CAST(1 AS INTEGER) as [SourceIndex],
 					[e_1].[Priority],
-					CAST(1 AS INTEGER) as [SourceIndex]
+					[e_1].[Id]
 				FROM
 					[UnionByRight] [e_1]
 			) [e_2]
@@ -43,18 +43,18 @@ FROM
 		FROM
 			(
 				SELECT
-					[e].[Id],
 					[e].[Key] as [Key_1],
+					CAST(0 AS INTEGER) as [SourceIndex],
 					[e].[Priority],
-					CAST(0 AS INTEGER) as [SourceIndex]
+					[e].[Id]
 				FROM
 					[UnionByLeft] [e]
 				UNION ALL
 				SELECT
-					[e_1].[Id],
 					[e_1].[Key] as [Key_1],
+					CAST(1 AS INTEGER) as [SourceIndex],
 					[e_1].[Priority],
-					CAST(1 AS INTEGER) as [SourceIndex]
+					[e_1].[Id]
 				FROM
 					[UnionByRight] [e_1]
 			) [e_2]

@@ -15,20 +15,20 @@ FROM
 		FROM
 			(
 				SELECT
-					e.Id as Id,
 					e.`Key` as Key_1,
+					Unwrap(CAST(0 AS Int32)) as SourceIndex,
+					e.Id as Id,
 					e.`Value` as Value_1,
-					e.Priority as Priority,
-					Unwrap(CAST(0 AS Int32)) as SourceIndex
+					e.Priority as Priority
 				FROM
 					UnionByTable e
 				UNION ALL
 				SELECT
-					e_1.Id as Id,
 					e_1.`Key` as Key_1,
+					Unwrap(CAST(1 AS Int32)) as SourceIndex,
+					e_1.Id as Id,
 					e_1.`Value` as Value_1,
-					e_1.Priority as Priority,
-					Unwrap(CAST(1 AS Int32)) as SourceIndex
+					e_1.Priority as Priority
 				FROM
 					UnionByTable e_1
 			) e_2

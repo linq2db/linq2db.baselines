@@ -15,20 +15,20 @@ FROM
 		FROM
 			(
 				SELECT
-					"e"."Id",
 					"e"."Key" as "Key_1",
+					CAST(0 AS Integer) as "SourceIndex",
+					"e"."Id",
 					"e"."Value" as "Value_1",
-					"e"."Priority",
-					CAST(0 AS Integer) as "SourceIndex"
+					"e"."Priority"
 				FROM
 					"UnionByTable" "e"
 				UNION ALL
 				SELECT
-					"e_1"."Id",
 					"e_1"."Key" as "Key_1",
+					CAST(1 AS Integer) as "SourceIndex",
+					"e_1"."Id",
 					"e_1"."Value" as "Value_1",
-					"e_1"."Priority",
-					CAST(1 AS Integer) as "SourceIndex"
+					"e_1"."Priority"
 				FROM
 					"UnionByTable" "e_1"
 			) "e_2"
