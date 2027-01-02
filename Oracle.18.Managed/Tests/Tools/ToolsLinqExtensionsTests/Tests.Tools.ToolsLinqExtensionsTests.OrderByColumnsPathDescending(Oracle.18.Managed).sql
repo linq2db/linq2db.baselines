@@ -1,0 +1,15 @@
+﻿-- Oracle.18.Managed Oracle.Managed Oracle12
+SELECT
+	l."Id",
+	l."Qty",
+	a_Order."Id",
+	a_Order."CustomerId",
+	a_Order."Code"
+FROM
+	"ToolsLinqOrderLine" l
+		INNER JOIN "ToolsLinqOrder" a_Order ON l."OrderId" = a_Order."Id"
+ORDER BY
+	a_Order."Code" DESC,
+	l."Qty",
+	l."Id"
+
