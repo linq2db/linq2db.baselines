@@ -1,8 +1,6 @@
 ﻿-- Firebird.2.5 Firebird
 DECLARE @Has Char -- String
 SET     @Has = '1'
-DECLARE @IDENTITY_PARAMETER Decimal
-SET     @IDENTITY_PARAMETER = NULL
 
 INSERT INTO "FluentIdentityClient"
 (

@@ -1,7 +1,4 @@
 ﻿-- Firebird.2.5 Firebird
-DECLARE @IDENTITY_PARAMETER Decimal
-SET     @IDENTITY_PARAMETER = NULL
-
 INSERT INTO "AllTypes"
 (
 	"charDataType",

@@ -1,0 +1,80 @@
+﻿-- Sybase.Managed Sybase
+DECLARE @sourceId Integer -- Int32
+SET     @sourceId = 1
+
+INSERT INTO [RepeatingIdentity]
+(
+	[Value1],
+	[Value2]
+)
+SELECT
+	[r].[Value1],
+	[r].[Value1]
+FROM
+	(
+		SELECT
+			1 as [c1]
+	) [t1]
+		LEFT JOIN [RepeatingSubquerySource] [r] ON [r].[Id] = @sourceId
+
+SELECT @@IDENTITY
+
+-- Sybase.Managed Sybase
+SELECT
+	COUNT(*)
+FROM
+	[RepeatingIdentity] [t1]
+
+-- Sybase.Managed Sybase
+DECLARE @id Integer -- Int32
+SET     @id = 1
+
+SELECT TOP 2
+	[r].[Id],
+	[r].[Value1],
+	[r].[Value2]
+FROM
+	[RepeatingIdentity] [r]
+WHERE
+	[r].[Id] = @id
+
+-- Sybase.Managed Sybase
+DECLARE @sourceId Integer -- Int32
+SET     @sourceId = 2
+
+INSERT INTO [RepeatingIdentity]
+(
+	[Value1],
+	[Value2]
+)
+SELECT
+	[r].[Value1],
+	[r].[Value1]
+FROM
+	(
+		SELECT
+			1 as [c1]
+	) [t1]
+		LEFT JOIN [RepeatingSubquerySource] [r] ON [r].[Id] = @sourceId
+
+SELECT @@IDENTITY
+
+-- Sybase.Managed Sybase
+SELECT
+	COUNT(*)
+FROM
+	[RepeatingIdentity] [t1]
+
+-- Sybase.Managed Sybase
+DECLARE @id Integer -- Int32
+SET     @id = 2
+
+SELECT TOP 2
+	[r].[Id],
+	[r].[Value1],
+	[r].[Value2]
+FROM
+	[RepeatingIdentity] [r]
+WHERE
+	[r].[Id] = @id
+

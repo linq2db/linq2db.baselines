@@ -7,8 +7,6 @@ DECLARE @MiddleName VarChar(3) -- String
 SET     @MiddleName = '789'
 DECLARE @Gender VarChar(1) -- String
 SET     @Gender = 'M'
-DECLARE @IDENTITY_PARAMETER Decimal
-SET     @IDENTITY_PARAMETER = NULL
 
 INSERT INTO "Person"
 (

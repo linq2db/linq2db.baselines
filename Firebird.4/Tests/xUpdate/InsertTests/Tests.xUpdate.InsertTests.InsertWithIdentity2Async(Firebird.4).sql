@@ -5,9 +5,6 @@ WHERE
 	"t1"."PersonID" > 4
 
 -- Firebird.4 Firebird4
-DECLARE @IDENTITY_PARAMETER Decimal
-SET     @IDENTITY_PARAMETER = NULL
-
 INSERT INTO "Person"
 (
 	"FirstName",

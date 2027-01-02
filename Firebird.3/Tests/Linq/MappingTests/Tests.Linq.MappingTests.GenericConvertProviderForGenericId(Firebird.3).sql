@@ -1,8 +1,6 @@
 ﻿-- Firebird.3 Firebird3
 DECLARE @Id Integer -- Int32
 SET     @Id = Tests.Linq.MappingTests+Id`1[Tests.Linq.MappingTests+User]
-DECLARE @IDENTITY_PARAMETER Decimal
-SET     @IDENTITY_PARAMETER = NULL
 
 INSERT INTO "User"
 (
