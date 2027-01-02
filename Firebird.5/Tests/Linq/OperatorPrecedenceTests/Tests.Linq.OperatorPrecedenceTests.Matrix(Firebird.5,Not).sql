@@ -29,3 +29,12 @@ FROM
 ORDER BY
 	"r"."Id"
 
+-- Firebird.5 Firebird4
+SELECT
+	BIN_NOT(Mod("r".A, "r".B)),
+	BIN_NOT(Mod("r".A, "r".B))
+FROM
+	"PrecedenceRow" "r"
+ORDER BY
+	"r"."Id"
+

@@ -97,3 +97,20 @@ FROM
 ORDER BY
 	"r"."Id"
 
+-- Firebird.3 Firebird3
+SELECT
+	Coalesce("r".S, '') || ',' || ("r".A / BIN_NOT("r".B)) || ',' || "r".C,
+	Coalesce("r".S, '') || ',' || ("r".A / -5) || ',' || "r".C
+FROM
+	"PrecedenceRow" "r"
+ORDER BY
+	"r"."Id"
+
+-- Firebird.3 Firebird3
+SELECT
+	Coalesce("r".S, '') || ',' || ("r".A / -5) || ',' || "r".C
+FROM
+	"PrecedenceRow" "r"
+ORDER BY
+	"r"."Id"
+

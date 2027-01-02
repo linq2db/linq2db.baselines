@@ -25,7 +25,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN Coalesce("r".S, '') || ("r".A + "r".B) STARTING WITH 'x5'
+		WHEN Coalesce("r".S, '') || ("r".A + "r".B) STARTING WITH 'x52'
 			THEN 1
 		ELSE 0
 	END,
@@ -90,7 +90,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN Coalesce("r".S, '') || ("r".A - "r".B) STARTING WITH 'x5'
+		WHEN Coalesce("r".S, '') || ("r".A - "r".B) STARTING WITH 'x44'
 			THEN 1
 		ELSE 0
 	END,
@@ -155,7 +155,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN Coalesce("r".S, '') || ("r".A * "r".B) STARTING WITH 'x5'
+		WHEN Coalesce("r".S, '') || ("r".A * "r".B) STARTING WITH 'x192'
 			THEN 1
 		ELSE 0
 	END,
@@ -220,7 +220,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN Coalesce("r".S, '') || ("r".A / "r".B) STARTING WITH 'x5'
+		WHEN Coalesce("r".S, '') || ("r".A / "r".B) STARTING WITH 'x12'
 			THEN 1
 		ELSE 0
 	END,
@@ -278,7 +278,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN Coalesce("r".S, '') || Mod("r".A, "r".B) STARTING WITH 'x5'
+		WHEN Coalesce("r".S, '') || Mod("r".A, "r".B) STARTING WITH 'x0'
 			THEN 1
 		ELSE 0
 	END,
@@ -344,7 +344,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN Coalesce("r".S, '') || Bin_And("r".A, "r".B) STARTING WITH 'x5'
+		WHEN Coalesce("r".S, '') || Bin_And("r".A, "r".B) STARTING WITH 'x0'
 			THEN 1
 		ELSE 0
 	END,
@@ -412,7 +412,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN Coalesce("r".S, '') || Bin_Or("r".A, "r".B) STARTING WITH 'x5'
+		WHEN Coalesce("r".S, '') || Bin_Or("r".A, "r".B) STARTING WITH 'x52'
 			THEN 1
 		ELSE 0
 	END,
@@ -480,7 +480,7 @@ SELECT
 		ELSE 0
 	END,
 	CASE
-		WHEN Coalesce("r".S, '') || Bin_Xor("r".A, "r".B) STARTING WITH 'x5'
+		WHEN Coalesce("r".S, '') || Bin_Xor("r".A, "r".B) STARTING WITH 'x52'
 			THEN 1
 		ELSE 0
 	END,
@@ -567,6 +567,21 @@ SELECT
 	END,
 	CASE
 		WHEN "r".C = -5 THEN 1
+		ELSE 0
+	END
+FROM
+	"PrecedenceRow" "r"
+ORDER BY
+	"r"."Id"
+
+-- Firebird.5 Firebird4
+SELECT
+	CASE
+		WHEN "r".A / BIN_NOT("r".B) BETWEEN "r".C AND "r".A THEN 1
+		ELSE 0
+	END,
+	CASE
+		WHEN "r".C BETWEEN "r".A / BIN_NOT("r".B) AND "r".A THEN 1
 		ELSE 0
 	END
 FROM
