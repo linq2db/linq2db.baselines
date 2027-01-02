@@ -1,0 +1,38 @@
+﻿-- Oracle.21.Managed Oracle.Managed Oracle12
+SELECT
+	r."Hour" as "Hour_1"
+FROM
+	"ClockTable" r
+FETCH NEXT 2 ROWS ONLY
+
+-- Oracle.21.Managed Oracle.Managed Oracle12
+SELECT
+	r."Hour" as "Hour_1",
+	r."Id"
+FROM
+	"ClockTable" r
+FETCH NEXT 2 ROWS ONLY
+
+-- Oracle.21.Managed Oracle.Managed Oracle12
+DECLARE @captured Int32
+SET     @captured = 3
+
+SELECT
+	r."Hour" as "Hour_1",
+	r."Id" * :captured as "Nested"
+FROM
+	"ClockTable" r
+FETCH NEXT 2 ROWS ONLY
+
+-- Oracle.21.Managed Oracle.Managed Oracle12
+DECLARE @Later Int32
+SET     @Later = 3
+
+SELECT DISTINCT
+	r."Id",
+	r."Hour" as "Later_1",
+	r."Id" * :Later as "Later"
+FROM
+	"ClockTable" r
+FETCH NEXT 2 ROWS ONLY
+

@@ -1,0 +1,80 @@
+﻿-- DuckDB
+DECLARE $Id INTEGER -- Int32
+SET     $Id = 1
+DECLARE $Ticks BIGINT -- Int64
+SET     $Ticks = 37230000000
+DECLARE $Rest BIGINT -- Int64
+SET     $Rest = NULL
+DECLARE $Factor DOUBLE -- Double
+SET     $Factor = 1.5
+DECLARE $Date TIMESTAMP -- DateTime2
+SET     $Date = '2026-05-04 10:00:00.000000'::TIMESTAMP
+DECLARE $Elapsed BIGINT -- Int64
+SET     $Elapsed = 90
+
+INSERT INTO DurationRow
+(
+	Id,
+	Ticks,
+	Rest,
+	Factor,
+	"Date",
+	Elapsed
+)
+VALUES
+(
+	$Id,
+	$Ticks,
+	$Rest,
+	$Factor,
+	$Date,
+	$Elapsed
+)
+
+-- DuckDB
+DECLARE $Id INTEGER -- Int32
+SET     $Id = 2
+DECLARE $Ticks BIGINT -- Int64
+SET     $Ticks = 1838450000000
+DECLARE $Rest BIGINT -- Int64
+SET     $Rest = 108000000000
+DECLARE $Factor DOUBLE -- Double
+SET     $Factor = 2.5
+DECLARE $Date TIMESTAMP -- DateTime2
+SET     $Date = '2026-05-05 11:00:00.000000'::TIMESTAMP
+DECLARE $Elapsed BIGINT -- Int64
+SET     $Elapsed = 135
+
+INSERT INTO DurationRow
+(
+	Id,
+	Ticks,
+	Rest,
+	Factor,
+	"Date",
+	Elapsed
+)
+VALUES
+(
+	$Id,
+	$Ticks,
+	$Rest,
+	$Factor,
+	$Date,
+	$Elapsed
+)
+
+-- DuckDB
+SELECT
+	r.Id,
+	r.Ticks
+FROM
+	DurationRow r
+
+-- DuckDB
+SELECT
+	r.Id,
+	r.Ticks
+FROM
+	DurationRow r
+

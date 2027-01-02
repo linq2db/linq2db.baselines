@@ -1,0 +1,43 @@
+﻿-- DuckDB
+SELECT
+	g_1.Id
+FROM
+	ConvertedShiftRow g_1
+GROUP BY
+	g_1.Id
+HAVING
+	MAX(CAST(g_1."Day" AS TIMESTAMP) + To_Microseconds((g_1.Elapsed * 10000000) // 10)) = '2026-05-04 00:01:30.000000'::TIMESTAMP
+
+-- DuckDB
+SELECT
+	g_1.Id
+FROM
+	ConvertedShiftRow g_1
+GROUP BY
+	g_1.Id
+HAVING
+	'2026-05-04 00:01:30.000000'::TIMESTAMP = MIN(CAST(g_1."Day" AS TIMESTAMP) + To_Microseconds((g_1.Elapsed * 10000000) // 10))
+
+-- DuckDB
+SELECT
+	g_1.Id
+FROM
+	ConvertedShiftRow g_1
+GROUP BY
+	g_1.Id
+HAVING
+	MAX(CAST(g_1."Day" AS TIMESTAMP) + CAST(INTERVAL '1 days 02:03:04' AS INTERVAL)) = '2026-05-05 02:03:04.000000'::TIMESTAMP
+
+-- DuckDB
+SELECT
+	g_1.Id
+FROM
+	ConvertedShiftRow g_1
+GROUP BY
+	g_1.Id
+HAVING
+	MAX(CASE
+		WHEN g_1.Id > 0 THEN CAST(g_1."Day" AS TIMESTAMP) + CAST(INTERVAL '1 days 02:03:04' AS INTERVAL)
+		ELSE g_1."Day"
+	END) = '2026-05-05 02:03:04.000000'::TIMESTAMP
+

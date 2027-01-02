@@ -1,0 +1,156 @@
+﻿-- DuckDB
+DECLARE $ts  -- Object
+SET     $ts = '00:00:00.250000'::INTERVAL
+DECLARE $stamped TIMESTAMPTZ -- DateTimeOffset
+SET     $stamped = '2026-05-04 07:11:12.250000+00'::TIMESTAMPTZ
+
+SELECT
+	r.Id
+FROM
+	PreciseShiftRow r
+WHERE
+	CAST(r.Stamp AS TIMESTAMPTZ) + CAST($ts AS INTERVAL) = $stamped
+
+-- DuckDB
+DECLARE $stamped TIMESTAMPTZ -- DateTimeOffset
+SET     $stamped = '2026-05-04 07:11:12.250000+00'::TIMESTAMPTZ
+DECLARE $ts  -- Object
+SET     $ts = '00:00:00.250000'::INTERVAL
+
+SELECT
+	r.Id
+FROM
+	PreciseShiftRow r
+WHERE
+	$stamped = CAST(r.Stamp AS TIMESTAMPTZ) + CAST($ts AS INTERVAL)
+
+-- DuckDB
+DECLARE $ts  -- Object
+SET     $ts = '00:00:00.250000'::INTERVAL
+
+SELECT
+	r.Id
+FROM
+	PreciseShiftRow r
+WHERE
+	CAST(r.Stamp AS TIMESTAMPTZ) + CAST($ts AS INTERVAL) = '2026-05-04 07:11:12.250000+00'::TIMESTAMPTZ
+
+-- DuckDB
+DECLARE $ts  -- Object
+SET     $ts = '00:00:00.250000'::INTERVAL
+
+SELECT
+	r.Id
+FROM
+	PreciseShiftRow r
+WHERE
+	'2026-05-04 07:11:12.250000+00'::TIMESTAMPTZ = CAST(r.Stamp AS TIMESTAMPTZ) + CAST($ts AS INTERVAL)
+
+-- DuckDB
+DECLARE $ts  -- Object
+SET     $ts = '00:00:00.250000'::INTERVAL
+
+SELECT
+	r.Id
+FROM
+	PreciseShiftRow r
+WHERE
+	CAST(r.Stamp AS TIMESTAMPTZ) + CAST($ts AS INTERVAL) IN ('2026-05-04 07:11:12.250000+00'::TIMESTAMPTZ, '2027-05-04 07:11:12.250000+00'::TIMESTAMPTZ)
+
+-- DuckDB
+DECLARE $ts  -- Object
+SET     $ts = '00:00:00.250000'::INTERVAL
+DECLARE $stamped TIMESTAMPTZ -- DateTimeOffset
+SET     $stamped = '2026-05-04 07:11:12.250000+00'::TIMESTAMPTZ
+DECLARE $Stamp TIMESTAMPTZ -- DateTimeOffset
+SET     $Stamp = '2027-05-04 07:11:12.250000+00'::TIMESTAMPTZ
+
+SELECT
+	r.Id
+FROM
+	PreciseShiftRow r
+WHERE
+	CAST(r.Stamp AS TIMESTAMPTZ) + CAST($ts AS INTERVAL) IN ($stamped, $Stamp)
+
+-- DuckDB
+DECLARE $ts  -- Object
+SET     $ts = '00:00:00.250000'::INTERVAL
+DECLARE $bound TIMESTAMPTZ -- DateTimeOffset
+SET     $bound = '2026-05-04 01:11:12.250000+00'::TIMESTAMPTZ
+
+SELECT
+	r.Id
+FROM
+	PreciseShiftRow r
+WHERE
+	CAST(r.Converted AS TIMESTAMPTZ) + CAST($ts AS INTERVAL) = $bound
+
+-- DuckDB
+DECLARE $bound TIMESTAMPTZ -- DateTimeOffset
+SET     $bound = '2026-05-04 01:11:12.250000+00'::TIMESTAMPTZ
+DECLARE $ts  -- Object
+SET     $ts = '00:00:00.250000'::INTERVAL
+
+SELECT
+	r.Id
+FROM
+	PreciseShiftRow r
+WHERE
+	$bound = CAST(r.Converted AS TIMESTAMPTZ) + CAST($ts AS INTERVAL)
+
+-- DuckDB
+DECLARE $ts  -- Object
+SET     $ts = '00:00:00.250000'::INTERVAL
+
+SELECT
+	r.Id
+FROM
+	PreciseShiftRow r
+WHERE
+	CAST(r.Converted AS TIMESTAMPTZ) + CAST($ts AS INTERVAL) IN ('2026-05-04 01:11:12.250000+00'::TIMESTAMPTZ, '2027-05-04 01:11:12.250000+00'::TIMESTAMPTZ)
+
+-- DuckDB
+DECLARE $ts  -- Object
+SET     $ts = '00:00:00.250000'::INTERVAL
+DECLARE $bound TIMESTAMPTZ -- DateTimeOffset
+SET     $bound = '2026-05-04 01:11:12.250000+00'::TIMESTAMPTZ
+DECLARE $Converted TIMESTAMPTZ -- DateTimeOffset
+SET     $Converted = '2027-05-04 01:11:12.250000+00'::TIMESTAMPTZ
+
+SELECT
+	r.Id
+FROM
+	PreciseShiftRow r
+WHERE
+	CAST(r.Converted AS TIMESTAMPTZ) + CAST($ts AS INTERVAL) IN ($bound, $Converted)
+
+-- DuckDB
+DECLARE $ts  -- Object
+SET     $ts = '00:00:00.250000'::INTERVAL
+DECLARE $stamped TIMESTAMPTZ -- DateTimeOffset
+SET     $stamped = '2026-05-04 07:11:12.250000+00'::TIMESTAMPTZ
+
+SELECT
+	g_1.Id
+FROM
+	PreciseShiftRow g_1
+GROUP BY
+	g_1.Id
+HAVING
+	MAX(CAST(g_1.Stamp AS TIMESTAMPTZ) + CAST($ts AS INTERVAL)) = $stamped
+
+-- DuckDB
+DECLARE $ts  -- Object
+SET     $ts = '00:00:00.250000'::INTERVAL
+DECLARE $bound TIMESTAMPTZ -- DateTimeOffset
+SET     $bound = '2026-05-04 01:11:12.250000+00'::TIMESTAMPTZ
+
+SELECT
+	g_1.Id
+FROM
+	PreciseShiftRow g_1
+GROUP BY
+	g_1.Id
+HAVING
+	MAX(CAST(g_1.Converted AS TIMESTAMPTZ) + CAST($ts AS INTERVAL)) = $bound
+

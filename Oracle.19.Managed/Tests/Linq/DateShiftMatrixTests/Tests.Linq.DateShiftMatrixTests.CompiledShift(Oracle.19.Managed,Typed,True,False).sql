@@ -1,0 +1,33 @@
+﻿-- Oracle.19.Managed Oracle.Managed Oracle12
+SELECT
+	r."Id",
+	r."Plain",
+	r."Typed",
+	r."Day" as "Day_1",
+	r."Converted",
+	r."Start" as "Start_1",
+	r."End" as "End_1"
+FROM
+	"ShiftRow" r
+WHERE
+	r."Id" = 1
+FETCH NEXT 2 ROWS ONLY
+
+-- Oracle.19.Managed Oracle.Managed Oracle12
+SELECT
+	r."Typed"
+FROM
+	"ShiftRow" r
+WHERE
+	r."Id" = 1
+FETCH NEXT 2 ROWS ONLY
+
+-- Oracle.19.Managed Oracle.Managed Oracle12
+SELECT
+	r."Typed"
+FROM
+	"ShiftRow" r
+WHERE
+	r."Id" = 1
+FETCH NEXT 2 ROWS ONLY
+

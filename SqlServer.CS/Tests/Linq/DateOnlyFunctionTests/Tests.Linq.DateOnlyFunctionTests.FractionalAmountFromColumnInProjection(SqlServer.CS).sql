@@ -1,0 +1,16 @@
+﻿-- SqlServer.CS SqlServer.2025
+SELECT
+	[r].[Id],
+	[r].[Delay],
+	[r].[Date]
+FROM
+	[DelayedRow] [r]
+
+-- SqlServer.CS SqlServer.2025
+SELECT
+	[t1].[Id],
+	[t1].[Date],
+	[t1].[Delay]
+FROM
+	[DelayedRow] [t1]
+

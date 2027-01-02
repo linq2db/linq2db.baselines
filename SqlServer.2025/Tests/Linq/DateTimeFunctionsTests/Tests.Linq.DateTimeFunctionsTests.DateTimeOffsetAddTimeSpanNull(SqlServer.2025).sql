@@ -1,0 +1,31 @@
+﻿-- SqlServer.2025
+SELECT
+	[t].[Id],
+	DateAdd(nanosecond, CAST((CAST(NULL AS BigInt) % 10000000) * 100 AS Int), DateAdd(second, CAST((CAST(NULL AS BigInt) % 864000000000) / 10000000 AS Int), DateAdd(day, CAST(CAST(NULL AS BigInt) / 864000000000 AS Int), [t].[DateTimeOffset]))),
+	DateAdd(nanosecond, CAST((CAST(NULL AS BigInt) % 10000000) * 100 AS Int), DateAdd(second, CAST((CAST(NULL AS BigInt) % 864000000000) / 10000000 AS Int), DateAdd(day, CAST(CAST(NULL AS BigInt) / 864000000000 AS Int), [t].[DateTimeOffsetNullable]))),
+	DateAdd(nanosecond, CAST(((CAST(NULL AS BigInt) * -1) % 10000000) * 100 AS Int), DateAdd(second, CAST(((CAST(NULL AS BigInt) * -1) % 864000000000) / 10000000 AS Int), DateAdd(day, CAST((CAST(NULL AS BigInt) * -1) / 864000000000 AS Int), [t].[DateTimeOffset]))),
+	DateAdd(nanosecond, CAST(((CAST(NULL AS BigInt) * -1) % 10000000) * 100 AS Int), DateAdd(second, CAST(((CAST(NULL AS BigInt) * -1) % 864000000000) / 10000000 AS Int), DateAdd(day, CAST((CAST(NULL AS BigInt) * -1) / 864000000000 AS Int), [t].[DateTimeOffsetNullable]))),
+	DateAdd(nanosecond, CAST((CAST(NULL AS BigInt) % 10000000) * 100 AS Int), DateAdd(second, CAST((CAST(NULL AS BigInt) % 864000000000) / 10000000 AS Int), DateAdd(day, CAST(CAST(NULL AS BigInt) / 864000000000 AS Int), [t].[DateTimeOffset]))),
+	DateAdd(nanosecond, CAST((CAST(NULL AS BigInt) % 10000000) * 100 AS Int), DateAdd(second, CAST((CAST(NULL AS BigInt) % 864000000000) / 10000000 AS Int), DateAdd(day, CAST(CAST(NULL AS BigInt) / 864000000000 AS Int), [t].[DateTimeOffsetNullable])))
+FROM
+	[DateTypesOffset] [t]
+UNION ALL
+SELECT
+	[t_1].[Id],
+	DateAdd(nanosecond, CAST((CAST(NULL AS BigInt) % 10000000) * 100 AS Int), DateAdd(second, CAST((CAST(NULL AS BigInt) % 864000000000) / 10000000 AS Int), DateAdd(day, CAST(CAST(NULL AS BigInt) / 864000000000 AS Int), [t_1].[DateTimeOffset]))),
+	DateAdd(nanosecond, CAST((CAST(NULL AS BigInt) % 10000000) * 100 AS Int), DateAdd(second, CAST((CAST(NULL AS BigInt) % 864000000000) / 10000000 AS Int), DateAdd(day, CAST(CAST(NULL AS BigInt) / 864000000000 AS Int), [t_1].[DateTimeOffsetNullable]))),
+	DateAdd(nanosecond, CAST(((CAST(NULL AS BigInt) * -1) % 10000000) * 100 AS Int), DateAdd(second, CAST(((CAST(NULL AS BigInt) * -1) % 864000000000) / 10000000 AS Int), DateAdd(day, CAST((CAST(NULL AS BigInt) * -1) / 864000000000 AS Int), [t_1].[DateTimeOffset]))),
+	DateAdd(nanosecond, CAST(((CAST(NULL AS BigInt) * -1) % 10000000) * 100 AS Int), DateAdd(second, CAST(((CAST(NULL AS BigInt) * -1) % 864000000000) / 10000000 AS Int), DateAdd(day, CAST((CAST(NULL AS BigInt) * -1) / 864000000000 AS Int), [t_1].[DateTimeOffsetNullable]))),
+	DateAdd(nanosecond, CAST((CAST(NULL AS BigInt) % 10000000) * 100 AS Int), DateAdd(second, CAST((CAST(NULL AS BigInt) % 864000000000) / 10000000 AS Int), DateAdd(day, CAST(CAST(NULL AS BigInt) / 864000000000 AS Int), [t_1].[DateTimeOffset]))),
+	DateAdd(nanosecond, CAST((CAST(NULL AS BigInt) % 10000000) * 100 AS Int), DateAdd(second, CAST((CAST(NULL AS BigInt) % 864000000000) / 10000000 AS Int), DateAdd(day, CAST(CAST(NULL AS BigInt) / 864000000000 AS Int), [t_1].[DateTimeOffsetNullable])))
+FROM
+	[DateTypesOffset] [t_1]
+
+-- SqlServer.2025
+SELECT
+	[t1].[Id],
+	[t1].[DateTimeOffset],
+	[t1].[DateTimeOffsetNullable]
+FROM
+	[DateTypesOffset] [t1]
+

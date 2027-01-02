@@ -1,0 +1,13 @@
+﻿-- DuckDB
+DECLARE $zone NVarChar(13) -- String
+SET     $zone = 'Europe/Prague'
+
+SELECT
+	((((r.Dto AT TIME ZONE 'UTC') + r.Hours * Interval '1 Hour') AT TIME ZONE 'UTC') AT TIME ZONE $zone),
+	EXTRACT(hour FROM ((((r.Dto AT TIME ZONE 'UTC') + r.Hours * Interval '1 Hour') AT TIME ZONE 'UTC') AT TIME ZONE $zone)),
+	(((r.Dt + r.Hours * Interval '1 Hour') AT TIME ZONE $zone) AT TIME ZONE 'UTC'),
+	((((r.Dto AT TIME ZONE 'UTC') + r.Hours * Interval '1 Hour') AT TIME ZONE 'UTC') AT TIME ZONE $zone) + r.Hours * Interval '1 Hour'
+FROM
+	ShiftedRow r
+LIMIT 2
+

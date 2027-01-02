@@ -1,0 +1,33 @@
+﻿-- ClickHouse.MySql ClickHouse
+SELECT
+	r.Id,
+	r.Plain,
+	r.Typed,
+	r.Day,
+	r.Converted,
+	r.Start,
+	r.End
+FROM
+	ShiftRow r
+WHERE
+	r.Id = 1
+LIMIT 2
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	r.Typed
+FROM
+	ShiftRow r
+WHERE
+	r.Id = 1
+LIMIT 2
+
+-- ClickHouse.MySql ClickHouse
+SELECT
+	r.Typed
+FROM
+	ShiftRow r
+WHERE
+	r.Id = 1
+LIMIT 2
+

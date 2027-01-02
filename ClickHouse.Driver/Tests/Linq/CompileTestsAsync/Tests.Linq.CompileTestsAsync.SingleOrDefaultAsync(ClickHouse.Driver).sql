@@ -1,6 +1,5 @@
 ﻿-- ClickHouse.Driver ClickHouse
 SELECT
-	2,
 	c_1.Id
 FROM
 	AsyncDataTable c_1

@@ -1,0 +1,23 @@
+﻿-- Oracle.19.Managed Oracle.Managed Oracle12
+SELECT DISTINCT
+	c_1."ChildID"
+FROM
+	"Child" c_1
+
+-- Oracle.19.Managed Oracle.Managed Oracle12
+SELECT
+	COUNT(*)
+FROM
+	(
+		SELECT DISTINCT
+			c_1."ChildID"
+		FROM
+			"Child" c_1
+	) t1
+
+-- Oracle.19.Managed Oracle.Managed Oracle12
+SELECT DISTINCT
+	c_1."ChildID"
+FROM
+	"Child" c_1
+

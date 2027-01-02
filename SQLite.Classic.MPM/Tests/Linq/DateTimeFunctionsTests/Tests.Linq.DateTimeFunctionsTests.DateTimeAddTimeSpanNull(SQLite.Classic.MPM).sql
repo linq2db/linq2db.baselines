@@ -1,17 +1,14 @@
 ﻿-- SQLite.Classic.MPM SQLite.Classic SQLite
-DECLARE @ts Text -- Time
-SET     @ts = NULL
-
 SELECT
 	[t].[Id],
-	[t].[DateTime] + @ts,
-	[t].[DateTimeNullable] + @ts,
-	[t].[DateTime2] + @ts,
-	[t].[DateTime2Nullable] + @ts,
-	[t].[DateTime] - @ts,
-	[t].[DateTimeNullable] - @ts,
-	[t].[DateTime2] - @ts,
-	[t].[DateTime2Nullable] - @ts,
+	Strftime('%Y-%m-%d %H:%M:%f', JulianDay([t].[DateTime]) + Round(CAST(CAST(NULL AS INTEGER) AS Float) * 0.0001) * 1.1574074074074074E-08),
+	Strftime('%Y-%m-%d %H:%M:%f', JulianDay([t].[DateTimeNullable]) + Round(CAST(CAST(NULL AS INTEGER) AS Float) * 0.0001) * 1.1574074074074074E-08),
+	Strftime('%Y-%m-%d %H:%M:%f', JulianDay([t].[DateTime2]) + Round(CAST(CAST(NULL AS INTEGER) AS Float) * 0.0001) * 1.1574074074074074E-08),
+	Strftime('%Y-%m-%d %H:%M:%f', JulianDay([t].[DateTime2Nullable]) + Round(CAST(CAST(NULL AS INTEGER) AS Float) * 0.0001) * 1.1574074074074074E-08),
+	Strftime('%Y-%m-%d %H:%M:%f', JulianDay([t].[DateTime]) + Round(CAST(CAST(NULL AS INTEGER) * -1 AS Float) * 0.0001) * 1.1574074074074074E-08),
+	Strftime('%Y-%m-%d %H:%M:%f', JulianDay([t].[DateTimeNullable]) + Round(CAST(CAST(NULL AS INTEGER) * -1 AS Float) * 0.0001) * 1.1574074074074074E-08),
+	Strftime('%Y-%m-%d %H:%M:%f', JulianDay([t].[DateTime2]) + Round(CAST(CAST(NULL AS INTEGER) * -1 AS Float) * 0.0001) * 1.1574074074074074E-08),
+	Strftime('%Y-%m-%d %H:%M:%f', JulianDay([t].[DateTime2Nullable]) + Round(CAST(CAST(NULL AS INTEGER) * -1 AS Float) * 0.0001) * 1.1574074074074074E-08),
 	NULL,
 	NULL,
 	NULL,
@@ -21,14 +18,14 @@ FROM
 UNION ALL
 SELECT
 	[t_1].[Id],
-	[t_1].[DateTime] + @ts,
-	[t_1].[DateTimeNullable] + @ts,
-	[t_1].[DateTime2] + @ts,
-	[t_1].[DateTime2Nullable] + @ts,
-	[t_1].[DateTime] - @ts,
-	[t_1].[DateTimeNullable] - @ts,
-	[t_1].[DateTime2] - @ts,
-	[t_1].[DateTime2Nullable] - @ts,
+	Strftime('%Y-%m-%d %H:%M:%f', JulianDay([t_1].[DateTime]) + Round(CAST(CAST(NULL AS INTEGER) AS Float) * 0.0001) * 1.1574074074074074E-08),
+	Strftime('%Y-%m-%d %H:%M:%f', JulianDay([t_1].[DateTimeNullable]) + Round(CAST(CAST(NULL AS INTEGER) AS Float) * 0.0001) * 1.1574074074074074E-08),
+	Strftime('%Y-%m-%d %H:%M:%f', JulianDay([t_1].[DateTime2]) + Round(CAST(CAST(NULL AS INTEGER) AS Float) * 0.0001) * 1.1574074074074074E-08),
+	Strftime('%Y-%m-%d %H:%M:%f', JulianDay([t_1].[DateTime2Nullable]) + Round(CAST(CAST(NULL AS INTEGER) AS Float) * 0.0001) * 1.1574074074074074E-08),
+	Strftime('%Y-%m-%d %H:%M:%f', JulianDay([t_1].[DateTime]) + Round(CAST(CAST(NULL AS INTEGER) * -1 AS Float) * 0.0001) * 1.1574074074074074E-08),
+	Strftime('%Y-%m-%d %H:%M:%f', JulianDay([t_1].[DateTimeNullable]) + Round(CAST(CAST(NULL AS INTEGER) * -1 AS Float) * 0.0001) * 1.1574074074074074E-08),
+	Strftime('%Y-%m-%d %H:%M:%f', JulianDay([t_1].[DateTime2]) + Round(CAST(CAST(NULL AS INTEGER) * -1 AS Float) * 0.0001) * 1.1574074074074074E-08),
+	Strftime('%Y-%m-%d %H:%M:%f', JulianDay([t_1].[DateTime2Nullable]) + Round(CAST(CAST(NULL AS INTEGER) * -1 AS Float) * 0.0001) * 1.1574074074074074E-08),
 	NULL,
 	NULL,
 	NULL,

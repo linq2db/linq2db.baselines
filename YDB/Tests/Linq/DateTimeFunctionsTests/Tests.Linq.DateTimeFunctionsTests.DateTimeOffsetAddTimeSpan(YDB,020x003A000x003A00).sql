@@ -4,23 +4,23 @@ SET     ts = Interval('PT2H')
 
 SELECT
 	t.Id as Id,
-	t.DateTimeOffset + $ts as DateTimeOffset,
-	t.DateTimeOffsetNullable + $ts as DateTimeOffsetNullable,
-	t.DateTimeOffset - $ts as M_DateTimeOffset,
-	t.DateTimeOffsetNullable - $ts as M_DateTimeOffsetNullable,
-	t.DateTimeOffset + $ts as C_DateTimeOffset,
-	t.DateTimeOffsetNullable + $ts as C_DateTimeOffsetNullable
+	CAST(Unwrap(CAST(t.DateTimeOffset AS Timestamp)) + $ts AS Timestamp) as DateTimeOffset,
+	CAST(CAST(t.DateTimeOffsetNullable AS Timestamp) + $ts AS Timestamp) as DateTimeOffsetNullable,
+	CAST(Unwrap(CAST(t.DateTimeOffset AS Timestamp)) - $ts AS Timestamp) as M_DateTimeOffset,
+	CAST(CAST(t.DateTimeOffsetNullable AS Timestamp) - $ts AS Timestamp) as M_DateTimeOffsetNullable,
+	CAST(Unwrap(CAST(t.DateTimeOffset AS Timestamp)) + $ts AS Timestamp) as C_DateTimeOffset,
+	CAST(CAST(t.DateTimeOffsetNullable AS Timestamp) + $ts AS Timestamp) as C_DateTimeOffsetNullable
 FROM
 	DateTypesOffset t
 UNION ALL
 SELECT
 	t_1.Id as Id,
-	t_1.DateTimeOffset + $ts as DateTimeOffset,
-	t_1.DateTimeOffsetNullable + $ts as DateTimeOffsetNullable,
-	t_1.DateTimeOffset - $ts as M_DateTimeOffset,
-	t_1.DateTimeOffsetNullable - $ts as M_DateTimeOffsetNullable,
-	t_1.DateTimeOffset + $ts as C_DateTimeOffset,
-	t_1.DateTimeOffsetNullable + $ts as C_DateTimeOffsetNullable
+	CAST(Unwrap(CAST(t_1.DateTimeOffset AS Timestamp)) + $ts AS Timestamp) as DateTimeOffset,
+	CAST(CAST(t_1.DateTimeOffsetNullable AS Timestamp) + $ts AS Timestamp) as DateTimeOffsetNullable,
+	CAST(Unwrap(CAST(t_1.DateTimeOffset AS Timestamp)) - $ts AS Timestamp) as M_DateTimeOffset,
+	CAST(CAST(t_1.DateTimeOffsetNullable AS Timestamp) - $ts AS Timestamp) as M_DateTimeOffsetNullable,
+	CAST(Unwrap(CAST(t_1.DateTimeOffset AS Timestamp)) + $ts AS Timestamp) as C_DateTimeOffset,
+	CAST(CAST(t_1.DateTimeOffsetNullable AS Timestamp) + $ts AS Timestamp) as C_DateTimeOffsetNullable
 FROM
 	DateTypesOffset t_1
 

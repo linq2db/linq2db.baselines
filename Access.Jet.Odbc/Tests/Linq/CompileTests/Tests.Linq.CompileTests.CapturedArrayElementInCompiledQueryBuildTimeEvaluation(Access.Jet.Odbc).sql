@@ -1,0 +1,39 @@
+﻿-- Access.Jet.Odbc AccessODBC
+DECLARE @p Int -- Int32
+SET     @p = 1
+
+SELECT
+	[g_1].[FirstName],
+	COUNT(*)
+FROM
+	[Person] [g_1]
+WHERE
+	[g_1].[PersonID] = ?
+GROUP BY
+	[g_1].[FirstName]
+
+-- Access.Jet.Odbc AccessODBC
+SELECT
+	[g_1].[FirstName],
+	COUNT(*)
+FROM
+	[Person] [g_1]
+WHERE
+	[g_1].[PersonID] = 1
+GROUP BY
+	[g_1].[FirstName]
+
+-- Access.Jet.Odbc AccessODBC
+DECLARE @p Int -- Int32
+SET     @p = 1
+
+SELECT
+	[g_1].[FirstName],
+	COUNT(*)
+FROM
+	[Person] [g_1]
+WHERE
+	[g_1].[PersonID] = ?
+GROUP BY
+	[g_1].[FirstName]
+

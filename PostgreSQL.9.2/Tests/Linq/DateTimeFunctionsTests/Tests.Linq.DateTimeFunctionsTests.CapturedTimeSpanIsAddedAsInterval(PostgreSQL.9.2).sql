@@ -1,0 +1,26 @@
+﻿-- PostgreSQL.9.2 PostgreSQL
+DECLARE @ts Interval -- Object
+SET     @ts = 01:00:00
+DECLARE @max Timestamp -- DateTime2
+SET     @max = '2020-01-01'::date
+
+SELECT
+	COUNT(*)
+FROM
+	"LinqDataTypes" t
+WHERE
+	t."DateTimeValue" + :ts > :max
+
+-- PostgreSQL.9.2 PostgreSQL
+DECLARE @ts Interval -- Object
+SET     @ts = 01:00:00
+DECLARE @max Timestamp -- DateTime2
+SET     @max = '2020-01-01'::date
+
+SELECT
+	COUNT(*)
+FROM
+	"LinqDataTypes" t
+WHERE
+	t."DateTimeValue" + :ts > :max
+

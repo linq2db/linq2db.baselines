@@ -1,0 +1,11 @@
+﻿-- SqlServer.CS SqlServer.2025
+SELECT
+	COUNT(*)
+FROM
+	(
+		SELECT DISTINCT
+			[g_1].[ParentID]
+		FROM
+			[Child] [g_1]
+	) [t1]
+
